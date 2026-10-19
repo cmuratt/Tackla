@@ -1,0 +1,58 @@
+import { Suspense, lazy } from 'react';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { Header } from './components/layout/Header';
+import { Footer } from './components/layout/Footer';
+import { PageLoader } from './components/common/Loaders';
+
+// ─── Eagerly loaded pages ─────────────────────────────────────────────────────
+import Dashboard from './pages/Dashboard';
+import NotFound from './pages/NotFound';
+
+// ─── Lazily loaded tool modules ───────────────────────────────────────────────
+// ⚠️  AGENT RULE: When adding a new tool, add a new lazy import here
+// and a matching <Route> inside the <Routes> block below.
+// Path MUST match the `path` field in src/config/tools.ts.
+
+const WordCounter = lazy(() => import('./modules/text/word-counter/WordCounter'));
+const AgeCalculator = lazy(() => import('./modules/daily/age-calculator/AgeCalculator'));
+const PdfMerger = lazy(() => import('./modules/pdf/pdf-merger/PdfMerger'));
+const ImageResizer = lazy(() => import('./modules/image/image-resizer/ImageResizer'));
+const MediaInfo = lazy(() => import('./modules/media/media-info/MediaInfo'));
+
+// ─── App ─────────────────────────────────────────────────────────────────────
+export default function App() {
+  return (
+    <BrowserRouter>
+      <div className="flex flex-col min-h-screen">
+        <Header />
+
+        <Suspense fallback={<PageLoader />}>
+          <Routes>
+            {/* Dashboard */}
+            <Route path="/" element={<Dashboard />} />
+
+            {/* ── Text tools ── */}
+            <Route path="/tools/word-counter" element={<WordCounter />} />
+
+            {/* ── Daily tools ── */}
+            <Route path="/tools/age-calculator" element={<AgeCalculator />} />
+
+            {/* ── PDF tools ── */}
+            <Route path="/tools/pdf-merger" element={<PdfMerger />} />
+
+            {/* ── Image tools ── */}
+            <Route path="/tools/image-resizer" element={<ImageResizer />} />
+
+            {/* ── Media tools ── */}
+            <Route path="/tools/media-info" element={<MediaInfo />} />
+
+            {/* 404 catch-all */}
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </Suspense>
+
+        <Footer />
+      </div>
+    </BrowserRouter>
+  );
+}

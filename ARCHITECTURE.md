@@ -1,0 +1,217 @@
+# ToolKit — Architecture Guide
+
+> **Hedef Kitle:** Bu dosya, projeye yeni modül ekleyecek AI ajanları (Gemini Flash, Claude vb.) ve
+> insan geliştiriciler için zorunlu referans belgesidir. Kurallara uymayan pull request'ler reddedilir.
+
+---
+
+## Genel Mimari
+
+```
+Browser (Client-Only)
+│
+├── React 19 + TypeScript
+├── Vite (build & dev server)
+├── Tailwind CSS v4 (styling)
+├── React Router DOM v6 (routing)
+└── Lucide React (icons)
+```
+
+Tüm uygulama **istemci tarafında (client-side)** çalışır. Sunucu, veritabanı, kimlik doğrulama servisi
+veya herhangi bir backend API **yoktur ve olmamalıdır.**
+
+---
+
+## Klasör Yapısı
+
+```
+src/
+├── assets/                   # Statik medya dosyaları
+├── components/
+│   ├── common/               # Paylaşılan UI atomları: Button, Card, Input, Modal, Badge, Loaders
+│   └── layout/               # Header, Footer, ToolLayout
+├── config/
+│   └── tools.ts              # ★ MERKEZI ARAÇ KAYDI — her yeni araç buraya eklenmeli
+├── modules/                  # İzole araç modülleri
+│   ├── text/[araç-id]/
+│   ├── daily/[araç-id]/
+│   ├── pdf/[araç-id]/
+│   ├── image/[araç-id]/
+│   └── media/[araç-id]/
+├── pages/
+│   ├── Dashboard.tsx         # Ana sayfa (arama + filtre + kartlar)
+│   └── NotFound.tsx          # 404 sayfası
+├── types/
+│   └── tool.ts               # Tool, ToolCategory, CategoryMeta tipleri
+├── App.tsx                   # Router + lazy imports
+├── main.tsx                  # React entry point
+└── index.css                 # Tailwind + design tokens
+```
+
+---
+
+## Kural 1 — İzolasyon (Module Isolation)
+
+> ⚠️ **ZORUNLU:** Yeni bir modül yazılırken tüm kodlar yalnızca aşağıdaki klasöre konmalıdır:
+
+```
+src/modules/[kategori]/[araç-id]/
+```
+
+**Örnek:**
+```
+src/modules/text/case-converter/
+├── CaseConverter.tsx   # Ana bileşen (default export)
+├── utils.ts            # Yardımcı fonksiyonlar (opsiyonel)
+└── types.ts            # Modüle özel tipler (opsiyonel)
+```
+
+### Kurallar:
+- Modül klasörü dışına **hiçbir dosya yazılmamalıdır** (components/, pages/ vb. dahil).
+- Modüller birbirini **import etmemelidir** (cross-module dependency yasaktır).
+- Global state yönetim kütüphanesi kullanılmamalıdır; state her modülde local tutulmalıdır.
+
+---
+
+## Kural 2 — Araç Kaydı (Tool Registration)
+
+Her yeni araç için `src/config/tools.ts` dosyasındaki `tools` array'ine bir giriş eklenmesi **zorunludur**.
+
+```ts
+// src/config/tools.ts
+{
+  id: 'case-converter',            // kebab-case, benzersiz
+  title: 'Büyük/Küçük Harf Dönüştürücü',
+  description: 'Metni istediğiniz harf biçimine dönüştürün.',
+  category: 'text',                // 'text' | 'daily' | 'pdf' | 'image' | 'media'
+  path: '/tools/case-converter',   // id ile tutarlı olmalı
+  icon: 'Type',                    // Lucide ikon adı (PascalCase)
+  tags: ['harf', 'büyük', 'küçük', 'dönüştür'],
+  isNew: true,                     // opsiyonel
+}
+```
+
+**Kural:** `id`, `path` ve modül klasör adı birbiriyle tutarlı ve aynı kebab-case değeri olmalıdır.
+
+---
+
+## Kural 3 — Lazy Route Ekleme (App.tsx)
+
+`tools.ts`'e eklediğiniz her araç için `src/App.tsx`'te de lazy import ve `<Route>` eklenmelidir:
+
+```tsx
+// 1. Lazy import ekle (dosyanın üstünde, diğer lazy import'ların yanına):
+const CaseConverter = lazy(() => import('./modules/text/case-converter/CaseConverter'));
+
+// 2. <Routes> bloğu içine Route ekle:
+<Route path="/tools/case-converter" element={<CaseConverter />} />
+```
+
+---
+
+## Kural 4 — ToolLayout Kullanımı (UI Tutarlılığı)
+
+Her araç sayfası **mutlaka** `ToolLayout` bileşeniyle sarılmalıdır:
+
+```tsx
+import { ToolLayout } from '../../../components/layout/ToolLayout';
+import { getToolById } from '../../../config/tools';
+
+const tool = getToolById('case-converter')!;
+
+export default function CaseConverter() {
+  return (
+    <ToolLayout tool={tool}>
+      {/* Araç içeriği buraya */}
+    </ToolLayout>
+  );
+}
+```
+
+`ToolLayout` şunları otomatik olarak sağlar:
+- ← Tüm Araçlar geri butonu
+- Araç adı ve açıklaması
+- Kategori + Yeni/Beta rozetleri
+- "Tamamen Tarayıcınızda Çalışır" güven rozeti
+
+---
+
+## Kural 5 — Tarayıcı Güvenliği (Privacy-First)
+
+> 🔒 **MUTLAK KURAL: Hiçbir koşulda uzak bir backend API'ye dosya veya kullanıcı verisi gönderilmeyecektir.**
+
+Tüm dosya işlemleri aşağıdaki tarayıcı API'leri içinde kalmalıdır:
+
+| İşlem | İzin Verilen API |
+|-------|-----------------|
+| Metin analizi | Vanilla JS string ops |
+| Dosya okuma | `FileReader API` |
+| Görsel işleme | `Canvas API` |
+| Video/ses meta | `HTMLMediaElement` |
+| Ağır hesaplama | `Web Workers` |
+| Native codec | `WebAssembly (WASM)` |
+| Dosya kaydetme | `URL.createObjectURL` + `<a download>` |
+
+**Yasak:**
+- `fetch()` / `XMLHttpRequest` ile kullanıcı verisini dış sunucuya göndermek
+- `FormData` ile dosya upload etmek
+- Üçüncü parti analitik/izleme servisleri (Google Analytics, Mixpanel vb.)
+
+---
+
+## Kural 6 — Stil (Styling)
+
+- Tüm stiller **Tailwind CSS** utility sınıfları ile yazılmalıdır.
+- Özel CSS yalnızca `src/index.css` içindeki `@layer components` / `@layer utilities` bloklarına eklenebilir.
+- Inline `style` prop kullanımı yalnızca CSS custom property (`var(--*)`) referansları için kabul edilir.
+- Harici CSS kütüphaneleri (Bootstrap, MUI, Styled Components vb.) **yasaktır**.
+
+### Design Tokens (CSS Variables):
+```css
+--bg-primary: #0a0a0f       /* Ana arka plan */
+--bg-secondary: #12121a     /* İkincil arka plan */
+--bg-card: #1a1a26          /* Kart arka planı */
+--accent-primary: #8b5cf6   /* Ana vurgu rengi (violet) */
+--accent-secondary: #6366f1 /* İkincil vurgu (indigo) */
+--text-primary: #f0f0ff     /* Ana metin */
+--text-secondary: #a0a0c0   /* İkincil metin */
+--text-muted: #60607a       /* Soluk metin */
+--border-subtle: rgba(255,255,255,0.06)   /* İnce kenarlık */
+--border-active: rgba(139,92,246,0.5)    /* Aktif kenarlık */
+```
+
+---
+
+## Kural 7 — TypeScript Standartları
+
+- `any` tipi **yasaktır**. Mümkün olan her yerde spesifik tip kullanılmalıdır.
+- Her yeni tip `src/types/tool.ts`'e veya modüle özel `types.ts` dosyasına eklenmelidir.
+- Props interface'leri `Props` suffix'i ile adlandırılmalıdır: `WordCounterProps`.
+- Non-null assertion (`!`) yalnızca `getToolById()` çağrılarında kabul edilir (registry'den garantili gelir).
+
+---
+
+## Yeni Araç Ekleme: Adım Adım Checklist
+
+```
+[ ] 1. src/modules/[kategori]/[araç-id]/ klasörünü oluştur
+[ ] 2. Ana bileşeni yaz: [AraçAdı].tsx (default export)
+[ ] 3. ToolLayout ile sar, getToolById() kullan
+[ ] 4. src/config/tools.ts'e Tool kaydı ekle
+[ ] 5. src/App.tsx'e lazy import ekle
+[ ] 6. src/App.tsx'e <Route> ekle
+[ ] 7. npm run dev ile çalışır durumda olduğunu doğrula
+[ ] 8. TypeScript hatası olmadığını doğrula (npm run build)
+```
+
+---
+
+## Katkıda Bulunanlar & Değişiklik Günlüğü
+
+| Tarih | Değişiklik | Yazar |
+|-------|-----------|-------|
+| 2026-10-19 | Sprint 0: Temel iskelet, routing, 5 araç | Antigravity AI |
+
+---
+
+*Bu belge projenin yaşayan belgesidir. Her sprint sonrası güncellenmelidir.*

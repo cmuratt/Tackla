@@ -1,0 +1,97 @@
+/**
+ * CENTRAL TOOL REGISTRY
+ * =====================
+ * This is the single source of truth for all tools in the application.
+ *
+ * ⚠️  AGENT RULE: When adding a new tool, you MUST:
+ *   1. Create your module under src/modules/[category]/[tool-id]/
+ *   2. Add an entry to the `tools` array below
+ *   3. Keep the `path` consistent: "/tools/[tool-id]"
+ *   4. Add a lazy import in src/App.tsx for the new route
+ *
+ * Never modify existing entries without a migration plan.
+ */
+
+import type { Tool } from '../types/tool';
+
+export const tools: Tool[] = [
+  // ──────────────────────────────────────────────
+  // TEXT TOOLS
+  // ──────────────────────────────────────────────
+  {
+    id: 'word-counter',
+    title: 'Kelime & Karakter Sayacı',
+    description:
+      'Metninizin kelime, karakter, cümle ve paragraf sayısını anında hesaplayın. Okuma süresi tahmini dahil.',
+    category: 'text',
+    path: '/tools/word-counter',
+    icon: 'FileText',
+    tags: ['kelime', 'karakter', 'sayaç', 'metin', 'analiz'],
+    isNew: true,
+  },
+
+  // ──────────────────────────────────────────────
+  // DAILY TOOLS
+  // ──────────────────────────────────────────────
+  {
+    id: 'age-calculator',
+    title: 'Yaş Hesaplayıcı',
+    description:
+      'Doğum tarihinizi girerek yaşınızı yıl, ay, gün ve saat bazında öğrenin.',
+    category: 'daily',
+    path: '/tools/age-calculator',
+    icon: 'CalendarDays',
+    tags: ['yaş', 'tarih', 'hesap', 'doğum'],
+  },
+
+  // ──────────────────────────────────────────────
+  // PDF TOOLS (placeholder — module coming soon)
+  // ──────────────────────────────────────────────
+  {
+    id: 'pdf-merger',
+    title: 'PDF Birleştirici',
+    description:
+      'Birden fazla PDF dosyasını tek bir belgede birleştirin. Tamamen tarayıcınızda, sunucusuz.',
+    category: 'pdf',
+    path: '/tools/pdf-merger',
+    icon: 'FilePlus2',
+    tags: ['pdf', 'birleştir', 'merge', 'belge'],
+    isBeta: true,
+  },
+
+  // ──────────────────────────────────────────────
+  // IMAGE TOOLS (placeholder — module coming soon)
+  // ──────────────────────────────────────────────
+  {
+    id: 'image-resizer',
+    title: 'Görsel Yeniden Boyutlandırıcı',
+    description:
+      'Görselinizi piksel veya yüzde cinsinden yeniden boyutlandırın. Orijinal kalite korunur.',
+    category: 'image',
+    path: '/tools/image-resizer',
+    icon: 'ImageDown',
+    tags: ['görsel', 'resim', 'boyut', 'yeniden boyutlandır', 'resize'],
+  },
+
+  // ──────────────────────────────────────────────
+  // MEDIA TOOLS (placeholder — module coming soon)
+  // ──────────────────────────────────────────────
+  {
+    id: 'media-info',
+    title: 'Medya Bilgi Görüntüleyici',
+    description:
+      'Video veya ses dosyanızın codec, çözünürlük, bit hızı gibi teknik bilgilerini görüntüleyin.',
+    category: 'media',
+    path: '/tools/media-info',
+    icon: 'Info',
+    tags: ['video', 'ses', 'audio', 'codec', 'bilgi', 'metadata'],
+  },
+];
+
+/** Helper: find a tool by its id */
+export const getToolById = (id: string): Tool | undefined =>
+  tools.find((t) => t.id === id);
+
+/** Helper: get tools filtered by category */
+export const getToolsByCategory = (category: Tool['category']): Tool[] =>
+  tools.filter((t) => t.category === category);
