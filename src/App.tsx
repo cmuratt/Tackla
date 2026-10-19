@@ -23,6 +23,7 @@ const QrTool = lazy(() => import('./modules/daily/QrTool/QrTool'));
 const PdfMergeSplit = lazy(() => import('./modules/pdf/PdfMergeSplit/PdfMergeSplit'));
 const ImageToPdf = lazy(() => import('./modules/pdf/ImageToPdf/ImageToPdf'));
 const PdfToImage = lazy(() => import('./modules/pdf/PdfToImage/PdfToImage'));
+const ImageConverter = lazy(() => import('./modules/image/ImageConverter/ImageConverter'));
 const ImageResizer = lazy(() => import('./modules/image/image-resizer/ImageResizer'));
 const MediaInfo = lazy(() => import('./modules/media/media-info/MediaInfo'));
 
@@ -55,6 +56,7 @@ export default function App() {
             <Route path="/tools/pdf-to-image" element={<PdfToImage />} />
 
             {/* ── Image tools ── */}
+            <Route path="/tools/image-converter" element={<ImageConverter />} />
             <Route path="/tools/image-resizer" element={<ImageResizer />} />
 
             {/* ── Media tools ── */}

@@ -137,8 +137,19 @@ export const tools: Tool[] = [
   },
 
   // ──────────────────────────────────────────────
-  // IMAGE TOOLS (placeholder — module coming soon)
+  // IMAGE TOOLS
   // ──────────────────────────────────────────────
+  {
+    id: 'image-converter',
+    title: 'Görsel Format Dönüştürücü & Sıkıştırıcı',
+    description:
+      'Görsellerinizi (PNG, JPG, WebP, AVIF, BMP) tarayıcı içinde anında dönüştürün, boyutunu sıkıştırarak optimize edin ve tek tıkla veya ZIP olarak indirin.',
+    category: 'image',
+    path: '/tools/image-converter',
+    icon: 'RefreshCw',
+    tags: ['görsel', 'resim', 'dönüştürücü', 'sıkıştır', 'compress', 'webp', 'png', 'jpg', 'jpeg', 'avif', 'convert'],
+    isNew: true,
+  },
   {
     id: 'image-resizer',
     title: 'Görsel Yeniden Boyutlandırıcı',

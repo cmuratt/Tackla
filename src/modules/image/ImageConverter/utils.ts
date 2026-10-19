@@ -1,0 +1,301 @@
+import JSZip from 'jszip';
+import type { ConverterSettings, ImageItem, TargetFormat } from './types';
+
+export function formatBytes(bytes: number): string {
+  if (bytes === 0) return '0 B';
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+}
+
+/**
+ * Loads an image file and extracts its natural width, height and temporary preview URL.
+ */
+export function loadImageInfo(
+  file: File
+): Promise<{ width: number; height: number; previewUrl: string }> {
+  return new Promise((resolve, reject) => {
+    const previewUrl = URL.createObjectURL(file);
+    const img = new Image();
+
+    img.onload = () => {
+      resolve({
+        width: img.naturalWidth || 800,
+        height: img.naturalHeight || 600,
+        previewUrl,
+      });
+    };
+
+    img.onerror = () => {
+      URL.revokeObjectURL(previewUrl);
+      reject(new Error(`"${file.name}" görseli okunamadı.`));
+    };
+
+    img.src = previewUrl;
+  });
+}
+
+/**
+ * Calculates new width and height while maintaining aspect ratio, capped at maxDim.
+ */
+export function calculateDimensions(
+  origW: number,
+  origH: number,
+  maxDim: number
+): { width: number; height: number } {
+  if (maxDim === 0 || (origW <= maxDim && origH <= maxDim)) {
+    return { width: origW, height: origH };
+  }
+
+  if (origW > origH) {
+    const width = maxDim;
+    const height = Math.round((origH * maxDim) / origW);
+    return { width, height };
+  } else {
+    const height = maxDim;
+    const width = Math.round((origW * maxDim) / origH);
+    return { width, height };
+  }
+}
+
+/**
+ * Converts and compresses an image item based on given settings.
+ */
+export async function convertSingleImage(
+  item: ImageItem,
+  settings: ConverterSettings
+): Promise<{
+  blob: Blob;
+  width: number;
+  height: number;
+  url: string;
+}> {
+  const format: TargetFormat = item.customFormat || settings.targetFormat;
+  const mimeType =
+    format === 'webp'
+      ? 'image/webp'
+      : format === 'jpeg'
+      ? 'image/jpeg'
+      : 'image/png';
+
+  const { width: targetWidth, height: targetHeight } = calculateDimensions(
+    item.width,
+    item.height,
+    settings.maxDimension
+  );
+
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+
+    img.onload = () => {
+      try {
+        const canvas = document.createElement('canvas');
+        canvas.width = targetWidth;
+        canvas.height = targetHeight;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) throw new Error('Canvas 2D render context oluşturulamadı.');
+
+        // Better image scaling quality
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+
+        // White background for JPEG to prevent transparent alpha rendering black
+        if (format === 'jpeg') {
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, targetWidth, targetHeight);
+        }
+
+        ctx.drawImage(img, 0, 0, targetWidth, targetHeight);
+
+        // Quality parameter (0.10 to 1.0)
+        const qualityFactor =
+          format === 'png' ? undefined : Math.max(0.05, Math.min(1, settings.quality / 100));
+
+        canvas.toBlob(
+          (blob) => {
+            if (!blob) {
+              reject(new Error(`"${item.name}" dönüştürme işlemi başarısız oldu.`));
+              return;
+            }
+            const url = URL.createObjectURL(blob);
+            resolve({
+              blob,
+              width: targetWidth,
+              height: targetHeight,
+              url,
+            });
+          },
+          mimeType,
+          qualityFactor
+        );
+      } catch (err) {
+        reject(err);
+      }
+    };
+
+    img.onerror = () => reject(new Error(`"${item.name}" görseli işlenemedi.`));
+    img.src = item.previewUrl;
+  });
+}
+
+/**
+ * Batch exports all converted images into a single ZIP archive.
+ */
+export async function exportAllToZip(
+  items: ImageItem[],
+  settings: ConverterSettings,
+  onProgress?: (current: number, total: number, status: string) => void
+): Promise<Blob> {
+  if (items.length === 0) {
+    throw new Error('İndirilecek görsel bulunamadı.');
+  }
+
+  const zip = new JSZip();
+  const total = items.length;
+
+  for (let i = 0; i < total; i++) {
+    const item = items[i];
+    const format = item.customFormat || settings.targetFormat;
+    const ext = format === 'jpeg' ? 'jpg' : format;
+    const baseName = item.name.substring(0, item.name.lastIndexOf('.')) || item.name;
+    const fileName = `${baseName}_converted.${ext}`;
+
+    onProgress?.(i + 1, total, `İşleniyor (${i + 1}/${total}): ${fileName}`);
+
+    let blobToZip = item.convertedBlob;
+    if (!blobToZip) {
+      const res = await convertSingleImage(item, settings);
+      blobToZip = res.blob;
+    }
+
+    zip.file(fileName, blobToZip);
+  }
+
+  onProgress?.(total, total, 'ZIP arşivi sıkıştırılıyor...');
+  return await zip.generateAsync({ type: 'blob', compression: 'DEFLATE' });
+}
+
+/**
+ * Generates sample demo image cards for immediate testing.
+ */
+export async function createSampleImages(): Promise<ImageItem[]> {
+  const samples = [
+    {
+      title: 'Yüksek Çözünürlüklü Doğa Fotoğrafı',
+      sub: 'Detaylı Manzara ve Renk Geçişleri',
+      w: 1920,
+      h: 1080,
+      name: 'ornek_manzara_1920x1080.png',
+      c1: '#0ea5e9',
+      c2: '#8b5cf6',
+    },
+    {
+      title: 'Modern Mimari & Çizim',
+      sub: 'Dikey Format ve Keskin Hatlar',
+      w: 1200,
+      h: 1600,
+      name: 'ornek_mimari_1200x1600.png',
+      c1: '#10b981',
+      c2: '#047857',
+    },
+    {
+      title: 'Ürün & E-Ticaret Banner',
+      sub: 'Kare Format & Web Sıkıştırma Testi',
+      w: 1000,
+      h: 1000,
+      name: 'ornek_urun_1000x1000.png',
+      c1: '#f59e0b',
+      c2: '#dc2626',
+    },
+  ];
+
+  const results: ImageItem[] = [];
+
+  for (const s of samples) {
+    const canvas = document.createElement('canvas');
+    canvas.width = s.w;
+    canvas.height = s.h;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) continue;
+
+    // Gradient background
+    const grad = ctx.createLinearGradient(0, 0, s.w, s.h);
+    grad.addColorStop(0, s.c1);
+    grad.addColorStop(1, s.c2);
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, s.w, s.h);
+
+    // Decorative texture & circles
+    for (let i = 0; i < 25; i++) {
+      ctx.beginPath();
+      ctx.arc(
+        (i * 137) % s.w,
+        (i * 243) % s.h,
+        (i * 19) % 150 + 40,
+        0,
+        Math.PI * 2
+      );
+      ctx.fillStyle = `rgba(255, 255, 255, ${0.03 + (i % 5) * 0.02})`;
+      ctx.fill();
+    }
+
+    // Center card
+    const cardW = s.w * 0.75;
+    const cardH = s.h * 0.35;
+    const cardX = (s.w - cardW) / 2;
+    const cardY = (s.h - cardH) / 2;
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.45)';
+    ctx.roundRect(cardX, cardY, cardW, cardH, 28);
+    ctx.fill();
+
+    // Texts
+    ctx.fillStyle = '#ffffff';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.font = 'bold 44px sans-serif';
+    ctx.fillText(s.title, s.w / 2, s.h / 2 - 30);
+
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+    ctx.font = '24px sans-serif';
+    ctx.fillText(s.sub, s.w / 2, s.h / 2 + 25);
+
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.6)';
+    ctx.font = '18px monospace';
+    ctx.fillText(`Orijinal: ${s.w} × ${s.h} px (Kayıpsız PNG)`, s.w / 2, s.h / 2 + 70);
+
+    const blob = await new Promise<Blob | null>((res) =>
+      canvas.toBlob(res, 'image/png')
+    );
+    if (!blob) continue;
+
+    const file = new File([blob], s.name, { type: 'image/png' });
+    const previewUrl = URL.createObjectURL(blob);
+
+    results.push({
+      id: `sample-${Date.now()}-${Math.random().toString(36).substring(2, 7)}`,
+      file,
+      name: s.name,
+      originalSize: blob.size,
+      width: s.w,
+      height: s.h,
+      previewUrl,
+    });
+  }
+
+  return results;
+}
+
+/**
+ * Triggers a browser download for a given Blob.
+ */
+export function downloadBlob(blob: Blob, filename: string): void {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}

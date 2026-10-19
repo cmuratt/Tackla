@@ -20,6 +20,7 @@ import {
   GitCompare,
   Table,
   Images,
+  RefreshCw,
 } from 'lucide-react';
 import { tools } from '../config/tools';
 import type { Tool, ToolCategory } from '../types/tool';
@@ -40,6 +41,7 @@ const ICON_MAP: Record<string, React.FC<{ size?: number; style?: React.CSSProper
   GitCompare,
   Table,
   Images,
+  RefreshCw,
 };
 
 function ToolIcon({ name, size = 20, style }: { name: string; size?: number; style?: React.CSSProperties }) {
