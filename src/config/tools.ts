@@ -38,6 +38,17 @@ export const tools: Tool[] = [
     path: '/tools/markdown-editor',
     icon: 'Code2',
     tags: ['markdown', 'editor', 'önizleme', 'html', 'metin', 'dönüştürücü'],
+    isNew: false,
+  },
+  {
+    id: 'diff-checker',
+    title: 'Metin Farkı Bulucu (Diff Checker)',
+    description:
+      'İki metin veya kod arasındaki farkları yan yana veya birleşik görünümde, satır ve kelime bazında anında karşılaştırın.',
+    category: 'text',
+    path: '/tools/diff-checker',
+    icon: 'GitCompare',
+    tags: ['diff', 'fark', 'karşılaştır', 'compare', 'metin', 'kod'],
     isNew: true,
   },
 
