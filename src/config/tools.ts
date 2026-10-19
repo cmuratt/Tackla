@@ -152,13 +152,14 @@ export const tools: Tool[] = [
   },
   {
     id: 'image-resizer',
-    title: 'Görsel Yeniden Boyutlandırıcı',
+    title: 'Görsel Kırpıcı & Düzenleyici',
     description:
-      'Görselinizi piksel veya yüzde cinsinden yeniden boyutlandırın. Orijinal kalite korunur.',
+      'Görsellerinizi dilediğiniz oranda kırpın (1:1, 16:9, 9:16), piksel veya yüzde bazında yeniden boyutlandırın, 90° döndürün ve çevirin.',
     category: 'image',
     path: '/tools/image-resizer',
-    icon: 'ImageDown',
-    tags: ['görsel', 'resim', 'boyut', 'yeniden boyutlandır', 'resize'],
+    icon: 'Crop',
+    tags: ['görsel', 'resim', 'kırp', 'crop', 'boyutlandır', 'resize', 'döndür', 'rotate', 'flip'],
+    isNew: true,
   },
 
   // ──────────────────────────────────────────────

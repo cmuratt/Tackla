@@ -21,6 +21,7 @@ import {
   Table,
   Images,
   RefreshCw,
+  Crop,
 } from 'lucide-react';
 import { tools } from '../config/tools';
 import type { Tool, ToolCategory } from '../types/tool';
@@ -42,6 +43,7 @@ const ICON_MAP: Record<string, React.FC<{ size?: number; style?: React.CSSProper
   Table,
   Images,
   RefreshCw,
+  Crop,
 };
 
 function ToolIcon({ name, size = 20, style }: { name: string; size?: number; style?: React.CSSProperties }) {

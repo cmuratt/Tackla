@@ -24,7 +24,7 @@ const PdfMergeSplit = lazy(() => import('./modules/pdf/PdfMergeSplit/PdfMergeSpl
 const ImageToPdf = lazy(() => import('./modules/pdf/ImageToPdf/ImageToPdf'));
 const PdfToImage = lazy(() => import('./modules/pdf/PdfToImage/PdfToImage'));
 const ImageConverter = lazy(() => import('./modules/image/ImageConverter/ImageConverter'));
-const ImageResizer = lazy(() => import('./modules/image/image-resizer/ImageResizer'));
+const ImageEditor = lazy(() => import('./modules/image/ImageEditor/ImageEditor'));
 const MediaInfo = lazy(() => import('./modules/media/media-info/MediaInfo'));
 
 // ─── App ─────────────────────────────────────────────────────────────────────
@@ -57,7 +57,8 @@ export default function App() {
 
             {/* ── Image tools ── */}
             <Route path="/tools/image-converter" element={<ImageConverter />} />
-            <Route path="/tools/image-resizer" element={<ImageResizer />} />
+            <Route path="/tools/image-resizer" element={<ImageEditor />} />
+            <Route path="/tools/image-editor" element={<ImageEditor />} />
 
             {/* ── Media tools ── */}
             <Route path="/tools/media-info" element={<MediaInfo />} />
