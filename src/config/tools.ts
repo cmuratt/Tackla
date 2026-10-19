@@ -27,6 +27,17 @@ export const tools: Tool[] = [
     path: '/tools/word-counter',
     icon: 'FileText',
     tags: ['kelime', 'karakter', 'sayaç', 'metin', 'analiz'],
+    isNew: false,
+  },
+  {
+    id: 'markdown-editor',
+    title: 'Markdown Düzenleyici & Önizleyici',
+    description:
+      'Markdown metinlerinizi zengin araç çubuğu ve canlı HTML önizleme ile düzenleyin, tek tıkla kopyalayın veya indirin.',
+    category: 'text',
+    path: '/tools/markdown-editor',
+    icon: 'Code2',
+    tags: ['markdown', 'editor', 'önizleme', 'html', 'metin', 'dönüştürücü'],
     isNew: true,
   },
 

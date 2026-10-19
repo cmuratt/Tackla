@@ -211,6 +211,7 @@ Tüm dosya işlemleri aşağıdaki tarayıcı API'leri içinde kalmalıdır:
 | Tarih | Değişiklik | Yazar |
 |-------|-----------|-------|
 | 2026-10-19 | Sprint 0: Temel iskelet, routing, 5 araç | Antigravity AI |
+| 2026-10-19 | Sprint 1.1: Markdown Düzenleyici & Canlı Önizleyici | Antigravity AI |
 
 ---
 
