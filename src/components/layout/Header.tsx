@@ -15,7 +15,7 @@ export const Header: FC = () => {
         borderBottom: '1px solid var(--border-subtle)',
       }}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
+      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-4">
         {/* Logo */}
         <Link
           to="/"

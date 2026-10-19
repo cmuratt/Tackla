@@ -37,14 +37,14 @@ export const ToolLayout: FC<ToolLayoutProps> = ({ tool, children }) => {
     <div className="flex-1 w-full animate-fade-in">
       {/* Tool Header */}
       <div
-        className="w-full py-6 px-4 sm:px-6"
+        className="w-full py-6"
         style={{
           background:
             'linear-gradient(180deg, rgba(139,92,246,0.08) 0%, transparent 100%)',
           borderBottom: '1px solid var(--border-subtle)',
         }}
       >
-        <div className="max-w-5xl mx-auto">
+        <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Breadcrumb */}
           <Link
             to="/"
@@ -70,7 +70,7 @@ export const ToolLayout: FC<ToolLayoutProps> = ({ tool, children }) => {
                 {tool.title}
               </h1>
               <p
-                className="text-sm sm:text-base max-w-xl leading-relaxed"
+                className="text-sm sm:text-base max-w-3xl leading-relaxed"
                 style={{ color: 'var(--text-secondary)' }}
               >
                 {tool.description}
@@ -96,7 +96,7 @@ export const ToolLayout: FC<ToolLayoutProps> = ({ tool, children }) => {
 
       {/* Tool Content */}
       <main
-        className="max-w-5xl mx-auto px-4 sm:px-6 py-8"
+        className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8"
         id="tool-content"
       >
         {children}
