@@ -71,7 +71,7 @@ export const tools: Tool[] = [
     path: '/tools/table-viewer',
     icon: 'Table',
     tags: ['tablo', 'csv', 'excel', 'xlsx', 'json', 'viewer', 'filtrele', 'sırala'],
-    isNew: true,
+    isNew: false,
   },
 
   // ──────────────────────────────────────────────
@@ -86,6 +86,17 @@ export const tools: Tool[] = [
     path: '/tools/age-calculator',
     icon: 'CalendarDays',
     tags: ['yaş', 'tarih', 'hesap', 'doğum'],
+  },
+  {
+    id: 'qr-tool',
+    title: 'QR Kod Üretici & Tarayıcı',
+    description:
+      'Metin, URL, Wi-Fi ve iletişim bilgileri için anında QR kod üretin veya kamera ve görsel ile QR kod tarayın.',
+    category: 'daily',
+    path: '/tools/qr-tool',
+    icon: 'QrCode',
+    tags: ['qr', 'karekod', 'üretici', 'tara', 'scanner', 'generator', 'wifi'],
+    isNew: true,
   },
 
   // ──────────────────────────────────────────────

@@ -19,6 +19,7 @@ const DiffChecker = lazy(() => import('./modules/text/DiffChecker/DiffChecker'))
 const JsonFormatter = lazy(() => import('./modules/text/JsonFormatter/JsonFormatter'));
 const TableViewer = lazy(() => import('./modules/text/TableViewer/TableViewer'));
 const AgeCalculator = lazy(() => import('./modules/daily/age-calculator/AgeCalculator'));
+const QrTool = lazy(() => import('./modules/daily/QrTool/QrTool'));
 const PdfMerger = lazy(() => import('./modules/pdf/pdf-merger/PdfMerger'));
 const ImageResizer = lazy(() => import('./modules/image/image-resizer/ImageResizer'));
 const MediaInfo = lazy(() => import('./modules/media/media-info/MediaInfo'));
@@ -44,6 +45,7 @@ export default function App() {
 
             {/* ── Daily tools ── */}
             <Route path="/tools/age-calculator" element={<AgeCalculator />} />
+            <Route path="/tools/qr-tool" element={<QrTool />} />
 
             {/* ── PDF tools ── */}
             <Route path="/tools/pdf-merger" element={<PdfMerger />} />
