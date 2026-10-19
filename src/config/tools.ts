@@ -104,14 +104,14 @@ export const tools: Tool[] = [
   // ──────────────────────────────────────────────
   {
     id: 'pdf-merger',
-    title: 'PDF Birleştirici',
+    title: 'PDF Birleştirici & Bölücü',
     description:
-      'Birden fazla PDF dosyasını tek bir belgede birleştirin. Tamamen tarayıcınızda, sunucusuz.',
+      'Birden fazla PDF dosyasını tek belgede birleştirin veya sayfaları aralık belirterek ayıklayıp tek tek bölün.',
     category: 'pdf',
     path: '/tools/pdf-merger',
-    icon: 'FilePlus2',
-    tags: ['pdf', 'birleştir', 'merge', 'belge'],
-    isBeta: true,
+    icon: 'FileStack',
+    tags: ['pdf', 'birleştir', 'merge', 'böl', 'split', 'sayfa', 'belge', 'zip'],
+    isNew: true,
   },
 
   // ──────────────────────────────────────────────
