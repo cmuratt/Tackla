@@ -122,6 +122,17 @@ export const tools: Tool[] = [
     path: '/tools/image-to-pdf',
     icon: 'FileImage',
     tags: ['görsel', 'resim', 'pdf', 'image to pdf', 'dönüştür', 'jpg', 'png', 'webp', 'a4'],
+    isNew: false,
+  },
+  {
+    id: 'pdf-to-image',
+    title: "PDF'ten Görsel Ayıklayıcı",
+    description:
+      'PDF belgelerinizin tüm sayfalarını veya seçtiğiniz sayfaları yüksek kalitede PNG veya JPEG formatında görsele dönüştürün ve ZIP olarak indirin.',
+    category: 'pdf',
+    path: '/tools/pdf-to-image',
+    icon: 'Images',
+    tags: ['pdf', 'görsel', 'resim', 'png', 'jpg', 'jpeg', 'ayıkla', 'dönüştür', 'extract', 'zip'],
     isNew: true,
   },
 

@@ -218,6 +218,7 @@ Tüm dosya işlemleri aşağıdaki tarayıcı API'leri içinde kalmalıdır:
 | 2026-10-19 | Sprint 2.1: QR Kod Üretici & Tarayıcı (QrTool) | Antigravity AI |
 | 2026-10-19 | Sprint 3.1: PDF Birleştirici & Bölücü (PdfMergeSplit) | Antigravity AI |
 | 2026-10-19 | Sprint 3.2: Görselden PDF Oluşturucu (ImageToPdf) | Antigravity AI |
+| 2026-10-19 | Sprint 3.3: PDF'ten Görsel Ayıklayıcı (PdfToImage) | Antigravity AI |
 
 ---
 
