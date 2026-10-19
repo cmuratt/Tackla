@@ -49,6 +49,17 @@ export const tools: Tool[] = [
     path: '/tools/diff-checker',
     icon: 'GitCompare',
     tags: ['diff', 'fark', 'karşılaştır', 'compare', 'metin', 'kod'],
+    isNew: false,
+  },
+  {
+    id: 'json-formatter',
+    title: 'JSON Biçimlendirici & Doğrulayıcı',
+    description:
+      'JSON verilerinizi anında güzelleştirin, sıkıştırın, sözdizimi hatalarını doğrulayın ve interaktif ağaç görünümünde inceleyin.',
+    category: 'text',
+    path: '/tools/json-formatter',
+    icon: 'Braces',
+    tags: ['json', 'format', 'beautify', 'minify', 'validator', 'doğrula', 'ağaç'],
     isNew: true,
   },
 

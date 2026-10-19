@@ -16,6 +16,7 @@ import NotFound from './pages/NotFound';
 const WordCounter = lazy(() => import('./modules/text/word-counter/WordCounter'));
 const MarkdownEditor = lazy(() => import('./modules/text/MarkdownEditor/MarkdownEditor'));
 const DiffChecker = lazy(() => import('./modules/text/DiffChecker/DiffChecker'));
+const JsonFormatter = lazy(() => import('./modules/text/JsonFormatter/JsonFormatter'));
 const AgeCalculator = lazy(() => import('./modules/daily/age-calculator/AgeCalculator'));
 const PdfMerger = lazy(() => import('./modules/pdf/pdf-merger/PdfMerger'));
 const ImageResizer = lazy(() => import('./modules/image/image-resizer/ImageResizer'));
@@ -37,6 +38,7 @@ export default function App() {
             <Route path="/tools/word-counter" element={<WordCounter />} />
             <Route path="/tools/markdown-editor" element={<MarkdownEditor />} />
             <Route path="/tools/diff-checker" element={<DiffChecker />} />
+            <Route path="/tools/json-formatter" element={<JsonFormatter />} />
 
             {/* ── Daily tools ── */}
             <Route path="/tools/age-calculator" element={<AgeCalculator />} />
