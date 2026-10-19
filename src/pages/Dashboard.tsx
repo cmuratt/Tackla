@@ -13,6 +13,12 @@ import {
   Shield,
   Globe,
   Cpu,
+  FileImage,
+  FileStack,
+  QrCode,
+  Code2,
+  GitCompare,
+  Table,
 } from 'lucide-react';
 import { tools } from '../config/tools';
 import type { Tool, ToolCategory } from '../types/tool';
@@ -26,6 +32,12 @@ const ICON_MAP: Record<string, React.FC<{ size?: number; style?: React.CSSProper
   FilePlus2,
   ImageDown,
   Info,
+  FileImage,
+  FileStack,
+  QrCode,
+  Code2,
+  GitCompare,
+  Table,
 };
 
 function ToolIcon({ name, size = 20, style }: { name: string; size?: number; style?: React.CSSProperties }) {

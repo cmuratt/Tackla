@@ -111,6 +111,17 @@ export const tools: Tool[] = [
     path: '/tools/pdf-merger',
     icon: 'FileStack',
     tags: ['pdf', 'birleştir', 'merge', 'böl', 'split', 'sayfa', 'belge', 'zip'],
+    isNew: false,
+  },
+  {
+    id: 'image-to-pdf',
+    title: 'Görselden PDF Oluşturucu',
+    description:
+      'Görsellerinizi (PNG, JPG, WebP) sayfa boyutu, yönlendirme ve kenar boşluklarını özelleştirerek anında PDF belgesine dönüştürün.',
+    category: 'pdf',
+    path: '/tools/image-to-pdf',
+    icon: 'FileImage',
+    tags: ['görsel', 'resim', 'pdf', 'image to pdf', 'dönüştür', 'jpg', 'png', 'webp', 'a4'],
     isNew: true,
   },
 
