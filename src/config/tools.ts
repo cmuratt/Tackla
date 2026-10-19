@@ -60,6 +60,17 @@ export const tools: Tool[] = [
     path: '/tools/json-formatter',
     icon: 'Braces',
     tags: ['json', 'format', 'beautify', 'minify', 'validator', 'doğrula', 'ağaç'],
+    isNew: false,
+  },
+  {
+    id: 'table-viewer',
+    title: 'Tablosal Veri Görüntüleyici (CSV / Excel / JSON)',
+    description:
+      'CSV, Excel ve JSON dosyalarınızı yükleyin; anlık arama, sütun sıralama, sayfalama ve dışa aktarma ile inceleyin.',
+    category: 'text',
+    path: '/tools/table-viewer',
+    icon: 'Table',
+    tags: ['tablo', 'csv', 'excel', 'xlsx', 'json', 'viewer', 'filtrele', 'sırala'],
     isNew: true,
   },
 

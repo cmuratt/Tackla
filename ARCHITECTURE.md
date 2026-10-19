@@ -214,6 +214,7 @@ Tüm dosya işlemleri aşağıdaki tarayıcı API'leri içinde kalmalıdır:
 | 2026-10-19 | Sprint 1.1: Markdown Düzenleyici & Canlı Önizleyici | Antigravity AI |
 | 2026-10-19 | Sprint 1.2: Metin Farkı Bulucu (Diff Checker) | Antigravity AI |
 | 2026-10-19 | Sprint 1.3: JSON Biçimlendirici & Doğrulayıcı | Antigravity AI |
+| 2026-10-19 | Sprint 1.4: Tablosal Veri Görüntüleyici (CSV/Excel/JSON) | Antigravity AI |
 
 ---
 
