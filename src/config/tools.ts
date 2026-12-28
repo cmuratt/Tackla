@@ -20,20 +20,18 @@ export const tools: Tool[] = [
   // ──────────────────────────────────────────────
   {
     id: 'word-counter',
-    title: 'Kelime & Karakter Sayacı',
-    description:
-      'Metninizin kelime, karakter, cümle ve paragraf sayısını anında hesaplayın. Okuma süresi tahmini dahil.',
+    title: 'Kelime Sayacı',
+    description: 'Kelime, karakter, cümle sayısı ve okuma süresi.',
     category: 'text',
     path: '/tools/word-counter',
     icon: 'FileText',
-    tags: ['kelime', 'karakter', 'sayaç', 'metin', 'analiz'],
+    tags: ['kelime', 'karakter', 'paragraf', 'sayaç', 'metin', 'analiz'],
     isNew: false,
   },
   {
     id: 'markdown-editor',
-    title: 'Markdown Düzenleyici & Önizleyici',
-    description:
-      'Markdown metinlerinizi zengin araç çubuğu ve canlı HTML önizleme ile düzenleyin, tek tıkla kopyalayın veya indirin.',
+    title: 'Markdown Düzenleyici',
+    description: 'Yazarken önizleyin, .md veya .html olarak indirin.',
     category: 'text',
     path: '/tools/markdown-editor',
     icon: 'Code2',
@@ -42,9 +40,8 @@ export const tools: Tool[] = [
   },
   {
     id: 'diff-checker',
-    title: 'Metin Farkı Bulucu (Diff Checker)',
-    description:
-      'İki metin veya kod arasındaki farkları yan yana veya birleşik görünümde, satır ve kelime bazında anında karşılaştırın.',
+    title: 'Metin Karşılaştırma',
+    description: 'İki metnin veya kodun farklarını satır satır görün.',
     category: 'text',
     path: '/tools/diff-checker',
     icon: 'GitCompare',
@@ -53,9 +50,8 @@ export const tools: Tool[] = [
   },
   {
     id: 'json-formatter',
-    title: 'JSON Biçimlendirici & Doğrulayıcı',
-    description:
-      'JSON verilerinizi anında güzelleştirin, sıkıştırın, sözdizimi hatalarını doğrulayın ve interaktif ağaç görünümünde inceleyin.',
+    title: 'JSON Biçimlendirici',
+    description: 'JSON düzenleyin, sıkıştırın, hatasını bulun.',
     category: 'text',
     path: '/tools/json-formatter',
     icon: 'Braces',
@@ -64,9 +60,8 @@ export const tools: Tool[] = [
   },
   {
     id: 'table-viewer',
-    title: 'Tablosal Veri Görüntüleyici (CSV / Excel / JSON)',
-    description:
-      'CSV, Excel ve JSON dosyalarınızı yükleyin; anlık arama, sütun sıralama, sayfalama ve dışa aktarma ile inceleyin.',
+    title: 'Tablo Görüntüleyici',
+    description: 'CSV, Excel ve JSON açın, arayın, sıralayın.',
     category: 'text',
     path: '/tools/table-viewer',
     icon: 'Table',
@@ -80,8 +75,7 @@ export const tools: Tool[] = [
   {
     id: 'age-calculator',
     title: 'Yaş Hesaplayıcı',
-    description:
-      'Doğum tarihinizi girerek yaşınızı yıl, ay, gün ve saat bazında öğrenin.',
+    description: 'Doğum tarihinden yıl, ay ve gün olarak yaş.',
     category: 'daily',
     path: '/tools/age-calculator',
     icon: 'CalendarDays',
@@ -89,9 +83,8 @@ export const tools: Tool[] = [
   },
   {
     id: 'qr-tool',
-    title: 'QR Kod Üretici & Tarayıcı',
-    description:
-      'Metin, URL, Wi-Fi ve iletişim bilgileri için anında QR kod üretin veya kamera ve görsel ile QR kod tarayın.',
+    title: 'QR Kod',
+    description: 'Bağlantı, Wi-Fi veya metinden QR üretin ya da okutun.',
     category: 'daily',
     path: '/tools/qr-tool',
     icon: 'QrCode',
@@ -104,9 +97,8 @@ export const tools: Tool[] = [
   // ──────────────────────────────────────────────
   {
     id: 'pdf-merger',
-    title: 'PDF Birleştirici & Bölücü',
-    description:
-      'Birden fazla PDF dosyasını tek belgede birleştirin veya sayfaları aralık belirterek ayıklayıp tek tek bölün.',
+    title: 'PDF Birleştir ve Böl',
+    description: 'Dosyaları tek PDF yapın veya sayfaları ayırın.',
     category: 'pdf',
     path: '/tools/pdf-merger',
     icon: 'FileStack',
@@ -115,9 +107,8 @@ export const tools: Tool[] = [
   },
   {
     id: 'image-to-pdf',
-    title: 'Görselden PDF Oluşturucu',
-    description:
-      'Görsellerinizi (PNG, JPG, WebP) sayfa boyutu, yönlendirme ve kenar boşluklarını özelleştirerek anında PDF belgesine dönüştürün.',
+    title: 'Görselden PDF',
+    description: 'Fotoğrafları sıralayıp tek PDF dosyası yapın.',
     category: 'pdf',
     path: '/tools/image-to-pdf',
     icon: 'FileImage',
@@ -126,9 +117,8 @@ export const tools: Tool[] = [
   },
   {
     id: 'pdf-to-image',
-    title: "PDF'ten Görsel Ayıklayıcı",
-    description:
-      'PDF belgelerinizin tüm sayfalarını veya seçtiğiniz sayfaları yüksek kalitede PNG veya JPEG formatında görsele dönüştürün ve ZIP olarak indirin.',
+    title: "PDF'ten Görsel",
+    description: 'Sayfaları PNG veya JPEG olarak kaydedin.',
     category: 'pdf',
     path: '/tools/pdf-to-image',
     icon: 'Images',
@@ -141,9 +131,8 @@ export const tools: Tool[] = [
   // ──────────────────────────────────────────────
   {
     id: 'image-converter',
-    title: 'Görsel Format Dönüştürücü & Sıkıştırıcı',
-    description:
-      'Görsellerinizi (PNG, JPG, WebP, AVIF, BMP) tarayıcı içinde anında dönüştürün, boyutunu sıkıştırarak optimize edin ve tek tıkla veya ZIP olarak indirin.',
+    title: 'Görsel Dönüştür ve Sıkıştır',
+    description: 'PNG, JPG ve WebP arasında çevirin, boyutu küçültün.',
     category: 'image',
     path: '/tools/image-converter',
     icon: 'RefreshCw',
@@ -152,9 +141,8 @@ export const tools: Tool[] = [
   },
   {
     id: 'image-resizer',
-    title: 'Görsel Kırpıcı & Düzenleyici',
-    description:
-      'Görsellerinizi dilediğiniz oranda kırpın (1:1, 16:9, 9:16), piksel veya yüzde bazında yeniden boyutlandırın, 90° döndürün ve çevirin.',
+    title: 'Görsel Düzenleyici',
+    description: 'Kırpın, boyutlandırın, döndürün, çevirin.',
     category: 'image',
     path: '/tools/image-resizer',
     icon: 'Crop',
@@ -167,9 +155,8 @@ export const tools: Tool[] = [
   // ──────────────────────────────────────────────
   {
     id: 'media-info',
-    title: 'Medya Bilgi Görüntüleyici',
-    description:
-      'Video veya ses dosyanızın codec, çözünürlük, bit hızı gibi teknik bilgilerini görüntüleyin.',
+    title: 'Medya Bilgisi',
+    description: 'Video ve ses dosyalarının teknik bilgileri. Yakında.',
     category: 'media',
     path: '/tools/media-info',
     icon: 'Info',
