@@ -45,6 +45,7 @@ const Raffle = lazy(() => import('./modules/daily/Raffle/Raffle'));
 const SpinWheel = lazy(() => import('./modules/daily/SpinWheel/SpinWheel'));
 const PdfCompress = lazy(() => import('./modules/pdf/PdfCompress/PdfCompress'));
 const AudioEditor = lazy(() => import('./modules/media/AudioEditor/AudioEditor'));
+const VideoToAudio = lazy(() => import('./modules/media/VideoToAudio/VideoToAudio'));
 
 // ─── App ─────────────────────────────────────────────────────────────────────
 export default function App() {
@@ -107,6 +108,7 @@ export default function App() {
             <Route path="/tools/spin-wheel" element={<SpinWheel />} />
             <Route path="/tools/pdf-compress" element={<PdfCompress />} />
             <Route path="/tools/audio-editor" element={<AudioEditor />} />
+            <Route path="/tools/video-to-audio" element={<VideoToAudio />} />
             {/* 404 catch-all */}
             <Route path="*" element={<NotFound />} />
           </Routes>

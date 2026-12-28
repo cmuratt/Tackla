@@ -1110,6 +1110,19 @@ export const en = {
   'Kırp ve birleştir': 'Trim and join',
   'Kırp': 'Trim',
 
+  // ─── Videodan ses ──────────────────────────────────────────────────────────
+  'Videodan Ses': 'Video to Audio',
+  'Videonun sesini MP3 veya WAV olarak alın.': 'Save the sound of a video as MP3 or WAV.',
+  'Bu videoda ses yok.': 'This video has no sound.',
+  'Tarayıcı bu videonun ses biçimini açamıyor.': 'The browser cannot open the audio format of this video.',
+  'Videoyu buraya sürükleyin': 'Drag a video here',
+  'MP4, MOV, MKV ve WebM desteklenir.': 'MP4, MOV, MKV and WebM are supported.',
+  'Başka video seç': 'Choose another video',
+  'Video seç': 'Choose video',
+  'Ses kalitesi': 'Audio quality',
+  'İptal': 'Cancel',
+  'Sesi çıkar': 'Extract audio',
+
   // ─── İndirilen ve örnek dosya adları ──────────────────────────────────────
   'sayfa': 'page',
   'gorsel': 'images',

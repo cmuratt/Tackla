@@ -332,6 +332,16 @@ export const tools: Tool[] = [
     tags: ['ses', 'kırp', 'kes', 'birleştir', 'mp3', 'zil sesi', 'audio', 'müzik'],
     isNew: true,
   },
+  {
+    id: 'video-to-audio',
+    title: 'Videodan Ses',
+    description: 'Videonun sesini MP3 veya WAV olarak alın.',
+    category: 'media',
+    path: '/tools/video-to-audio',
+    icon: 'Music',
+    tags: ['mp3', 'video', 'ses', 'mp4', 'dönüştür', 'müzik', 'audio'],
+    isNew: true,
+  },
 ];
 
 /** Helper: find a tool by its id */
