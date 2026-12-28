@@ -59,6 +59,51 @@ export function calculateDimensions(
   }
 }
 
+const toBlob = (canvas: HTMLCanvasElement, type: string, quality?: number) =>
+  new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, type, quality));
+
+/**
+ * Hedef boyutun altında kalan en iyi sonucu arar: önce kalite düşürülür,
+ * yetmezse görsel küçültülür. PNG kayıpsız olduğundan yalnızca küçültülür.
+ */
+async function fitToSize(source: HTMLCanvasElement, type: string, maxBytes: number, maxQuality: number) {
+  let canvas = source;
+  for (;;) {
+    if (type === 'image/png') {
+      const blob = await toBlob(canvas, type);
+      if (blob && blob.size <= maxBytes) return { blob, canvas };
+    } else {
+      let low = Math.min(0.4, maxQuality);
+      let high = maxQuality;
+      let best = await toBlob(canvas, type, low);
+      if (best && best.size <= maxBytes) {
+        for (let step = 0; step < 6; step++) {
+          const quality = step === 0 ? high : (low + high) / 2;
+          const blob = await toBlob(canvas, type, quality);
+          if (blob && blob.size <= maxBytes) {
+            best = blob;
+            low = quality;
+            if (step === 0) break;
+          } else {
+            high = quality;
+          }
+        }
+        return { blob: best, canvas };
+      }
+    }
+    if (canvas.width <= 32 || canvas.height <= 32) return null;
+    const smaller = document.createElement('canvas');
+    smaller.width = Math.max(1, Math.round(canvas.width * 0.8));
+    smaller.height = Math.max(1, Math.round(canvas.height * 0.8));
+    const ctx = smaller.getContext('2d');
+    if (!ctx) return null;
+    ctx.imageSmoothingQuality = 'high';
+    // Her adımda asıl görselden küçültülür, bulanıklık birikmez
+    ctx.drawImage(source, 0, 0, smaller.width, smaller.height);
+    canvas = smaller;
+  }
+}
+
 /**
  * Converts and compresses an image item based on given settings.
  */
@@ -112,6 +157,22 @@ export async function convertSingleImage(
         // Quality parameter (0.10 to 1.0)
         const qualityFactor =
           format === 'png' ? undefined : Math.max(0.05, Math.min(1, settings.quality / 100));
+
+        if (settings.targetKB > 0) {
+          fitToSize(canvas, mimeType, settings.targetKB * 1024, qualityFactor ?? 1).then((result) => {
+            if (!result) {
+              reject(new Error(t('"{0}" dönüştürme işlemi başarısız oldu.', item.name)));
+              return;
+            }
+            resolve({
+              blob: result.blob,
+              width: result.canvas.width,
+              height: result.canvas.height,
+              url: URL.createObjectURL(result.blob),
+            });
+          }, reject);
+          return;
+        }
 
         canvas.toBlob(
           (blob) => {

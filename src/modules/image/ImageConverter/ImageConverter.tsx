@@ -33,6 +33,7 @@ export default function ImageConverter(): ReturnType<FC> {
     targetFormat: 'webp',
     quality: 80,
     maxDimension: 0,
+    targetKB: 0,
   });
 
   const [isProcessing, setIsProcessing] = useState<boolean>(false);

@@ -145,6 +145,43 @@ export const ConverterSettingsPanel: FC<ConverterSettingsPanelProps> = ({
         )}
       </div>
 
+      {/* ─── Hedef dosya boyutu ─── */}
+      <div>
+        <label htmlFor="target-kb" className="text-sm font-semibold">
+          {t('En fazla dosya boyutu')}
+        </label>
+        <div className="mt-1.5 flex flex-wrap gap-1.5">
+          {[0, 100, 200, 500, 1000].map((kb) => (
+            <button
+              key={kb}
+              type="button"
+              aria-pressed={settings.targetKB === kb}
+              onClick={() => onUpdateSettings({ targetKB: kb })}
+              className="rounded-md bg-sunken px-2.5 py-1.5 text-sm text-muted hover:text-ink aria-pressed:bg-ink aria-pressed:text-paper"
+            >
+              {kb === 0 ? t('Sınırsız') : kb === 1000 ? '1 MB' : `${kb} KB`}
+            </button>
+          ))}
+        </div>
+        <div className="mt-2 flex items-center gap-2 text-sm">
+          <input
+            id="target-kb"
+            type="number"
+            min={0}
+            step={10}
+            inputMode="numeric"
+            value={settings.targetKB || ''}
+            placeholder={t('Özel')}
+            onChange={(e) => onUpdateSettings({ targetKB: Math.max(0, Number(e.target.value) || 0) })}
+            className="input-base w-28"
+          />
+          KB
+        </div>
+        {settings.targetKB > 0 && (
+          <p className="mt-2 text-sm text-muted">{t('Kalite düşürülür, yetmezse görsel de küçültülür.')}</p>
+        )}
+      </div>
+
       {/* ─── 3. Max Resolution / Resize Limit ─── */}
       <div className="flex flex-col gap-2">
         <label className="text-xs font-semibold text-ink flex items-center justify-between">

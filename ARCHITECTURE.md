@@ -244,6 +244,7 @@ Kullanıcının gördüğü her metin `t()` ile yazılır (`src/i18n`). Anahtar 
 | 2026-12-29 | Bulanıklaştır ve Gizle (ImageBlur) | Claude Code |
 | 2026-12-29 | Kolaj (ImageCollage) | Claude Code |
 | 2026-12-29 | Görsel düzenleyici: ışık ve renk ayarları; kırpma ve önizleme düzeltmesi | Claude Code |
+| 2026-12-29 | Görsel dönüştürücü: en fazla dosya boyutu | Claude Code |
 
 ---
 

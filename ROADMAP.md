@@ -9,37 +9,36 @@ Tamamen tarayıcıda çalışan, GitHub Pages'te yayınlanan araç seti. Araç e
 ### Kolay
 
 1. [ ] Vesikalık fotoğraf: hazır ölçüler ve baskı için çoğaltma
-2. [ ] Hedef boyuta küçült: "200 KB altına indir" (dönüştürücüye eklenir)
-3. [ ] PDF sayfalarını düzenle: sırala, döndür, sil
-4. [ ] PDF'e imza, sayfa numarası & filigran ekle
-5. [ ] Ekran & ses kaydı
-6. [ ] Birim çevirici
-7. [ ] Şifre üretici
-8. [ ] Vücut kitle indeksi
-9. [ ] Tarih hesaplayıcı: iki tarih arası, kaç gün kaldı
-10. [ ] Kronometre & geri sayım
-11. [ ] Çekiliş: listeden rastgele isim, rastgele sayı
-12. [ ] Çark çevirme: seçenekleri yaz, çarkı döndür
+2. [ ] PDF sayfalarını düzenle: sırala, döndür, sil
+3. [ ] PDF'e imza, sayfa numarası & filigran ekle
+4. [ ] Ekran & ses kaydı
+5. [ ] Birim çevirici
+6. [ ] Şifre üretici
+7. [ ] Vücut kitle indeksi
+8. [ ] Tarih hesaplayıcı: iki tarih arası, kaç gün kaldı
+9. [ ] Kronometre & geri sayım
+10. [ ] Çekiliş: listeden rastgele isim, rastgele sayı
+11. [ ] Çark çevirme: seçenekleri yaz, çarkı döndür
 
 ### Orta
 
-13. [ ] HEIC'ten JPG: iPhone fotoğrafları (dönüştürücüye eklenir)
-14. [ ] PDF sıkıştır (taranmış ve görsel ağırlıklı dosyalar)
-15. [ ] Ses kırp & birleştir
-16. [ ] Videodan ses (MP3)
-17. [ ] Videodan GIF
-18. [ ] Excel'den PDF
-19. [ ] Fotoğraftan yazı okuma (OCR)
+12. [ ] HEIC'ten JPG: iPhone fotoğrafları (dönüştürücüye eklenir)
+13. [ ] PDF sıkıştır (taranmış ve görsel ağırlıklı dosyalar)
+14. [ ] Ses kırp & birleştir
+15. [ ] Videodan ses (MP3)
+16. [ ] Videodan GIF
+17. [ ] Excel'den PDF
+18. [ ] Fotoğraftan yazı okuma (OCR)
 
 ### Zor (önce küçük deneme, sonuç temizse araç olur)
 
-20. [ ] Fotoğraf büyütme / netleştirme: ESRGAN modeli ~1-3 MB, tarayıcıda çalışır
-21. [ ] Arka plan silme: model boyutu ve lisansı kontrol edilecek
-22. [ ] Video kırp & sıkıştır
-23. [ ] Word'den PDF: `docx-preview` denenecek
-24. [ ] PDF'ten Excel ve Word: sayfa düzeni birebir korunmaz
-25. [ ] PowerPoint'ten PDF
-26. [ ] Fotoğraftan nesne / kişi silme: en son
+19. [ ] Fotoğraf büyütme / netleştirme: ESRGAN modeli ~1-3 MB, tarayıcıda çalışır
+20. [ ] Arka plan silme: model boyutu ve lisansı kontrol edilecek
+21. [ ] Video kırp & sıkıştır
+22. [ ] Word'den PDF: `docx-preview` denenecek
+23. [ ] PDF'ten Excel ve Word: sayfa düzeni birebir korunmaz
+24. [ ] PowerPoint'ten PDF
+25. [ ] Fotoğraftan nesne / kişi silme: en son
 
 Office dönüşümlerinde hafif yol yetmezse seçenek: tarayıcıda çalışan LibreOffice (WebAssembly), ama paketi çok büyük (npm'deki bir sürüm açılmış ~250 MB).
 

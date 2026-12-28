@@ -783,6 +783,12 @@ export const en = {
   'Doygunluk': 'Saturation',
   'Sıcaklık': 'Warmth',
 
+  // ─── Hedef boyut ───────────────────────────────────────────────────────────
+  'En fazla dosya boyutu': 'Maximum file size',
+  'Sınırsız': 'No limit',
+  'Özel': 'Custom',
+  'Kalite düşürülür, yetmezse görsel de küçültülür.': 'Quality is lowered first; if that is not enough, the image is made smaller.',
+
   // ─── İndirilen ve örnek dosya adları ──────────────────────────────────────
   'sayfa': 'page',
   'gorsel': 'images',

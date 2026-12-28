@@ -6,6 +6,8 @@ export interface ConverterSettings {
   targetFormat: TargetFormat;
   quality: number; // 10 to 100
   maxDimension: MaxDimension;
+  /** Dosya bu boyutun altına indirilir; 0 kapalı */
+  targetKB: number;
 }
 
 export interface ImageItem {

@@ -146,7 +146,7 @@ export const tools: Tool[] = [
     category: 'image',
     path: '/tools/image-converter',
     icon: 'RefreshCw',
-    tags: ['görsel', 'resim', 'dönüştürücü', 'sıkıştır', 'compress', 'webp', 'png', 'jpg', 'jpeg', 'avif', 'convert'],
+    tags: ['kb', 'boyut düşürme', 'görsel', 'resim', 'dönüştürücü', 'sıkıştır', 'compress', 'webp', 'png', 'jpg', 'jpeg', 'avif', 'convert'],
     isNew: true,
   },
   {
