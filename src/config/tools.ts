@@ -189,6 +189,16 @@ export const tools: Tool[] = [
     tags: ['kolaj', 'collage', 'birleştir', 'fotoğraf', 'ızgara', 'instagram', 'story'],
     isNew: true,
   },
+  {
+    id: 'passport-photo',
+    title: 'Vesikalık Fotoğraf',
+    description: 'Fotoğrafı vesikalık ölçüye getirin, baskı sayfası hazırlayın.',
+    category: 'image',
+    path: '/tools/passport-photo',
+    icon: 'IdCard',
+    tags: ['vesikalık', 'biyometrik', 'pasaport', 'vize', 'passport', 'kimlik', 'baskı'],
+    isNew: true,
+  },
 
   // ──────────────────────────────────────────────
   // MEDIA TOOLS (placeholder — module coming soon)

@@ -32,6 +32,7 @@ const MediaInfo = lazy(() => import('./modules/media/media-info/MediaInfo'));
 const ImageText = lazy(() => import('./modules/image/ImageText/ImageText'));
 const ImageBlur = lazy(() => import('./modules/image/ImageBlur/ImageBlur'));
 const ImageCollage = lazy(() => import('./modules/image/ImageCollage/ImageCollage'));
+const PassportPhoto = lazy(() => import('./modules/image/PassportPhoto/PassportPhoto'));
 
 // ─── App ─────────────────────────────────────────────────────────────────────
 export default function App() {
@@ -81,6 +82,7 @@ export default function App() {
             <Route path="/tools/image-text" element={<ImageText />} />
             <Route path="/tools/image-blur" element={<ImageBlur />} />
             <Route path="/tools/image-collage" element={<ImageCollage />} />
+            <Route path="/tools/passport-photo" element={<PassportPhoto />} />
             {/* 404 catch-all */}
             <Route path="*" element={<NotFound />} />
           </Routes>
