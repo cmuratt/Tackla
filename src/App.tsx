@@ -42,6 +42,7 @@ const BmiCalculator = lazy(() => import('./modules/daily/BmiCalculator/BmiCalcul
 const DateCalculator = lazy(() => import('./modules/daily/DateCalculator/DateCalculator'));
 const Stopwatch = lazy(() => import('./modules/daily/Stopwatch/Stopwatch'));
 const Raffle = lazy(() => import('./modules/daily/Raffle/Raffle'));
+const SpinWheel = lazy(() => import('./modules/daily/SpinWheel/SpinWheel'));
 
 // ─── App ─────────────────────────────────────────────────────────────────────
 export default function App() {
@@ -101,6 +102,7 @@ export default function App() {
             <Route path="/tools/date-calculator" element={<DateCalculator />} />
             <Route path="/tools/stopwatch" element={<Stopwatch />} />
             <Route path="/tools/raffle" element={<Raffle />} />
+            <Route path="/tools/spin-wheel" element={<SpinWheel />} />
             {/* 404 catch-all */}
             <Route path="*" element={<NotFound />} />
           </Routes>

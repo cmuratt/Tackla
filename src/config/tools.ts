@@ -161,6 +161,16 @@ export const tools: Tool[] = [
     tags: ['çekiliş', 'kura', 'rastgele', 'kazanan', 'instagram', 'raffle', 'random'],
     isNew: true,
   },
+  {
+    id: 'spin-wheel',
+    title: 'Çark Çevir',
+    description: 'Seçenekleri yazın, kararı çark versin.',
+    category: 'daily',
+    path: '/tools/spin-wheel',
+    icon: 'LoaderPinwheel',
+    tags: ['çark', 'çarkıfelek', 'karar', 'rastgele', 'wheel', 'spin', 'ne yesem'],
+    isNew: true,
+  },
 
   // ──────────────────────────────────────────────
   // PDF TOOLS (placeholder — module coming soon)

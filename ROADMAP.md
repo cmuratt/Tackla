@@ -8,27 +8,26 @@ Tamamen tarayıcıda çalışan, GitHub Pages'te yayınlanan araç seti. Araç e
 
 ### Kolay
 
-1. [ ] Çark çevirme: seçenekleri yaz, çarkı döndür
 
 ### Orta
 
-2. [ ] HEIC'ten JPG: iPhone fotoğrafları (dönüştürücüye eklenir)
-3. [ ] PDF sıkıştır (taranmış ve görsel ağırlıklı dosyalar)
-4. [ ] Ses kırp & birleştir
-5. [ ] Videodan ses (MP3)
-6. [ ] Videodan GIF
-7. [ ] Excel'den PDF
-8. [ ] Fotoğraftan yazı okuma (OCR)
+1. [ ] HEIC'ten JPG: iPhone fotoğrafları (dönüştürücüye eklenir)
+2. [ ] PDF sıkıştır (taranmış ve görsel ağırlıklı dosyalar)
+3. [ ] Ses kırp & birleştir
+4. [ ] Videodan ses (MP3)
+5. [ ] Videodan GIF
+6. [ ] Excel'den PDF
+7. [ ] Fotoğraftan yazı okuma (OCR)
 
 ### Zor (önce küçük deneme, sonuç temizse araç olur)
 
-9. [ ] Fotoğraf büyütme / netleştirme: ESRGAN modeli ~1-3 MB, tarayıcıda çalışır
-10. [ ] Arka plan silme: model boyutu ve lisansı kontrol edilecek
-11. [ ] Video kırp & sıkıştır
-12. [ ] Word'den PDF: `docx-preview` denenecek
-13. [ ] PDF'ten Excel ve Word: sayfa düzeni birebir korunmaz
-14. [ ] PowerPoint'ten PDF
-15. [ ] Fotoğraftan nesne / kişi silme: en son
+8. [ ] Fotoğraf büyütme / netleştirme: ESRGAN modeli ~1-3 MB, tarayıcıda çalışır
+9. [ ] Arka plan silme: model boyutu ve lisansı kontrol edilecek
+10. [ ] Video kırp & sıkıştır
+11. [ ] Word'den PDF: `docx-preview` denenecek
+12. [ ] PDF'ten Excel ve Word: sayfa düzeni birebir korunmaz
+13. [ ] PowerPoint'ten PDF
+14. [ ] Fotoğraftan nesne / kişi silme: en son
 
 Office dönüşümlerinde hafif yol yetmezse seçenek: tarayıcıda çalışan LibreOffice (WebAssembly), ama paketi çok büyük (npm'deki bir sürüm açılmış ~250 MB).
 
@@ -37,7 +36,7 @@ Medya bilgisi: ana sayfada kayıtlı ama sayfası "Yapım Aşamasında", düşü
 ## Bitenler
 
 - **Metin:** kelime sayacı, Markdown düzenleyici, metin karşılaştırma, JSON biçimlendirici, tablo görüntüleyici
-- **Günlük:** yaş hesaplayıcı, not ortalaması (ayrı GPA sitesine yönlendirir), QR kod üretici & tarayıcı, birim çevirici, şifre üretici, vücut kitle indeksi, tarih hesaplayıcı, kronometre & geri sayım, çekiliş
+- **Günlük:** yaş hesaplayıcı, not ortalaması (ayrı GPA sitesine yönlendirir), QR kod üretici & tarayıcı, birim çevirici, şifre üretici, vücut kitle indeksi, tarih hesaplayıcı, kronometre & geri sayım, çekiliş, çark çevirme
 - **PDF:** birleştir & böl, görselden PDF, PDF'ten görsel, sayfaları düzenle (sırala, döndür, sil), imza, sayfa numarası & filigran
 - **Görsel:** dönüştür & sıkıştır, düzenleyici (kırp, boyutlandır, döndür, çevir), yazı & filigran ekleme, bulanıklaştır & gizle, kolaj, vesikalık fotoğraf
 - **Medya:** ekran & ses kaydı

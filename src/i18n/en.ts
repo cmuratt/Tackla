@@ -1050,6 +1050,24 @@ export const en = {
   'Çekilişi yap': 'Draw',
   'Kazananlar burada görünecek.': 'Winners will appear here.',
 
+  // ─── Çark ──────────────────────────────────────────────────────────────────
+  'Çark Çevir': 'Spin the Wheel',
+  'Seçenekleri yazın, kararı çark versin.': 'Write your options and let the wheel decide.',
+  'Pizza': 'Pizza',
+  'Döner': 'Kebab',
+  'Makarna': 'Pasta',
+  'Salata': 'Salad',
+  'Mantı': 'Dumplings',
+  'Çorba': 'Soup',
+  'Çark': 'Wheel',
+  'Çıkanı listeden sil': 'Remove from the list',
+  'Dönüyor': 'Spinning',
+  'Çarkı çevir': 'Spin',
+  'Seçenekler': 'Options',
+  'Her satıra bir seçenek yazın': 'Write one option per line',
+  'En az iki seçenek yazın.': 'Write at least two options.',
+  'Yalnızca ilk {0} seçenek çarka girer.': 'Only the first {0} options go on the wheel.',
+
   // ─── İndirilen ve örnek dosya adları ──────────────────────────────────────
   'sayfa': 'page',
   'gorsel': 'images',
