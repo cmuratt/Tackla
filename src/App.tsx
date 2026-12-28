@@ -43,6 +43,7 @@ const DateCalculator = lazy(() => import('./modules/daily/DateCalculator/DateCal
 const Stopwatch = lazy(() => import('./modules/daily/Stopwatch/Stopwatch'));
 const Raffle = lazy(() => import('./modules/daily/Raffle/Raffle'));
 const SpinWheel = lazy(() => import('./modules/daily/SpinWheel/SpinWheel'));
+const PdfCompress = lazy(() => import('./modules/pdf/PdfCompress/PdfCompress'));
 
 // ─── App ─────────────────────────────────────────────────────────────────────
 export default function App() {
@@ -103,6 +104,7 @@ export default function App() {
             <Route path="/tools/stopwatch" element={<Stopwatch />} />
             <Route path="/tools/raffle" element={<Raffle />} />
             <Route path="/tools/spin-wheel" element={<SpinWheel />} />
+            <Route path="/tools/pdf-compress" element={<PdfCompress />} />
             {/* 404 catch-all */}
             <Route path="*" element={<NotFound />} />
           </Routes>

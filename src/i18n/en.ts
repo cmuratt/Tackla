@@ -1072,6 +1072,24 @@ export const en = {
   'Dosya bozuk olabilir.': 'The file may be damaged.',
   '"{0}" açılıyor, iPhone fotoğrafları birkaç saniye sürebilir.': 'Opening "{0}". iPhone photos can take a few seconds.',
 
+  // ─── PDF sıkıştır ──────────────────────────────────────────────────────────
+  'PDF Sıkıştır': 'Compress PDF',
+  'PDF dosyasının boyutunu küçültün.': 'Reduce the size of a PDF file.',
+  'PDF okunuyor': 'Reading PDF',
+  'Görseller küçültülüyor: {0} / {1}': 'Shrinking images: {0} / {1}',
+  'En çok taranmış belgelerde ve bol fotoğraflı dosyalarda işe yarar.': 'Works best on scanned documents and files with many photos.',
+  'Sıkıştırma': 'Compression',
+  'Hafif': 'Light',
+  'Dengeli': 'Balanced',
+  'Baskıya uygun, fark neredeyse görünmez.': 'Good for printing, almost no visible difference.',
+  'Ekranda okumak ve e-postayla göndermek için.': 'For reading on screen and sending by email.',
+  'En küçük dosya. Fotoğraflarda kalite kaybı görünür.': 'Smallest file. Photos lose visible quality.',
+  'PDF sıkıştır': 'Compress PDF',
+  '%{0} küçüldü': '{0}% smaller',
+  '{0}_kucuk.pdf': '{0}_small.pdf',
+  'Bu PDF zaten küçük, daha fazla sıkıştırılamadı.': 'This PDF is already small and could not be compressed further.',
+  'Yalnızca görseller küçültülür. Yazılar net ve seçilebilir kalır.': 'Only images are reduced. Text stays sharp and selectable.',
+
   // ─── İndirilen ve örnek dosya adları ──────────────────────────────────────
   'sayfa': 'page',
   'gorsel': 'images',

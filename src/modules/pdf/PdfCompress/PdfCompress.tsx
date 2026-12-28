@@ -1,0 +1,128 @@
+import { useEffect, useRef, useState } from 'react';
+import { Download, Shrink } from 'lucide-react';
+import { FileDrop } from '../../../components/common/FileDrop';
+import { Notice } from '../../../components/common/Notice';
+import { Segmented } from '../../../components/common/Segmented';
+import { ToolLayout } from '../../../components/layout/ToolLayout';
+import { getToolById } from '../../../config/tools';
+import { t } from '../../../i18n';
+import type { CompressLevel, CompressResult } from './types';
+import { compressPdf, formatBytes } from './utils';
+
+const tool = getToolById('pdf-compress')!;
+
+export default function PdfCompress() {
+  const [file, setFile] = useState<File | null>(null);
+  const [level, setLevel] = useState<CompressLevel>('balanced');
+  const [progress, setProgress] = useState<string | null>(null);
+  const [result, setResult] = useState<(CompressResult & { url: string }) | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const isMounted = useRef(true);
+
+  useEffect(() => {
+    isMounted.current = true;
+    return () => {
+      isMounted.current = false;
+    };
+  }, []);
+
+  useEffect(() => () => {
+    if (result) URL.revokeObjectURL(result.url);
+  }, [result]);
+
+  const isBusy = progress !== null;
+
+  const run = async () => {
+    if (!file) return;
+    setError(null);
+    setResult(null);
+    setProgress(t('PDF okunuyor'));
+    try {
+      const output = await compressPdf(file, level, (done, total) => {
+        if (isMounted.current) setProgress(t('Görseller küçültülüyor: {0} / {1}', String(done + 1), String(total)));
+      });
+      if (isMounted.current) setResult({ ...output, url: URL.createObjectURL(output.blob) });
+    } catch (err) {
+      if (isMounted.current) setError((err as Error).message);
+    } finally {
+      if (isMounted.current) setProgress(null);
+    }
+  };
+
+  const saved = file && result ? Math.round((1 - result.blob.size / file.size) * 100) : 0;
+
+  return (
+    <ToolLayout tool={tool}>
+      <div className="mx-auto flex max-w-2xl flex-col gap-5">
+        {error && (
+          <Notice tone="bad" onClose={() => setError(null)}>
+            {error}
+          </Notice>
+        )}
+        <FileDrop
+          accept="application/pdf,.pdf"
+          compact={file !== null}
+          disabled={isBusy}
+          title={file ? `${file.name} · ${formatBytes(file.size)}` : t('PDF dosyasını buraya sürükleyin')}
+          hint={t('En çok taranmış belgelerde ve bol fotoğraflı dosyalarda işe yarar.')}
+          buttonLabel={file ? t('Başka PDF seç') : t('PDF seç')}
+          onFiles={([next]) => {
+            setFile(next);
+            setResult(null);
+            setError(null);
+          }}
+        />
+
+        {file && (
+          <div className="surface flex flex-col gap-4 p-5">
+            <Segmented
+              name="compress-level"
+              legend={t('Sıkıştırma')}
+              value={level}
+              onChange={(next) => {
+                setLevel(next);
+                setResult(null);
+              }}
+              options={[
+                { value: 'light', label: t('Hafif') },
+                { value: 'balanced', label: t('Dengeli') },
+                { value: 'strong', label: t('Güçlü') },
+              ]}
+            />
+            <p className="text-sm text-muted">
+              {level === 'light'
+                ? t('Baskıya uygun, fark neredeyse görünmez.')
+                : level === 'balanced'
+                  ? t('Ekranda okumak ve e-postayla göndermek için.')
+                  : t('En küçük dosya. Fotoğraflarda kalite kaybı görünür.')}
+            </p>
+            <button type="button" onClick={run} disabled={isBusy} className="btn-accent justify-center py-3 disabled:opacity-50">
+              <Shrink size={18} />
+              {progress ?? t('PDF sıkıştır')}
+            </button>
+          </div>
+        )}
+
+        {file && result && (
+          <div className="surface flex flex-col items-center gap-4 p-6 text-center" role="status">
+            {saved > 0 ? (
+              <>
+                <p className="display text-5xl tabular-nums">{t('%{0} küçüldü', String(saved))}</p>
+                <p className="text-muted">
+                  {formatBytes(file.size)} → <strong className="text-ink">{formatBytes(result.blob.size)}</strong>
+                </p>
+                <a href={result.url} download={t('{0}_kucuk.pdf', file.name.replace(/\.pdf$/i, ''))} className="btn-accent">
+                  <Download size={18} />
+                  {t('PDF indir')}
+                </a>
+              </>
+            ) : (
+              <p>{t('Bu PDF zaten küçük, daha fazla sıkıştırılamadı.')}</p>
+            )}
+          </div>
+        )}
+        <p className="text-sm text-muted">{t('Yalnızca görseller küçültülür. Yazılar net ve seçilebilir kalır.')}</p>
+      </div>
+    </ToolLayout>
+  );
+}

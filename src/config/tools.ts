@@ -225,6 +225,16 @@ export const tools: Tool[] = [
     tags: ['pdf', 'imza', 'imzala', 'sign', 'sayfa numarası', 'filigran', 'watermark'],
     isNew: true,
   },
+  {
+    id: 'pdf-compress',
+    title: 'PDF Sıkıştır',
+    description: 'PDF dosyasının boyutunu küçültün.',
+    category: 'pdf',
+    path: '/tools/pdf-compress',
+    icon: 'Shrink',
+    tags: ['pdf', 'sıkıştır', 'küçült', 'boyut', 'compress', 'mb'],
+    isNew: true,
+  },
 
   // ──────────────────────────────────────────────
   // IMAGE TOOLS
