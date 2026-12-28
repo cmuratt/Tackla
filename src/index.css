@@ -1,7 +1,7 @@
 @import "tailwindcss";
 @import "@fontsource-variable/archivo/wdth.css";
 
-/* Renkler: açık ve koyu tema sistem tercihini izler. */
+/* Renkler: varsayılan sistem tercihidir, ayarlardan seçilen tema data-theme ile zorlanır. */
 :root {
   color-scheme: light dark;
 
@@ -26,6 +26,9 @@
   --warn: light-dark(#855200, #e2b365);
   --warn-soft: light-dark(#fbf1de, #352a17);
 }
+
+:root[data-theme='light'] { color-scheme: light; }
+:root[data-theme='dark'] { color-scheme: dark; }
 
 @theme inline {
   --font-sans: "Archivo Variable", system-ui, "Segoe UI", sans-serif;

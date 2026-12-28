@@ -14,9 +14,15 @@
     <meta name="keywords" content="online araçlar, pdf araçları, metin araçları, görsel araçları, ücretsiz, sunucusuz" />
     <meta property="og:title" content="Tackla: Tarayıcınızda Çalışan Ücretsiz Araçlar" />
     <meta property="og:description" content="Dosyalarınız hiçbir zaman sunucuya gönderilmez." />
-    <meta name="theme-color" content="#e6e8e9" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#15181a" media="(prefers-color-scheme: dark)" />
-
+    <meta name="theme-color" content="#e6e8e9" data-scheme="light" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#15181a" data-scheme="dark" media="(prefers-color-scheme: dark)" />
+    <script>
+      // Kayıtlı tema ilk boyamadan önce uygulanır, yoksa sayfa yanlış renkte yanıp söner.
+      try {
+        const theme = localStorage.getItem('tackla:theme');
+        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+      } catch {}
+    </script>
   </head>
   <body>
     <div id="root"></div>
