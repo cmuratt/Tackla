@@ -151,6 +151,16 @@ export const tools: Tool[] = [
     tags: ['kronometre', 'geri sayım', 'zamanlayıcı', 'timer', 'stopwatch', 'pomodoro', 'süre'],
     isNew: true,
   },
+  {
+    id: 'raffle',
+    title: 'Çekiliş',
+    description: 'Listeden rastgele isim veya aralıktan sayı seçin.',
+    category: 'daily',
+    path: '/tools/raffle',
+    icon: 'Gift',
+    tags: ['çekiliş', 'kura', 'rastgele', 'kazanan', 'instagram', 'raffle', 'random'],
+    isNew: true,
+  },
 
   // ──────────────────────────────────────────────
   // PDF TOOLS (placeholder — module coming soon)

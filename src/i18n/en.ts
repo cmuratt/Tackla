@@ -1028,6 +1028,28 @@ export const en = {
   'Kronometre': 'Stopwatch',
   'Geri sayım': 'Timer',
 
+  // ─── Çekiliş ───────────────────────────────────────────────────────────────
+  'Çekiliş': 'Raffle',
+  'Listeden rastgele isim veya aralıktan sayı seçin.': 'Pick random names from a list or numbers from a range.',
+  'En küçük sayı en büyükten büyük olamaz.': 'The minimum cannot be greater than the maximum.',
+  'En az 1, toplam en fazla {0} kişi veya sayı seçilebilir.': 'Pick at least 1 and at most {0} in total.',
+  'Listede yeterli seçenek yok: {0} var, {1} gerekiyor.': 'Not enough entries: {0} available, {1} needed.',
+  'Kazananlar': 'Winners',
+  'Yedekler': 'Reserves',
+  'Neyden seçilsin?': 'Pick from',
+  'İsim listesi': 'Name list',
+  'Sayı aralığı': 'Number range',
+  'Katılımcılar': 'Participants',
+  '{0} katılımcı': ['{0} participant', '{0} participants'],
+  'Her satıra bir isim yazın veya yapıştırın': 'Type or paste one name per line',
+  'Tekrar eden isimleri bir kez say': 'Count repeated names once',
+  'En küçük': 'Minimum',
+  'En büyük': 'Maximum',
+  'Kazanan sayısı': 'Winners to pick',
+  'Yedek sayısı': 'Reserves to pick',
+  'Çekilişi yap': 'Draw',
+  'Kazananlar burada görünecek.': 'Winners will appear here.',
+
   // ─── İndirilen ve örnek dosya adları ──────────────────────────────────────
   'sayfa': 'page',
   'gorsel': 'images',
