@@ -733,6 +733,25 @@ export const en = {
   'yazili': 'text',
   'ornek_manzara.jpg': 'sample_landscape.jpg',
 
+  // ─── Bulanıklaştır ─────────────────────────────────────────────────────────
+  'Bulanıklaştır ve Gizle': 'Blur and Hide',
+  'Yüz, plaka ve kişisel bilgileri fotoğrafta kapatın.': 'Cover faces, license plates and personal details.',
+  'Gizlenecek alanı sürükleyerek çizin': 'Drag to draw the area to hide',
+  'Gizlemek istediğiniz yerin üstüne sürükleyerek alan çizin.': 'Drag over the part you want to hide.',
+  'Yöntem': 'Method',
+  'Bulanık': 'Blur',
+  'Mozaik': 'Pixelate',
+  'Siyah': 'Black',
+  'Şekil': 'Shape',
+  'Dikdörtgen': 'Rectangle',
+  'Oval': 'Oval',
+  'Güç': 'Strength',
+  'Kimlik veya kart numarası gibi bilgiler için en güvenlisi Siyah: bulanık yazılar bazen okunabilir.': 'For ID or card numbers, Black is the safest: blurred text can sometimes be read.',
+  'Alanı sil': 'Delete area',
+  'ÖRNEK KART': 'SAMPLE CARD',
+  'gizli': 'hidden',
+  'ornek_kart.png': 'sample_card.png',
+
   // ─── İndirilen ve örnek dosya adları ──────────────────────────────────────
   'sayfa': 'page',
   'gorsel': 'images',

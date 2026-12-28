@@ -169,6 +169,16 @@ export const tools: Tool[] = [
     tags: ['yazı', 'filigran', 'watermark', 'caps', 'meme', 'metin', 'text', 'fotoğraf'],
     isNew: true,
   },
+  {
+    id: 'image-blur',
+    title: 'Bulanıklaştır ve Gizle',
+    description: 'Yüz, plaka ve kişisel bilgileri fotoğrafta kapatın.',
+    category: 'image',
+    path: '/tools/image-blur',
+    icon: 'EyeOff',
+    tags: ['bulanık', 'blur', 'sansür', 'mozaik', 'piksel', 'gizle', 'yüz', 'plaka', 'fotoğraf'],
+    isNew: true,
+  },
 
   // ──────────────────────────────────────────────
   // MEDIA TOOLS (placeholder — module coming soon)

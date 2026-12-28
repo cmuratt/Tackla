@@ -30,6 +30,7 @@ const ImageConverter = lazy(() => import('./modules/image/ImageConverter/ImageCo
 const ImageEditor = lazy(() => import('./modules/image/ImageEditor/ImageEditor'));
 const MediaInfo = lazy(() => import('./modules/media/media-info/MediaInfo'));
 const ImageText = lazy(() => import('./modules/image/ImageText/ImageText'));
+const ImageBlur = lazy(() => import('./modules/image/ImageBlur/ImageBlur'));
 
 // ─── App ─────────────────────────────────────────────────────────────────────
 export default function App() {
@@ -77,6 +78,7 @@ export default function App() {
             {/* ── Media tools ── */}
             <Route path="/tools/media-info" element={<MediaInfo />} />
             <Route path="/tools/image-text" element={<ImageText />} />
+            <Route path="/tools/image-blur" element={<ImageBlur />} />
             {/* 404 catch-all */}
             <Route path="*" element={<NotFound />} />
           </Routes>

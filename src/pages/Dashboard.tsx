@@ -19,6 +19,7 @@ import {
   Crop,
   Braces,
   GraduationCap,
+  EyeOff,
   Type,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
@@ -47,6 +48,7 @@ const ICON_MAP: Record<string, LucideIcon> = {
   Crop,
   Braces,
   GraduationCap,
+  EyeOff,
   Type,
 };
 
