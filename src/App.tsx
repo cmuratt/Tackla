@@ -37,6 +37,7 @@ const PdfPages = lazy(() => import('./modules/pdf/PdfPages/PdfPages'));
 const PdfStamp = lazy(() => import('./modules/pdf/PdfStamp/PdfStamp'));
 const Recorder = lazy(() => import('./modules/media/Recorder/Recorder'));
 const UnitConverter = lazy(() => import('./modules/daily/UnitConverter/UnitConverter'));
+const PasswordGenerator = lazy(() => import('./modules/daily/PasswordGenerator/PasswordGenerator'));
 
 // ─── App ─────────────────────────────────────────────────────────────────────
 export default function App() {
@@ -91,6 +92,7 @@ export default function App() {
             <Route path="/tools/pdf-stamp" element={<PdfStamp />} />
             <Route path="/tools/recorder" element={<Recorder />} />
             <Route path="/tools/unit-converter" element={<UnitConverter />} />
+            <Route path="/tools/password-generator" element={<PasswordGenerator />} />
             {/* 404 catch-all */}
             <Route path="*" element={<NotFound />} />
           </Routes>

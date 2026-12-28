@@ -955,6 +955,24 @@ export const en = {
   'Sonuç': 'Result',
   'Sonuç birimi': 'Result unit',
 
+  // ─── Şifre üretici ─────────────────────────────────────────────────────────
+  'Şifre Üretici': 'Password Generator',
+  'Güçlü ve rastgele şifreler oluşturun.': 'Create strong, random passwords.',
+  'Büyük harf (A-Z)': 'Uppercase (A-Z)',
+  'Küçük harf (a-z)': 'Lowercase (a-z)',
+  'Rakam (0-9)': 'Digits (0-9)',
+  'Sembol (!@#$)': 'Symbols (!@#$)',
+  'Zayıf': 'Weak',
+  'Orta güçte': 'Medium',
+  'Güçlü': 'Strong',
+  'Çok güçlü': 'Very strong',
+  'Üretilen şifre': 'Generated password',
+  'Kopyalandı': 'Copied',
+  'Yenisini üret': 'Generate another',
+  'Kopyalanamadı. Şifreyi seçip elle kopyalayın.': 'Could not copy. Select the password and copy it manually.',
+  'Karışan karakterleri kullanma (0/O, 1/l/I)': 'Avoid look-alike characters (0/O, 1/l/I)',
+  'Şifre cihazınızda üretilir, hiçbir yere kaydedilmez.': 'The password is created on your device and is not stored anywhere.',
+
   // ─── İndirilen ve örnek dosya adları ──────────────────────────────────────
   'sayfa': 'page',
   'gorsel': 'images',

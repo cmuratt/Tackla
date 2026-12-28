@@ -8,32 +8,31 @@ Tamamen tarayıcıda çalışan, GitHub Pages'te yayınlanan araç seti. Araç e
 
 ### Kolay
 
-1. [ ] Şifre üretici
-2. [ ] Vücut kitle indeksi
-3. [ ] Tarih hesaplayıcı: iki tarih arası, kaç gün kaldı
-4. [ ] Kronometre & geri sayım
-5. [ ] Çekiliş: listeden rastgele isim, rastgele sayı
-6. [ ] Çark çevirme: seçenekleri yaz, çarkı döndür
+1. [ ] Vücut kitle indeksi
+2. [ ] Tarih hesaplayıcı: iki tarih arası, kaç gün kaldı
+3. [ ] Kronometre & geri sayım
+4. [ ] Çekiliş: listeden rastgele isim, rastgele sayı
+5. [ ] Çark çevirme: seçenekleri yaz, çarkı döndür
 
 ### Orta
 
-7. [ ] HEIC'ten JPG: iPhone fotoğrafları (dönüştürücüye eklenir)
-8. [ ] PDF sıkıştır (taranmış ve görsel ağırlıklı dosyalar)
-9. [ ] Ses kırp & birleştir
-10. [ ] Videodan ses (MP3)
-11. [ ] Videodan GIF
-12. [ ] Excel'den PDF
-13. [ ] Fotoğraftan yazı okuma (OCR)
+6. [ ] HEIC'ten JPG: iPhone fotoğrafları (dönüştürücüye eklenir)
+7. [ ] PDF sıkıştır (taranmış ve görsel ağırlıklı dosyalar)
+8. [ ] Ses kırp & birleştir
+9. [ ] Videodan ses (MP3)
+10. [ ] Videodan GIF
+11. [ ] Excel'den PDF
+12. [ ] Fotoğraftan yazı okuma (OCR)
 
 ### Zor (önce küçük deneme, sonuç temizse araç olur)
 
-14. [ ] Fotoğraf büyütme / netleştirme: ESRGAN modeli ~1-3 MB, tarayıcıda çalışır
-15. [ ] Arka plan silme: model boyutu ve lisansı kontrol edilecek
-16. [ ] Video kırp & sıkıştır
-17. [ ] Word'den PDF: `docx-preview` denenecek
-18. [ ] PDF'ten Excel ve Word: sayfa düzeni birebir korunmaz
-19. [ ] PowerPoint'ten PDF
-20. [ ] Fotoğraftan nesne / kişi silme: en son
+13. [ ] Fotoğraf büyütme / netleştirme: ESRGAN modeli ~1-3 MB, tarayıcıda çalışır
+14. [ ] Arka plan silme: model boyutu ve lisansı kontrol edilecek
+15. [ ] Video kırp & sıkıştır
+16. [ ] Word'den PDF: `docx-preview` denenecek
+17. [ ] PDF'ten Excel ve Word: sayfa düzeni birebir korunmaz
+18. [ ] PowerPoint'ten PDF
+19. [ ] Fotoğraftan nesne / kişi silme: en son
 
 Office dönüşümlerinde hafif yol yetmezse seçenek: tarayıcıda çalışan LibreOffice (WebAssembly), ama paketi çok büyük (npm'deki bir sürüm açılmış ~250 MB).
 
@@ -42,7 +41,7 @@ Medya bilgisi: ana sayfada kayıtlı ama sayfası "Yapım Aşamasında", düşü
 ## Bitenler
 
 - **Metin:** kelime sayacı, Markdown düzenleyici, metin karşılaştırma, JSON biçimlendirici, tablo görüntüleyici
-- **Günlük:** yaş hesaplayıcı, not ortalaması (ayrı GPA sitesine yönlendirir), QR kod üretici & tarayıcı, birim çevirici
+- **Günlük:** yaş hesaplayıcı, not ortalaması (ayrı GPA sitesine yönlendirir), QR kod üretici & tarayıcı, birim çevirici, şifre üretici
 - **PDF:** birleştir & böl, görselden PDF, PDF'ten görsel, sayfaları düzenle (sırala, döndür, sil), imza, sayfa numarası & filigran
 - **Görsel:** dönüştür & sıkıştır, düzenleyici (kırp, boyutlandır, döndür, çevir), yazı & filigran ekleme, bulanıklaştır & gizle, kolaj, vesikalık fotoğraf
 - **Medya:** ekran & ses kaydı

@@ -250,6 +250,7 @@ Kullanıcının gördüğü her metin `t()` ile yazılır (`src/i18n`). Anahtar 
 | 2026-12-29 | PDF imza, sayfa numarası ve filigran (PdfStamp) | Claude Code |
 | 2026-12-29 | Ekran ve ses kaydı (Recorder) | Claude Code |
 | 2026-12-29 | Birim çevirici (UnitConverter) | Claude Code |
+| 2026-12-29 | Şifre üretici (PasswordGenerator) | Claude Code |
 
 ---
 

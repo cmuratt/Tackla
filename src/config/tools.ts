@@ -111,6 +111,16 @@ export const tools: Tool[] = [
     tags: ['birim', 'çevirici', 'cm', 'inç', 'kg', 'libre', 'derece', 'fahrenheit', 'dönüm', 'unit'],
     isNew: true,
   },
+  {
+    id: 'password-generator',
+    title: 'Şifre Üretici',
+    description: 'Güçlü ve rastgele şifreler oluşturun.',
+    category: 'daily',
+    path: '/tools/password-generator',
+    icon: 'KeyRound',
+    tags: ['şifre', 'parola', 'password', 'rastgele', 'güvenlik'],
+    isNew: true,
+  },
 
   // ──────────────────────────────────────────────
   // PDF TOOLS (placeholder — module coming soon)
