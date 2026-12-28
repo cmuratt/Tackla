@@ -232,6 +232,16 @@ export const tools: Tool[] = [
     icon: 'Info',
     tags: ['video', 'ses', 'audio', 'codec', 'bilgi', 'metadata'],
   },
+  {
+    id: 'recorder',
+    title: 'Ekran ve Ses Kaydı',
+    description: 'Ekranınızı veya sesinizi kaydedip indirin.',
+    category: 'media',
+    path: '/tools/recorder',
+    icon: 'Video',
+    tags: ['ekran kaydı', 'ses kaydı', 'mikrofon', 'screen', 'recorder', 'video'],
+    isNew: true,
+  },
 ];
 
 /** Helper: find a tool by its id */
