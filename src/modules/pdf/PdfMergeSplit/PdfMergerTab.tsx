@@ -75,7 +75,7 @@ export const PdfMergerTab: FC = () => {
     e.preventDefault();
     setIsDragging(false);
     if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
-      handleFiles(e.dataTransfer.files);
+      handleFiles(Array.from(e.dataTransfer.files));
     }
   };
 
@@ -194,7 +194,7 @@ export const PdfMergerTab: FC = () => {
             className="hidden"
             onChange={(e: ChangeEvent<HTMLInputElement>) => {
               if (e.target.files && e.target.files.length > 0) {
-                handleFiles(e.target.files);
+                handleFiles(Array.from(e.target.files)); // kopya: girdi sıfırlanınca FileList boşalır
               }
             }}
           />
