@@ -247,6 +247,7 @@ Kullanıcının gördüğü her metin `t()` ile yazılır (`src/i18n`). Anahtar 
 | 2026-12-29 | Görsel dönüştürücü: en fazla dosya boyutu | Claude Code |
 | 2026-12-29 | Vesikalık fotoğraf (PassportPhoto) | Claude Code |
 | 2026-12-29 | PDF sayfalarını düzenle (PdfPages) | Claude Code |
+| 2026-12-29 | PDF imza, sayfa numarası ve filigran (PdfStamp) | Claude Code |
 
 ---
 

@@ -145,6 +145,16 @@ export const tools: Tool[] = [
     tags: ['pdf', 'sayfa', 'sırala', 'döndür', 'sil', 'rotate', 'organize'],
     isNew: true,
   },
+  {
+    id: 'pdf-stamp',
+    title: 'PDF İmzala ve Numaralandır',
+    description: 'İmza, sayfa numarası veya filigran ekleyin.',
+    category: 'pdf',
+    path: '/tools/pdf-stamp',
+    icon: 'PenLine',
+    tags: ['pdf', 'imza', 'imzala', 'sign', 'sayfa numarası', 'filigran', 'watermark'],
+    isNew: true,
+  },
 
   // ──────────────────────────────────────────────
   // IMAGE TOOLS
