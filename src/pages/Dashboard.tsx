@@ -1,18 +1,13 @@
-import { useState, useMemo } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
   Search,
-  Zap,
-  ArrowRight,
-  Sparkles,
+  Wrench,
   FileText,
   CalendarDays,
   FilePlus2,
   ImageDown,
   Info,
-  Shield,
-  Globe,
-  Cpu,
   FileImage,
   FileStack,
   QrCode,
@@ -24,13 +19,15 @@ import {
   Crop,
   Braces,
 } from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
+import { Badge } from '../components/common/Badge';
+import { Implement } from '../components/layout/Implement';
 import { tools } from '../config/tools';
-import type { Tool, ToolCategory } from '../types/tool';
 import { CATEGORY_META } from '../types/tool';
-import { CategoryBadge, Badge } from '../components/common/Badge';
+import type { Tool, ToolCategory } from '../types/tool';
 
-// ─── Icon map ────────────────────────────────────────────────────────────────
-const ICON_MAP: Record<string, React.FC<{ size?: number; style?: React.CSSProperties }>> = {
+/** tools.ts'teki `icon` adları. Yeni bir ikon kullanan araç buraya da eklenmeli. */
+const ICON_MAP: Record<string, LucideIcon> = {
   FileText,
   CalendarDays,
   FilePlus2,
@@ -48,315 +45,144 @@ const ICON_MAP: Record<string, React.FC<{ size?: number; style?: React.CSSProper
   Braces,
 };
 
-function ToolIcon({ name, size = 20, style }: { name: string; size?: number; style?: React.CSSProperties }) {
-  const Icon = ICON_MAP[name] ?? Zap;
-  return <Icon size={size} style={style} />;
-}
+const CATEGORIES: ToolCategory[] = ['text', 'daily', 'pdf', 'image', 'media'];
 
-// ─── Category tab ─────────────────────────────────────────────────────────────
-type FilterCategory = ToolCategory | 'all';
+/** Türkçe büyük/küçük harf ve ı/i farkını yok sayar. */
+const normalize = (value: string) => value.toLocaleLowerCase('tr').replaceAll('ı', 'i');
 
-const CATEGORY_TABS: FilterCategory[] = ['all', 'text', 'daily', 'pdf', 'image', 'media'];
+/** Parçaların sapa göre açıları: çakı yelpaze gibi açılır. */
+const ANGLES: Record<ToolCategory, number> = { text: -13, daily: -6, pdf: 0, image: 6, media: 13 };
 
-// ─── Tool Card ───────────────────────────────────────────────────────────────
-const CATEGORY_ICON_COLORS: Record<ToolCategory, string> = {
-  text: '#c4b5fd',
-  daily: '#6ee7b7',
-  pdf: '#fca5a5',
-  image: '#fcd34d',
-  media: '#7dd3fc',
-};
-
-const CATEGORY_ICON_BG: Record<ToolCategory, string> = {
-  text: 'rgba(139,92,246,0.12)',
-  daily: 'rgba(16,185,129,0.12)',
-  pdf: 'rgba(244,63,94,0.12)',
-  image: 'rgba(245,158,11,0.12)',
-  media: 'rgba(14,165,233,0.12)',
-};
-
-interface ToolCardProps {
-  tool: Tool;
-  index: number;
-}
-
-const ToolCard: React.FC<ToolCardProps> = ({ tool, index }) => {
-  const navigate = useNavigate();
-
+function ToolRow({ tool }: { tool: Tool }) {
+  const Icon = ICON_MAP[tool.icon] ?? Wrench;
   return (
-    <article
-      className="glass-card rounded-2xl p-5 cursor-pointer flex flex-col gap-4 animate-slide-up group"
-      style={{ animationDelay: `${index * 40}ms`, animationFillMode: 'both' }}
-      onClick={() => navigate(tool.path)}
-      role="button"
-      tabIndex={0}
-      onKeyDown={(e) => e.key === 'Enter' && navigate(tool.path)}
-      aria-label={`${tool.title} aracını aç`}
-    >
-      {/* Icon + badges row */}
-      <div className="flex items-start justify-between gap-2">
-        <div
-          className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0 transition-transform group-hover:scale-110"
-          style={{
-            background: CATEGORY_ICON_BG[tool.category],
-            border: `1px solid ${CATEGORY_ICON_COLORS[tool.category]}22`,
-          }}
-        >
-          <ToolIcon
-            name={tool.icon}
-            size={20}
-            style={{ color: CATEGORY_ICON_COLORS[tool.category] }}
-          />
-        </div>
-        <div className="flex items-center gap-1 flex-wrap justify-end">
-          {tool.isNew && <Badge label="Yeni" color="violet" />}
-          {tool.isBeta && <Badge label="Beta" color="amber" />}
-        </div>
-      </div>
-
-      {/* Text */}
-      <div className="flex flex-col gap-1.5">
-        <h3
-          className="font-semibold text-sm leading-snug"
-          style={{ color: 'var(--text-primary)' }}
-        >
-          {tool.title}
-        </h3>
-        <p
-          className="text-xs leading-relaxed line-clamp-2"
-          style={{ color: 'var(--text-secondary)' }}
-        >
-          {tool.description}
-        </p>
-      </div>
-
-      {/* Footer */}
-      <div className="flex items-center justify-between mt-auto pt-2" style={{ borderTop: '1px solid var(--border-subtle)' }}>
-        <CategoryBadge category={tool.category} />
-        <ArrowRight
-          size={14}
-          className="transition-transform group-hover:translate-x-1"
-          style={{ color: 'var(--text-muted)' }}
-        />
-      </div>
-    </article>
+    <li>
+      <Link
+        to={tool.path}
+        className="group flex items-start gap-3.5 rounded-lg px-3 py-3 transition-colors hover:bg-sunken"
+      >
+        <Icon size={21} strokeWidth={1.75} className="mt-0.5 shrink-0 text-brand" />
+        <span className="min-w-0">
+          <span className="flex flex-wrap items-center gap-x-2 font-semibold">
+            {tool.title}
+            {tool.isNew && <Badge>Yeni</Badge>}
+            {tool.isBeta && <Badge tone="warn">Beta</Badge>}
+          </span>
+          <span className="block text-sm text-muted">{tool.description}</span>
+        </span>
+      </Link>
+    </li>
   );
-};
+}
 
-// ─── Hero section ─────────────────────────────────────────────────────────────
-const HeroStats = () => (
-  <div className="flex flex-wrap justify-center gap-6 mt-6">
-    {[
-      { icon: Cpu, value: `${tools.length}`, label: 'Araç' },
-      { icon: Shield, label: 'Gizli & Güvenli', value: '%100' },
-      { icon: Globe, label: 'Sunucu Yok', value: '∞ Ücretsiz' },
-    ].map(({ icon: Icon, value, label }) => (
-      <div key={label} className="flex items-center gap-2">
-        <Icon size={14} style={{ color: 'var(--accent-primary)' }} />
-        <span className="text-sm font-semibold" style={{ color: 'var(--text-primary)' }}>
-          {value}
-        </span>
-        <span className="text-sm" style={{ color: 'var(--text-muted)' }}>
-          {label}
-        </span>
-      </div>
-    ))}
-  </div>
-);
-
-// ─── Dashboard page ───────────────────────────────────────────────────────────
 export default function Dashboard() {
   const [query, setQuery] = useState('');
-  const [activeCategory, setActiveCategory] = useState<FilterCategory>('all');
+  const [category, setCategory] = useState<ToolCategory | null>(null);
 
-  const filtered = useMemo(() => {
-    const q = query.toLowerCase().trim();
-    return tools.filter((tool) => {
-      const matchesCategory =
-        activeCategory === 'all' || tool.category === activeCategory;
-      const matchesQuery =
-        !q ||
-        tool.title.toLowerCase().includes(q) ||
-        tool.description.toLowerCase().includes(q) ||
-        tool.tags?.some((t) => t.toLowerCase().includes(q));
-      return matchesCategory && matchesQuery;
-    });
-  }, [query, activeCategory]);
+  const groups = useMemo(() => {
+    const words = normalize(query).split(/\s+/).filter(Boolean);
+    return CATEGORIES.filter((id) => !category || id === category)
+      .map((id) => ({
+        id,
+        tools: tools.filter(
+          (tool) =>
+            tool.category === id &&
+            words.every((word) =>
+              normalize([tool.title, tool.description, ...(tool.tags ?? [])].join(' ')).includes(word)
+            )
+        ),
+      }))
+      .filter((group) => group.tools.length > 0);
+  }, [query, category]);
+
+  const reset = () => {
+    setQuery('');
+    setCategory(null);
+  };
 
   return (
-    <main className="flex-1 w-full animate-fade-in">
-      {/* ── Hero ── */}
-      <section
-        className="w-full py-16 px-4 sm:px-6 text-center relative overflow-hidden"
-        aria-labelledby="dashboard-heading"
-      >
-        {/* Background glow */}
-        <div
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            background:
-              'radial-gradient(ellipse 60% 40% at 50% 0%, rgba(139,92,246,0.12) 0%, transparent 70%)',
-          }}
-        />
-
-        <div className="relative max-w-3xl mx-auto flex flex-col items-center gap-4">
-          {/* Pill */}
-          <div
-            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold"
-            style={{
-              background: 'rgba(139,92,246,0.15)',
-              border: '1px solid rgba(139,92,246,0.35)',
-              color: '#c4b5fd',
-            }}
-          >
-            <Sparkles size={12} />
-            İsviçre Çakısı Web Araçları
-          </div>
-
-          <h1
-            id="dashboard-heading"
-            className="text-4xl sm:text-5xl font-black tracking-tight leading-tight"
-          >
-            <span style={{ color: 'var(--text-primary)' }}>Her Şey</span>{' '}
-            <span className="gradient-text">Tarayıcınızda</span>
-          </h1>
-
-          <p
-            className="text-base sm:text-lg max-w-xl leading-relaxed"
-            style={{ color: 'var(--text-secondary)' }}
-          >
-            Dosyalarınız hiçbir zaman sunucuya gönderilmez. Tüm işlemler
-            doğrudan tarayıcınızda, anında ve güvenli biçimde gerçekleşir.
-          </p>
-
-          <HeroStats />
-        </div>
-      </section>
-
-      {/* ── Search + Filters ── */}
-      <section
-        className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-6"
-        aria-label="Araç arama ve filtreleme"
-      >
-        {/* Search bar */}
-        <div className="relative max-w-2xl mx-auto mb-6">
-          <Search
-            size={16}
-            className="absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"
-            style={{ color: 'var(--text-muted)' }}
-          />
-          <input
-            id="tool-search"
-            type="search"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Araç ara... (örn: kelime, pdf, yaş)"
-            className="input-base pl-11 h-12 rounded-2xl text-sm"
-            aria-label="Araç ara"
-            autoComplete="off"
-          />
-          {query && (
+    <main className="page flex-1 pb-12">
+      {/* Çakı: parçalar kategori filtresi, sap başlık ve arama */}
+      <div className="knife">
+        <div className="knife-tools" role="group" aria-label="Kategori filtresi">
+          {CATEGORIES.map((id) => (
             <button
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-xs px-2 py-1 rounded"
-              style={{
-                background: 'var(--bg-card)',
-                color: 'var(--text-muted)',
-                border: '1px solid var(--border-subtle)',
-              }}
-              onClick={() => setQuery('')}
-              aria-label="Aramayı temizle"
+              key={id}
+              type="button"
+              aria-pressed={category === id}
+              onClick={() => setCategory(category === id ? null : id)}
+              className="knife-tool"
+              data-state={category === null ? 'open' : category === id ? 'active' : 'folded'}
+              style={{ '--angle': `${ANGLES[id]}deg` } as React.CSSProperties}
             >
-              ✕
+              <span className="knife-steel">
+                <Implement category={id} />
+              </span>
+              <span className="knife-label">{CATEGORY_META[id].label}</span>
             </button>
-          )}
+          ))}
         </div>
-
-        {/* Category tabs */}
-        <div
-          className="flex flex-wrap gap-2 justify-center mb-8"
-          role="tablist"
-          aria-label="Kategori filtresi"
-        >
-          {CATEGORY_TABS.map((cat) => {
-            const meta = CATEGORY_META[cat];
-            const isActive = activeCategory === cat;
-            return (
-              <button
-                key={cat}
-                role="tab"
-                aria-selected={isActive}
-                onClick={() => setActiveCategory(cat)}
-                className={`px-4 py-1.5 rounded-full text-sm font-medium transition-all ${
-                  isActive ? 'shadow-lg scale-105' : 'hover:scale-105'
-                }`}
-                style={
-                  isActive
-                    ? {
-                        background:
-                          'linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))',
-                        color: 'white',
-                        border: '1px solid transparent',
-                      }
-                    : {
-                        background: 'var(--bg-card)',
-                        color: 'var(--text-secondary)',
-                        border: '1px solid var(--border-subtle)',
-                      }
-                }
-              >
-                {meta.label}
-              </button>
-            );
-          })}
+        <div className="handle knife-handle">
+          <h1 className="display text-[2rem] sm:text-5xl">Tarayıcınızda açılan çakı</h1>
+          <p className="mt-3 max-w-lg text-white/90 sm:text-lg">
+            Metin, PDF ve görsel işleri için küçük araçlar. Dosyalarınız bilgisayarınızdan çıkmaz.
+          </p>
+          <label className="relative mt-6 block w-full max-w-md">
+            <span className="sr-only">Araç ara</span>
+            <Search
+              size={19}
+              className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-[#5a6167]"
+            />
+            <input
+              id="tool-search"
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Araç ara, örneğin pdf böl"
+              autoComplete="off"
+              className="knife-search"
+            />
+          </label>
         </div>
-      </section>
+      </div>
 
-      {/* ── Tool Grid ── */}
-      <section
-        className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16"
-        aria-label="Araç listesi"
-      >
-        {filtered.length > 0 ? (
-          <>
-            <p
-              className="text-xs mb-4"
-              style={{ color: 'var(--text-muted)' }}
-              aria-live="polite"
-            >
-              {filtered.length} araç gösteriliyor
-            </p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-              {filtered.map((tool, i) => (
-                <ToolCard key={tool.id} tool={tool} index={i} />
-              ))}
-            </div>
-          </>
-        ) : (
-          <div
-            className="flex flex-col items-center justify-center py-24 gap-3 text-center animate-fade-in"
-            aria-live="polite"
+      <div className="mt-8" aria-live="polite">
+        {(category || query) && groups.length > 0 && (
+          <button
+            type="button"
+            onClick={reset}
+            className="mb-4 text-sm font-medium text-muted underline underline-offset-4 hover:text-ink"
           >
-            <div
-              className="w-14 h-14 rounded-2xl flex items-center justify-center"
-              style={{
-                background: 'var(--bg-card)',
-                border: '1px solid var(--border-subtle)',
-              }}
+            Tüm araçları göster
+          </button>
+        )}
+        <div className={groups.length > 1 ? 'gap-5 md:columns-2' : ''}>
+          {groups.map((group) => (
+            <section
+              key={group.id}
+              aria-labelledby={`category-${group.id}`}
+              className="surface mb-5 break-inside-avoid p-3"
             >
-              <Search size={22} style={{ color: 'var(--text-muted)' }} />
-            </div>
-            <p
-              className="text-base font-medium"
-              style={{ color: 'var(--text-primary)' }}
-            >
-              Sonuç bulunamadı
-            </p>
-            <p className="text-sm" style={{ color: 'var(--text-muted)' }}>
-              "{query}" için eşleşen araç yok. Farklı bir terim deneyin.
-            </p>
+              <h2 id={`category-${group.id}`} className="display px-3 pt-2 pb-1 text-lg">
+                {CATEGORY_META[group.id].label}
+              </h2>
+              <ul className={groups.length === 1 ? 'grid sm:grid-cols-2' : ''}>
+                {group.tools.map((tool) => (
+                  <ToolRow key={tool.id} tool={tool} />
+                ))}
+              </ul>
+            </section>
+          ))}
+        </div>
+        {groups.length === 0 && (
+          <div className="surface px-6 py-10 text-center">
+            <p className="font-semibold">Bu aramaya uyan araç yok</p>
+            <button type="button" className="btn-ghost mt-4 text-sm" onClick={reset}>
+              Tüm araçları göster
+            </button>
           </div>
         )}
-      </section>
+      </div>
     </main>
   );
 }

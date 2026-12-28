@@ -32,7 +32,7 @@ export const Button: FC<ButtonProps> = ({
     variant === 'accent'
       ? 'btn-accent'
       : variant === 'danger'
-      ? 'btn-ghost border-rose-800/50 text-rose-400 hover:border-rose-500 hover:text-rose-300'
+      ? 'btn-ghost text-bad hover:bg-bad-soft'
       : 'btn-ghost';
 
   return (

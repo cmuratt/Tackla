@@ -1,9 +1,7 @@
-import type { ReactNode, FC } from 'react';
-
+import type { FC, ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, Shield } from 'lucide-react';
-import { CategoryBadge } from '../common/Badge';
-import { Badge } from '../common/Badge';
+import { ArrowLeft } from 'lucide-react';
+import { Implement } from './Implement';
 import type { Tool } from '../../types/tool';
 
 interface ToolLayoutProps {
@@ -12,95 +10,28 @@ interface ToolLayoutProps {
 }
 
 /**
- * ToolLayout — Standard wrapper for every tool page.
+ * ToolLayout: her araç sayfasının standart sarmalayıcısı.
  *
- * ⚠️  AGENT RULE: Every new tool module MUST be wrapped with this component.
- * It provides consistent header, breadcrumb navigation, and the
- * "Completely in Your Browser" trust badge.
- *
- * Usage:
- * ```tsx
- * import { ToolLayout } from '../../components/layout/ToolLayout';
- *
- * export default function MyTool() {
- *   const tool = getToolById('my-tool')!;
- *   return (
- *     <ToolLayout tool={tool}>
- *       {/* your tool UI *\/}
- *     </ToolLayout>
- *   );
- * }
- * ```
+ * AGENT RULE: Every new tool module MUST be wrapped with this component.
  */
-export const ToolLayout: FC<ToolLayoutProps> = ({ tool, children }) => {
-  return (
-    <div className="flex-1 w-full animate-fade-in">
-      {/* Tool Header */}
-      <div
-        className="w-full py-6"
-        style={{
-          background:
-            'linear-gradient(180deg, rgba(139,92,246,0.08) 0%, transparent 100%)',
-          borderBottom: '1px solid var(--border-subtle)',
-        }}
+export const ToolLayout: FC<ToolLayoutProps> = ({ tool, children }) => (
+  <div className="page flex-1 pb-16">
+    <div className="flex h-28 items-end justify-between overflow-hidden pr-8 sm:pr-14">
+      <Link
+        to="/"
+        className="mb-4 inline-flex items-center gap-1.5 text-sm font-medium text-muted underline-offset-4 hover:text-ink hover:underline"
       >
-        <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Breadcrumb */}
-          <Link
-            to="/"
-            className="inline-flex items-center gap-1.5 text-sm mb-4 transition-colors hover:text-violet-400"
-            style={{ color: 'var(--text-muted)' }}
-          >
-            <ArrowLeft size={14} />
-            Tüm Araçlar
-          </Link>
-
-          {/* Title row */}
-          <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
-            <div className="flex flex-col gap-2">
-              <div className="flex items-center gap-2 flex-wrap">
-                <CategoryBadge category={tool.category} />
-                {tool.isNew && <Badge label="Yeni" color="violet" />}
-                {tool.isBeta && <Badge label="Beta" color="amber" />}
-              </div>
-              <h1
-                className="text-2xl sm:text-3xl font-bold tracking-tight"
-                style={{ color: 'var(--text-primary)' }}
-              >
-                {tool.title}
-              </h1>
-              <p
-                className="text-sm sm:text-base max-w-3xl leading-relaxed"
-                style={{ color: 'var(--text-secondary)' }}
-              >
-                {tool.description}
-              </p>
-            </div>
-
-            {/* Trust badge */}
-            <div
-              className="flex items-center gap-2 px-3 py-2 rounded-xl self-start sm:self-center shrink-0"
-              style={{
-                background: 'rgba(16, 185, 129, 0.08)',
-                border: '1px solid rgba(16, 185, 129, 0.2)',
-              }}
-            >
-              <Shield size={14} style={{ color: '#10b981' }} />
-              <span className="text-xs font-medium whitespace-nowrap" style={{ color: '#10b981' }}>
-                Tamamen Tarayıcınızda Çalışır
-              </span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Tool Content */}
-      <main
-        className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8"
-        id="tool-content"
-      >
-        {children}
-      </main>
+        <ArrowLeft size={15} />
+        Tüm araçlar
+      </Link>
+      <Implement category={tool.category} className="unfold -mb-12 h-39 w-auto shrink-0" />
     </div>
-  );
-};
+    <div className="handle rounded-[1.75rem] px-6 py-6 sm:px-9 sm:py-7">
+      <h1 className="display text-2xl sm:text-3xl">{tool.title}</h1>
+      <p className="mt-1.5 max-w-xl text-white/90">{tool.description}</p>
+    </div>
+    <main className="mt-6" id="tool-content">
+      {children}
+    </main>
+  </div>
+);

@@ -39,12 +39,12 @@ export const Input: FC<InputProps> = ({
         <input
           id={inputId}
           className={`input-base ${isSearch ? 'pl-10' : ''} ${
-            error ? 'border-rose-500 focus:border-rose-400' : ''
+            error ? 'border-bad' : ''
           } ${className}`}
           {...rest}
         />
       </div>
-      {error && <p className="text-xs text-rose-400">{error}</p>}
+      {error && <p className="text-xs text-bad">{error}</p>}
     </div>
   );
 };

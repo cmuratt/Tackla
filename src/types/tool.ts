@@ -10,9 +10,6 @@ export type ToolCategory = 'text' | 'daily' | 'pdf' | 'image' | 'media';
 export interface CategoryMeta {
   id: ToolCategory | 'all';
   label: string;
-  color: string;        // Tailwind bg class
-  textColor: string;    // Tailwind text class
-  borderColor: string;  // Tailwind border class
 }
 
 /** A single registered tool */
@@ -47,43 +44,25 @@ export const CATEGORY_META: Record<ToolCategory | 'all', CategoryMeta> = {
   all: {
     id: 'all',
     label: 'Tümü',
-    color: 'bg-slate-700',
-    textColor: 'text-slate-200',
-    borderColor: 'border-slate-600',
   },
   text: {
     id: 'text',
     label: 'Metin',
-    color: 'bg-violet-900/60',
-    textColor: 'text-violet-300',
-    borderColor: 'border-violet-700/50',
   },
   daily: {
     id: 'daily',
     label: 'Günlük',
-    color: 'bg-emerald-900/60',
-    textColor: 'text-emerald-300',
-    borderColor: 'border-emerald-700/50',
   },
   pdf: {
     id: 'pdf',
     label: 'PDF',
-    color: 'bg-rose-900/60',
-    textColor: 'text-rose-300',
-    borderColor: 'border-rose-700/50',
   },
   image: {
     id: 'image',
     label: 'Görsel',
-    color: 'bg-amber-900/60',
-    textColor: 'text-amber-300',
-    borderColor: 'border-amber-700/50',
   },
   media: {
     id: 'media',
     label: 'Medya',
-    color: 'bg-sky-900/60',
-    textColor: 'text-sky-300',
-    borderColor: 'border-sky-700/50',
   },
 };

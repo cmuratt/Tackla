@@ -45,8 +45,7 @@ export const Modal: FC<ModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 animate-fade-in"
-      style={{ backgroundColor: 'rgba(0,0,0,0.65)', backdropFilter: 'blur(4px)' }}
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
       onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}
       role="dialog"
       aria-modal="true"
@@ -54,13 +53,11 @@ export const Modal: FC<ModalProps> = ({
     >
       <div
         ref={dialogRef}
-        className={`glass-card rounded-2xl w-full ${maxWidthClasses[maxWidth]} animate-slide-up`}
-        style={{ border: '1px solid var(--border-active)' }}
+        className={`w-full rounded-lg border border-line bg-panel ${maxWidthClasses[maxWidth]}`}
       >
         {/* Header */}
         <div
-          className="flex items-center justify-between px-5 py-4 border-b"
-          style={{ borderColor: 'var(--border-subtle)' }}
+          className="flex items-center justify-between px-5 py-4 border-b border-line"
         >
           {title && (
             <h2 id="modal-title" className="text-base font-semibold">
@@ -69,7 +66,7 @@ export const Modal: FC<ModalProps> = ({
           )}
           <button
             onClick={onClose}
-            className="ml-auto btn-ghost p-1.5 rounded-lg"
+            className="ml-auto btn-ghost p-1.5"
             aria-label="Kapat"
           >
             <X size={16} />

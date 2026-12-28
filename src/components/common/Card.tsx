@@ -16,8 +16,8 @@ export const Card: FC<CardProps> = ({
 }) => {
   return (
     <Tag
-      className={`glass-card rounded-xl p-5 ${
-        onClick ? 'cursor-pointer' : ''
+      className={`rounded-lg border border-line bg-panel p-5 ${
+        onClick ? 'cursor-pointer hover:border-line-strong' : ''
       } ${className}`}
       onClick={onClick}
     >
