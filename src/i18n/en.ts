@@ -67,7 +67,7 @@ export const en = {
   'Görsel Dönüştür ve Sıkıştır': 'Convert and Compress Images',
   'PNG, JPG ve WebP arasında çevirin, boyutu küçültün.': 'Convert between PNG, JPG and WebP, shrink file size.',
   'Görsel Düzenleyici': 'Image Editor',
-  'Kırpın, boyutlandırın, döndürün, çevirin.': 'Crop, resize, rotate and flip.',
+  'Kırpın, boyutlandırın, döndürün, renkleri ayarlayın.': 'Crop, resize, rotate and adjust colors.',
   'Medya Bilgisi': 'Media Info',
   'Video ve ses dosyalarının teknik bilgileri. Yakında.': 'Technical details of video and audio files. Coming soon.',
 
@@ -772,6 +772,16 @@ export const en = {
   'Zemin': 'Background',
   'Kolajı indir': 'Download collage',
   'kolaj.jpg': 'collage.jpg',
+
+  // ─── Işık ve renk ──────────────────────────────────────────────────────────
+  'Işık ve renk': 'Light and color',
+  'Siyah beyaz': 'Black and white',
+  'Sepya': 'Sepia',
+  'Canlı': 'Vivid',
+  'Parlaklık': 'Brightness',
+  'Kontrast': 'Contrast',
+  'Doygunluk': 'Saturation',
+  'Sıcaklık': 'Warmth',
 
   // ─── İndirilen ve örnek dosya adları ──────────────────────────────────────
   'sayfa': 'page',

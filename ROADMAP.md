@@ -8,39 +8,38 @@ Tamamen tarayıcıda çalışan, GitHub Pages'te yayınlanan araç seti. Araç e
 
 ### Kolay
 
-1. [ ] Fotoğraf ayarları: parlaklık, kontrast, doygunluk, siyah beyaz (düzenleyiciye eklenir)
-2. [ ] Vesikalık fotoğraf: hazır ölçüler ve baskı için çoğaltma
-3. [ ] Hedef boyuta küçült: "200 KB altına indir" (dönüştürücüye eklenir)
-4. [ ] PDF sayfalarını düzenle: sırala, döndür, sil
-5. [ ] PDF'e imza, sayfa numarası & filigran ekle
-6. [ ] Ekran & ses kaydı
-7. [ ] Birim çevirici
-8. [ ] Şifre üretici
-9. [ ] Vücut kitle indeksi
-10. [ ] Tarih hesaplayıcı: iki tarih arası, kaç gün kaldı
-11. [ ] Kronometre & geri sayım
-12. [ ] Çekiliş: listeden rastgele isim, rastgele sayı
-13. [ ] Çark çevirme: seçenekleri yaz, çarkı döndür
+1. [ ] Vesikalık fotoğraf: hazır ölçüler ve baskı için çoğaltma
+2. [ ] Hedef boyuta küçült: "200 KB altına indir" (dönüştürücüye eklenir)
+3. [ ] PDF sayfalarını düzenle: sırala, döndür, sil
+4. [ ] PDF'e imza, sayfa numarası & filigran ekle
+5. [ ] Ekran & ses kaydı
+6. [ ] Birim çevirici
+7. [ ] Şifre üretici
+8. [ ] Vücut kitle indeksi
+9. [ ] Tarih hesaplayıcı: iki tarih arası, kaç gün kaldı
+10. [ ] Kronometre & geri sayım
+11. [ ] Çekiliş: listeden rastgele isim, rastgele sayı
+12. [ ] Çark çevirme: seçenekleri yaz, çarkı döndür
 
 ### Orta
 
-14. [ ] HEIC'ten JPG: iPhone fotoğrafları (dönüştürücüye eklenir)
-15. [ ] PDF sıkıştır (taranmış ve görsel ağırlıklı dosyalar)
-16. [ ] Ses kırp & birleştir
-17. [ ] Videodan ses (MP3)
-18. [ ] Videodan GIF
-19. [ ] Excel'den PDF
-20. [ ] Fotoğraftan yazı okuma (OCR)
+13. [ ] HEIC'ten JPG: iPhone fotoğrafları (dönüştürücüye eklenir)
+14. [ ] PDF sıkıştır (taranmış ve görsel ağırlıklı dosyalar)
+15. [ ] Ses kırp & birleştir
+16. [ ] Videodan ses (MP3)
+17. [ ] Videodan GIF
+18. [ ] Excel'den PDF
+19. [ ] Fotoğraftan yazı okuma (OCR)
 
 ### Zor (önce küçük deneme, sonuç temizse araç olur)
 
-21. [ ] Fotoğraf büyütme / netleştirme: ESRGAN modeli ~1-3 MB, tarayıcıda çalışır
-22. [ ] Arka plan silme: model boyutu ve lisansı kontrol edilecek
-23. [ ] Video kırp & sıkıştır
-24. [ ] Word'den PDF: `docx-preview` denenecek
-25. [ ] PDF'ten Excel ve Word: sayfa düzeni birebir korunmaz
-26. [ ] PowerPoint'ten PDF
-27. [ ] Fotoğraftan nesne / kişi silme: en son
+20. [ ] Fotoğraf büyütme / netleştirme: ESRGAN modeli ~1-3 MB, tarayıcıda çalışır
+21. [ ] Arka plan silme: model boyutu ve lisansı kontrol edilecek
+22. [ ] Video kırp & sıkıştır
+23. [ ] Word'den PDF: `docx-preview` denenecek
+24. [ ] PDF'ten Excel ve Word: sayfa düzeni birebir korunmaz
+25. [ ] PowerPoint'ten PDF
+26. [ ] Fotoğraftan nesne / kişi silme: en son
 
 Office dönüşümlerinde hafif yol yetmezse seçenek: tarayıcıda çalışan LibreOffice (WebAssembly), ama paketi çok büyük (npm'deki bir sürüm açılmış ~250 MB).
 

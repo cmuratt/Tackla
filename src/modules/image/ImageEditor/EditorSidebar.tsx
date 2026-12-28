@@ -15,7 +15,9 @@ import {
 } from 'lucide-react';
 import type { EditorSettings, AspectRatioOption, OutputFormat, OriginalImageInfo } from './types';
 import { formatBytes } from './utils';
+import { Slider } from '../../../components/common/Slider';
 import { t } from '../../../i18n';
+import { NO_ADJUSTMENTS } from './utils';
 
 interface EditorSidebarProps {
   imageInfo: OriginalImageInfo;
@@ -239,6 +241,50 @@ export const EditorSidebar: FC<EditorSidebarProps> = ({
             <span className="text-xs">{t('Dikey')}</span>
           </button>
         </div>
+      </div>
+
+      {/* ─── Renk ve ışık ─── */}
+      <div className="flex flex-col gap-3">
+        <div className="flex items-center justify-between gap-2">
+          <span className="text-sm font-semibold">{t('Işık ve renk')}</span>
+          <button
+            type="button"
+            onClick={() => onUpdateSettings(NO_ADJUSTMENTS)}
+            className="text-sm text-muted underline underline-offset-4 hover:text-ink"
+          >
+            {t('Sıfırla')}
+          </button>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          {(
+            [
+              [t('Siyah beyaz'), { ...NO_ADJUSTMENTS, saturation: -100, contrast: 15 }],
+              [t('Sepya'), { ...NO_ADJUSTMENTS, saturation: -80, warmth: 60 }],
+              [t('Canlı'), { ...NO_ADJUSTMENTS, saturation: 35, contrast: 12 }],
+            ] as const
+          ).map(([label, preset]) => (
+            <button key={label} type="button" onClick={() => onUpdateSettings(preset)} className="btn-ghost px-3 py-1.5 text-sm">
+              {label}
+            </button>
+          ))}
+        </div>
+        {(
+          [
+            ['brightness', t('Parlaklık')],
+            ['contrast', t('Kontrast')],
+            ['saturation', t('Doygunluk')],
+            ['warmth', t('Sıcaklık')],
+          ] as const
+        ).map(([key, label]) => (
+          <Slider
+            key={key}
+            label={label}
+            value={settings[key]}
+            min={-100}
+            max={100}
+            onChange={(value) => onUpdateSettings({ [key]: value })}
+          />
+        ))}
       </div>
 
       {/* ─── 3. Yeniden Boyutlandırma (Resize) ─── */}

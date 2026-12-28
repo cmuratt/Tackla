@@ -1,4 +1,4 @@
-import { useRef, useEffect, type FC, type RefObject } from 'react';
+import { useDeferredValue, useRef, useEffect, type FC, type RefObject } from 'react';
 import ReactCrop, { type Crop, type PixelCrop, type PercentCrop } from 'react-image-crop';
 import 'react-image-crop/dist/ReactCrop.css';
 import {
@@ -36,11 +36,14 @@ export const EditorCanvasArea: FC<EditorCanvasAreaProps> = ({
 
   const aspect = getNumericAspectRatio(settings.aspectRatio);
 
+  // Büyük fotoğrafta kaydırıcı takılmasın diye önizleme geriden gelebilir
+  const drawnSettings = useDeferredValue(settings);
+
   // Live Canvas Preview update
   useEffect(() => {
     if (activeTab === 'preview' && imageRef.current && previewCanvasRef.current) {
       try {
-        const rendered = renderProcessedCanvas(imageRef.current, settings, completedCrop);
+        const rendered = renderProcessedCanvas(imageRef.current, drawnSettings, completedCrop);
         const targetCanvas = previewCanvasRef.current;
         targetCanvas.width = rendered.width;
         targetCanvas.height = rendered.height;
@@ -53,7 +56,7 @@ export const EditorCanvasArea: FC<EditorCanvasAreaProps> = ({
         // Handle render failure gracefully
       }
     }
-  }, [activeTab, settings, completedCrop, imageRef]);
+  }, [activeTab, drawnSettings, completedCrop, imageRef, imageInfo]);
 
   const isRotated90 = settings.rotation === 90 || settings.rotation === 270;
   const currentOutputW = isRotated90 ? settings.targetHeight : settings.targetWidth;

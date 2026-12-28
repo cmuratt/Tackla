@@ -1,5 +1,5 @@
 import type { PixelCrop } from 'react-image-crop';
-import type { EditorSettings, AspectRatioOption, OriginalImageInfo } from './types';
+import type { Adjustments, EditorSettings, AspectRatioOption, OriginalImageInfo } from './types';
 import { t } from '../../../i18n';
 
 export function formatBytes(bytes: number): string {
@@ -54,6 +54,37 @@ export function loadOriginalImage(file: File): Promise<OriginalImageInfo> {
 
     img.src = url;
   });
+}
+
+export const NO_ADJUSTMENTS: Adjustments = { brightness: 0, contrast: 0, saturation: 0, warmth: 0 };
+
+/** Safari ctx.filter desteklemediği için pikseller elle işlenir. */
+function applyAdjustments(ctx: CanvasRenderingContext2D, settings: Adjustments) {
+  const { brightness, contrast, saturation, warmth } = settings;
+  if (!brightness && !contrast && !saturation && !warmth) return;
+
+  const image = ctx.getImageData(0, 0, ctx.canvas.width, ctx.canvas.height);
+  const data = image.data;
+  const gain = 1 + brightness / 125;
+  const slope = contrast >= 0 ? 1 + contrast / 80 : 1 + contrast / 125;
+  const tone = (shift: number) =>
+    Float32Array.from({ length: 256 }, (_, v) => (v * gain - 128) * slope + 128 + shift);
+  const red = tone(warmth * 0.35);
+  const green = tone(warmth * 0.08);
+  const blue = tone(-warmth * 0.35);
+  const mix = saturation >= 0 ? 1 + saturation / 70 : 1 + saturation / 100;
+
+  for (let i = 0; i < data.length; i += 4) {
+    // Önce doygunluk: -100'de siyah beyaz, sıcaklık bunun üzerine renk katabilir
+    const luma = data[i] * 0.2126 + data[i + 1] * 0.7152 + data[i + 2] * 0.0722;
+    const r = luma + (data[i] - luma) * mix;
+    const g = luma + (data[i + 1] - luma) * mix;
+    const b = luma + (data[i + 2] - luma) * mix;
+    data[i] = red[Math.min(255, Math.max(0, Math.round(r)))];
+    data[i + 1] = green[Math.min(255, Math.max(0, Math.round(g)))];
+    data[i + 2] = blue[Math.min(255, Math.max(0, Math.round(b)))];
+  }
+  ctx.putImageData(image, 0, 0);
 }
 
 /**
@@ -122,6 +153,7 @@ export function renderProcessedCanvas(
   );
   ctx.restore();
 
+  applyAdjustments(ctx, settings);
   return finalCanvas;
 }
 

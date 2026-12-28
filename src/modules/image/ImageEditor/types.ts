@@ -14,7 +14,15 @@ export interface OriginalImageInfo {
   type: string;
 }
 
-export interface EditorSettings {
+/** -100 ile 100 arası; 0 değişiklik yok */
+export interface Adjustments {
+  brightness: number;
+  contrast: number;
+  saturation: number;
+  warmth: number;
+}
+
+export interface EditorSettings extends Adjustments {
   rotation: number; // 0, 90, 180, 270
   flipH: boolean;
   flipV: boolean;

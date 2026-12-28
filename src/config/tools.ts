@@ -152,11 +152,11 @@ export const tools: Tool[] = [
   {
     id: 'image-resizer',
     title: 'Görsel Düzenleyici',
-    description: 'Kırpın, boyutlandırın, döndürün, çevirin.',
+    description: 'Kırpın, boyutlandırın, döndürün, renkleri ayarlayın.',
     category: 'image',
     path: '/tools/image-resizer',
     icon: 'Crop',
-    tags: ['görsel', 'resim', 'kırp', 'crop', 'boyutlandır', 'resize', 'döndür', 'rotate', 'flip'],
+    tags: ['parlaklık', 'siyah beyaz', 'filtre', 'görsel', 'resim', 'kırp', 'crop', 'boyutlandır', 'resize', 'döndür', 'rotate', 'flip'],
     isNew: true,
   },
   {

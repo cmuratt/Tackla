@@ -17,6 +17,7 @@ import {
   createSampleImage,
   downloadBlob,
   formatBytes,
+  NO_ADJUSTMENTS,
 } from './utils';
 import { EditorSidebar } from './EditorSidebar';
 import { EditorCanvasArea } from './EditorCanvasArea';
@@ -25,23 +26,26 @@ import { t } from '../../../i18n';
 // The tool registry entry in tools.ts
 const tool = getToolById('image-resizer')!;
 
+const freshSettings = (targetWidth: number, targetHeight: number): EditorSettings => ({
+  ...NO_ADJUSTMENTS,
+  rotation: 0,
+  flipH: false,
+  flipV: false,
+  targetWidth,
+  targetHeight,
+  aspectLocked: true,
+  aspectRatio: 'free',
+  outputFormat: 'original',
+  quality: 90,
+});
+
 export default function ImageEditor(): ReturnType<FC> {
   const [imageInfo, setImageInfo] = useState<OriginalImageInfo | null>(null);
 
   const [crop, setCrop] = useState<Crop | undefined>();
   const [completedCrop, setCompletedCrop] = useState<PixelCrop | undefined>();
 
-  const [settings, setSettings] = useState<EditorSettings>({
-    rotation: 0,
-    flipH: false,
-    flipV: false,
-    targetWidth: 0,
-    targetHeight: 0,
-    aspectLocked: true,
-    aspectRatio: 'free',
-    outputFormat: 'original',
-    quality: 90,
-  });
+  const [settings, setSettings] = useState<EditorSettings>(freshSettings(0, 0));
 
   const [view, setView] = useState<'crop' | 'preview'>('crop');
 
@@ -57,7 +61,8 @@ export default function ImageEditor(): ReturnType<FC> {
   const handleUpdateSettings = (patch: Partial<EditorSettings>) => {
     setSettings((prev) => ({ ...prev, ...patch }));
     // Kırpma sekmesi özgün görseli gösterir; dönüşün sonucu önizlemede görünür
-    if ('rotation' in patch || 'flipH' in patch || 'flipV' in patch) setView('preview');
+    const shownInPreview = ['rotation', 'flipH', 'flipV', ...Object.keys(NO_ADJUSTMENTS)];
+    if (shownInPreview.some((key) => key in patch)) setView('preview');
     if ('aspectRatio' in patch) setView('crop');
   };
 
@@ -79,17 +84,7 @@ export default function ImageEditor(): ReturnType<FC> {
       // Reset editor parameters to fresh image state
       setCrop(undefined);
       setCompletedCrop(undefined);
-      setSettings({
-        rotation: 0,
-        flipH: false,
-        flipV: false,
-        targetWidth: info.width,
-        targetHeight: info.height,
-        aspectLocked: true,
-        aspectRatio: 'free',
-        outputFormat: 'original',
-        quality: 90,
-      });
+      setSettings(freshSettings(info.width, info.height));
 
       setSuccessMessage(t('"{0}" yüklendi ({1} × {2} px).', file.name, info.width, info.height));
     } catch (err) {
@@ -147,17 +142,7 @@ export default function ImageEditor(): ReturnType<FC> {
 
       setCrop(undefined);
       setCompletedCrop(undefined);
-      setSettings({
-        rotation: 0,
-        flipH: false,
-        flipV: false,
-        targetWidth: sample.info.width,
-        targetHeight: sample.info.height,
-        aspectLocked: true,
-        aspectRatio: 'free',
-        outputFormat: 'original',
-        quality: 90,
-      });
+      setSettings(freshSettings(sample.info.width, sample.info.height));
 
       setSuccessMessage(t('Örnek görsel başarıyla yüklendi. Düzenleme yapabilirsiniz.'));
     } catch (err) {
@@ -207,6 +192,7 @@ export default function ImageEditor(): ReturnType<FC> {
       // Export current crop with 0 rotation/flip into a new image
       const tempSettings: EditorSettings = {
         ...settings,
+        ...NO_ADJUSTMENTS, // renk ayarları kırpmaya işlenmez, indirirken uygulanır
         rotation: 0,
         flipH: false,
         flipV: false,
@@ -260,17 +246,7 @@ export default function ImageEditor(): ReturnType<FC> {
     if (!imageInfo) return;
     setCrop(undefined);
     setCompletedCrop(undefined);
-    setSettings({
-      rotation: 0,
-      flipH: false,
-      flipV: false,
-      targetWidth: imageInfo.width,
-      targetHeight: imageInfo.height,
-      aspectLocked: true,
-      aspectRatio: 'free',
-      outputFormat: 'original',
-      quality: 90,
-    });
+    setSettings(freshSettings(imageInfo.width, imageInfo.height));
     setSuccessMessage(t('Tüm düzenlemeler orijinal haline sıfırlandı.'));
   };
 
