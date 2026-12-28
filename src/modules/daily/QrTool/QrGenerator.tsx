@@ -20,8 +20,9 @@ import {
   buildEmailString,
   buildPhoneString,
 } from './utils';
+import { t, type MessageKey } from '../../../i18n';
 
-const COLOR_PRESETS = [
+const COLOR_PRESETS: { name: MessageKey; fg: string; bg: string }[] = [
   { name: 'Klasik', fg: '#000000', bg: '#ffffff' },
   { name: 'Koyu Menekşe', fg: '#c4b5fd', bg: '#0d0d14' },
   { name: 'Siber Zümrüt', fg: '#6ee7b7', bg: '#0a0a0f' },
@@ -33,18 +34,18 @@ export const QrGenerator: FC = () => {
   const [dataType, setDataType] = useState<QrDataType>('url');
 
   // Input states
-  const [textContent, setTextContent] = useState<string>('Tackla ile tamamen istemci taraflı web araçları.');
+  const [textContent, setTextContent] = useState<string>(t('Tackla ile tamamen istemci taraflı web araçları.'));
   const [urlContent, setUrlContent] = useState<string>('https://tackla.app');
   const [wifiData, setWifiData] = useState<WifiData>({
-    ssid: 'Ofis_Misafir_5G',
-    password: 'super-gizli-sifre',
+    ssid: t('Ofis_Misafir_5G'),
+    password: t('super-gizli-sifre'),
     encryption: 'WPA',
     hidden: false,
   });
   const [emailData, setEmailData] = useState<EmailData>({
     email: 'destek@tackla.app',
-    subject: 'Merhaba Tackla',
-    body: 'Uygulamanız harika çalışıyor!',
+    subject: t('Merhaba Tackla'),
+    body: t('Uygulamanız harika çalışıyor!'),
   });
   const [phoneData, setPhoneData] = useState<PhoneData>({
     phone: '+90 555 123 4567',
@@ -177,11 +178,11 @@ export const QrGenerator: FC = () => {
         {/* Type Selector Tabs */}
         <div className="surface flex flex-wrap items-center gap-1.5 p-1">
           {[
-            { id: 'url', label: 'Web URL', icon: Globe },
-            { id: 'text', label: 'Düz Metin', icon: Type },
-            { id: 'wifi', label: 'Wi-Fi Ağı', icon: Wifi },
-            { id: 'email', label: 'E-posta', icon: Mail },
-            { id: 'phone', label: 'Telefon', icon: Phone },
+            { id: 'url', label: t('Web URL'), icon: Globe },
+            { id: 'text', label: t('Düz Metin'), icon: Type },
+            { id: 'wifi', label: t('Wi-Fi Ağı'), icon: Wifi },
+            { id: 'email', label: t('E-posta'), icon: Mail },
+            { id: 'phone', label: t('Telefon'), icon: Phone },
           ].map(({ id, label, icon: Icon }) => (
             <button
               key={id}
@@ -202,10 +203,10 @@ export const QrGenerator: FC = () => {
         <div className="surface p-5 flex flex-col gap-4">
           <div className="flex items-center justify-between pb-2 border-b border-line">
             <span className="text-sm font-semibold text-ink">
-              İçerik Bilgileri
+              {t('İçerik Bilgileri')}
             </span>
             <span className="text-xs text-faint">
-              {rawValue.length} karakter
+              {t('{0} karakter', rawValue.length)}
             </span>
           </div>
 
@@ -213,7 +214,7 @@ export const QrGenerator: FC = () => {
           {dataType === 'url' && (
             <div className="flex flex-col gap-2">
               <label htmlFor="url-input" className="text-xs font-medium text-muted">
-                Web Sitesi Adresi (URL)
+                {t('Web Sitesi Adresi (URL)')}
               </label>
               <input
                 id="url-input"
@@ -230,13 +231,13 @@ export const QrGenerator: FC = () => {
           {dataType === 'text' && (
             <div className="flex flex-col gap-2">
               <label htmlFor="text-input" className="text-xs font-medium text-muted">
-                Metin İçeriği
+                {t('Metin İçeriği')}
               </label>
               <textarea
                 id="text-input"
                 value={textContent}
                 onChange={(e: ChangeEvent<HTMLTextAreaElement>) => setTextContent(e.target.value)}
-                placeholder="QR kod içerisine gömmek istediğiniz metni yazın..."
+                placeholder={t('QR kod içerisine gömmek istediğiniz metni yazın...')}
                 rows={4}
                 className="input-base text-sm resize-y"
               />
@@ -248,7 +249,7 @@ export const QrGenerator: FC = () => {
             <div className="flex flex-col gap-3">
               <div className="flex flex-col gap-1.5">
                 <label htmlFor="wifi-ssid" className="text-xs font-medium text-muted">
-                  Ağ Adı (SSID)
+                  {t('Ağ Adı (SSID)')}
                 </label>
                 <input
                   id="wifi-ssid"
@@ -257,7 +258,7 @@ export const QrGenerator: FC = () => {
                   onChange={(e: ChangeEvent<HTMLInputElement>) =>
                     setWifiData({ ...wifiData, ssid: e.target.value })
                   }
-                  placeholder="Ev_Kablosuz_Agi"
+                  placeholder={t('Ev_Kablosuz_Agi')}
                   className="input-base text-sm"
                 />
               </div>
@@ -265,7 +266,7 @@ export const QrGenerator: FC = () => {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className="flex flex-col gap-1.5">
                   <label htmlFor="wifi-encryption" className="text-xs font-medium text-muted">
-                    Şifreleme Türü
+                    {t('Şifreleme Türü')}
                   </label>
                   <select
                     id="wifi-encryption"
@@ -280,14 +281,14 @@ export const QrGenerator: FC = () => {
                   >
                     <option value="WPA">WPA / WPA2 / WPA3</option>
                     <option value="WEP">WEP</option>
-                    <option value="nopass">Şifresiz (Açık Ağ)</option>
+                    <option value="nopass">{t('Şifresiz (Açık Ağ)')}</option>
                   </select>
                 </div>
 
                 {wifiData.encryption !== 'nopass' && (
                   <div className="flex flex-col gap-1.5">
                     <label htmlFor="wifi-password" className="text-xs font-medium text-muted">
-                      Ağ Şifresi
+                      {t('Ağ Şifresi')}
                     </label>
                     <div className="relative">
                       <input
@@ -297,7 +298,7 @@ export const QrGenerator: FC = () => {
                         onChange={(e: ChangeEvent<HTMLInputElement>) =>
                           setWifiData({ ...wifiData, password: e.target.value })
                         }
-                        placeholder="Şifrenizi girin..."
+                        placeholder={t('Şifrenizi girin...')}
                         className="input-base text-sm pr-9"
                       />
                       <button
@@ -321,7 +322,7 @@ export const QrGenerator: FC = () => {
                   }
                   className="rounded bg-sunken border-line text-muted focus:ring-0"
                 />
-                <span>Gizli Ağ (SSID yayınlanmıyor)</span>
+                <span>{t('Gizli Ağ (SSID yayınlanmıyor)')}</span>
               </label>
             </div>
           )}
@@ -331,7 +332,7 @@ export const QrGenerator: FC = () => {
             <div className="flex flex-col gap-3">
               <div className="flex flex-col gap-1.5">
                 <label htmlFor="email-to" className="text-xs font-medium text-muted">
-                  Alıcı E-posta
+                  {t('Alıcı E-posta')}
                 </label>
                 <input
                   id="email-to"
@@ -347,7 +348,7 @@ export const QrGenerator: FC = () => {
 
               <div className="flex flex-col gap-1.5">
                 <label htmlFor="email-subject" className="text-xs font-medium text-muted">
-                  Konu
+                  {t('Konu')}
                 </label>
                 <input
                   id="email-subject"
@@ -356,14 +357,14 @@ export const QrGenerator: FC = () => {
                   onChange={(e: ChangeEvent<HTMLInputElement>) =>
                     setEmailData({ ...emailData, subject: e.target.value })
                   }
-                  placeholder="E-posta konusu..."
+                  placeholder={t('E-posta konusu...')}
                   className="input-base text-sm"
                 />
               </div>
 
               <div className="flex flex-col gap-1.5">
                 <label htmlFor="email-body" className="text-xs font-medium text-muted">
-                  Mesaj Gövdesi
+                  {t('Mesaj Gövdesi')}
                 </label>
                 <textarea
                   id="email-body"
@@ -371,7 +372,7 @@ export const QrGenerator: FC = () => {
                   onChange={(e: ChangeEvent<HTMLTextAreaElement>) =>
                     setEmailData({ ...emailData, body: e.target.value })
                   }
-                  placeholder="Varsayılan mesaj metni..."
+                  placeholder={t('Varsayılan mesaj metni...')}
                   rows={3}
                   className="input-base text-sm resize-y"
                 />
@@ -383,7 +384,7 @@ export const QrGenerator: FC = () => {
           {dataType === 'phone' && (
             <div className="flex flex-col gap-2">
               <label htmlFor="phone-input" className="text-xs font-medium text-muted">
-                Telefon Numarası
+                {t('Telefon Numarası')}
               </label>
               <input
                 id="phone-input"
@@ -404,14 +405,14 @@ export const QrGenerator: FC = () => {
           <div className="flex items-center gap-2 pb-2 border-b border-line">
             <Sliders size={16} className="text-muted" />
             <span className="text-sm font-semibold text-ink">
-              Görsel Kişiselleştirme
+              {t('Görsel Kişiselleştirme')}
             </span>
           </div>
 
           {/* Preset Palettes */}
           <div className="flex flex-col gap-2">
             <span className="text-xs font-medium text-muted">
-              Hazır Renk Paletleri
+              {t('Hazır Renk Paletleri')}
             </span>
             <div className="flex flex-wrap gap-2">
               {COLOR_PRESETS.map((preset) => (
@@ -428,7 +429,7 @@ export const QrGenerator: FC = () => {
                     className="w-3 h-3 rounded-full border border-line shrink-0"
                     style={{ background: preset.fg }}
                   />
-                  <span>{preset.name}</span>
+                  <span>{t(preset.name)}</span>
                 </button>
               ))}
             </div>
@@ -438,7 +439,7 @@ export const QrGenerator: FC = () => {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="flex flex-col gap-1.5">
               <label className="text-xs font-medium text-muted">
-                Ön Plan Rengi (Kod Rengi)
+                {t('Ön Plan Rengi (Kod Rengi)')}
               </label>
               <div className="flex items-center gap-2">
                 <input
@@ -458,7 +459,7 @@ export const QrGenerator: FC = () => {
 
             <div className="flex flex-col gap-1.5">
               <label className="text-xs font-medium text-muted">
-                Arka Plan Rengi
+                {t('Arka Plan Rengi')}
               </label>
               <div className="flex items-center gap-2">
                 <input
@@ -481,7 +482,7 @@ export const QrGenerator: FC = () => {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-line">
             <div className="flex flex-col gap-1.5">
               <label className="text-xs font-medium text-muted">
-                Çıktı Çözünürlüğü
+                {t('Çıktı Çözünürlüğü')}
               </label>
               <div className="grid grid-cols-4 gap-1.5">
                 {[128, 256, 512, 1024].map((s) => (
@@ -503,14 +504,14 @@ export const QrGenerator: FC = () => {
 
             <div className="flex flex-col gap-1.5">
               <label className="text-xs font-medium text-muted">
-                Hata Düzeltme Seviyesi
+                {t('Hata Düzeltme Seviyesi')}
               </label>
               <div className="grid grid-cols-4 gap-1.5">
                 {[
-                  { lvl: 'L', desc: '%7' },
-                  { lvl: 'M', desc: '%15' },
-                  { lvl: 'Q', desc: '%25' },
-                  { lvl: 'H', desc: '%30' },
+                  { lvl: 'L', desc: t('%{0}', 7) },
+                  { lvl: 'M', desc: t('%{0}', 15) },
+                  { lvl: 'Q', desc: t('%{0}', 25) },
+                  { lvl: 'H', desc: t('%{0}', 30) },
                 ].map(({ lvl, desc }) => (
                   <button
                     key={lvl}
@@ -521,7 +522,7 @@ export const QrGenerator: FC = () => {
                         ? 'bg-ink text-paper font-semibold'
                         : 'bg-sunken hover:bg-line text-muted'
                     }`}
-                    title={`Seviye ${lvl} (~${desc} hasar toleransı)`}
+                    title={t('Seviye {0} (~{1} hasar toleransı)', lvl, desc)}
                   >
                     <span>{lvl}</span>
                     <span className="text-xs opacity-75">{desc}</span>
@@ -538,7 +539,7 @@ export const QrGenerator: FC = () => {
         <div className="surface p-6 flex flex-col items-center gap-5">
           <div className="w-full flex items-center justify-between pb-3 border-b border-line">
             <span className="text-xs font-semibold text-faint flex items-center gap-1.5">
-              Canlı Önizleme
+              {t('Canlı Önizleme')}
             </span>
             <span className="text-xs text-faint font-mono">
               {size}x{size}px
@@ -553,17 +554,17 @@ export const QrGenerator: FC = () => {
             {isGenerating ? (
               <div className="flex flex-col items-center justify-center gap-2 py-12 text-muted">
                 <div className="spinner w-8 h-8" />
-                <span className="text-xs font-mono">Üretiliyor...</span>
+                <span className="text-xs font-mono">{t('Üretiliyor...')}</span>
               </div>
             ) : qrDataUrl ? (
               <img
                 src={qrDataUrl}
-                alt="Üretilen QR Kod"
+                alt={t('Üretilen QR Kod')}
                 className="w-full h-auto object-contain rounded-md"
               />
             ) : (
               <div className="py-12 text-xs text-muted text-center">
-                İçerik giriniz
+                {t('İçerik giriniz')}
               </div>
             )}
           </div>
@@ -575,20 +576,20 @@ export const QrGenerator: FC = () => {
                 onClick={handleDownloadPng}
                 disabled={!qrDataUrl}
                 className="btn-accent justify-center text-xs py-2 disabled:opacity-40 disabled:cursor-not-allowed"
-                title="Yüksek çözünürlüklü PNG görseli olarak indir"
+                title={t('Yüksek çözünürlüklü PNG görseli olarak indir')}
               >
                 <Download size={14} />
-                <span>PNG İndir</span>
+                <span>{t('PNG İndir')}</span>
               </button>
 
               <button
                 onClick={handleDownloadSvg}
                 disabled={!qrDataUrl}
                 className="btn-ghost justify-center text-xs py-2 disabled:opacity-40 disabled:cursor-not-allowed"
-                title="Vektörel SVG olarak indir"
+                title={t('Vektörel SVG olarak indir')}
               >
                 <Download size={14} />
-                <span>SVG İndir</span>
+                <span>{t('SVG İndir')}</span>
               </button>
             </div>
 
@@ -596,17 +597,17 @@ export const QrGenerator: FC = () => {
               onClick={handleCopy}
               disabled={!qrDataUrl}
               className="btn-ghost justify-center text-xs py-2 disabled:opacity-40 disabled:cursor-not-allowed w-full"
-              title="Görseli doğrudan panoya kopyala"
+              title={t('Görseli doğrudan panoya kopyala')}
             >
               {copied ? (
                 <>
                   <Check size={14} className="text-good" />
-                  <span className="text-good font-medium">Panoya Kopyalandı!</span>
+                  <span className="text-good font-medium">{t('Panoya Kopyalandı!')}</span>
                 </>
               ) : (
                 <>
                   <Copy size={14} />
-                  <span>Panoya Kopyala</span>
+                  <span>{t('Panoya Kopyala')}</span>
                 </>
               )}
             </button>

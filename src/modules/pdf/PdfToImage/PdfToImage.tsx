@@ -25,6 +25,7 @@ import {
 } from './utils';
 import { PageThumbnailCard } from './PageThumbnailCard';
 import { PdfToImageSettingsPanel } from './PdfToImageSettingsPanel';
+import { t } from '../../../i18n';
 
 const tool = getToolById('pdf-to-image')!;
 
@@ -59,7 +60,7 @@ export default function PdfToImage(): ReturnType<FC> {
     setSuccessMessage(null);
     setIsProcessing(true);
     setProgressPercent(10);
-    setProgressStatus('PDF belgesi taranıyor...');
+    setProgressStatus(t('PDF belgesi taranıyor...'));
 
     try {
       // Clean up any existing page thumbnails
@@ -122,11 +123,11 @@ export default function PdfToImage(): ReturnType<FC> {
       }
 
       setSuccessMessage(
-        `"${fileName}" (${totalPages} sayfa) başarıyla yüklendi. Görselleri dışa aktarabilirsiniz.`
+        t('"{0}" ({1} sayfa) başarıyla yüklendi. Görselleri dışa aktarabilirsiniz.', fileName, totalPages)
       );
     } catch (err) {
       const error = err as Error;
-      setErrorMessage(`PDF dosyası açılamadı: ${error.message}`);
+      setErrorMessage(t('PDF dosyası açılamadı: {0}', error.message));
       setDoc(null);
       setDocInfo(null);
       setPages([]);
@@ -169,7 +170,7 @@ export default function PdfToImage(): ReturnType<FC> {
         const buffer = await file.arrayBuffer();
         processPdfBuffer(buffer, file.name);
       } else {
-        setErrorMessage('Lütfen geçerli bir .pdf dosyası yükleyin.');
+        setErrorMessage(t('Lütfen geçerli bir .pdf dosyası yükleyin.'));
       }
     }
   };
@@ -180,14 +181,14 @@ export default function PdfToImage(): ReturnType<FC> {
     setSuccessMessage(null);
     setIsProcessing(true);
     setProgressPercent(15);
-    setProgressStatus('Örnek PDF belgesi hazırlanıyor...');
+    setProgressStatus(t('Örnek PDF belgesi hazırlanıyor...'));
 
     try {
       const sampleBuffer = await createSamplePdf();
-      await processPdfBuffer(sampleBuffer, 'tackla_ornek_rapor_3sayfa.pdf');
+      await processPdfBuffer(sampleBuffer, t('tackla_ornek_rapor_3sayfa.pdf'));
     } catch (err) {
       const error = err as Error;
-      setErrorMessage(`Örnek PDF oluşturulamadı: ${error.message}`);
+      setErrorMessage(t('Örnek PDF oluşturulamadı: {0}', error.message));
       setIsProcessing(false);
     }
   };
@@ -242,15 +243,15 @@ export default function PdfToImage(): ReturnType<FC> {
       const cleanName = docInfo.name
         .replace(/\.pdf$/i, '')
         .replace(/[/\\?%*:|"<>]/g, '_');
-      const filename = `${cleanName}_sayfa_${pageNumber}.${ext}`;
+      const filename = `${cleanName}_${t('sayfa')}_${pageNumber}.${ext}`;
 
       downloadBlob(blob, filename);
       setSuccessMessage(
-        `Sayfa ${pageNumber} (${formatBytes(blob.size)}) başarıyla indirildi.`
+        t('Sayfa {0} ({1}) başarıyla indirildi.', pageNumber, formatBytes(blob.size))
       );
     } catch (err) {
       const error = err as Error;
-      setErrorMessage(`Sayfa ${pageNumber} dönüştürülemedi: ${error.message}`);
+      setErrorMessage(t('Sayfa {0} dönüştürülemedi: {1}', pageNumber, error.message));
     }
   };
 
@@ -263,7 +264,7 @@ export default function PdfToImage(): ReturnType<FC> {
       .map((p) => p.pageNumber);
 
     if (selectedNumbers.length === 0) {
-      setErrorMessage('Lütfen indirmek için en az 1 sayfa seçin.');
+      setErrorMessage(t('Lütfen indirmek için en az 1 sayfa seçin.'));
       return;
     }
 
@@ -271,7 +272,7 @@ export default function PdfToImage(): ReturnType<FC> {
     setErrorMessage(null);
     setSuccessMessage(null);
     setProgressPercent(5);
-    setProgressStatus('Dışa aktarma başlatılıyor...');
+    setProgressStatus(t('Dışa aktarma başlatılıyor...'));
 
     try {
       const zipBlob = await exportPagesToZip(
@@ -287,20 +288,20 @@ export default function PdfToImage(): ReturnType<FC> {
       );
 
       setProgressPercent(100);
-      setProgressStatus('İndirme hazırlanıyor...');
+      setProgressStatus(t('İndirme hazırlanıyor...'));
 
       const cleanName = docInfo.name
         .replace(/\.pdf$/i, '')
         .replace(/[/\\?%*:|"<>]/g, '_');
-      const zipFilename = `${cleanName}_${selectedNumbers.length}_sayfa.zip`;
+      const zipFilename = `${cleanName}_${selectedNumbers.length}_${t('sayfa')}.zip`;
 
       downloadBlob(zipBlob, zipFilename);
       setSuccessMessage(
-        `${selectedNumbers.length} sayfa ZIP olarak (${formatBytes(zipBlob.size)}) indirildi!`
+        t('{0} sayfa ZIP olarak ({1}) indirildi!', selectedNumbers.length, formatBytes(zipBlob.size))
       );
     } catch (err) {
       const error = err as Error;
-      setErrorMessage(`ZIP arşivi oluşturulamadı: ${error.message}`);
+      setErrorMessage(t('ZIP arşivi oluşturulamadı: {0}', error.message));
     } finally {
       setIsProcessing(false);
       setProgressPercent(0);
@@ -334,18 +335,18 @@ export default function PdfToImage(): ReturnType<FC> {
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-x-2">
                 <h2 className="text-sm sm:text-base font-semibold text-ink truncate max-w-full sm:max-w-md">
-                  {docInfo ? docInfo.name : 'PDF Belgesi Yükleyin'}
+                  {docInfo ? docInfo.name : t('PDF Belgesi Yükleyin')}
                 </h2>
                 {docInfo && (
                   <span className="shrink-0 whitespace-nowrap px-2 py-0.5 rounded text-xs font-medium bg-sunken text-muted">
-                    {docInfo.pageCount} Sayfa
+                    {t('{0} Sayfa', docInfo.pageCount)}
                   </span>
                 )}
               </div>
               <p className="text-xs text-muted">
                 {docInfo
-                  ? `Dosya boyutu: ${formatBytes(docInfo.size)} — İstediğiniz sayfaları işaretleyip dışa aktarabilirsiniz`
-                  : 'PDF sayfalarını yüksek çözünürlüklü PNG veya JPEG görsellerine dönüştürün'}
+                  ? t('Dosya boyutu: {0} — İstediğiniz sayfaları işaretleyip dışa aktarabilirsiniz', formatBytes(docInfo.size))
+                  : t('PDF sayfalarını yüksek çözünürlüklü PNG veya JPEG görsellerine dönüştürün')}
               </p>
             </div>
           </div>
@@ -357,7 +358,7 @@ export default function PdfToImage(): ReturnType<FC> {
               className="flex items-center gap-1.5 py-2 px-3.5 rounded-lg bg-enamel raised hover:bg-enamel-hover text-white text-xs font-semibold transition-colors"
             >
               <FileDown size={15} />
-              <span>{docInfo ? 'Farklı PDF Yükle' : 'PDF Seç'}</span>
+              <span>{docInfo ? t('Farklı PDF Yükle') : t('PDF Seç')}</span>
             </button>
 
             {!docInfo && (
@@ -367,7 +368,7 @@ export default function PdfToImage(): ReturnType<FC> {
                 onClick={handleLoadSample}
                 className="flex items-center gap-1.5 py-2 px-3.5 rounded-lg bg-sunken hover:bg-line text-ink hover:text-ink border border-line text-xs font-medium transition-colors disabled:opacity-50"
               >
-                <span>Örnek PDF ile Dene</span>
+                <span>{t('Örnek PDF ile Dene')}</span>
               </button>
             )}
 
@@ -379,7 +380,7 @@ export default function PdfToImage(): ReturnType<FC> {
                 className="flex items-center gap-1.5 py-2 px-3 rounded-lg bg-sunken hover:bg-line text-muted hover:text-ink border border-line text-xs font-medium transition-colors disabled:opacity-50"
               >
                 <RotateCcw size={14} />
-                <span>Temizle</span>
+                <span>{t('Temizle')}</span>
               </button>
             )}
           </div>
@@ -435,14 +436,14 @@ export default function PdfToImage(): ReturnType<FC> {
             </div>
 
             <h3 className="text-base sm:text-lg font-semibold text-ink mb-1">
-              PDF dosyanızı buraya sürükleyip bırakın
+              {t('PDF dosyanızı buraya sürükleyip bırakın')}
             </h3>
             <p className="text-xs sm:text-sm text-muted max-w-md mb-5">
-              veya bilgisayarınızdan bir PDF dosyası seçmek için tıklayın.
+              {t('veya bilgisayarınızdan bir PDF dosyası seçmek için tıklayın.')}
             </p>
 
             <div className="flex flex-wrap items-center justify-center gap-2 mb-6">
-              {['Tüm Sayfaları Önizle', 'PNG / JPEG Çıktısı', '2x & 300 DPI Destekli', 'Toplu ZIP İndirme'].map(
+              {[t('Tüm Sayfaları Önizle'), t('PNG / JPEG Çıktısı'), '2x & 300 DPI Destekli', t('Toplu ZIP İndirme')].map(
                 (feat) => (
                   <span
                     key={feat}
@@ -463,7 +464,7 @@ export default function PdfToImage(): ReturnType<FC> {
                 }}
                 className="py-2.5 px-5 rounded-lg bg-enamel raised hover:bg-enamel-hover text-white font-semibold text-xs sm:text-sm transition-colors"
               >
-                PDF Dosyası Seç
+                {t('PDF Dosyası Seç')}
               </button>
 
               <button
@@ -474,7 +475,7 @@ export default function PdfToImage(): ReturnType<FC> {
                 }}
                 className="flex items-center gap-1.5 py-2.5 px-4 rounded-lg bg-sunken hover:bg-line border border-line text-ink hover:text-ink text-xs sm:text-sm font-medium transition-colors"
               >
-                <span>Örnek PDF ile Başla</span>
+                <span>{t('Örnek PDF ile Başla')}</span>
               </button>
             </div>
           </div>
@@ -488,10 +489,10 @@ export default function PdfToImage(): ReturnType<FC> {
                 <div className="flex items-center gap-2">
                   <CheckSquare size={15} className="text-muted" />
                   <span className="font-semibold text-ink">
-                    {selectedCount} / {pages.length} Sayfa Seçili
+                    {t('{0} / {1} Sayfa Seçili', selectedCount, pages.length)}
                   </span>
                 </div>
-                <span>Sayfayı seçmek veya kaldırmak için kartına tıklayın</span>
+                <span>{t('Sayfayı seçmek veya kaldırmak için kartına tıklayın')}</span>
               </div>
 
               {/* Thumbnails Grid */}
@@ -543,7 +544,7 @@ export default function PdfToImage(): ReturnType<FC> {
                 <div className="flex items-center gap-2 truncate pr-4">
                   <FileText size={18} className="text-muted flex-shrink-0" />
                   <span className="text-sm font-semibold text-ink truncate">
-                    Sayfa {previewPage.pageNumber}
+                    {t('Sayfa {0}', previewPage.pageNumber)}
                   </span>
                   {docInfo && (
                     <span className="text-xs text-muted truncate">
@@ -564,12 +565,12 @@ export default function PdfToImage(): ReturnType<FC> {
                 {previewPage.thumbnailUrl ? (
                   <img
                     src={previewPage.thumbnailUrl}
-                    alt={`Sayfa ${previewPage.pageNumber}`}
+                    alt={t('Sayfa {0}', previewPage.pageNumber)}
                     className="max-h-[70vh] w-auto object-contain rounded-lg border border-line"
                   />
                 ) : (
                   <div className="text-xs text-muted">
-                    Önizleme yüklenemedi
+                    {t('Önizleme yüklenemedi')}
                   </div>
                 )}
               </div>
@@ -589,7 +590,7 @@ export default function PdfToImage(): ReturnType<FC> {
                     className="flex items-center gap-1.5 py-1.5 px-3 rounded-lg bg-enamel raised hover:bg-enamel-hover text-white font-semibold transition-colors"
                   >
                     <FileDown size={14} />
-                    <span>Bu Sayfayı İndir ({settings.format.toUpperCase()})</span>
+                    <span>{t('Bu Sayfayı İndir ({0})', settings.format.toUpperCase())}</span>
                   </button>
 
                   <button
@@ -597,7 +598,7 @@ export default function PdfToImage(): ReturnType<FC> {
                     onClick={() => setPreviewPage(null)}
                     className="py-1.5 px-3 rounded-lg bg-sunken hover:bg-line text-ink font-medium transition-colors"
                   >
-                    Kapat
+                    {t('Kapat')}
                   </button>
                 </div>
               </div>

@@ -7,6 +7,7 @@ import {
   FileText,
 } from 'lucide-react';
 import type { PdfPageInfo, ExportSettings } from './types';
+import { t } from '../../../i18n';
 
 interface PageThumbnailCardProps {
   page: PdfPageInfo;
@@ -62,7 +63,7 @@ export const PageThumbnailCard: FC<PageThumbnailCardProps> = ({
 
         {/* Page Number Pill */}
         <span className="px-2 py-0.5 rounded-md bg-panel border border-line text-xs font-medium">
-          Sayfa {page.pageNumber}
+          {t('Sayfa {0}', page.pageNumber)}
         </span>
       </div>
 
@@ -74,7 +75,7 @@ export const PageThumbnailCard: FC<PageThumbnailCardProps> = ({
             e.stopPropagation();
             onPreview(page);
           }}
-          title="Büyük Boyutta İncele"
+          title={t('Büyük Boyutta İncele')}
           className="p-1.5 rounded-md bg-panel border border-line text-ink hover:bg-sunken transition-colors"
         >
           <Eye size={14} />
@@ -84,7 +85,7 @@ export const PageThumbnailCard: FC<PageThumbnailCardProps> = ({
           type="button"
           disabled={isProcessing || isDownloadingThis}
           onClick={handleDownloadClick}
-          title={`Bu Sayfayı İndir (${settings.format.toUpperCase()})`}
+          title={t('Bu Sayfayı İndir ({0})', settings.format.toUpperCase())}
           className="hidden sm:block p-1.5 rounded-md bg-panel border border-line text-ink hover:bg-sunken transition-colors disabled:opacity-50"
         >
           {isDownloadingThis ? (
@@ -100,19 +101,19 @@ export const PageThumbnailCard: FC<PageThumbnailCardProps> = ({
         {page.isLoadingThumbnail ? (
           <div className="flex flex-col items-center justify-center gap-2 text-muted">
             <Loader2 size={24} className="animate-spin text-muted" />
-            <span className="text-xs">Sayfa yükleniyor...</span>
+            <span className="text-xs">{t('Sayfa yükleniyor...')}</span>
           </div>
         ) : page.thumbnailUrl ? (
           <img
             src={page.thumbnailUrl}
-            alt={`Sayfa ${page.pageNumber}`}
+            alt={t('Sayfa {0}', page.pageNumber)}
             className="w-full h-full object-contain rounded-md"
             loading="lazy"
           />
         ) : (
           <div className="flex flex-col items-center justify-center gap-1 text-muted">
             <FileText size={28} className="text-muted" />
-            <span className="text-xs">Önizleme yok</span>
+            <span className="text-xs">{t('Önizleme yok')}</span>
           </div>
         )}
       </div>
@@ -134,7 +135,7 @@ export const PageThumbnailCard: FC<PageThumbnailCardProps> = ({
           ) : (
             <Download size={12} />
           )}
-          <span>İndir</span>
+          <span>{t('İndir')}</span>
         </button>
       </div>
     </div>

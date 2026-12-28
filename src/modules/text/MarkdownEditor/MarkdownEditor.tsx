@@ -27,57 +27,14 @@ import {
 import { marked } from 'marked';
 import { ToolLayout } from '../../../components/layout/ToolLayout';
 import { getToolById } from '../../../config/tools';
+import { t, isEnglish } from '../../../i18n';
+import { sampleMarkdown } from './sample';
 
 const tool = getToolById('markdown-editor')!;
 
-const SAMPLE_MARKDOWN = `# Hoş Geldiniz: Tackla Markdown Düzenleyici
-
-Bu araç ile **Markdown** metinlerinizi anında yazabilir, sağdaki panelde *canlı olarak* önizleyebilir ve tek tıkla **HTML** veya **.md** formatında dışa aktarabilirsiniz.
-
----
-
-## Temel Özellikler
-
-- **%100 İstemci Taraflı:** Verileriniz asla bir sunucuya gitmez, tüm işlemler tarayıcınızda gerçekleşir.
-- **Canlı Önizleme:** Yazdığınız her karakter anında görselleştirilir.
-- **Hızlı Araç Çubuğu:** Başlıklar, kod blokları, tablolar ve listeler tek tıkla elinizin altında.
-
-### Örnek Biçimlendirmeler
-
-> "Sadelik, mükemmelliğin en son noktasıdır." — *Leonardo da Vinci*
-
-Metin içerisinde \`satır içi kod\` veya aşağıdaki gibi zengin kod blokları kullanabilirsiniz:
-
-\`\`\`javascript
-// Tackla Markdown Editor
-function parseContent(markdown) {
-  console.log("Dönüştürülüyor...");
-  return marked.parse(markdown);
-}
-
-parseContent("# Merhaba Dünya");
-\`\`\`
-
-### Karşılaştırma Tablosu
-
-| Özellik | Tackla Editor | Diğer Editörler |
-| :--- | :---: | :---: |
-| Hız | Anlık | Orta |
-| Gizlilik | Tam Koruma | Değişken |
-| HTML Dışa Aktarma | Dahili | Eklenti Gerekir |
-
-### Yapılacaklar Listesi
-
-- [x] Markdown araç çubuğunu hazırla
-- [x] Canlı HTML önizleyiciyi bağla
-- [x] HTML & MD kopyalama ve indirme özelliklerini tamamla
-- [ ] Yeni harika içerikler üretmeye başla!
-
-Daha fazla araç keşfetmek için [Tackla Ana Sayfası](/) bağlantısını ziyaret edebilirsiniz.
-`;
 
 export default function MarkdownEditor(): ReturnType<FC> {
-  const [markdown, setMarkdown] = useState<string>(SAMPLE_MARKDOWN);
+  const [markdown, setMarkdown] = useState<string>(sampleMarkdown);
   const [activeTab, setActiveTab] = useState<'edit' | 'preview'>('edit');
   const [copiedType, setCopiedType] = useState<'md' | 'html' | null>(null);
 
@@ -90,7 +47,7 @@ export default function MarkdownEditor(): ReturnType<FC> {
       const result = marked.parse(markdown, { gfm: true, breaks: true });
       return typeof result === 'string' ? result : '';
     } catch {
-      return '<p class="text-bad">Markdown işlenirken bir hata oluştu.</p>';
+      return `<p class="text-bad">${t('Markdown işlenirken bir hata oluştu.')}</p>`;
     }
   }, [markdown]);
 
@@ -173,7 +130,7 @@ export default function MarkdownEditor(): ReturnType<FC> {
 
     const start = textarea.selectionStart;
     const end = textarea.selectionEnd;
-    const selected = markdown.substring(start, end) || '// Kodunuzu buraya yazın\nconsole.log("Hello Tackla!");';
+    const selected = markdown.substring(start, end) || t('// Kodunuzu buraya yazın\nconsole.log("Hello Tackla!");');
     const snippet = `\`\`\`javascript\n${selected}\n\`\`\`\n`;
     const nextMarkdown = markdown.substring(0, start) + snippet + markdown.substring(end);
 
@@ -191,8 +148,10 @@ export default function MarkdownEditor(): ReturnType<FC> {
 
     const start = textarea.selectionStart;
     const end = textarea.selectionEnd;
-    const selected = markdown.substring(start, end) || 'bağlantı metni';
-    const snippet = `[${selected}](https://example.com)`;
+    const selected = markdown.substring(start, end) || t('bağlantı metni');
+    const heading = t('Başlık');
+    const cell = t('Veri');
+    const snippet = `\n| ${heading} 1 | ${heading} 2 | ${heading} 3 |\n| :--- | :--- | :--- |\n| ${cell} 1 | ${cell} 2 | ${cell} 3 |\n| ${cell} 4 | ${cell} 5 | ${cell} 6 |\n\n`;
     const nextMarkdown = markdown.substring(0, start) + snippet + markdown.substring(end);
 
     setMarkdown(nextMarkdown);
@@ -211,7 +170,9 @@ export default function MarkdownEditor(): ReturnType<FC> {
 
     const start = textarea.selectionStart;
     const end = textarea.selectionEnd;
-    const snippet = `\n| Başlık 1 | Başlık 2 | Başlık 3 |\n| :--- | :--- | :--- |\n| Veri 1 | Veri 2 | Veri 3 |\n| Veri 4 | Veri 5 | Veri 6 |\n\n`;
+    const heading = t('Başlık');
+    const cell = t('Veri');
+    const snippet = `\n| ${heading} 1 | ${heading} 2 | ${heading} 3 |\n| :--- | :--- | :--- |\n| ${cell} 1 | ${cell} 2 | ${cell} 3 |\n| ${cell} 4 | ${cell} 5 | ${cell} 6 |\n\n`;
     const nextMarkdown = markdown.substring(0, start) + snippet + markdown.substring(end);
 
     setMarkdown(nextMarkdown);
@@ -249,11 +210,11 @@ export default function MarkdownEditor(): ReturnType<FC> {
   // Action: Download HTML (.html)
   const handleDownloadHtml = () => {
     const fullHtml = `<!DOCTYPE html>
-<html lang="tr">
+<html lang="${isEnglish() ? 'en' : 'tr'}">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Markdown çıktısı</title>
+  <title>${t('Markdown çıktısı')}</title>
   <style>
     body {
       font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
@@ -304,7 +265,7 @@ export default function MarkdownEditor(): ReturnType<FC> {
 
   // Load sample text
   const handleLoadSample = () => {
-    setMarkdown(SAMPLE_MARKDOWN);
+    setMarkdown(sampleMarkdown());
     if (textareaRef.current) {
       textareaRef.current.focus();
     }
@@ -325,17 +286,17 @@ export default function MarkdownEditor(): ReturnType<FC> {
             <button
               onClick={() => handleCopy('md')}
               className="btn-ghost text-xs sm:text-sm px-3 py-1.5"
-              title="Ham Markdown metnini panoya kopyalar"
+              title={t('Ham Markdown metnini panoya kopyalar')}
             >
               {copiedType === 'md' ? (
                 <>
                   <Check size={14} className="text-good" />
-                  <span className="text-good font-medium">MD Kopyalandı!</span>
+                  <span className="text-good font-medium">{t('MD Kopyalandı!')}</span>
                 </>
               ) : (
                 <>
                   <Copy size={14} />
-                  <span>Markdown Kopyala</span>
+                  <span>{t('Markdown Kopyala')}</span>
                 </>
               )}
             </button>
@@ -343,17 +304,17 @@ export default function MarkdownEditor(): ReturnType<FC> {
             <button
               onClick={() => handleCopy('html')}
               className="btn-ghost text-xs sm:text-sm px-3 py-1.5"
-              title="İşlenmiş HTML çıktısını panoya kopyalar"
+              title={t('İşlenmiş HTML çıktısını panoya kopyalar')}
             >
               {copiedType === 'html' ? (
                 <>
                   <Check size={14} className="text-good" />
-                  <span className="text-good font-medium">HTML Kopyalandı!</span>
+                  <span className="text-good font-medium">{t('HTML Kopyalandı!')}</span>
                 </>
               ) : (
                 <>
                   <Code2 size={14} />
-                  <span>HTML Olarak Kopyala</span>
+                  <span>{t('HTML Olarak Kopyala')}</span>
                 </>
               )}
             </button>
@@ -363,19 +324,19 @@ export default function MarkdownEditor(): ReturnType<FC> {
             <button
               onClick={handleDownloadMd}
               className="btn-ghost text-xs sm:text-sm px-3 py-1.5"
-              title=".md dosyası olarak kaydet"
+              title={t('.md dosyası olarak kaydet')}
             >
               <Download size={14} />
-              <span>İndir (.md)</span>
+              <span>{t('İndir (.md)')}</span>
             </button>
 
             <button
               onClick={handleDownloadHtml}
               className="btn-ghost text-xs sm:text-sm px-3 py-1.5"
-              title=".html dosyası olarak kaydet"
+              title={t('.html dosyası olarak kaydet')}
             >
               <FileDown size={14} />
-              <span>İndir (.html)</span>
+              <span>{t('İndir (.html)')}</span>
             </button>
           </div>
 
@@ -384,21 +345,21 @@ export default function MarkdownEditor(): ReturnType<FC> {
             <button
               onClick={handleLoadSample}
               className="btn-ghost text-xs sm:text-sm px-3 py-1.5"
-              title="Örnek metni geri yükle"
+              title={t('Örnek metni geri yükle')}
             >
               <RotateCcw size={14} />
-              <span className="hidden sm:inline">Örnek Metin Yükle</span>
-              <span className="sm:hidden">Örnek</span>
+              <span className="hidden sm:inline">{t('Örnek Metin Yükle')}</span>
+              <span className="sm:hidden">{t('Örnek')}</span>
             </button>
 
             {markdown.length > 0 && (
               <button
                 onClick={handleClear}
                 className="btn-ghost text-xs sm:text-sm px-3 py-1.5 text-muted hover:text-bad"
-                title="Editör içeriğini temizle"
+                title={t('Editör içeriğini temizle')}
               >
                 <Trash2 size={14} />
-                <span>Temizle</span>
+                <span>{t('Temizle')}</span>
               </button>
             )}
           </div>
@@ -415,7 +376,7 @@ export default function MarkdownEditor(): ReturnType<FC> {
             }`}
           >
             <PenLine size={16} />
-            Düzenle (Editor)
+            {t('Düzenle (Editor)')}
           </button>
           <button
             onClick={() => setActiveTab('preview')}
@@ -426,7 +387,7 @@ export default function MarkdownEditor(): ReturnType<FC> {
             }`}
           >
             <Eye size={16} />
-            Önizle (Preview)
+            {t('Önizle (Preview)')}
           </button>
         </div>
 
@@ -442,9 +403,9 @@ export default function MarkdownEditor(): ReturnType<FC> {
             <div className="flex items-center flex-wrap gap-1 p-2 bg-sunken border-b border-line text-muted">
               <button
                 type="button"
-                onClick={() => wrapSelection('**', '**', 'kalın metin')}
+                onClick={() => wrapSelection('**', '**', t('kalın metin'))}
                 className="p-1.5 rounded hover:bg-sunken hover:text-ink transition-colors"
-                title="Kalın (Ctrl+B / **)"
+                title={t('Kalın (Ctrl+B / **)')}
               >
                 <Bold size={16} />
               </button>
@@ -452,15 +413,15 @@ export default function MarkdownEditor(): ReturnType<FC> {
                 type="button"
                 onClick={() => wrapSelection('*', '*', 'italik metin')}
                 className="p-1.5 rounded hover:bg-sunken hover:text-ink transition-colors"
-                title="İtalik (Ctrl+I / *)"
+                title={t('İtalik (Ctrl+I / *)')}
               >
                 <Italic size={16} />
               </button>
               <button
                 type="button"
-                onClick={() => wrapSelection('~~', '~~', 'üstü çizili')}
+                onClick={() => wrapSelection('~~', '~~', t('üstü çizili'))}
                 className="p-1.5 rounded hover:bg-sunken hover:text-ink transition-colors"
-                title="Üstü Çizili (~~)"
+                title={t('Üstü Çizili (~~)')}
               >
                 <Strikethrough size={16} />
               </button>
@@ -469,25 +430,25 @@ export default function MarkdownEditor(): ReturnType<FC> {
 
               <button
                 type="button"
-                onClick={() => applyLinePrefix('# ', 'Başlık 1')}
+                onClick={() => applyLinePrefix('# ', t('Başlık 1'))}
                 className="p-1.5 rounded hover:bg-sunken hover:text-ink transition-colors"
-                title="Başlık 1 (#)"
+                title={t('Başlık 1 (#)')}
               >
                 <Heading1 size={16} />
               </button>
               <button
                 type="button"
-                onClick={() => applyLinePrefix('## ', 'Başlık 2')}
+                onClick={() => applyLinePrefix('## ', t('Başlık 2'))}
                 className="p-1.5 rounded hover:bg-sunken hover:text-ink transition-colors"
-                title="Başlık 2 (##)"
+                title={t('Başlık 2 (##)')}
               >
                 <Heading2 size={16} />
               </button>
               <button
                 type="button"
-                onClick={() => applyLinePrefix('### ', 'Başlık 3')}
+                onClick={() => applyLinePrefix('### ', t('Başlık 3'))}
                 className="p-1.5 rounded hover:bg-sunken hover:text-ink transition-colors"
-                title="Başlık 3 (###)"
+                title={t('Başlık 3 (###)')}
               >
                 <Heading3 size={16} />
               </button>
@@ -498,7 +459,7 @@ export default function MarkdownEditor(): ReturnType<FC> {
                 type="button"
                 onClick={() => wrapSelection('`', '`', 'kod')}
                 className="p-1.5 rounded hover:bg-sunken hover:text-ink transition-colors"
-                title="Satır İçi Kod (`)"
+                title={t('Satır İçi Kod (`)')}
               >
                 <Code size={16} />
               </button>
@@ -506,7 +467,7 @@ export default function MarkdownEditor(): ReturnType<FC> {
                 type="button"
                 onClick={handleInsertCodeBlock}
                 className="p-1.5 rounded hover:bg-sunken hover:text-ink transition-colors"
-                title="Kod Bloğu (```)"
+                title={t('Kod Bloğu (```)')}
               >
                 <Code2 size={16} />
               </button>
@@ -515,25 +476,25 @@ export default function MarkdownEditor(): ReturnType<FC> {
 
               <button
                 type="button"
-                onClick={() => applyLinePrefix('> ', 'Alıntı metni')}
+                onClick={() => applyLinePrefix('> ', t('Alıntı metni'))}
                 className="p-1.5 rounded hover:bg-sunken hover:text-ink transition-colors"
-                title="Alıntı Blok (>)"
+                title={t('Alıntı Blok (>)')}
               >
                 <Quote size={16} />
               </button>
               <button
                 type="button"
-                onClick={() => applyLinePrefix('- ', 'Liste öğesi')}
+                onClick={() => applyLinePrefix('- ', t('Liste öğesi'))}
                 className="p-1.5 rounded hover:bg-sunken hover:text-ink transition-colors"
-                title="Sırasız Liste (-)"
+                title={t('Sırasız Liste (-)')}
               >
                 <List size={16} />
               </button>
               <button
                 type="button"
-                onClick={() => applyLinePrefix('1. ', 'Sıralı liste')}
+                onClick={() => applyLinePrefix('1. ', t('Sıralı liste'))}
                 className="p-1.5 rounded hover:bg-sunken hover:text-ink transition-colors"
-                title="Sıralı Liste (1.)"
+                title={t('Sıralı Liste (1.)')}
               >
                 <ListOrdered size={16} />
               </button>
@@ -544,7 +505,7 @@ export default function MarkdownEditor(): ReturnType<FC> {
                 type="button"
                 onClick={handleInsertLink}
                 className="p-1.5 rounded hover:bg-sunken hover:text-ink transition-colors"
-                title="Bağlantı Ekle ([])"
+                title={t('Bağlantı Ekle ([])')}
               >
                 <LinkIcon size={16} />
               </button>
@@ -552,7 +513,7 @@ export default function MarkdownEditor(): ReturnType<FC> {
                 type="button"
                 onClick={handleInsertTable}
                 className="p-1.5 rounded hover:bg-sunken hover:text-ink transition-colors"
-                title="Tablo Ekle"
+                title={t('Tablo Ekle')}
               >
                 <Table size={16} />
               </button>
@@ -560,7 +521,7 @@ export default function MarkdownEditor(): ReturnType<FC> {
                 type="button"
                 onClick={() => wrapSelection('\n---\n\n', '', '')}
                 className="p-1.5 rounded hover:bg-sunken hover:text-ink transition-colors"
-                title="Yatay Çizgi (---)"
+                title={t('Yatay Çizgi (---)')}
               >
                 <Minus size={16} />
               </button>
@@ -587,7 +548,7 @@ export default function MarkdownEditor(): ReturnType<FC> {
                 value={markdown}
                 onChange={(e: ChangeEvent<HTMLTextAreaElement>) => setMarkdown(e.target.value)}
                 onScroll={handleScroll}
-                placeholder="Markdown içeriğinizi buraya yazın veya yukarıdaki araç çubuğunu kullanın..."
+                placeholder={t('Markdown içeriğinizi buraya yazın veya yukarıdaki araç çubuğunu kullanın...')}
                 spellCheck={false}
                 className="flex-1 w-full h-full p-3 font-mono text-sm leading-6 bg-transparent text-ink placeholder-faint outline-none resize-none overflow-y-auto"
               />
@@ -596,13 +557,13 @@ export default function MarkdownEditor(): ReturnType<FC> {
             {/* Bottom Status / Counter bar */}
             <div className="flex items-center justify-between px-3 py-2 text-xs text-faint bg-sunken border-t border-line">
               <div className="flex items-center gap-3">
-                <span>{stats.lines} satır</span>
+                <span>{t('{0} satır', stats.lines)}</span>
                 <span>•</span>
-                <span>{stats.words} kelime</span>
+                <span>{t('{0} kelime', stats.words)}</span>
                 <span>•</span>
-                <span>{stats.chars} karakter</span>
+                <span>{t('{0} karakter', stats.chars)}</span>
               </div>
-              <div className="text-xs font-mono text-muted">GFM Destekli</div>
+              <div className="text-xs font-mono text-muted">{t('GFM Destekli')}</div>
             </div>
           </div>
 
@@ -616,10 +577,10 @@ export default function MarkdownEditor(): ReturnType<FC> {
             <div className="flex items-center justify-between px-4 py-2.5 bg-sunken border-b border-line">
               <div className="flex items-center gap-2">
                 <span className="text-xs font-semibold text-muted">
-                  Canlı Önizleme
+                  {t('Canlı Önizleme')}
                 </span>
               </div>
-              <span className="text-xs text-faint">HTML Görünümü</span>
+              <span className="text-xs text-faint">{t('HTML Görünümü')}</span>
             </div>
 
             {/* Rendered HTML Output */}
@@ -629,12 +590,12 @@ export default function MarkdownEditor(): ReturnType<FC> {
                   <div className="text-muted">
                     <FileText size={24} />
                   </div>
-                  <p className="text-sm">Önizlenecek bir içerik yok.</p>
+                  <p className="text-sm">{t('Önizlenecek bir içerik yok.')}</p>
                   <button
                     onClick={handleLoadSample}
                     className="btn-accent text-xs px-3 py-1.5"
                   >
-                    Örnek Metin Yükle
+                    {t('Örnek Metin Yükle')}
                   </button>
                 </div>
               ) : (

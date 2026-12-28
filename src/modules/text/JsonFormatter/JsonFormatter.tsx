@@ -24,14 +24,15 @@ import {
   computeJsonStats,
   formatBytes,
   syntaxHighlightJson,
-  SAMPLE_JSON,
+  sampleJson,
 } from './utils';
 import { JsonTreeView } from './JsonTreeView';
+import { t } from '../../../i18n';
 
 const tool = getToolById('json-formatter')!;
 
 export default function JsonFormatter(): ReturnType<FC> {
-  const [inputText, setInputText] = useState<string>(SAMPLE_JSON);
+  const [inputText, setInputText] = useState<string>(sampleJson);
   const [indentOption, setIndentOption] = useState<IndentOption>('2');
   const [viewMode, setViewMode] = useState<OutputViewMode>('code');
   const [isCopied, setIsCopied] = useState<boolean>(false);
@@ -76,7 +77,7 @@ export default function JsonFormatter(): ReturnType<FC> {
 
   // Handle Load Sample
   const handleLoadSample = () => {
-    setInputText(SAMPLE_JSON);
+    setInputText(sampleJson());
     if (textareaRef.current) {
       textareaRef.current.focus();
     }
@@ -156,7 +157,7 @@ export default function JsonFormatter(): ReturnType<FC> {
           {/* Indent / Format Switcher */}
           <div className="flex items-center gap-1.5 flex-wrap">
             <span className="text-xs font-semibold text-faint mr-1">
-              Girinti:
+              {t('Girinti:')}
             </span>
             <button
               onClick={() => setIndentOption('2')}
@@ -165,9 +166,9 @@ export default function JsonFormatter(): ReturnType<FC> {
                   ? 'bg-ink text-paper'
                   : 'btn-ghost'
               }`}
-              title="2 Boşluk Girinti"
+              title={t('2 Boşluk Girinti')}
             >
-              2 Boşluk
+              {t('2 Boşluk')}
             </button>
             <button
               onClick={() => setIndentOption('4')}
@@ -176,9 +177,9 @@ export default function JsonFormatter(): ReturnType<FC> {
                   ? 'bg-ink text-paper'
                   : 'btn-ghost'
               }`}
-              title="4 Boşluk Girinti"
+              title={t('4 Boşluk Girinti')}
             >
-              4 Boşluk
+              {t('4 Boşluk')}
             </button>
             <button
               onClick={() => setIndentOption('tab')}
@@ -187,9 +188,9 @@ export default function JsonFormatter(): ReturnType<FC> {
                   ? 'bg-ink text-paper'
                   : 'btn-ghost'
               }`}
-              title="Tab (Sekme) Girinti"
+              title={t('Tab (Sekme) Girinti')}
             >
-              Tab
+              {t('Tab')}
             </button>
             <button
               onClick={() => setIndentOption('minify')}
@@ -198,10 +199,10 @@ export default function JsonFormatter(): ReturnType<FC> {
                   ? 'bg-ink text-paper'
                   : 'btn-ghost'
               }`}
-              title="Tek satıra sıkıştır (Minify)"
+              title={t('Tek satıra sıkıştır (Minify)')}
             >
               <Minimize2 size={13} />
-              <span>Sıkıştır (Minify)</span>
+              <span>{t('Sıkıştır (Minify)')}</span>
             </button>
           </div>
 
@@ -210,20 +211,20 @@ export default function JsonFormatter(): ReturnType<FC> {
             <button
               onClick={handleLoadSample}
               className="btn-ghost text-xs px-3 py-1.5"
-              title="Örnek JSON verisi yükler"
+              title={t('Örnek JSON verisi yükler')}
             >
               <RotateCcw size={14} />
-              <span className="hidden sm:inline">Örnek Yükle</span>
+              <span className="hidden sm:inline">{t('Örnek Yükle')}</span>
             </button>
 
             {inputText.length > 0 && (
               <button
                 onClick={handleClear}
                 className="btn-ghost text-xs px-3 py-1.5 text-muted hover:text-bad"
-                title="İçeriği temizle"
+                title={t('İçeriği temizle')}
               >
                 <Trash2 size={14} />
-                <span>Temizle</span>
+                <span>{t('Temizle')}</span>
               </button>
             )}
           </div>
@@ -246,12 +247,12 @@ export default function JsonFormatter(): ReturnType<FC> {
               )}
               <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3 text-xs sm:text-sm">
                 <span className="font-semibold">
-                  {parseResult.valid ? 'Geçerli JSON' : 'Sözdizimi Hatası (Geçersiz JSON)'}
+                  {parseResult.valid ? t('Geçerli JSON') : t('Sözdizimi Hatası (Geçersiz JSON)')}
                 </span>
                 {!parseResult.valid && parseResult.error && (
                   <span className="text-xs text-bad font-mono">
-                    {parseResult.error.line !== null && `Satır ${parseResult.error.line}, `}
-                    {parseResult.error.column !== null && `Sütun ${parseResult.error.column}: `}
+                    {parseResult.error.line !== null && t('Satır {0}, ', parseResult.error.line)}
+                    {parseResult.error.column !== null && t('Sütun {0}: ', parseResult.error.column)}
                     {parseResult.error.message}
                   </span>
                 )}
@@ -260,7 +261,7 @@ export default function JsonFormatter(): ReturnType<FC> {
 
             {parseResult.valid && (
               <span className="text-xs px-2 py-0.5 rounded bg-good-soft text-good border border-good/40 shrink-0 font-medium hidden sm:inline">
-                Doğrulandı
+                {t('Doğrulandı')}
               </span>
             )}
           </div>
@@ -282,10 +283,10 @@ export default function JsonFormatter(): ReturnType<FC> {
               <div className="flex items-center gap-2">
                 <FileJson size={16} className="text-muted" />
                 <span className="text-xs sm:text-sm font-semibold text-ink">
-                  JSON Girişi
+                  {t('JSON Girişi')}
                 </span>
                 <span className="text-xs text-faint">
-                  ({inputText.split('\n').length} satır)
+                  {t('({0} satır)', inputText.split('\n').length)}
                 </span>
               </div>
 
@@ -307,20 +308,20 @@ export default function JsonFormatter(): ReturnType<FC> {
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
                   className="btn-ghost text-xs px-2.5 py-1"
-                  title="Bilgisayarınızdan .json dosyası yükleyin"
+                  title={t('Bilgisayarınızdan .json dosyası yükleyin')}
                 >
                   <Upload size={13} />
-                  <span className="hidden sm:inline">Dosya Yükle</span>
+                  <span className="hidden sm:inline">{t('Dosya Yükle')}</span>
                 </button>
 
                 <button
                   type="button"
                   onClick={handlePaste}
                   className="btn-ghost text-xs px-2.5 py-1"
-                  title="Panodan yapıştır"
+                  title={t('Panodan yapıştır')}
                 >
                   <ClipboardPaste size={13} />
-                  <span className="hidden sm:inline">Yapıştır</span>
+                  <span className="hidden sm:inline">{t('Yapıştır')}</span>
                 </button>
               </div>
             </div>
@@ -329,7 +330,7 @@ export default function JsonFormatter(): ReturnType<FC> {
             {isDragging && (
               <div className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-sunken border border-dashed border-ink rounded-lg pointer-events-none gap-2 text-ink">
                 <Upload size={32} className="" />
-                <p className="text-sm font-medium">.json dosyasını buraya bırakın</p>
+                <p className="text-sm font-medium">{t('.json dosyasını buraya bırakın')}</p>
               </div>
             )}
 
@@ -338,15 +339,15 @@ export default function JsonFormatter(): ReturnType<FC> {
               ref={textareaRef}
               value={inputText}
               onChange={(e: ChangeEvent<HTMLTextAreaElement>) => setInputText(e.target.value)}
-              placeholder="JSON verinizi buraya yapıştırın veya sol üstteki butonla dosya yükleyin..."
+              placeholder={t('JSON verinizi buraya yapıştırın veya sol üstteki butonla dosya yükleyin...')}
               spellCheck={false}
               className="flex-1 w-full p-4 font-mono text-xs sm:text-sm leading-6 bg-transparent text-ink placeholder-faint outline-none resize-none overflow-y-auto min-h-[440px]"
             />
 
             {/* Input Footer Helper */}
             <div className="px-4 py-2 bg-sunken border-t border-line text-xs text-faint flex items-center justify-between">
-              <span>Dosyayı sürükleyip bırakabilirsiniz</span>
-              <span>{inputText.length} karakter</span>
+              <span>{t('Dosyayı sürükleyip bırakabilirsiniz')}</span>
+              <span>{t('{0} karakter', inputText.length)}</span>
             </div>
           </div>
 
@@ -363,10 +364,10 @@ export default function JsonFormatter(): ReturnType<FC> {
                       ? 'bg-ink text-paper'
                       : 'text-muted hover:text-ink'
                   }`}
-                  title="Renklendirilmiş kod görünümü"
+                  title={t('Renklendirilmiş kod görünümü')}
                 >
                   <Code2 size={13} />
-                  <span>Kod</span>
+                  <span>{t('Kod')}</span>
                 </button>
                 <button
                   onClick={() => setViewMode('tree')}
@@ -376,10 +377,10 @@ export default function JsonFormatter(): ReturnType<FC> {
                       ? 'bg-ink text-paper'
                       : 'text-muted hover:text-ink'
                   }`}
-                  title="Katlanabilir hiyerarşik ağaç görünümü"
+                  title={t('Katlanabilir hiyerarşik ağaç görünümü')}
                 >
                   <ListTree size={13} />
-                  <span>Ağaç</span>
+                  <span>{t('Ağaç')}</span>
                 </button>
               </div>
 
@@ -389,17 +390,17 @@ export default function JsonFormatter(): ReturnType<FC> {
                   onClick={handleCopy}
                   disabled={!parseResult.valid}
                   className="btn-ghost text-xs px-2.5 py-1 disabled:opacity-40 disabled:cursor-not-allowed"
-                  title="Biçimlendirilmiş JSON'ı panoya kopyala"
+                  title={t("Biçimlendirilmiş JSON'ı panoya kopyala")}
                 >
                   {isCopied ? (
                     <>
                       <Check size={13} className="text-good" />
-                      <span className="text-good font-medium">Kopyalandı!</span>
+                      <span className="text-good font-medium">{t('Kopyalandı!')}</span>
                     </>
                   ) : (
                     <>
                       <Copy size={13} />
-                      <span className="hidden sm:inline">Kopyala</span>
+                      <span className="hidden sm:inline">{t('Kopyala')}</span>
                     </>
                   )}
                 </button>
@@ -408,10 +409,10 @@ export default function JsonFormatter(): ReturnType<FC> {
                   onClick={handleDownload}
                   disabled={!parseResult.valid}
                   className="btn-ghost text-xs px-2.5 py-1 disabled:opacity-40 disabled:cursor-not-allowed"
-                  title=".json dosyası olarak indir"
+                  title={t('.json dosyası olarak indir')}
                 >
                   <Download size={13} />
-                  <span className="hidden sm:inline">İndir (.json)</span>
+                  <span className="hidden sm:inline">{t('İndir (.json)')}</span>
                 </button>
               </div>
             </div>
@@ -423,21 +424,21 @@ export default function JsonFormatter(): ReturnType<FC> {
                   <div className="text-muted">
                     <Braces size={24} />
                   </div>
-                  <p className="text-sm">Henüz bir JSON girilmedi.</p>
+                  <p className="text-sm">{t('Henüz bir JSON girilmedi.')}</p>
                   <button onClick={handleLoadSample} className="btn-accent text-xs px-3 py-1.5">
-                    Örnek JSON Yükle
+                    {t('Örnek JSON Yükle')}
                   </button>
                 </div>
               ) : !parseResult.valid ? (
                 <div className="h-full min-h-[360px] flex flex-col items-center justify-center text-center gap-3 text-bad p-6">
                   <AlertCircle size={32} className="text-bad" />
-                  <p className="font-semibold text-sm">JSON Formatı Geçersiz</p>
+                  <p className="font-semibold text-sm">{t('JSON Formatı Geçersiz')}</p>
                   <p className="text-xs text-faint max-w-md">
                     {parseResult.error?.message}
                   </p>
                   {parseResult.error?.line && (
                     <span className="text-xs px-2.5 py-1 rounded bg-bad-soft border border-bad/40 text-bad font-mono">
-                      Hata Satırı: {parseResult.error.line}, Sütun: {parseResult.error.column}
+                      {t('Hata Satırı: {0}, Sütun: {1}', parseResult.error.line ?? '?', parseResult.error.column ?? '?')}
                     </span>
                   )}
                 </div>
@@ -456,35 +457,35 @@ export default function JsonFormatter(): ReturnType<FC> {
         {/* ─── Bottom Statistics Bar ─── */}
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
           <div className="surface p-3 flex flex-col gap-1">
-            <span className="text-xs text-faint font-medium">Ham Boyut</span>
+            <span className="text-xs text-faint font-medium">{t('Ham Boyut')}</span>
             <span className="text-base sm:text-lg font-semibold text-ink">
               {formatBytes(stats.rawBytes)}
             </span>
           </div>
 
           <div className="surface p-3 flex flex-col gap-1">
-            <span className="text-xs text-faint font-medium">Formatlanmış</span>
+            <span className="text-xs text-faint font-medium">{t('Formatlanmış')}</span>
             <span className="text-base sm:text-lg font-semibold text-ink">
               {formatBytes(stats.formattedBytes)}
             </span>
           </div>
 
           <div className="surface p-3 flex flex-col gap-1">
-            <span className="text-xs text-faint font-medium">Sıkıştırılmış</span>
+            <span className="text-xs text-faint font-medium">{t('Sıkıştırılmış')}</span>
             <span className="text-base sm:text-lg font-semibold text-good">
               {formatBytes(stats.minifiedBytes)}
             </span>
           </div>
 
           <div className="surface p-3 flex flex-col gap-1">
-            <span className="text-xs text-faint font-medium">Toplam Anahtar</span>
+            <span className="text-xs text-faint font-medium">{t('Toplam Anahtar')}</span>
             <span className="text-base sm:text-lg font-semibold text-ink">
               {stats.keyCount}
             </span>
           </div>
 
           <div className="surface p-3 flex flex-col gap-1 col-span-2 sm:col-span-1">
-            <span className="text-xs text-faint font-medium">Derinlik Seviyesi</span>
+            <span className="text-xs text-faint font-medium">{t('Derinlik Seviyesi')}</span>
             <span className="text-base sm:text-lg font-semibold text-warn">
               {stats.maxDepth}
             </span>

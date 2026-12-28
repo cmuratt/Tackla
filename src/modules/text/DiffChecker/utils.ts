@@ -1,7 +1,8 @@
 import { diffLines, diffWordsWithSpace, createTwoFilesPatch } from 'diff';
 import type { UnifiedDiffRow, SplitDiffRow, DiffStats, WordToken } from './types';
+import { t } from '../../../i18n';
 
-export const SAMPLE_ORIGINAL = `// Tackla Kullanıcı Servisi v1.0
+export const sampleOriginal = () => `// ${t('Tackla Kullanıcı Servisi')} v1.0
 import { db } from './database';
 
 export async function getUser(userId) {
@@ -22,7 +23,7 @@ export function calculateDiscount(price) {
 }
 `;
 
-export const SAMPLE_MODIFIED = `// Tackla Kullanıcı Servisi v2.0
+export const sampleModified = () => `// ${t('Tackla Kullanıcı Servisi')} v2.0
 import { db } from './database';
 import { logger } from './logger';
 
@@ -30,7 +31,7 @@ export async function getUser(userId: string) {
   logger.info(\`Fetching user: \${userId}\`);
   const user = await db.query('SELECT * FROM users WHERE id = ? AND active = 1', [userId]);
   if (!user) {
-    throw new Error('Kullanıcı bulunamadı');
+    throw new Error('${t('Kullanıcı bulunamadı')}');
   }
   return {
     id: user.id,
@@ -231,16 +232,23 @@ export function generatePatchReport(
   stats: DiffStats
 ): string {
   const patch = createTwoFilesPatch(
-    'orijinal.txt',
-    'degistirilmis.txt',
+    t('orijinal.txt'),
+    t('degistirilmis.txt'),
     original,
     modified,
     'Orijinal Metin',
-    'Değiştirilmiş Metin'
+    t('Değiştirilmiş Metin')
   );
 
-  return `=== TACKLA METIN FARKI RAPORU ===
-Eklenen: +${stats.added} satır | Silinen: -${stats.removed} satır | Değişmeyen: ${stats.unchanged} satır
+  const heading = t('=== TACKLA METİN FARKI RAPORU ===');
+  const summary = t(
+    'Eklenen: +{0} satır | Silinen: -{1} satır | Değişmeyen: {2} satır',
+    stats.added,
+    stats.removed,
+    stats.unchanged
+  );
+  return `${heading}
+${summary}
 
 ${patch}`;
 }

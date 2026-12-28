@@ -1,6 +1,7 @@
-import { useState, useMemo } from 'react';
+import { useState } from 'react';
 import { ToolLayout } from '../../../components/layout/ToolLayout';
 import { getToolById } from '../../../config/tools';
+import { t } from '../../../i18n';
 
 /**
  * WordCounter — src/modules/text/word-counter/WordCounter.tsx
@@ -35,8 +36,8 @@ function computeStats(text: string): Stats {
   const minutes = words / 200; // avg 200 wpm
   const readingTime =
     minutes < 1
-      ? `${Math.max(1, Math.ceil(minutes * 60))} saniye`
-      : `${Math.ceil(minutes)} dakika`;
+      ? t('{0} saniye', Math.max(1, Math.ceil(minutes * 60)))
+      : t('{0} dakika', Math.ceil(minutes));
 
   return { chars, charsNoSpace, words, sentences, paragraphs, readingTime };
 }
@@ -44,7 +45,7 @@ function computeStats(text: string): Stats {
 export default function WordCounter() {
   const [text, setText] = useState('');
 
-  const stats = useMemo(() => computeStats(text), [text]);
+  const stats = computeStats(text);
 
   return (
     <ToolLayout tool={tool}>
@@ -56,13 +57,13 @@ export default function WordCounter() {
             className="text-sm font-medium"
             style={{ color: 'var(--text-secondary)' }}
           >
-            Metninizi buraya girin veya yapıştırın
+            {t('Metninizi buraya girin veya yapıştırın')}
           </label>
           <textarea
             id="word-counter-input"
             value={text}
             onChange={(e) => setText(e.target.value)}
-            placeholder="Merhaba dünya! Bu araç metninizi anında analiz eder..."
+            placeholder={t('Merhaba dünya! Bu araç metninizi anında analiz eder...')}
             rows={10}
             className="input-base resize-y rounded-lg font-mono text-sm leading-relaxed"
             style={{ minHeight: '200px' }}
@@ -71,12 +72,12 @@ export default function WordCounter() {
 
         <dl className="grid grid-cols-2 surface gap-x-6 gap-y-4 px-5 py-4 sm:grid-cols-3 lg:grid-cols-6">
           {[
-            { label: 'Kelime', value: stats.words },
-            { label: 'Karakter', value: stats.chars },
-            { label: 'Boşluksuz karakter', value: stats.charsNoSpace },
-            { label: 'Cümle', value: stats.sentences },
-            { label: 'Paragraf', value: stats.paragraphs },
-            { label: 'Okuma süresi', value: stats.readingTime },
+            { label: t('Kelime'), value: stats.words },
+            { label: t('Karakter'), value: stats.chars },
+            { label: t('Boşluksuz karakter'), value: stats.charsNoSpace },
+            { label: t('Cümle'), value: stats.sentences },
+            { label: t('Paragraf'), value: stats.paragraphs },
+            { label: t('Okuma süresi'), value: stats.readingTime },
           ].map(({ label, value }) => (
             <div key={label} className="flex flex-col-reverse">
               <dt className="text-sm text-muted">{label}</dt>
@@ -92,7 +93,7 @@ export default function WordCounter() {
               onClick={() => setText('')}
               className="btn-ghost text-sm"
             >
-              Temizle
+              {t('Temizle')}
             </button>
           </div>
         )}

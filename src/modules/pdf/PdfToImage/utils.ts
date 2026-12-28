@@ -3,6 +3,7 @@ import pdfjsWorker from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
 import JSZip from 'jszip';
 import { PDFDocument, rgb, StandardFonts } from 'pdf-lib';
 import type { ImageFormat, ImageScale, ExportSettings } from './types';
+import { t } from '../../../i18n';
 
 // Configure PDF.js worker using Vite asset URL
 if (!pdfjsLib.GlobalWorkerOptions.workerSrc) {
@@ -44,7 +45,7 @@ export async function renderPageToCanvas(
 
   const context = canvas.getContext('2d');
   if (!context) {
-    throw new Error('Canvas 2D render context oluşturulamadı.');
+    throw new Error(t('Canvas 2D render context oluşturulamadı.'));
   }
 
   // Paint solid white background first (vital for transparent PDFs)
@@ -80,7 +81,7 @@ export async function renderPageToBlob(
         if (blob) {
           resolve(blob);
         } else {
-          reject(new Error('Canvas görsel çıktısına dönüştürülemedi.'));
+          reject(new Error(t('Canvas görsel çıktısına dönüştürülemedi.')));
         }
       },
       mimeType,
@@ -104,7 +105,7 @@ export async function renderPageThumbnail(
     canvas.toBlob(
       (blob) => {
         if (!blob) {
-          reject(new Error('Küçük resim oluşturulamadı.'));
+          reject(new Error(t('Küçük resim oluşturulamadı.')));
           return;
         }
         const thumbnailUrl = URL.createObjectURL(blob);
@@ -131,7 +132,7 @@ export async function exportPagesToZip(
   onProgress?: (current: number, total: number, status: string) => void
 ): Promise<Blob> {
   if (pageNumbers.length === 0) {
-    throw new Error('İndirmek için en az bir sayfa seçmelisiniz.');
+    throw new Error(t('İndirmek için en az bir sayfa seçmelisiniz.'));
   }
 
   const zip = new JSZip();
@@ -141,19 +142,19 @@ export async function exportPagesToZip(
 
   for (let i = 0; i < total; i++) {
     const pageNum = pageNumbers[i];
-    onProgress?.(i + 1, total, `Sayfa ${pageNum} (${i + 1}/${total}) işleniyor...`);
+    onProgress?.(i + 1, total, t('Sayfa {0} ({1}/{2}) işleniyor...', pageNum, i + 1, total));
 
     const page = await doc.getPage(pageNum);
     const blob = await renderPageToBlob(page, settings.format, settings.scale, settings.quality);
 
     const padLength = total >= 100 ? 3 : 2;
     const paddedIndex = String(pageNum).padStart(padLength, '0');
-    const fileName = `${cleanBaseName}_sayfa_${paddedIndex}.${ext}`;
+    const fileName = `${cleanBaseName}_${t('sayfa')}_${paddedIndex}.${ext}`;
 
     zip.file(fileName, blob);
   }
 
-  onProgress?.(total, total, 'ZIP arşivi sıkıştırılıyor...');
+  onProgress?.(total, total, t('ZIP arşivi sıkıştırılıyor...'));
   return await zip.generateAsync({ type: 'blob', compression: 'DEFLATE' });
 }
 
@@ -191,7 +192,7 @@ export async function createSamplePdf(): Promise<ArrayBuffer> {
     color: rgb(1, 1, 1),
   });
 
-  page1.drawText('Sayfa 1 / 3: Dokuman Basligi & Ozet Raporu', {
+  page1.drawText(t('Sayfa 1 / 3: Dokuman Basligi & Ozet Raporu'), {
     x: 60,
     y: 720,
     size: 13,
@@ -207,21 +208,21 @@ export async function createSamplePdf(): Promise<ArrayBuffer> {
     color: rgb(0.12, 0.14, 0.22),
   });
 
-  page1.drawText('Bu sayfa, PDF to Image donusturucu modulu icin', {
+  page1.drawText(t('Bu sayfa, PDF to Image donusturucu modulu icin'), {
     x: 70,
     y: 580,
     size: 15,
     font: regularFont,
     color: rgb(0.9, 0.9, 0.9),
   });
-  page1.drawText('ornek olarak otomatik olusturulmus test belgesidir.', {
+  page1.drawText(t('ornek olarak otomatik olusturulmus test belgesidir.'), {
     x: 70,
     y: 550,
     size: 15,
     font: regularFont,
     color: rgb(0.9, 0.9, 0.9),
   });
-  page1.drawText('Yuksek cozunurlukte PNG veya JPG formatinda indirebilirsiniz.', {
+  page1.drawText(t('Yuksek cozunurlukte PNG veya JPG formatinda indirebilirsiniz.'), {
     x: 70,
     y: 500,
     size: 13,
@@ -247,7 +248,7 @@ export async function createSamplePdf(): Promise<ArrayBuffer> {
     color: rgb(0.06, 0.72, 0.51),
   });
 
-  page2.drawText('TEKNIK SEMA & GRAFIK TESTI', {
+  page2.drawText(t('TEKNIK SEMA & GRAFIK TESTI'), {
     x: 60,
     y: 745,
     size: 20,
@@ -255,7 +256,7 @@ export async function createSamplePdf(): Promise<ArrayBuffer> {
     color: rgb(1, 1, 1),
   });
 
-  page2.drawText('Sayfa 2 / 3: Keskin Cizgiler ve Vektorel Metinler', {
+  page2.drawText(t('Sayfa 2 / 3: Keskin Cizgiler ve Vektorel Metinler'), {
     x: 60,
     y: 720,
     size: 13,
@@ -271,7 +272,7 @@ export async function createSamplePdf(): Promise<ArrayBuffer> {
     color: rgb(0.08, 0.22, 0.17),
   });
 
-  page2.drawText('2x veya 300 DPI Olcek Secenegi ile Keskin Ciktilar Alin', {
+  page2.drawText(t('2x veya 300 DPI Olcek Secenegi ile Keskin Ciktilar Alin'), {
     x: 70,
     y: 540,
     size: 14,
@@ -297,7 +298,7 @@ export async function createSamplePdf(): Promise<ArrayBuffer> {
     color: rgb(0.96, 0.62, 0.07),
   });
 
-  page3.drawText('SONUC & EKLER RAPORU', {
+  page3.drawText(t('SONUC & EKLER RAPORU'), {
     x: 60,
     y: 745,
     size: 20,
@@ -305,7 +306,7 @@ export async function createSamplePdf(): Promise<ArrayBuffer> {
     color: rgb(1, 1, 1),
   });
 
-  page3.drawText('Sayfa 3 / 3: Toplu ZIP Arsivi Indirme Testi', {
+  page3.drawText(t('Sayfa 3 / 3: Toplu ZIP Arsivi Indirme Testi'), {
     x: 60,
     y: 720,
     size: 13,
@@ -321,7 +322,7 @@ export async function createSamplePdf(): Promise<ArrayBuffer> {
     color: rgb(0.25, 0.15, 0.07),
   });
 
-  page3.drawText('Tackla Gizlilik Guvencesi: Tum islemler %100 tarayicida yapilir.', {
+  page3.drawText(t('Tackla Gizlilik Guvencesi: Tum islemler %100 tarayicida yapilir.'), {
     x: 70,
     y: 540,
     size: 13,

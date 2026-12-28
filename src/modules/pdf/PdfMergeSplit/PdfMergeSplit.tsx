@@ -5,6 +5,7 @@ import { getToolById } from '../../../config/tools';
 import type { PdfTab } from './types';
 import { PdfMergerTab } from './PdfMergerTab';
 import { PdfSplitterTab } from './PdfSplitterTab';
+import { t } from '../../../i18n';
 
 const tool = getToolById('pdf-merger')!;
 
@@ -25,7 +26,7 @@ export default function PdfMergeSplit(): ReturnType<FC> {
             }`}
           >
             <FileStack size={16} />
-            <span>PDF Birleştir</span>
+            <span>{t('PDF Birleştir')}</span>
           </button>
 
           <button
@@ -37,7 +38,7 @@ export default function PdfMergeSplit(): ReturnType<FC> {
             }`}
           >
             <Scissors size={16} />
-            <span>PDF Böl / Ayıkla</span>
+            <span>{t('PDF Böl / Ayıkla')}</span>
           </button>
         </div>
 

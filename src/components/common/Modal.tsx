@@ -1,6 +1,7 @@
 import { useEffect, useRef, type FC } from 'react';
 import type { ReactNode } from 'react';
 import { X } from 'lucide-react';
+import { t } from '../../i18n';
 
 interface ModalProps {
   isOpen: boolean;
@@ -67,7 +68,7 @@ export const Modal: FC<ModalProps> = ({
           <button
             onClick={onClose}
             className="ml-auto btn-ghost p-1.5"
-            aria-label="Kapat"
+            aria-label={t('Kapat')}
           >
             <X size={16} />
           </button>

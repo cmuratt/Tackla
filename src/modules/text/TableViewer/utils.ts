@@ -1,8 +1,9 @@
 import Papa from 'papaparse';
 import * as XLSX from 'xlsx';
 import type { TableDataset, TableRow, TableCell } from './types';
+import { t, isEnglish } from '../../../i18n';
 
-export const SAMPLE_DATASET: TableDataset = {
+const SAMPLE_TR: TableDataset = {
   columns: ['ID', 'Ad Soyad', 'Departman', 'Şehir', 'Maaş', 'Durum', 'Başlangıç'],
   rows: [
     { ID: 101, 'Ad Soyad': 'Zeynep Kaya', Departman: 'Yazılım', Şehir: 'İstanbul', Maaş: 85000, Durum: 'Aktif', Başlangıç: '2021-03-15' },
@@ -25,6 +26,31 @@ export const SAMPLE_DATASET: TableDataset = {
   sourceType: 'sample',
 };
 
+const SAMPLE_EN: TableDataset = {
+  columns: ['ID', 'Name', 'Department', 'City', 'Salary', 'Status', 'Started'],
+  rows: [
+    { ID: 101, Name: 'Zeynep Kaya', Department: 'Engineering', City: 'Istanbul', Salary: 85000, Status: 'Active', Started: '2021-03-15' },
+    { ID: 102, Name: 'Ahmet Yılmaz', Department: 'Design', City: 'Ankara', Salary: 68000, Status: 'Active', Started: '2022-01-10' },
+    { ID: 103, Name: 'Elif Demir', Department: 'Marketing', City: 'Izmir', Salary: 62000, Status: 'On leave', Started: '2020-07-01' },
+    { ID: 104, Name: 'Mehmet Çelik', Department: 'Engineering', City: 'Bursa', Salary: 92000, Status: 'Active', Started: '2019-11-20' },
+    { ID: 105, Name: 'Selin Öztürk', Department: 'Product', City: 'Istanbul', Salary: 88000, Status: 'Active', Started: '2021-09-05' },
+    { ID: 106, Name: 'Burak Şahin', Department: 'Sales', City: 'Antalya', Salary: 58000, Status: 'Left', Started: '2023-02-14' },
+    { ID: 107, Name: 'Deniz Aydın', Department: 'People', City: 'Ankara', Salary: 64000, Status: 'Active', Started: '2022-06-18' },
+    { ID: 108, Name: 'Can Aksoy', Department: 'Engineering', City: 'Eskisehir', Salary: 78000, Status: 'Active', Started: '2023-04-01' },
+    { ID: 109, Name: 'Büşra Yıldız', Department: 'Finance', City: 'Istanbul', Salary: 74000, Status: 'Active', Started: '2021-12-01' },
+    { ID: 110, Name: 'Emre Arslan', Department: 'Engineering', City: 'Izmir', Salary: 82000, Status: 'Active', Started: '2022-08-15' },
+    { ID: 111, Name: 'Gamze Doğan', Department: 'Design', City: 'Istanbul', Salary: 71000, Status: 'On leave', Started: '2021-05-12' },
+    { ID: 112, Name: 'Oğuzhan Koç', Department: 'Support', City: 'Bursa', Salary: 54000, Status: 'Active', Started: '2023-10-01' },
+    { ID: 113, Name: 'Pelin Vural', Department: 'Engineering', City: 'Istanbul', Salary: 89000, Status: 'Active', Started: '2020-09-01' },
+    { ID: 114, Name: 'Kerem Güneş', Department: 'Marketing', City: 'Ankara', Salary: 63000, Status: 'Active', Started: '2022-11-15' },
+    { ID: 115, Name: 'Hazal Eren', Department: 'Engineering', City: 'Kocaeli', Salary: 81000, Status: 'Active', Started: '2023-01-20' },
+  ],
+  fileName: 'employee_list_2026.csv',
+  sourceType: 'sample',
+};
+
+export const sampleDataset = () => (isEnglish() ? SAMPLE_EN : SAMPLE_TR);
+
 /**
  * Parse CSV text using PapaParse
  */
@@ -36,7 +62,7 @@ export function parseCsv(text: string, fileName?: string): TableDataset {
   });
 
   if (result.errors.length > 0 && result.data.length === 0) {
-    throw new Error(result.errors[0]?.message || 'CSV dosyası okunamadı.');
+    throw new Error(result.errors[0]?.message || t('CSV dosyası okunamadı.'));
   }
 
   const columns = result.meta.fields && result.meta.fields.length > 0
@@ -69,14 +95,14 @@ export function parseExcel(buffer: ArrayBuffer, fileName?: string): TableDataset
   const workbook = XLSX.read(buffer, { type: 'array' });
   const firstSheetName = workbook.SheetNames[0];
   if (!firstSheetName) {
-    throw new Error('Excel dosyasında çalışma sayfası bulunamadı.');
+    throw new Error(t('Excel dosyasında çalışma sayfası bulunamadı.'));
   }
 
   const worksheet = workbook.Sheets[firstSheetName];
   const rawData = XLSX.utils.sheet_to_json<Record<string, unknown>>(worksheet, { defval: '' });
 
   if (rawData.length === 0) {
-    throw new Error('Seçilen Excel sayfası boş.');
+    throw new Error(t('Seçilen Excel sayfası boş.'));
   }
 
   const columnSet = new Set<string>();
@@ -114,7 +140,7 @@ export function parseJsonTable(text: string, fileName?: string): TableDataset {
 
   if (Array.isArray(parsed)) {
     if (parsed.length === 0) {
-      throw new Error('JSON dizisi boş.');
+      throw new Error(t('JSON dizisi boş.'));
     }
     // If array of objects
     if (typeof parsed[0] === 'object' && parsed[0] !== null && !Array.isArray(parsed[0])) {
@@ -155,7 +181,7 @@ export function parseJsonTable(text: string, fileName?: string): TableDataset {
       rawList = [parsed as Record<string, unknown>];
     }
   } else {
-    throw new Error('JSON verisi bir dizi veya nesne olmalıdır.');
+    throw new Error(t('JSON verisi bir dizi veya nesne olmalıdır.'));
   }
 
   const columnSet = new Set<string>();

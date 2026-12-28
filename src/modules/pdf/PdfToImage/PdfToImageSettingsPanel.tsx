@@ -9,6 +9,7 @@ import {
   ZoomIn,
 } from 'lucide-react';
 import type { ExportSettings, ImageFormat, ImageScale } from './types';
+import { t } from '../../../i18n';
 
 interface PdfToImageSettingsPanelProps {
   settings: ExportSettings;
@@ -50,15 +51,15 @@ export const PdfToImageSettingsPanel: FC<PdfToImageSettingsPanelProps> = ({
             <Sliders size={18} />
           </div>
           <div>
-            <h3 className="text-sm font-semibold text-ink">Dışa Aktarma Ayarları</h3>
+            <h3 className="text-sm font-semibold text-ink">{t('Dışa Aktarma Ayarları')}</h3>
             <p className="text-xs text-muted">
-              Görsel formatı ve kalite seçenekleri
+              {t('Görsel formatı ve kalite seçenekleri')}
             </p>
           </div>
         </div>
 
         <span className="shrink-0 whitespace-nowrap px-2 py-0.5 rounded text-xs font-medium bg-sunken text-muted">
-          {selectedCount} / {totalCount} Sayfa
+          {t('{0} / {1} Sayfa', selectedCount, totalCount)}
         </span>
       </div>
 
@@ -71,7 +72,7 @@ export const PdfToImageSettingsPanel: FC<PdfToImageSettingsPanelProps> = ({
           className="flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg bg-sunken hover:bg-line border border-line text-xs font-medium text-ink hover:text-ink transition-colors disabled:opacity-40"
         >
           <CheckSquare size={14} className="text-muted" />
-          <span>Tümünü Seç</span>
+          <span>{t('Tümünü Seç')}</span>
         </button>
 
         <button
@@ -81,7 +82,7 @@ export const PdfToImageSettingsPanel: FC<PdfToImageSettingsPanelProps> = ({
           className="flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg bg-sunken hover:bg-line border border-line text-xs font-medium text-ink hover:text-ink transition-colors disabled:opacity-40"
         >
           <Square size={14} className="text-muted" />
-          <span>Seçimi Kaldır</span>
+          <span>{t('Seçimi Kaldır')}</span>
         </button>
       </div>
 
@@ -90,10 +91,10 @@ export const PdfToImageSettingsPanel: FC<PdfToImageSettingsPanelProps> = ({
         <label className="text-xs font-semibold text-ink flex items-center justify-between">
           <span className="flex items-center gap-1.5">
             <Image size={14} className="text-muted" />
-            Görsel Formatı
+            {t('Görsel Formatı')}
           </span>
           <span className="text-xs text-muted font-normal">
-            {settings.format === 'png' ? 'Kayıpsız & Saydam' : 'Sıkıştırılmış'}
+            {settings.format === 'png' ? t('Kayıpsız & Saydam') : t('Sıkıştırılmış')}
           </span>
         </label>
 
@@ -110,7 +111,7 @@ export const PdfToImageSettingsPanel: FC<PdfToImageSettingsPanelProps> = ({
           >
             <span className="text-xs font-semibold">PNG</span>
             <span className="text-xs text-muted mt-0.5">
-              Net metinler & grafikler
+              {t('Net metinler & grafikler')}
             </span>
           </button>
 
@@ -126,7 +127,7 @@ export const PdfToImageSettingsPanel: FC<PdfToImageSettingsPanelProps> = ({
           >
             <span className="text-xs font-semibold">JPEG</span>
             <span className="text-xs text-muted mt-0.5">
-              Küçük dosya boyutu
+              {t('Küçük dosya boyutu')}
             </span>
           </button>
         </div>
@@ -136,9 +137,9 @@ export const PdfToImageSettingsPanel: FC<PdfToImageSettingsPanelProps> = ({
       {isJpeg && (
         <div className="flex flex-col gap-2 p-3 rounded-lg bg-sunken border border-line">
           <div className="flex items-center justify-between text-xs">
-            <span className="text-ink font-medium">JPEG Kalitesi</span>
+            <span className="text-ink font-medium">{t('JPEG Kalitesi')}</span>
             <span className="font-mono text-ink font-semibold">
-              %{settings.quality}
+              {t('%{0}', settings.quality)}
             </span>
           </div>
 
@@ -154,8 +155,8 @@ export const PdfToImageSettingsPanel: FC<PdfToImageSettingsPanelProps> = ({
           />
 
           <div className="flex items-center justify-between text-xs text-muted">
-            <span>Düşük Boyut (%50)</span>
-            <span>Maksimum (%100)</span>
+            <span>{t('Düşük Boyut (%50)')}</span>
+            <span>{t('Maksimum (%100)')}</span>
           </div>
         </div>
       )}
@@ -165,20 +166,20 @@ export const PdfToImageSettingsPanel: FC<PdfToImageSettingsPanelProps> = ({
         <label className="text-xs font-semibold text-ink flex items-center justify-between">
           <span className="flex items-center gap-1.5">
             <ZoomIn size={14} className="text-muted" />
-            Çözünürlük / Ölçek
+            {t('Çözünürlük / Ölçek')}
           </span>
           <span className="text-xs text-muted font-normal">
-            {settings.scale === 1 && 'Standart ~72 DPI'}
-            {settings.scale === 1.5 && 'Net ~108 DPI'}
-            {settings.scale === 2 && 'Yüksek ~300 DPI'}
+            {settings.scale === 1 && t('Standart ~72 DPI')}
+            {settings.scale === 1.5 && t('Net ~108 DPI')}
+            {settings.scale === 2 && t('Yüksek ~300 DPI')}
           </span>
         </label>
 
         <div className="grid grid-cols-3 gap-1.5 p-1 rounded-lg bg-sunken border border-line">
           {(
             [
-              { id: 1, label: '1x Standart' },
-              { id: 1.5, label: '1.5x Net' },
+              { id: 1, label: t('1x Standart') },
+              { id: 1.5, label: t('1.5x Net') },
               { id: 2, label: '2x HD' },
             ] as const
           ).map((item) => (
@@ -205,7 +206,7 @@ export const PdfToImageSettingsPanel: FC<PdfToImageSettingsPanelProps> = ({
           <div className="flex items-center justify-between text-xs font-medium">
             <span className="text-ink flex items-center gap-1.5 truncate max-w-[200px]">
               <Loader2 size={13} className="animate-spin text-muted flex-shrink-0" />
-              <span className="truncate">{progressStatus || 'İşleniyor...'}</span>
+              <span className="truncate">{progressStatus || t('İşleniyor...')}</span>
             </span>
             <span className="font-mono text-ink">{progressPercent}%</span>
           </div>
@@ -233,15 +234,15 @@ export const PdfToImageSettingsPanel: FC<PdfToImageSettingsPanelProps> = ({
         {isProcessing ? (
           <>
             <Loader2 size={18} className="animate-spin" />
-            <span>Görseller Hazırlanıyor...</span>
+            <span>{t('Görseller Hazırlanıyor...')}</span>
           </>
         ) : (
           <>
             <Archive size={18} />
             <span>
               {selectedCount > 0
-                ? `${selectedCount} Sayfayı İndir (ZIP)`
-                : 'Sayfa Seçiniz'}
+                ? t('{0} Sayfayı İndir (ZIP)', selectedCount)
+                : t('Sayfa Seçiniz')}
             </span>
           </>
         )}
@@ -249,7 +250,7 @@ export const PdfToImageSettingsPanel: FC<PdfToImageSettingsPanelProps> = ({
 
       {totalCount > 0 && selectedCount === 0 && (
         <p className="text-xs text-center text-warn flex items-center justify-center gap-1">
-          İndirmek istediğiniz sayfaları işaretleyin
+          {t('İndirmek istediğiniz sayfaları işaretleyin')}
         </p>
       )}
     </div>

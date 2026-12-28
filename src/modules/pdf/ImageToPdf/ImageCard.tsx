@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import type { ImageFileItem } from './types';
 import { formatBytes } from './utils';
+import { t } from '../../../i18n';
 
 interface ImageCardProps {
   item: ImageFileItem;
@@ -43,7 +44,7 @@ export const ImageCard: FC<ImageCardProps> = ({
       {/* ─── Page Number Badge ─── */}
       <div className="flex flex-col items-center justify-center min-w-[44px] text-ink font-semibold text-xs select-none">
         <span className="text-xs text-muted font-normal">
-          Sayfa
+          {t('Sayfa')}
         </span>
         <span className="text-base text-ink font-mono leading-none">
           {index + 1}
@@ -54,7 +55,7 @@ export const ImageCard: FC<ImageCardProps> = ({
       <div
         onClick={() => onPreview(item)}
         className="relative group/thumb w-16 h-16 sm:w-20 sm:h-20 flex-shrink-0 rounded-lg overflow-hidden bg-sunken border border-line cursor-pointer flex items-center justify-center"
-        title="Büyütmek için tıkla"
+        title={t('Büyütmek için tıkla')}
       >
         <img
           src={item.previewUrl}
@@ -103,7 +104,7 @@ export const ImageCard: FC<ImageCardProps> = ({
         <button
           onClick={() => onMoveUp(index)}
           disabled={isFirst}
-          title={isFirst ? 'İlk sırada' : 'Yukarı taşı'}
+          title={isFirst ? t('İlk sırada') : t('Yukarı taşı')}
           className={`p-2 rounded-lg transition-colors ${
             isFirst
               ? 'opacity-25 cursor-not-allowed text-muted'
@@ -116,7 +117,7 @@ export const ImageCard: FC<ImageCardProps> = ({
         <button
           onClick={() => onMoveDown(index)}
           disabled={isLast}
-          title={isLast ? 'Son sırada' : 'Aşağı taşı'}
+          title={isLast ? t('Son sırada') : t('Aşağı taşı')}
           className={`p-2 rounded-lg transition-colors ${
             isLast
               ? 'opacity-25 cursor-not-allowed text-muted'
@@ -128,7 +129,7 @@ export const ImageCard: FC<ImageCardProps> = ({
 
         <button
           onClick={() => onRemove(item.id)}
-          title="Listeden Çıkar"
+          title={t('Listeden Çıkar')}
           className="p-2 rounded-lg text-muted transition-colors hover:text-bad"
         >
           <Trash2 size={16} />

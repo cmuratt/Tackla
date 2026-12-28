@@ -22,6 +22,7 @@ import {
 } from './utils';
 import { ImageCard } from './ImageCard';
 import { PdfSettingsPanel } from './PdfSettingsPanel';
+import { t } from '../../../i18n';
 
 const tool = getToolById('image-to-pdf')!;
 
@@ -81,7 +82,7 @@ export default function ImageToPdf(): ReturnType<FC> {
         });
       } catch (err) {
         const error = err as Error;
-        setErrorMessage(`"${file.name}" dosyası yüklenemedi: ${error.message}`);
+        setErrorMessage(t('"{0}" dosyası yüklenemedi: {1}', file.name, error.message));
       }
     }
 
@@ -165,15 +166,15 @@ export default function ImageToPdf(): ReturnType<FC> {
     setSuccessMessage(null);
     setIsProcessing(true);
     setProgressPercent(20);
-    setProgressStatus('Örnek görseller hazırlanıyor...');
+    setProgressStatus(t('Örnek görseller hazırlanıyor...'));
 
     try {
       const samples = await createSampleImages();
       setImages((prev) => [...prev, ...samples]);
-      setSuccessMessage('3 adet örnek test görseli başarıyla yüklendi.');
+      setSuccessMessage(t('3 adet örnek test görseli başarıyla yüklendi.'));
     } catch (err) {
       const error = err as Error;
-      setErrorMessage(`Örnekler oluşturulamadı: ${error.message}`);
+      setErrorMessage(t('Örnekler oluşturulamadı: {0}', error.message));
     } finally {
       setIsProcessing(false);
       setProgressPercent(0);
@@ -189,7 +190,7 @@ export default function ImageToPdf(): ReturnType<FC> {
     setErrorMessage(null);
     setSuccessMessage(null);
     setProgressPercent(5);
-    setProgressStatus('Dönüştürme işlemi başlatılıyor...');
+    setProgressStatus(t('Dönüştürme işlemi başlatılıyor...'));
 
     try {
       const blob = await generatePdfFromImages(
@@ -205,11 +206,11 @@ export default function ImageToPdf(): ReturnType<FC> {
       downloadBlob(blob, downloadName);
 
       setSuccessMessage(
-        `PDF başarıyla oluşturuldu (${formatBytes(blob.size)}) ve indirildi!`
+        t('PDF başarıyla oluşturuldu ({0}) ve indirildi!', formatBytes(blob.size))
       );
     } catch (err) {
       const error = err as Error;
-      setErrorMessage(`PDF oluşturulurken hata meydana geldi: ${error.message}`);
+      setErrorMessage(t('PDF oluşturulurken hata meydana geldi: {0}', error.message));
     } finally {
       setIsProcessing(false);
       setProgressPercent(0);
@@ -244,16 +245,16 @@ export default function ImageToPdf(): ReturnType<FC> {
             <div>
               <div className="flex items-center gap-2">
                 <h2 className="text-sm sm:text-base font-semibold text-ink">
-                  Görsel Listesi
+                  {t('Görsel Listesi')}
                 </h2>
                 <span className="shrink-0 whitespace-nowrap px-2 py-0.5 rounded text-xs font-medium bg-sunken text-muted">
-                  {images.length} Sayfa
+                  {t('{0} Sayfa', images.length)}
                 </span>
               </div>
               <p className="text-xs text-muted">
                 {images.length === 0
-                  ? 'PDF sayfalarına dönüştürmek istediğiniz görselleri ekleyin'
-                  : `Toplam boyut: ${formatBytes(totalSize)} — Sıralamayı oklarla değiştirebilirsiniz`}
+                  ? t('PDF sayfalarına dönüştürmek istediğiniz görselleri ekleyin')
+                  : t('Toplam boyut: {0} — Sıralamayı oklarla değiştirebilirsiniz', formatBytes(totalSize))}
               </p>
             </div>
           </div>
@@ -265,7 +266,7 @@ export default function ImageToPdf(): ReturnType<FC> {
               className="flex items-center gap-1.5 py-2 px-3.5 rounded-lg bg-enamel raised hover:bg-enamel-hover text-white text-xs font-semibold transition-colors"
             >
               <Plus size={15} />
-              <span>Yeni Görseller Ekle</span>
+              <span>{t('Yeni Görseller Ekle')}</span>
             </button>
 
             <button
@@ -274,7 +275,7 @@ export default function ImageToPdf(): ReturnType<FC> {
               onClick={handleLoadSamples}
               className="flex items-center gap-1.5 py-2 px-3 rounded-lg bg-sunken hover:bg-line text-ink hover:text-ink border border-line text-xs font-medium transition-colors disabled:opacity-50"
             >
-              <span>Örnek Yükle</span>
+              <span>{t('Örnek Yükle')}</span>
             </button>
 
             {images.length > 0 && (
@@ -285,7 +286,7 @@ export default function ImageToPdf(): ReturnType<FC> {
                 className="flex items-center gap-1.5 py-2 px-3 rounded-lg text-muted border text-xs font-medium transition-colors disabled:opacity-50 hover:text-bad border-line"
               >
                 <Trash2 size={14} />
-                <span>Tümünü Temizle</span>
+                <span>{t('Tümünü Temizle')}</span>
               </button>
             )}
           </div>
@@ -344,10 +345,10 @@ export default function ImageToPdf(): ReturnType<FC> {
                 </div>
 
                 <h3 className="text-base sm:text-lg font-semibold text-ink mb-1">
-                  Görsellerinizi buraya sürükleyip bırakın
+                  {t('Görsellerinizi buraya sürükleyip bırakın')}
                 </h3>
                 <p className="text-xs sm:text-sm text-muted max-w-md mb-5">
-                  veya bilgisayarınızdan çoklu görsel seçmek için tıklayın.
+                  {t('veya bilgisayarınızdan çoklu görsel seçmek için tıklayın.')}
                 </p>
 
                 <div className="flex flex-wrap items-center justify-center gap-2 mb-6">
@@ -370,7 +371,7 @@ export default function ImageToPdf(): ReturnType<FC> {
                     }}
                     className="py-2.5 px-5 rounded-lg bg-enamel raised hover:bg-enamel-hover text-white font-semibold text-xs sm:text-sm transition-colors"
                   >
-                    Görselleri Seç
+                    {t('Görselleri Seç')}
                   </button>
 
                   <button
@@ -381,7 +382,7 @@ export default function ImageToPdf(): ReturnType<FC> {
                     }}
                     className="flex items-center gap-1.5 py-2.5 px-4 rounded-lg bg-sunken hover:bg-line border border-line text-ink hover:text-ink text-xs sm:text-sm font-medium transition-colors"
                   >
-                    <span>Örnek Görsellerle Dene</span>
+                    <span>{t('Örnek Görsellerle Dene')}</span>
                   </button>
                 </div>
               </div>
@@ -400,16 +401,16 @@ export default function ImageToPdf(): ReturnType<FC> {
                   }`}
                 >
                   <UploadCloud size={16} className="text-muted" />
-                  <span>Daha fazla görsel eklemek için buraya sürükleyin veya tıklayın</span>
+                  <span>{t('Daha fazla görsel eklemek için buraya sürükleyin veya tıklayın')}</span>
                 </div>
 
                 {/* List Header with Reorder Hint */}
                 <div className="flex items-center justify-between text-xs text-muted px-1">
                   <div className="flex items-center gap-1.5">
                     <ArrowUpDown size={13} className="text-muted" />
-                    <span>PDF içindeki sayfa sırası yukarıdan aşağıyadır</span>
+                    <span>{t('PDF içindeki sayfa sırası yukarıdan aşağıyadır')}</span>
                   </div>
-                  <span>{images.length} / {images.length} Sayfa</span>
+                  <span>{t('{0} / {1} Sayfa', images.length, images.length)}</span>
                 </div>
 
                 {/* List of Image Cards */}
@@ -486,13 +487,13 @@ export default function ImageToPdf(): ReturnType<FC> {
 
               {/* Modal Footer */}
               <div className="p-3 bg-sunken border-t border-line flex items-center justify-between text-xs text-muted">
-                <span>Boyut: {formatBytes(previewItem.size)}</span>
+                <span>{t('Boyut: {0}', formatBytes(previewItem.size))}</span>
                 <button
                   type="button"
                   onClick={() => setPreviewItem(null)}
                   className="py-1 px-3 rounded-md bg-sunken hover:bg-line text-ink font-medium transition-colors"
                 >
-                  Kapat
+                  {t('Kapat')}
                 </button>
               </div>
             </div>

@@ -1,5 +1,6 @@
 import type { PixelCrop } from 'react-image-crop';
 import type { EditorSettings, AspectRatioOption, OriginalImageInfo } from './types';
+import { t } from '../../../i18n';
 
 export function formatBytes(bytes: number): string {
   if (bytes === 0) return '0 B';
@@ -48,7 +49,7 @@ export function loadOriginalImage(file: File): Promise<OriginalImageInfo> {
 
     img.onerror = () => {
       URL.revokeObjectURL(url);
-      reject(new Error(`"${file.name}" görseli yüklenemedi.`));
+      reject(new Error(t('"{0}" görseli yüklenemedi.', file.name)));
     };
 
     img.src = url;
@@ -80,7 +81,7 @@ export function renderProcessedCanvas(
   cropCanvas.width = Math.max(1, cropW);
   cropCanvas.height = Math.max(1, cropH);
   const cropCtx = cropCanvas.getContext('2d');
-  if (!cropCtx) throw new Error('Canvas render context oluşturulamadı.');
+  if (!cropCtx) throw new Error(t('Canvas render context oluşturulamadı.'));
 
   cropCtx.imageSmoothingEnabled = true;
   cropCtx.imageSmoothingQuality = 'high';
@@ -95,7 +96,7 @@ export function renderProcessedCanvas(
   finalCanvas.width = finalWidth;
   finalCanvas.height = finalHeight;
   const ctx = finalCanvas.getContext('2d');
-  if (!ctx) throw new Error('Hedef canvas oluşturulamadı.');
+  if (!ctx) throw new Error(t('Hedef canvas oluşturulamadı.'));
 
   ctx.imageSmoothingEnabled = true;
   ctx.imageSmoothingQuality = 'high';
@@ -151,7 +152,7 @@ export async function exportEditedImage(
     canvas.toBlob(
       (blob) => {
         if (!blob) {
-          reject(new Error('Görsel dışa aktarılamadı.'));
+          reject(new Error(t('Görsel dışa aktarılamadı.')));
           return;
         }
         const url = URL.createObjectURL(blob);
@@ -223,20 +224,20 @@ export async function createSampleImage(): Promise<{ file: File; info: OriginalI
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.font = 'bold 52px sans-serif';
-  ctx.fillText('Tackla Görsel Düzenleyici', w / 2, h / 2 - 60);
+  ctx.fillText(t('Tackla Görsel Düzenleyici'), w / 2, h / 2 - 60);
 
   ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
   ctx.font = '26px sans-serif';
-  ctx.fillText('Kırpma, Boyutlandırma & Döndürme Demo Belgesi', w / 2, h / 2 + 15);
+  ctx.fillText(t('Kırpma, Boyutlandırma & Döndürme Demo Belgesi'), w / 2, h / 2 + 15);
 
   ctx.fillStyle = 'rgba(255, 255, 255, 0.6)';
   ctx.font = '20px monospace';
-  ctx.fillText('Orijinal Çözünürlük: 1600 × 1000 px (16:10)', w / 2, h / 2 + 75);
+  ctx.fillText(t('Orijinal Çözünürlük: 1600 × 1000 px (16:10)'), w / 2, h / 2 + 75);
 
   const blob = await new Promise<Blob | null>((res) => canvas.toBlob(res, 'image/png'));
-  if (!blob) throw new Error('Örnek görsel oluşturulamadı.');
+  if (!blob) throw new Error(t('Örnek görsel oluşturulamadı.'));
 
-  const file = new File([blob], 'tackla_ornek_gorsel_1600x1000.png', { type: 'image/png' });
+  const file = new File([blob], t('tackla_ornek_gorsel_1600x1000.png'), { type: 'image/png' });
   const url = URL.createObjectURL(blob);
 
   return {

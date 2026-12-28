@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import type { ImageItem, TargetFormat, ConverterSettings } from './types';
 import { formatBytes } from './utils';
+import { t } from '../../../i18n';
 
 interface ImageCardProps {
   item: ImageItem;
@@ -47,7 +48,7 @@ export const ImageCard: FC<ImageCardProps> = ({
         <div
           onClick={() => onPreview(item)}
           className="relative group/thumb w-16 h-16  flex-shrink-0 rounded-lg overflow-hidden bg-sunken border border-line cursor-pointer flex items-center justify-center"
-          title="Büyük boyutta incele"
+          title={t('Büyük boyutta incele')}
         >
           <img
             src={item.convertedUrl || item.previewUrl}
@@ -109,7 +110,7 @@ export const ImageCard: FC<ImageCardProps> = ({
           {item.isConverting ? (
             <div className="flex items-center gap-1.5 text-xs text-muted">
               <Loader2 size={13} className="animate-spin" />
-              <span>Dönüştürülüyor...</span>
+              <span>{t('Dönüştürülüyor...')}</span>
             </div>
           ) : item.convertedSize ? (
             <div className="flex items-center gap-2">
@@ -141,7 +142,7 @@ export const ImageCard: FC<ImageCardProps> = ({
             </div>
           ) : (
             <span className="text-xs text-muted italic">
-              Hazır
+              {t('Hazır')}
             </span>
           )}
         </div>
@@ -152,7 +153,7 @@ export const ImageCard: FC<ImageCardProps> = ({
             type="button"
             onClick={() => onDownloadSingle(item)}
             disabled={item.isConverting}
-            title="Dönüştürülmüş Görseli İndir"
+            title={t('Dönüştürülmüş Görseli İndir')}
             className="flex items-center gap-1.5 py-1.5 px-3 rounded-lg bg-sunken hover:bg-ink text-ink hover:text-paper border border-line-strong hover:border-line-strong text-xs font-medium transition-colors disabled:opacity-40"
           >
             {item.isConverting ? (
@@ -162,13 +163,13 @@ export const ImageCard: FC<ImageCardProps> = ({
             ) : (
               <Download size={13} />
             )}
-            <span>İndir</span>
+            <span>{t('İndir')}</span>
           </button>
 
           <button
             type="button"
             onClick={() => onRemove(item.id)}
-            title="Listeden Çıkar"
+            title={t('Listeden Çıkar')}
             className="p-1.5 rounded-lg text-muted transition-colors hover:text-bad"
           >
             <Trash2 size={15} />

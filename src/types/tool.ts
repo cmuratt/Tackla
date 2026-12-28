@@ -3,13 +3,15 @@
  * All agents MUST use these types when registering new tools.
  */
 
+import type { MessageKey } from '../i18n';
+
 /** Supported tool categories */
 export type ToolCategory = 'text' | 'daily' | 'pdf' | 'image' | 'media';
 
 /** Category metadata for display purposes */
 export interface CategoryMeta {
   id: ToolCategory | 'all';
-  label: string;
+  label: MessageKey;
 }
 
 /** A single registered tool */
@@ -17,9 +19,9 @@ export interface Tool {
   /** Unique kebab-case identifier, e.g. "word-counter" */
   id: string;
   /** Human-readable display name */
-  title: string;
+  title: MessageKey;
   /** One-sentence description shown on the dashboard card */
-  description: string;
+  description: MessageKey;
   /** Which category this tool belongs to */
   category: ToolCategory;
   /** Router path, e.g. "/tools/word-counter" */

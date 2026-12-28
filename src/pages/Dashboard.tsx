@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Search,
@@ -25,6 +25,7 @@ import { Implement } from '../components/layout/Implement';
 import { tools } from '../config/tools';
 import { CATEGORY_META } from '../types/tool';
 import type { Tool, ToolCategory } from '../types/tool';
+import { t } from '../i18n';
 
 /** tools.ts'teki `icon` adları. Yeni bir ikon kullanan araç buraya da eklenmeli. */
 const ICON_MAP: Record<string, LucideIcon> = {
@@ -64,11 +65,11 @@ function ToolRow({ tool }: { tool: Tool }) {
         <Icon size={21} strokeWidth={1.75} className="mt-0.5 shrink-0 text-brand" />
         <span className="min-w-0">
           <span className="flex flex-wrap items-center gap-x-2 font-semibold">
-            {tool.title}
-            {tool.isNew && <Badge>Yeni</Badge>}
-            {tool.isBeta && <Badge tone="warn">Beta</Badge>}
+            {t(tool.title)}
+            {tool.isNew && <Badge>{t('Yeni')}</Badge>}
+            {tool.isBeta && <Badge tone="warn">{t('Beta')}</Badge>}
           </span>
-          <span className="block text-sm text-muted">{tool.description}</span>
+          <span className="block text-sm text-muted">{t(tool.description)}</span>
         </span>
       </Link>
     </li>
@@ -79,21 +80,17 @@ export default function Dashboard() {
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<ToolCategory | null>(null);
 
-  const groups = useMemo(() => {
-    const words = normalize(query).split(/\s+/).filter(Boolean);
-    return CATEGORIES.filter((id) => !category || id === category)
-      .map((id) => ({
-        id,
-        tools: tools.filter(
-          (tool) =>
-            tool.category === id &&
-            words.every((word) =>
-              normalize([tool.title, tool.description, ...(tool.tags ?? [])].join(' ')).includes(word)
-            )
-        ),
-      }))
-      .filter((group) => group.tools.length > 0);
-  }, [query, category]);
+  const words = normalize(query).split(/\s+/).filter(Boolean);
+  const matches = (tool: Tool) => {
+    // Her iki dildeki adıyla da bulunabilsin
+    const haystack = normalize(
+      [tool.title, tool.description, t(tool.title), t(tool.description), ...(tool.tags ?? [])].join(' ')
+    );
+    return words.every((word) => haystack.includes(word));
+  };
+  const groups = CATEGORIES.filter((id) => !category || id === category)
+    .map((id) => ({ id, tools: tools.filter((tool) => tool.category === id && matches(tool)) }))
+    .filter((group) => group.tools.length > 0);
 
   const reset = () => {
     setQuery('');
@@ -104,7 +101,7 @@ export default function Dashboard() {
     <main className="page flex-1 pb-12">
       {/* Çakı: parçalar kategori filtresi, sap başlık ve arama */}
       <div className="knife">
-        <div className="knife-tools" role="group" aria-label="Kategori filtresi">
+        <div className="knife-tools" role="group" aria-label={t('Kategori filtresi')}>
           {CATEGORIES.map((id) => (
             <button
               key={id}
@@ -118,14 +115,14 @@ export default function Dashboard() {
               <span className="knife-steel">
                 <Implement category={id} />
               </span>
-              <span className="knife-label">{CATEGORY_META[id].label}</span>
+              <span className="knife-label">{t(CATEGORY_META[id].label)}</span>
             </button>
           ))}
         </div>
         <div className="handle knife-handle">
-          <h1 className="display text-xl sm:text-2xl">Tarayıcınızda açılan çakı</h1>
+          <h1 className="display text-xl sm:text-2xl">{t('Tarayıcınızda açılan çakı')}</h1>
           <label className="relative block w-full sm:max-w-xs">
-            <span className="sr-only">Araç ara</span>
+            <span className="sr-only">{t('Araç ara')}</span>
             <Search
               size={17}
               className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-[#5a6167]"
@@ -135,7 +132,7 @@ export default function Dashboard() {
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Araç ara, örneğin pdf böl"
+              placeholder={t('Araç ara, örneğin pdf böl')}
               autoComplete="off"
               className="knife-search"
             />
@@ -150,7 +147,7 @@ export default function Dashboard() {
             onClick={reset}
             className="mb-4 text-sm font-medium text-muted underline underline-offset-4 hover:text-ink"
           >
-            Tüm araçları göster
+            {t('Tüm araçları göster')}
           </button>
         )}
         <div className={groups.length > 1 ? 'gap-5 md:columns-2' : ''}>
@@ -161,7 +158,7 @@ export default function Dashboard() {
               className="surface mb-5 break-inside-avoid p-3"
             >
               <h2 id={`category-${group.id}`} className="display px-3 pt-2 pb-1 text-lg">
-                {CATEGORY_META[group.id].label}
+                {t(CATEGORY_META[group.id].label)}
               </h2>
               <ul className={groups.length === 1 ? 'grid sm:grid-cols-2' : ''}>
                 {group.tools.map((tool) => (
@@ -173,9 +170,9 @@ export default function Dashboard() {
         </div>
         {groups.length === 0 && (
           <div className="surface px-6 py-10 text-center">
-            <p className="font-semibold">Bu aramaya uyan araç yok</p>
+            <p className="font-semibold">{t('Bu aramaya uyan araç yok')}</p>
             <button type="button" className="btn-ghost mt-4 text-sm" onClick={reset}>
-              Tüm araçları göster
+              {t('Tüm araçları göster')}
             </button>
           </div>
         )}

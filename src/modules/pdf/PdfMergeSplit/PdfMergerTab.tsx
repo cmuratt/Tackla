@@ -18,6 +18,7 @@ import {
   createSamplePdf,
   downloadBlob,
 } from './utils';
+import { t } from '../../../i18n';
 
 export const PdfMergerTab: FC = () => {
   const [files, setFiles] = useState<PdfFileItem[]>([]);
@@ -51,7 +52,7 @@ export const PdfMergerTab: FC = () => {
         });
       } catch (err) {
         const error = err as Error;
-        setErrorMessage(`"${file.name}" dosyası okunamadı: ${error.message}`);
+        setErrorMessage(t('"{0}" dosyası okunamadı: {1}', file.name, error.message));
       }
     }
 
@@ -112,31 +113,31 @@ export const PdfMergerTab: FC = () => {
     setErrorMessage(null);
     setIsProcessing(true);
     try {
-      const sample1 = await createSamplePdf('Tackla Bölüm 1: Özet', 2);
-      const sample2 = await createSamplePdf('Tackla Bölüm 2: Teknik Detaylar', 3);
-      const sample3 = await createSamplePdf('Tackla Bölüm 3: Sonuç ve Ekler', 1);
+      const sample1 = await createSamplePdf(t('Tackla Bölüm 1: Özet'), 2);
+      const sample2 = await createSamplePdf(t('Tackla Bölüm 2: Teknik Detaylar'), 3);
+      const sample3 = await createSamplePdf(t('Tackla Bölüm 3: Sonuç ve Ekler'), 1);
 
       setFiles([
         {
           id: `sample1-${Date.now()}`,
-          file: new File([sample1], 'bolum_1_ozet.pdf', { type: 'application/pdf' }),
-          name: 'bolum_1_ozet.pdf',
+          file: new File([sample1], t('bolum_1_ozet.pdf'), { type: 'application/pdf' }),
+          name: t('bolum_1_ozet.pdf'),
           size: sample1.byteLength,
           pageCount: 2,
           buffer: sample1,
         },
         {
           id: `sample2-${Date.now()}`,
-          file: new File([sample2], 'bolum_2_teknik.pdf', { type: 'application/pdf' }),
-          name: 'bolum_2_teknik.pdf',
+          file: new File([sample2], t('bolum_2_teknik.pdf'), { type: 'application/pdf' }),
+          name: t('bolum_2_teknik.pdf'),
           size: sample2.byteLength,
           pageCount: 3,
           buffer: sample2,
         },
         {
           id: `sample3-${Date.now()}`,
-          file: new File([sample3], 'bolum_3_sonuc.pdf', { type: 'application/pdf' }),
-          name: 'bolum_3_sonuc.pdf',
+          file: new File([sample3], t('bolum_3_sonuc.pdf'), { type: 'application/pdf' }),
+          name: t('bolum_3_sonuc.pdf'),
           size: sample3.byteLength,
           pageCount: 1,
           buffer: sample3,
@@ -144,7 +145,7 @@ export const PdfMergerTab: FC = () => {
       ]);
     } catch (err) {
       const error = err as Error;
-      setErrorMessage(`Örnek PDF oluşturulamadı: ${error.message}`);
+      setErrorMessage(t('Örnek PDF oluşturulamadı: {0}', error.message));
     } finally {
       setIsProcessing(false);
     }
@@ -153,7 +154,7 @@ export const PdfMergerTab: FC = () => {
   // Merge and Download
   const handleMerge = async () => {
     if (files.length < 2) {
-      setErrorMessage('Birleştirmek için en az 2 PDF dosyası eklemelisiniz.');
+      setErrorMessage(t('Birleştirmek için en az 2 PDF dosyası eklemelisiniz.'));
       return;
     }
 
@@ -162,10 +163,10 @@ export const PdfMergerTab: FC = () => {
     try {
       const buffers = files.map((f) => f.buffer);
       const blob = await mergePdfs(buffers);
-      downloadBlob(blob, `birlestirilmis_belge_${files.length}_dosya.pdf`);
+      downloadBlob(blob, t('birlestirilmis_belge_{0}_dosya.pdf', files.length));
     } catch (err) {
       const error = err as Error;
-      setErrorMessage(`PDF'ler birleştirilirken hata oluştu: ${error.message}`);
+      setErrorMessage(t("PDF'ler birleştirilirken hata oluştu: {0}", error.message));
     } finally {
       setIsProcessing(false);
     }
@@ -201,21 +202,21 @@ export const PdfMergerTab: FC = () => {
           <button
             onClick={() => fileInputRef.current?.click()}
             className="btn-accent text-xs sm:text-sm px-3.5 py-1.5"
-            title="Bilgisayarınızdan PDF dosyaları seçin"
+            title={t('Bilgisayarınızdan PDF dosyaları seçin')}
           >
             <Plus size={14} />
-            <span>PDF Dosyası Ekle</span>
+            <span>{t('PDF Dosyası Ekle')}</span>
           </button>
 
           <button
             onClick={handleLoadSamples}
             disabled={isProcessing}
             className="btn-ghost text-xs sm:text-sm px-3.5 py-1.5"
-            title="Denemek için 3 adet örnek PDF belgesi oluşturur ve yükler"
+            title={t('Denemek için 3 adet örnek PDF belgesi oluşturur ve yükler')}
           >
             <RotateCcw size={14} />
-            <span className="hidden sm:inline">Örnek Dosyalar Yükle</span>
-            <span className="sm:hidden">Örnekler</span>
+            <span className="hidden sm:inline">{t('Örnek Dosyalar Yükle')}</span>
+            <span className="sm:hidden">{t('Örnekler')}</span>
           </button>
         </div>
 
@@ -223,10 +224,10 @@ export const PdfMergerTab: FC = () => {
           <button
             onClick={() => setFiles([])}
             className="btn-ghost text-xs sm:text-sm px-3.5 py-1.5 text-muted ml-auto hover:text-bad"
-            title="Listeyi temizle"
+            title={t('Listeyi temizle')}
           >
             <Trash2 size={14} />
-            <span>Tümünü Temizle</span>
+            <span>{t('Tümünü Temizle')}</span>
           </button>
         )}
       </div>
@@ -255,10 +256,10 @@ export const PdfMergerTab: FC = () => {
           <FileUp size={24} />
         </div>
         <p className="text-sm font-semibold text-ink">
-          Birleştirmek istediğiniz PDF dosyalarını buraya sürükleyin
+          {t('Birleştirmek istediğiniz PDF dosyalarını buraya sürükleyin')}
         </p>
         <p className="text-xs text-faint mt-1">
-          veya cihazınızdan seçmek için tıklayın (birden fazla dosya seçebilirsiniz)
+          {t('veya cihazınızdan seçmek için tıklayın (birden fazla dosya seçebilirsiniz)')}
         </p>
       </div>
 
@@ -269,13 +270,13 @@ export const PdfMergerTab: FC = () => {
           <div className="surface flex flex-wrap items-center justify-between gap-3 p-4">
             <div className="flex items-center gap-3">
               <span className="badge px-3 py-1 rounded-md bg-sunken text-ink border border-line-strong font-semibold text-xs">
-                {files.length} Belge
+                {t('{0} Belge', files.length)}
               </span>
               <span className="badge px-3 py-1 rounded-md bg-good-soft text-good border border-good/40 font-semibold text-xs">
-                {totalPages} Sayfa Toplam
+                {t('{0} Sayfa Toplam', totalPages)}
               </span>
               <span className="text-xs text-faint hidden sm:inline">
-                Toplam Boyut: {formatBytes(totalSize)}
+                {t('Toplam Boyut: {0}', formatBytes(totalSize))}
               </span>
             </div>
 
@@ -287,12 +288,12 @@ export const PdfMergerTab: FC = () => {
               {isProcessing ? (
                 <>
                   <div className="spinner w-3.5 h-3.5" />
-                  <span>Birleştiriliyor...</span>
+                  <span>{t('Birleştiriliyor...')}</span>
                 </>
               ) : (
                 <>
                   <FileStack size={16} />
-                  <span>PDF'leri Birleştir ve İndir</span>
+                  <span>{t("PDF'leri Birleştir ve İndir")}</span>
                 </>
               )}
             </button>
@@ -301,7 +302,7 @@ export const PdfMergerTab: FC = () => {
           {/* Reorderable Files List */}
           <div className="flex flex-col gap-2">
             <span className="text-xs font-semibold text-muted px-1">
-              Birleştirme Sırası (Oklarla sırayı değiştirebilirsiniz):
+              {t('Birleştirme Sırası (Oklarla sırayı değiştirebilirsiniz):')}
             </span>
 
             <div className="flex flex-col gap-2">
@@ -325,7 +326,7 @@ export const PdfMergerTab: FC = () => {
                         {item.name}
                       </span>
                       <div className="flex items-center gap-2 text-xs text-faint">
-                        <span>{item.pageCount} sayfa</span>
+                        <span>{t('{0} sayfa', item.pageCount)}</span>
                         <span>•</span>
                         <span>{formatBytes(item.size)}</span>
                       </div>
@@ -338,7 +339,7 @@ export const PdfMergerTab: FC = () => {
                       onClick={() => handleMoveUp(idx)}
                       disabled={idx === 0}
                       className="p-1.5 rounded-md hover:bg-sunken text-muted hover:text-ink disabled:opacity-20 disabled:cursor-not-allowed transition-colors"
-                      title="Yukarı Taşı"
+                      title={t('Yukarı Taşı')}
                     >
                       <ArrowUp size={15} />
                     </button>
@@ -347,7 +348,7 @@ export const PdfMergerTab: FC = () => {
                       onClick={() => handleMoveDown(idx)}
                       disabled={idx === files.length - 1}
                       className="p-1.5 rounded-md hover:bg-sunken text-muted hover:text-ink disabled:opacity-20 disabled:cursor-not-allowed transition-colors"
-                      title="Aşağı Taşı"
+                      title={t('Aşağı Taşı')}
                     >
                       <ArrowDown size={15} />
                     </button>
@@ -357,7 +358,7 @@ export const PdfMergerTab: FC = () => {
                     <button
                       onClick={() => handleRemove(item.id)}
                       className="p-1.5 rounded-md hover:bg-bad-soft text-faint hover:text-bad transition-colors"
-                      title="Listeden Kaldır"
+                      title={t('Listeden Kaldır')}
                     >
                       <Trash2 size={15} />
                     </button>
@@ -372,14 +373,14 @@ export const PdfMergerTab: FC = () => {
       {files.length === 0 && (
         <div className="surface p-8 flex flex-col items-center justify-center text-center gap-3">
           <p className="text-sm font-medium text-muted">
-            Henüz birleştirilecek dosya yüklenmedi.
+            {t('Henüz birleştirilecek dosya yüklenmedi.')}
           </p>
           <button
             onClick={handleLoadSamples}
             disabled={isProcessing}
             className="btn-accent text-xs px-4 py-2 mt-1"
           >
-            Hızlı Test: 3 Örnek PDF Yükle
+            {t('Hızlı Test: 3 Örnek PDF Yükle')}
           </button>
         </div>
       )}

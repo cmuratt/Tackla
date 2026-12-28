@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import type { ConverterSettings, TargetFormat, MaxDimension } from './types';
 import { formatBytes } from './utils';
+import { t } from '../../../i18n';
 
 interface ConverterSettingsPanelProps {
   settings: ConverterSettings;
@@ -54,15 +55,15 @@ export const ConverterSettingsPanel: FC<ConverterSettingsPanelProps> = ({
             <Sliders size={18} />
           </div>
           <div>
-            <h3 className="text-sm font-semibold text-ink">Dönüştürme Ayarları</h3>
+            <h3 className="text-sm font-semibold text-ink">{t('Dönüştürme Ayarları')}</h3>
             <p className="text-xs text-muted">
-              Format, kalite ve boyut optimizasyonu
+              {t('Format, kalite ve boyut optimizasyonu')}
             </p>
           </div>
         </div>
 
         <span className="shrink-0 whitespace-nowrap px-2 py-0.5 rounded text-xs font-medium bg-sunken text-muted">
-          {fileCount} Görsel
+          {t('{0} Görsel', fileCount)}
         </span>
       </div>
 
@@ -71,19 +72,19 @@ export const ConverterSettingsPanel: FC<ConverterSettingsPanelProps> = ({
         <label className="text-xs font-semibold text-ink flex items-center justify-between">
           <span className="flex items-center gap-1.5">
             <Layers size={14} className="text-muted" />
-            Hedef Format
+            {t('Hedef Format')}
           </span>
           <span className="text-xs text-good font-normal">
-            {settings.targetFormat === 'webp' && 'Önerilen: En iyi sıkıştırma'}
-            {settings.targetFormat === 'jpeg' && 'Geniş uyumluluk'}
-            {settings.targetFormat === 'png' && 'Kayıpsız kalite'}
+            {settings.targetFormat === 'webp' && t('Önerilen: En iyi sıkıştırma')}
+            {settings.targetFormat === 'jpeg' && t('Geniş uyumluluk')}
+            {settings.targetFormat === 'png' && t('Kayıpsız kalite')}
           </span>
         </label>
 
         <div className="grid grid-cols-3 gap-1.5 p-1 rounded-lg bg-sunken border border-line">
           {(
             [
-              { id: 'webp', label: 'WEBP', badge: 'Popüler' },
+              { id: 'webp', label: 'WEBP', badge: t('Popüler') },
               { id: 'jpeg', label: 'JPG', badge: '' },
               { id: 'png', label: 'PNG', badge: '' },
             ] as const
@@ -114,10 +115,10 @@ export const ConverterSettingsPanel: FC<ConverterSettingsPanelProps> = ({
       <div className="flex flex-col gap-2 p-3.5 rounded-lg bg-sunken border border-line">
         <div className="flex items-center justify-between text-xs">
           <span className="text-ink font-semibold flex items-center gap-1.5">
-            Sıkıştırma Kalitesi
+            {t('Sıkıştırma Kalitesi')}
           </span>
           <span className="font-mono text-ink font-semibold">
-            %{settings.quality}
+            {t('%{0}', settings.quality)}
           </span>
         </div>
 
@@ -133,13 +134,13 @@ export const ConverterSettingsPanel: FC<ConverterSettingsPanelProps> = ({
         />
 
         <div className="flex items-center justify-between text-xs text-muted">
-          <span>Yüksek Sıkıştırma (%10)</span>
-          <span>Kayıpsız Benzeri (%100)</span>
+          <span>{t('Yüksek Sıkıştırma (%10)')}</span>
+          <span>{t('Kayıpsız Benzeri (%100)')}</span>
         </div>
 
         {isLossless && (
           <p className="text-xs text-warn italic mt-0.5">
-            PNG formatı kayıpsızdır, kalite ayarı WebP ve JPEG formatlarında etkilidir.
+            {t('PNG formatı kayıpsızdır, kalite ayarı WebP ve JPEG formatlarında etkilidir.')}
           </p>
         )}
       </div>
@@ -149,17 +150,17 @@ export const ConverterSettingsPanel: FC<ConverterSettingsPanelProps> = ({
         <label className="text-xs font-semibold text-ink flex items-center justify-between">
           <span className="flex items-center gap-1.5">
             <Maximize2 size={14} className="text-muted" />
-            Maksimum Çözünürlük Sınırı
+            {t('Maksimum Çözünürlük Sınırı')}
           </span>
           <span className="text-xs text-muted font-normal">
-            En/boy oranı korunur
+            {t('En/boy oranı korunur')}
           </span>
         </label>
 
         <div className="grid grid-cols-2 gap-1.5 p-1 rounded-lg bg-sunken border border-line">
           {(
             [
-              { id: 0, label: 'Orijinal Boyut' },
+              { id: 0, label: t('Orijinal Boyut') },
               { id: 1920, label: '1920 px (FHD)' },
               { id: 1280, label: '1280 px (HD)' },
               { id: 800, label: '800 px (Web)' },
@@ -186,11 +187,11 @@ export const ConverterSettingsPanel: FC<ConverterSettingsPanelProps> = ({
       {fileCount > 0 && totalConvertedSize > 0 && (
         <div className="p-3.5 rounded-lg bg-sunken border border-line flex flex-col gap-2 text-xs">
           <div className="flex items-center justify-between">
-            <span className="text-muted">Orijinal Toplam:</span>
+            <span className="text-muted">{t('Orijinal Toplam:')}</span>
             <span className="font-mono text-ink">{formatBytes(totalOriginalSize)}</span>
           </div>
           <div className="flex items-center justify-between">
-            <span className="text-muted">Optimize Toplam:</span>
+            <span className="text-muted">{t('Optimize Toplam:')}</span>
             <span className="font-mono font-semibold text-ink">
               {formatBytes(totalConvertedSize)}
             </span>
@@ -200,10 +201,10 @@ export const ConverterSettingsPanel: FC<ConverterSettingsPanelProps> = ({
             <div className="flex items-center justify-between pt-2 border-t border-line text-good font-semibold">
               <span className="flex items-center gap-1 text-xs">
                 <TrendingDown size={14} />
-                Kazanılan Alan:
+                {t('Kazanılan Alan:')}
               </span>
               <span className="font-mono">
-                {formatBytes(totalSavedBytes)} (-%{savingsPercent})
+                {formatBytes(totalSavedBytes)} (-{t('%{0}', savingsPercent)})
               </span>
             </div>
           )}
@@ -216,7 +217,7 @@ export const ConverterSettingsPanel: FC<ConverterSettingsPanelProps> = ({
           <div className="flex items-center justify-between text-xs font-medium">
             <span className="text-ink flex items-center gap-1.5 truncate max-w-[200px]">
               <Loader2 size={13} className="animate-spin text-muted flex-shrink-0" />
-              <span className="truncate">{progressStatus || 'İşleniyor...'}</span>
+              <span className="truncate">{progressStatus || t('İşleniyor...')}</span>
             </span>
             <span className="font-mono text-ink">{progressPercent}%</span>
           </div>
@@ -244,19 +245,19 @@ export const ConverterSettingsPanel: FC<ConverterSettingsPanelProps> = ({
         {isProcessing ? (
           <>
             <Loader2 size={18} className="animate-spin" />
-            <span>Görseller İşleniyor...</span>
+            <span>{t('Görseller İşleniyor...')}</span>
           </>
         ) : (
           <>
             <Archive size={18} />
-            <span>Tümünü Dönüştür ve İndir (ZIP)</span>
+            <span>{t('Tümünü Dönüştür ve İndir (ZIP)')}</span>
           </>
         )}
       </button>
 
       {fileCount === 0 && (
         <p className="text-xs text-center text-muted flex items-center justify-center gap-1">
-          Başlamak için sol taraftan görsel ekleyin
+          {t('Başlamak için sol taraftan görsel ekleyin')}
         </p>
       )}
     </div>

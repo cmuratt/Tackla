@@ -5,6 +5,7 @@ import { getToolById } from '../../../config/tools';
 import type { QrTab } from './types';
 import { QrGenerator } from './QrGenerator';
 import { QrScanner } from './QrScanner';
+import { t } from '../../../i18n';
 
 const tool = getToolById('qr-tool')!;
 
@@ -25,7 +26,7 @@ export default function QrTool(): ReturnType<FC> {
             }`}
           >
             <QrCode size={16} />
-            <span>QR Kod Oluştur</span>
+            <span>{t('QR Kod Oluştur')}</span>
           </button>
 
           <button
@@ -37,7 +38,7 @@ export default function QrTool(): ReturnType<FC> {
             }`}
           >
             <ScanLine size={16} />
-            <span>QR Kod Tara / Oku</span>
+            <span>{t('QR Kod Tara / Oku')}</span>
           </button>
         </div>
 

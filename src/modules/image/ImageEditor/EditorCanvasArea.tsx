@@ -7,6 +7,7 @@ import {
 } from 'lucide-react';
 import type { EditorSettings, OriginalImageInfo } from './types';
 import { getNumericAspectRatio, renderProcessedCanvas } from './utils';
+import { t } from '../../../i18n';
 
 interface EditorCanvasAreaProps {
   imageInfo: OriginalImageInfo;
@@ -70,7 +71,7 @@ export const EditorCanvasArea: FC<EditorCanvasAreaProps> = ({
             }`}
           >
             <CropIcon size={14} />
-            <span>Kırpma & Seçim Modu</span>
+            <span>{t('Kırpma & Seçim Modu')}</span>
           </button>
 
           <button
@@ -83,12 +84,12 @@ export const EditorCanvasArea: FC<EditorCanvasAreaProps> = ({
             }`}
           >
             <Eye size={14} />
-            <span>Canlı Çıktı Önizleme</span>
+            <span>{t('Canlı Çıktı Önizleme')}</span>
           </button>
         </div>
 
         <div className="flex items-center gap-2 text-xs font-mono text-muted px-2">
-          <span>Çıktı:</span>
+          <span>{t('Çıktı:')}</span>
           <span className="font-semibold text-ink">
             {currentOutputW} × {currentOutputH} px
           </span>
@@ -126,7 +127,7 @@ export const EditorCanvasArea: FC<EditorCanvasAreaProps> = ({
 
             {completedCrop && completedCrop.width > 0 && (
               <div className="mt-3 text-sm text-muted flex items-center gap-2">
-                <span>Kırpma:</span>
+                <span>{t('Kırpma:')}</span>
                 <span className="font-semibold text-ink">
                   {Math.round(completedCrop.width)} × {Math.round(completedCrop.height)} px
                 </span>
@@ -141,7 +142,7 @@ export const EditorCanvasArea: FC<EditorCanvasAreaProps> = ({
               className="max-h-[65vh] max-w-full rounded-lg border border-line object-contain"
             />
             <div className="mt-3 text-sm text-muted flex items-center gap-2">
-              <span>Gerçek Piksel Çıktısı:</span>
+              <span>{t('Gerçek Piksel Çıktısı:')}</span>
               <span className="font-semibold text-ink">
                 {currentOutputW} × {currentOutputH} px
               </span>

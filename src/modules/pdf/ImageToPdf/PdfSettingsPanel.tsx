@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import type { PdfSettings, PageSize, PageOrientation, PageMargin, ImageFit } from './types';
 import { formatBytes } from './utils';
+import { t } from '../../../i18n';
 
 interface PdfSettingsPanelProps {
   settings: PdfSettings;
@@ -54,15 +55,15 @@ export const PdfSettingsPanel: FC<PdfSettingsPanelProps> = ({
             <Sliders size={18} />
           </div>
           <div>
-            <h3 className="text-sm font-semibold text-ink">PDF Sayfa Ayarları</h3>
+            <h3 className="text-sm font-semibold text-ink">{t('PDF Sayfa Ayarları')}</h3>
             <p className="text-xs text-muted">
-              Çıktı formatı ve yerleşim tercihleri
+              {t('Çıktı formatı ve yerleşim tercihleri')}
             </p>
           </div>
         </div>
 
         <span className="shrink-0 whitespace-nowrap px-2 py-0.5 rounded text-xs font-medium bg-sunken text-muted">
-          {fileCount} Görsel
+          {t('{0} Görsel', fileCount)}
         </span>
       </div>
 
@@ -71,12 +72,12 @@ export const PdfSettingsPanel: FC<PdfSettingsPanelProps> = ({
         <label className="text-xs font-semibold text-ink flex items-center justify-between">
           <span className="flex items-center gap-1.5">
             <FileText size={14} className="text-muted" />
-            Sayfa Boyutu
+            {t('Sayfa Boyutu')}
           </span>
           <span className="text-xs text-muted font-normal">
             {settings.pageSize === 'a4' && '210 × 297 mm'}
             {settings.pageSize === 'letter' && '216 × 279 mm'}
-            {settings.pageSize === 'fit' && 'Orijinal Boyut'}
+            {settings.pageSize === 'fit' && t('Orijinal Boyut')}
           </span>
         </label>
 
@@ -84,8 +85,8 @@ export const PdfSettingsPanel: FC<PdfSettingsPanelProps> = ({
           {(
             [
               { id: 'a4', label: 'A4' },
-              { id: 'letter', label: 'Letter' },
-              { id: 'fit', label: 'Uydur' },
+              { id: 'letter', label: t('Letter') },
+              { id: 'fit', label: t('Uydur') },
             ] as const
           ).map((item) => (
             <button
@@ -110,11 +111,11 @@ export const PdfSettingsPanel: FC<PdfSettingsPanelProps> = ({
         <label className="text-xs font-semibold text-ink flex items-center justify-between">
           <span className="flex items-center gap-1.5">
             <Compass size={14} className="text-muted" />
-            Sayfa Yönü
+            {t('Sayfa Yönü')}
           </span>
           {isFitPage && (
             <span className="text-xs text-warn font-normal">
-              Görsele göre kilitli
+              {t('Görsele göre kilitli')}
             </span>
           )}
         </label>
@@ -122,9 +123,9 @@ export const PdfSettingsPanel: FC<PdfSettingsPanelProps> = ({
         <div className="grid grid-cols-3 gap-1.5 p-1 rounded-lg bg-sunken border border-line">
           {(
             [
-              { id: 'portrait', label: 'Dikey' },
-              { id: 'landscape', label: 'Yatay' },
-              { id: 'auto', label: 'Otomatik' },
+              { id: 'portrait', label: t('Dikey') },
+              { id: 'landscape', label: t('Yatay') },
+              { id: 'auto', label: t('Otomatik') },
             ] as const
           ).map((item) => (
             <button
@@ -151,7 +152,7 @@ export const PdfSettingsPanel: FC<PdfSettingsPanelProps> = ({
         <label className="text-xs font-semibold text-ink flex items-center justify-between">
           <span className="flex items-center gap-1.5">
             <Minimize2 size={14} className="text-muted" />
-            Kenar Boşluğu (Margin)
+            {t('Kenar Boşluğu (Margin)')}
           </span>
           <span className="text-xs text-muted font-normal">
             {settings.margin === 'none' && '0 mm'}
@@ -190,7 +191,7 @@ export const PdfSettingsPanel: FC<PdfSettingsPanelProps> = ({
         <label className="text-xs font-semibold text-ink flex items-center justify-between">
           <span className="flex items-center gap-1.5">
             <Maximize2 size={14} className="text-muted" />
-            Görsel Yerleşimi
+            {t('Görsel Yerleşimi')}
           </span>
         </label>
 
@@ -205,9 +206,9 @@ export const PdfSettingsPanel: FC<PdfSettingsPanelProps> = ({
                 : 'bg-sunken border-line text-muted hover:text-ink hover:border-line-strong'
             }`}
           >
-            <span className="text-xs font-semibold">Sayfaya Sığdır</span>
+            <span className="text-xs font-semibold">{t('Sayfaya Sığdır')}</span>
             <span className="text-xs text-muted mt-0.5">
-              En/boy oranını korur
+              {t('En/boy oranını korur')}
             </span>
           </button>
 
@@ -221,9 +222,9 @@ export const PdfSettingsPanel: FC<PdfSettingsPanelProps> = ({
                 : 'bg-sunken border-line text-muted hover:text-ink hover:border-line-strong'
             }`}
           >
-            <span className="text-xs font-semibold">Sayfayı Doldur</span>
+            <span className="text-xs font-semibold">{t('Sayfayı Doldur')}</span>
             <span className="text-xs text-muted mt-0.5">
-              Alanı tamamen kaplar
+              {t('Alanı tamamen kaplar')}
             </span>
           </button>
         </div>
@@ -233,7 +234,7 @@ export const PdfSettingsPanel: FC<PdfSettingsPanelProps> = ({
       <div className="flex flex-col gap-1.5">
         <label className="text-xs font-semibold text-ink flex items-center gap-1.5">
           <FileCheck size={14} className="text-muted" />
-          Çıktı Dosya Adı
+          {t('Çıktı Dosya Adı')}
         </label>
 
         <div className="relative flex items-center">
@@ -255,15 +256,15 @@ export const PdfSettingsPanel: FC<PdfSettingsPanelProps> = ({
       <div className="p-3 rounded-lg bg-sunken border border-line flex items-center justify-between text-xs text-muted">
         <div>
           <span className="block text-xs text-muted">
-            Toplam Veri
+            {t('Toplam Veri')}
           </span>
           <span className="font-semibold text-ink">{formatBytes(totalSize)}</span>
         </div>
         <div className="text-right">
           <span className="block text-xs text-muted">
-            Oluşacak Sayfa
+            {t('Oluşacak Sayfa')}
           </span>
-          <span className="font-semibold text-ink">{fileCount} Sayfa</span>
+          <span className="font-semibold text-ink">{t('{0} Sayfa', fileCount)}</span>
         </div>
       </div>
 
@@ -273,7 +274,7 @@ export const PdfSettingsPanel: FC<PdfSettingsPanelProps> = ({
           <div className="flex items-center justify-between text-xs font-medium">
             <span className="text-ink flex items-center gap-1.5">
               <Loader2 size={13} className="animate-spin text-muted" />
-              {progressStatus || 'PDF oluşturuluyor...'}
+              {progressStatus || t('PDF oluşturuluyor...')}
             </span>
             <span className="font-mono text-ink">{progressPercent}%</span>
           </div>
@@ -301,19 +302,19 @@ export const PdfSettingsPanel: FC<PdfSettingsPanelProps> = ({
         {isProcessing ? (
           <>
             <Loader2 size={18} className="animate-spin" />
-            <span>PDF Oluşturuluyor...</span>
+            <span>{t('PDF Oluşturuluyor...')}</span>
           </>
         ) : (
           <>
             <Download size={18} />
-            <span>PDF Oluştur ve İndir</span>
+            <span>{t('PDF Oluştur ve İndir')}</span>
           </>
         )}
       </button>
 
       {fileCount === 0 && (
         <p className="text-xs text-center text-muted flex items-center justify-center gap-1">
-          Başlamak için sol taraftan görsel ekleyin
+          {t('Başlamak için sol taraftan görsel ekleyin')}
         </p>
       )}
     </div>

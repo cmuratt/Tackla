@@ -1,6 +1,7 @@
 import { useState, useMemo } from 'react';
 import { ToolLayout } from '../../../components/layout/ToolLayout';
 import { getToolById } from '../../../config/tools';
+import { t, locale } from '../../../i18n';
 
 const tool = getToolById('age-calculator')!;
 
@@ -50,7 +51,7 @@ export default function AgeCalculator() {
             className="text-sm font-medium"
             style={{ color: 'var(--text-secondary)' }}
           >
-            Doğum Tarihiniz
+            {t('Doğum Tarihiniz')}
           </label>
           <input
             id="birth-date-input"
@@ -66,17 +67,17 @@ export default function AgeCalculator() {
         {result && (
           <div className="surface overflow-hidden">
             <p className="display px-5 py-6 text-2xl sm:text-3xl">
-              {result.years} yıl, {result.months} ay, {result.days} gün
+              {[t('{0} yıl', result.years), t('{0} ay', result.months), t('{0} gün', result.days)].join(', ')}
             </p>
             <dl className="grid grid-cols-3 divide-x divide-line border-t border-line bg-sunken">
               {[
-                { label: 'gün', value: result.totalDays },
-                { label: 'hafta', value: result.totalWeeks },
-                { label: 'saat', value: result.totalHours },
+                { label: t('gün'), value: result.totalDays },
+                { label: t('hafta'), value: result.totalWeeks },
+                { label: t('saat'), value: result.totalHours },
               ].map(({ label, value }) => (
                 <div key={label} className="flex flex-col-reverse px-4 py-3">
                   <dt className="text-sm text-muted">{label}</dt>
-                  <dd className="text-lg font-semibold tabular-nums">{value.toLocaleString('tr-TR')}</dd>
+                  <dd className="text-lg font-semibold tabular-nums">{value.toLocaleString(locale())}</dd>
                 </div>
               ))}
             </dl>

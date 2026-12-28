@@ -20,6 +20,7 @@ import {
 } from './utils';
 import { EditorSidebar } from './EditorSidebar';
 import { EditorCanvasArea } from './EditorCanvasArea';
+import { t } from '../../../i18n';
 
 // The tool registry entry in tools.ts
 const tool = getToolById('image-resizer')!;
@@ -84,10 +85,10 @@ export default function ImageEditor(): ReturnType<FC> {
         quality: 90,
       });
 
-      setSuccessMessage(`"${file.name}" yüklendi (${info.width} × ${info.height} px).`);
+      setSuccessMessage(t('"{0}" yüklendi ({1} × {2} px).', file.name, info.width, info.height));
     } catch (err) {
       const error = err as Error;
-      setErrorMessage(`Görsel yüklenemedi: ${error.message}`);
+      setErrorMessage(t('Görsel yüklenemedi: {0}', error.message));
     } finally {
       setIsProcessing(false);
     }
@@ -119,7 +120,7 @@ export default function ImageEditor(): ReturnType<FC> {
       if (file.type.startsWith('image/')) {
         handleLoadFile(file);
       } else {
-        setErrorMessage('Lütfen geçerli bir görsel dosyası yükleyin (PNG, JPG, WebP).');
+        setErrorMessage(t('Lütfen geçerli bir görsel dosyası yükleyin (PNG, JPG, WebP).'));
       }
     }
   };
@@ -152,10 +153,10 @@ export default function ImageEditor(): ReturnType<FC> {
         quality: 90,
       });
 
-      setSuccessMessage('Örnek görsel başarıyla yüklendi. Düzenleme yapabilirsiniz.');
+      setSuccessMessage(t('Örnek görsel başarıyla yüklendi. Düzenleme yapabilirsiniz.'));
     } catch (err) {
       const error = err as Error;
-      setErrorMessage(`Örnek yüklenemedi: ${error.message}`);
+      setErrorMessage(t('Örnek yüklenemedi: {0}', error.message));
     } finally {
       setIsProcessing(false);
     }
@@ -216,10 +217,10 @@ export default function ImageEditor(): ReturnType<FC> {
         targetHeight: newInfo.height,
       }));
 
-      setSuccessMessage(`Kırpma uygulandı (${newInfo.width} × ${newInfo.height} px).`);
+      setSuccessMessage(t('Kırpma uygulandı ({0} × {1} px).', newInfo.width, newInfo.height));
     } catch (err) {
       const error = err as Error;
-      setErrorMessage(`Kırpma uygulanamadı: ${error.message}`);
+      setErrorMessage(t('Kırpma uygulanamadı: {0}', error.message));
     } finally {
       setIsProcessing(false);
     }
@@ -246,7 +247,7 @@ export default function ImageEditor(): ReturnType<FC> {
       outputFormat: 'original',
       quality: 90,
     });
-    setSuccessMessage('Tüm düzenlemeler orijinal haline sıfırlandı.');
+    setSuccessMessage(t('Tüm düzenlemeler orijinal haline sıfırlandı.'));
   };
 
   // Clear / remove current image
@@ -291,11 +292,11 @@ export default function ImageEditor(): ReturnType<FC> {
 
       downloadBlob(res.blob, downloadName);
       setSuccessMessage(
-        `"${downloadName}" başarıyla kaydedildi (${formatBytes(res.size)}).`
+        t('"{0}" başarıyla kaydedildi ({1}).', downloadName, formatBytes(res.size))
       );
     } catch (err) {
       const error = err as Error;
-      setErrorMessage(`Görsel dışa aktarılamadı: ${error.message}`);
+      setErrorMessage(t('Görsel dışa aktarılamadı: {0}', error.message));
     } finally {
       setIsProcessing(false);
     }
@@ -322,7 +323,7 @@ export default function ImageEditor(): ReturnType<FC> {
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-x-2">
                 <h2 className="text-sm sm:text-base font-semibold text-ink truncate max-w-full sm:max-w-md">
-                  {imageInfo ? imageInfo.name : 'Görsel Yükleyin'}
+                  {imageInfo ? imageInfo.name : t('Görsel Yükleyin')}
                 </h2>
                 {imageInfo && (
                   <span className="shrink-0 whitespace-nowrap px-2 py-0.5 rounded text-xs font-medium bg-sunken text-muted font-mono">
@@ -332,8 +333,8 @@ export default function ImageEditor(): ReturnType<FC> {
               </div>
               <p className="text-xs text-muted">
                 {imageInfo
-                  ? `Boyut: ${formatBytes(imageInfo.size)} — İstediğiniz oranda kırpın, boyutlandırın veya döndürün`
-                  : 'Görselinizi yükleyerek dilediğiniz gibi kırpın, boyutlandırın ve döndürün'}
+                  ? t('Boyut: {0} — İstediğiniz oranda kırpın, boyutlandırın veya döndürün', formatBytes(imageInfo.size))
+                  : t('Görselinizi yükleyerek dilediğiniz gibi kırpın, boyutlandırın ve döndürün')}
               </p>
             </div>
           </div>
@@ -345,7 +346,7 @@ export default function ImageEditor(): ReturnType<FC> {
               className="flex items-center gap-1.5 py-2 px-3.5 rounded-lg bg-enamel raised hover:bg-enamel-hover text-white text-xs font-semibold transition-colors"
             >
               <FileImage size={15} />
-              <span>{imageInfo ? 'Farklı Görsel Seç' : 'Görsel Seç'}</span>
+              <span>{imageInfo ? t('Farklı Görsel Seç') : t('Görsel Seç')}</span>
             </button>
 
             {!imageInfo && (
@@ -355,7 +356,7 @@ export default function ImageEditor(): ReturnType<FC> {
                 onClick={handleLoadSample}
                 className="flex items-center gap-1.5 py-2 px-3.5 rounded-lg bg-sunken hover:bg-line text-ink hover:text-ink border border-line text-xs font-medium transition-colors disabled:opacity-50"
               >
-                <span>Örnek Görsel ile Dene</span>
+                <span>{t('Örnek Görsel ile Dene')}</span>
               </button>
             )}
 
@@ -367,7 +368,7 @@ export default function ImageEditor(): ReturnType<FC> {
                 className="flex items-center gap-1.5 py-2 px-3 rounded-lg bg-sunken hover:bg-line text-muted hover:text-ink border border-line text-xs font-medium transition-colors disabled:opacity-50"
               >
                 <RotateCcw size={14} />
-                <span>Kaldır</span>
+                <span>{t('Kaldır')}</span>
               </button>
             )}
           </div>
@@ -423,18 +424,18 @@ export default function ImageEditor(): ReturnType<FC> {
             </div>
 
             <h3 className="text-base sm:text-lg font-semibold text-ink mb-1">
-              Düzenlemek istediğiniz görseli buraya sürükleyin
+              {t('Düzenlemek istediğiniz görseli buraya sürükleyin')}
             </h3>
             <p className="text-xs sm:text-sm text-muted max-w-md mb-5">
-              veya bilgisayarınızdan bir görsel seçmek için tıklayın (PNG, JPG, WebP).
+              {t('veya bilgisayarınızdan bir görsel seçmek için tıklayın (PNG, JPG, WebP).')}
             </p>
 
             <div className="flex flex-wrap items-center justify-center gap-2 mb-6">
               {[
-                'Serbest / 1:1 / 16:9 / 9:16 Kırpma',
-                'Piksel & Yüzde Boyutlandırma',
-                '90° Döndürme & Çevirme (Flip)',
-                'Kayıpsız / Yüksek Kalite İndirme',
+                t('Serbest / 1:1 / 16:9 / 9:16 Kırpma'),
+                t('Piksel & Yüzde Boyutlandırma'),
+                t('90° Döndürme & Çevirme (Flip)'),
+                t('Kayıpsız / Yüksek Kalite İndirme'),
               ].map((feat) => (
                 <span
                   key={feat}
@@ -454,7 +455,7 @@ export default function ImageEditor(): ReturnType<FC> {
                 }}
                 className="py-2.5 px-5 rounded-lg bg-enamel raised hover:bg-enamel-hover text-white font-semibold text-xs sm:text-sm transition-colors"
               >
-                Görsel Dosyası Seç
+                {t('Görsel Dosyası Seç')}
               </button>
 
               <button
@@ -465,7 +466,7 @@ export default function ImageEditor(): ReturnType<FC> {
                 }}
                 className="flex items-center gap-1.5 py-2.5 px-4 rounded-lg bg-sunken hover:bg-line border border-line text-ink hover:text-ink text-xs sm:text-sm font-medium transition-colors"
               >
-                <span>Örnek Görsel ile Başla</span>
+                <span>{t('Örnek Görsel ile Başla')}</span>
               </button>
             </div>
           </div>

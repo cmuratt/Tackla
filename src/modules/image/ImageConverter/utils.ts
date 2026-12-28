@@ -1,5 +1,6 @@
 import JSZip from 'jszip';
 import type { ConverterSettings, ImageItem, TargetFormat } from './types';
+import { t } from '../../../i18n';
 
 export function formatBytes(bytes: number): string {
   if (bytes === 0) return '0 B';
@@ -28,7 +29,7 @@ export function loadImageInfo(
 
     img.onerror = () => {
       URL.revokeObjectURL(previewUrl);
-      reject(new Error(`"${file.name}" görseli okunamadı.`));
+      reject(new Error(t('"{0}" görseli okunamadı.', file.name)));
     };
 
     img.src = previewUrl;
@@ -94,7 +95,7 @@ export async function convertSingleImage(
         canvas.width = targetWidth;
         canvas.height = targetHeight;
         const ctx = canvas.getContext('2d');
-        if (!ctx) throw new Error('Canvas 2D render context oluşturulamadı.');
+        if (!ctx) throw new Error(t('Canvas 2D render context oluşturulamadı.'));
 
         // Better image scaling quality
         ctx.imageSmoothingEnabled = true;
@@ -115,7 +116,7 @@ export async function convertSingleImage(
         canvas.toBlob(
           (blob) => {
             if (!blob) {
-              reject(new Error(`"${item.name}" dönüştürme işlemi başarısız oldu.`));
+              reject(new Error(t('"{0}" dönüştürme işlemi başarısız oldu.', item.name)));
               return;
             }
             const url = URL.createObjectURL(blob);
@@ -134,7 +135,7 @@ export async function convertSingleImage(
       }
     };
 
-    img.onerror = () => reject(new Error(`"${item.name}" görseli işlenemedi.`));
+    img.onerror = () => reject(new Error(t('"{0}" görseli işlenemedi.', item.name)));
     img.src = item.previewUrl;
   });
 }
@@ -148,7 +149,7 @@ export async function exportAllToZip(
   onProgress?: (current: number, total: number, status: string) => void
 ): Promise<Blob> {
   if (items.length === 0) {
-    throw new Error('İndirilecek görsel bulunamadı.');
+    throw new Error(t('İndirilecek görsel bulunamadı.'));
   }
 
   const zip = new JSZip();
@@ -161,7 +162,7 @@ export async function exportAllToZip(
     const baseName = item.name.substring(0, item.name.lastIndexOf('.')) || item.name;
     const fileName = `${baseName}_converted.${ext}`;
 
-    onProgress?.(i + 1, total, `İşleniyor (${i + 1}/${total}): ${fileName}`);
+    onProgress?.(i + 1, total, t('İşleniyor ({0}/{1}): {2}', i + 1, total, fileName));
 
     let blobToZip = item.convertedBlob;
     if (!blobToZip) {
@@ -172,7 +173,7 @@ export async function exportAllToZip(
     zip.file(fileName, blobToZip);
   }
 
-  onProgress?.(total, total, 'ZIP arşivi sıkıştırılıyor...');
+  onProgress?.(total, total, t('ZIP arşivi sıkıştırılıyor...'));
   return await zip.generateAsync({ type: 'blob', compression: 'DEFLATE' });
 }
 
@@ -182,29 +183,29 @@ export async function exportAllToZip(
 export async function createSampleImages(): Promise<ImageItem[]> {
   const samples = [
     {
-      title: 'Yüksek Çözünürlüklü Doğa Fotoğrafı',
-      sub: 'Detaylı Manzara ve Renk Geçişleri',
+      title: t('Yüksek Çözünürlüklü Doğa Fotoğrafı'),
+      sub: t('Detaylı Manzara ve Renk Geçişleri'),
       w: 1920,
       h: 1080,
-      name: 'ornek_manzara_1920x1080.png',
+      name: t('ornek_manzara_1920x1080.png'),
       c1: '#0ea5e9',
       c2: '#8b5cf6',
     },
     {
-      title: 'Modern Mimari & Çizim',
-      sub: 'Dikey Format ve Keskin Hatlar',
+      title: t('Modern Mimari & Çizim'),
+      sub: t('Dikey Format ve Keskin Hatlar'),
       w: 1200,
       h: 1600,
-      name: 'ornek_mimari_1200x1600.png',
+      name: t('ornek_mimari_1200x1600.png'),
       c1: '#10b981',
       c2: '#047857',
     },
     {
-      title: 'Ürün & E-Ticaret Banner',
-      sub: 'Kare Format & Web Sıkıştırma Testi',
+      title: t('Ürün & E-Ticaret Banner'),
+      sub: t('Kare Format & Web Sıkıştırma Testi'),
       w: 1000,
       h: 1000,
-      name: 'ornek_urun_1000x1000.png',
+      name: t('ornek_urun_1000x1000.png'),
       c1: '#f59e0b',
       c2: '#dc2626',
     },
@@ -262,7 +263,7 @@ export async function createSampleImages(): Promise<ImageItem[]> {
 
     ctx.fillStyle = 'rgba(255, 255, 255, 0.6)';
     ctx.font = '18px monospace';
-    ctx.fillText(`Orijinal: ${s.w} × ${s.h} px (Kayıpsız PNG)`, s.w / 2, s.h / 2 + 70);
+    ctx.fillText(t('Orijinal: {0} × {1} px (Kayıpsız PNG)', s.w, s.h), s.w / 2, s.h / 2 + 70);
 
     const blob = await new Promise<Blob | null>((res) =>
       canvas.toBlob(res, 'image/png')

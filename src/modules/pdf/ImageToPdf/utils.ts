@@ -1,5 +1,6 @@
 import { PDFDocument, type PDFImage } from 'pdf-lib';
 import type { ImageFileItem, PdfSettings, PageMargin } from './types';
+import { t } from '../../../i18n';
 
 // ─── Dimensions & Constants (in PDF points, 72 pt = 1 inch) ──────────────────
 export const PAGE_SIZES = {
@@ -42,7 +43,7 @@ export function loadImageInfo(
 
     img.onerror = () => {
       URL.revokeObjectURL(previewUrl);
-      reject(new Error(`"${file.name}" görseli okunamadı.`));
+      reject(new Error(t('"{0}" görseli okunamadı.', file.name)));
     };
 
     img.src = previewUrl;
@@ -88,7 +89,7 @@ async function embedImageInPdf(
         canvas.width = img.naturalWidth || item.width || 800;
         canvas.height = img.naturalHeight || item.height || 600;
         const ctx = canvas.getContext('2d');
-        if (!ctx) throw new Error('Canvas render context alınamadı.');
+        if (!ctx) throw new Error(t('Canvas render context alınamadı.'));
 
         // White background for transparent images
         ctx.fillStyle = '#ffffff';
@@ -98,7 +99,7 @@ async function embedImageInPdf(
         const blob = await new Promise<Blob | null>((res) =>
           canvas.toBlob(res, 'image/jpeg', 0.94)
         );
-        if (!blob) throw new Error('Görsel dönüştürme başarısız oldu.');
+        if (!blob) throw new Error(t('Görsel dönüştürme başarısız oldu.'));
 
         const convertedBuffer = await blob.arrayBuffer();
         const embedded = await pdfDoc.embedJpg(new Uint8Array(convertedBuffer));
@@ -108,7 +109,7 @@ async function embedImageInPdf(
       }
     };
 
-    img.onerror = () => reject(new Error(`Görsel işlenemedi: ${item.name}`));
+    img.onerror = () => reject(new Error(t('Görsel işlenemedi: {0}', item.name)));
     img.src = item.previewUrl;
   });
 }
@@ -122,7 +123,7 @@ export async function generatePdfFromImages(
   onProgress?: (percent: number, status: string) => void
 ): Promise<Blob> {
   if (items.length === 0) {
-    throw new Error('Dönüştürülecek en az bir görsel gereklidir.');
+    throw new Error(t('Dönüştürülecek en az bir görsel gereklidir.'));
   }
 
   const pdfDoc = await PDFDocument.create();
@@ -131,7 +132,7 @@ export async function generatePdfFromImages(
 
   for (let i = 0; i < total; i++) {
     const item = items[i];
-    const stepLabel = `Sayfa ${i + 1}/${total} işleniyor: ${item.name}`;
+    const stepLabel = t('Sayfa {0}/{1} işleniyor: {2}', i + 1, total, item.name);
     const percent = Math.round(((i + 0.2) / total) * 85);
     onProgress?.(percent, stepLabel);
 
@@ -199,12 +200,12 @@ export async function generatePdfFromImages(
       height: drawHeight,
     });
 
-    onProgress?.(Math.round(((i + 1) / total) * 85), `Sayfa ${i + 1}/${total} tamamlandı.`);
+    onProgress?.(Math.round(((i + 1) / total) * 85), t('Sayfa {0}/{1} tamamlandı.', i + 1, total));
   }
 
-  onProgress?.(92, 'PDF dosyası derleniyor ve kaydediliyor...');
+  onProgress?.(92, t('PDF dosyası derleniyor ve kaydediliyor...'));
   const pdfBytes = await pdfDoc.save();
-  onProgress?.(100, 'Tamamlandı!');
+  onProgress?.(100, t('Tamamlandı!'));
 
   return new Blob([pdfBytes as unknown as BlobPart], { type: 'application/pdf' });
 }
@@ -215,31 +216,31 @@ export async function generatePdfFromImages(
 export async function createSampleImages(): Promise<ImageFileItem[]> {
   const samples = [
     {
-      title: 'Örnek Görsel 1: Doğa & Manzara',
-      sub: 'Tackla Yüksek Çözünürlüklü Belge',
+      title: t('Örnek Görsel 1: Doğa & Manzara'),
+      sub: t('Tackla Yüksek Çözünürlüklü Belge'),
       bg1: '#3b82f6',
       bg2: '#8b5cf6',
       w: 1200,
       h: 800,
-      name: 'ornek_manzara_1200x800.jpg',
+      name: t('ornek_manzara_1200x800.jpg'),
     },
     {
-      title: 'Örnek Görsel 2: Veri & Analiz Şeması',
-      sub: 'Dikey Sayfa Düzeni Testi',
+      title: t('Örnek Görsel 2: Veri & Analiz Şeması'),
+      sub: t('Dikey Sayfa Düzeni Testi'),
       bg1: '#10b981',
       bg2: '#06b6d4',
       w: 800,
       h: 1200,
-      name: 'ornek_grafik_800x1200.jpg',
+      name: t('ornek_grafik_800x1200.jpg'),
     },
     {
-      title: 'Örnek Görsel 3: Mimari Çizim & Plan',
-      sub: 'Kare Format & Kenar Boşluğu Testi',
+      title: t('Örnek Görsel 3: Mimari Çizim & Plan'),
+      sub: t('Kare Format & Kenar Boşluğu Testi'),
       bg1: '#f59e0b',
       bg2: '#ef4444',
       w: 900,
       h: 900,
-      name: 'ornek_plan_900x900.jpg',
+      name: t('ornek_plan_900x900.jpg'),
     },
   ];
 

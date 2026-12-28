@@ -23,6 +23,7 @@ import {
 } from './utils';
 import { ImageCard } from './ImageCard';
 import { ConverterSettingsPanel } from './ConverterSettingsPanel';
+import { t } from '../../../i18n';
 
 const tool = getToolById('image-converter')!;
 
@@ -163,7 +164,7 @@ export default function ImageConverter(): ReturnType<FC> {
         newItems.push(newItem);
       } catch (err) {
         const error = err as Error;
-        setErrorMessage(`"${file.name}" dosyası okunamadı: ${error.message}`);
+        setErrorMessage(t('"{0}" dosyası okunamadı: {1}', file.name, error.message));
       }
     }
 
@@ -231,16 +232,16 @@ export default function ImageConverter(): ReturnType<FC> {
     setSuccessMessage(null);
     setIsProcessing(true);
     setProgressPercent(20);
-    setProgressStatus('Örnek görseller hazırlanıyor...');
+    setProgressStatus(t('Örnek görseller hazırlanıyor...'));
 
     try {
       const samples = await createSampleImages();
       setItems((prev) => [...prev, ...samples]);
       samples.forEach((sample) => convertItem(sample, settings));
-      setSuccessMessage('3 adet yüksek çözünürlüklü örnek görsel yüklendi.');
+      setSuccessMessage(t('3 adet yüksek çözünürlüklü örnek görsel yüklendi.'));
     } catch (err) {
       const error = err as Error;
-      setErrorMessage(`Örnekler oluşturulamadı: ${error.message}`);
+      setErrorMessage(t('Örnekler oluşturulamadı: {0}', error.message));
     } finally {
       setIsProcessing(false);
       setProgressPercent(0);
@@ -274,10 +275,10 @@ export default function ImageConverter(): ReturnType<FC> {
       const fileName = `${baseName}_converted.${ext}`;
 
       downloadBlob(blobToDownload, fileName);
-      setSuccessMessage(`"${fileName}" başarıyla indirildi (${formatBytes(blobToDownload.size)}).`);
+      setSuccessMessage(t('"{0}" başarıyla indirildi ({1}).', fileName, formatBytes(blobToDownload.size)));
     } catch (err) {
       const error = err as Error;
-      setErrorMessage(`İndirme başarısız: ${error.message}`);
+      setErrorMessage(t('İndirme başarısız: {0}', error.message));
     }
   };
 
@@ -289,7 +290,7 @@ export default function ImageConverter(): ReturnType<FC> {
     setErrorMessage(null);
     setSuccessMessage(null);
     setProgressPercent(10);
-    setProgressStatus('Görseller hazırlanıyor...');
+    setProgressStatus(t('Görseller hazırlanıyor...'));
 
     try {
       const zipBlob = await exportAllToZip(
@@ -303,17 +304,17 @@ export default function ImageConverter(): ReturnType<FC> {
       );
 
       setProgressPercent(100);
-      setProgressStatus('ZIP arşivi indiriliyor...');
+      setProgressStatus(t('ZIP arşivi indiriliyor...'));
 
-      const zipName = `tackla_converted_${items.length}_gorsel.zip`;
+      const zipName = `tackla_converted_${items.length}_${t('gorsel')}.zip`;
       downloadBlob(zipBlob, zipName);
 
       setSuccessMessage(
-        `${items.length} görsel ZIP olarak (${formatBytes(zipBlob.size)}) indirildi!`
+        t('{0} görsel ZIP olarak ({1}) indirildi!', items.length, formatBytes(zipBlob.size))
       );
     } catch (err) {
       const error = err as Error;
-      setErrorMessage(`ZIP arşivi oluşturulamadı: ${error.message}`);
+      setErrorMessage(t('ZIP arşivi oluşturulamadı: {0}', error.message));
     } finally {
       setIsProcessing(false);
       setProgressPercent(0);
@@ -353,16 +354,16 @@ export default function ImageConverter(): ReturnType<FC> {
             <div>
               <div className="flex items-center gap-2">
                 <h2 className="text-sm sm:text-base font-semibold text-ink">
-                  Görsel Listesi
+                  {t('Görsel Listesi')}
                 </h2>
                 <span className="shrink-0 whitespace-nowrap px-2 py-0.5 rounded text-xs font-medium bg-sunken text-muted">
-                  {items.length} Dosya
+                  {t('{0} Dosya', items.length)}
                 </span>
               </div>
               <p className="text-xs text-muted">
                 {items.length === 0
-                  ? 'Formatını dönüştürmek veya sıkıştırmak istediğiniz görselleri ekleyin'
-                  : `Toplam boyut: ${formatBytes(totalOriginalSize)} — Gerçek zamanlı optimize ediliyor`}
+                  ? t('Formatını dönüştürmek veya sıkıştırmak istediğiniz görselleri ekleyin')
+                  : t('Toplam boyut: {0} — Gerçek zamanlı optimize ediliyor', formatBytes(totalOriginalSize))}
               </p>
             </div>
           </div>
@@ -374,7 +375,7 @@ export default function ImageConverter(): ReturnType<FC> {
               className="flex items-center gap-1.5 py-2 px-3.5 rounded-lg bg-enamel raised hover:bg-enamel-hover text-white text-xs font-semibold transition-colors"
             >
               <Plus size={15} />
-              <span>Yeni Görseller Ekle</span>
+              <span>{t('Yeni Görseller Ekle')}</span>
             </button>
 
             <button
@@ -383,7 +384,7 @@ export default function ImageConverter(): ReturnType<FC> {
               onClick={handleLoadSamples}
               className="flex items-center gap-1.5 py-2 px-3 rounded-lg bg-sunken hover:bg-line text-ink hover:text-ink border border-line text-xs font-medium transition-colors disabled:opacity-50"
             >
-              <span>Örnek Yükle</span>
+              <span>{t('Örnek Yükle')}</span>
             </button>
 
             {items.length > 0 && (
@@ -394,7 +395,7 @@ export default function ImageConverter(): ReturnType<FC> {
                 className="flex items-center gap-1.5 py-2 px-3 rounded-lg text-muted border text-xs font-medium transition-colors disabled:opacity-50 hover:text-bad border-line"
               >
                 <Trash2 size={14} />
-                <span>Tümünü Temizle</span>
+                <span>{t('Tümünü Temizle')}</span>
               </button>
             )}
           </div>
@@ -453,10 +454,10 @@ export default function ImageConverter(): ReturnType<FC> {
                 </div>
 
                 <h3 className="text-base sm:text-lg font-semibold text-ink mb-1">
-                  Görsellerinizi buraya sürükleyip bırakın
+                  {t('Görsellerinizi buraya sürükleyip bırakın')}
                 </h3>
                 <p className="text-xs sm:text-sm text-muted max-w-md mb-5">
-                  veya bilgisayarınızdan çoklu görsel seçmek için tıklayın.
+                  {t('veya bilgisayarınızdan çoklu görsel seçmek için tıklayın.')}
                 </p>
 
                 <div className="flex flex-wrap items-center justify-center gap-2 mb-6">
@@ -479,7 +480,7 @@ export default function ImageConverter(): ReturnType<FC> {
                     }}
                     className="py-2.5 px-5 rounded-lg bg-enamel raised hover:bg-enamel-hover text-white font-semibold text-xs sm:text-sm transition-colors"
                   >
-                    Görselleri Seç
+                    {t('Görselleri Seç')}
                   </button>
 
                   <button
@@ -490,7 +491,7 @@ export default function ImageConverter(): ReturnType<FC> {
                     }}
                     className="flex items-center gap-1.5 py-2.5 px-4 rounded-lg bg-sunken hover:bg-line border border-line text-ink hover:text-ink text-xs sm:text-sm font-medium transition-colors"
                   >
-                    <span>Örnek Görsellerle Dene</span>
+                    <span>{t('Örnek Görsellerle Dene')}</span>
                   </button>
                 </div>
               </div>
@@ -509,7 +510,7 @@ export default function ImageConverter(): ReturnType<FC> {
                   }`}
                 >
                   <UploadCloud size={16} className="text-muted" />
-                  <span>Daha fazla görsel eklemek için buraya sürükleyin veya tıklayın</span>
+                  <span>{t('Daha fazla görsel eklemek için buraya sürükleyin veya tıklayın')}</span>
                 </div>
 
                 <div className="flex flex-col gap-2.5">
@@ -587,11 +588,11 @@ export default function ImageConverter(): ReturnType<FC> {
               <div className="p-3.5 bg-sunken border-t border-line flex items-center justify-between text-xs">
                 <div className="flex items-center gap-3">
                   <span className="text-muted">
-                    Orijinal: {formatBytes(previewItem.originalSize)}
+                    {t('Orijinal: {0}', formatBytes(previewItem.originalSize))}
                   </span>
                   {previewItem.convertedSize && (
                     <span className="font-semibold text-good">
-                      Optimize: {formatBytes(previewItem.convertedSize)}
+                      {t('Optimize: {0}', formatBytes(previewItem.convertedSize))}
                     </span>
                   )}
                 </div>
@@ -603,7 +604,7 @@ export default function ImageConverter(): ReturnType<FC> {
                     className="flex items-center gap-1.5 py-1.5 px-3 rounded-lg bg-enamel raised hover:bg-enamel-hover text-white font-semibold transition-colors"
                   >
                     <Download size={14} />
-                    <span>Bu Görseli İndir</span>
+                    <span>{t('Bu Görseli İndir')}</span>
                   </button>
 
                   <button
@@ -611,7 +612,7 @@ export default function ImageConverter(): ReturnType<FC> {
                     onClick={() => setPreviewItem(null)}
                     className="py-1.5 px-3 rounded-lg bg-sunken hover:bg-line text-ink font-medium transition-colors"
                   >
-                    Kapat
+                    {t('Kapat')}
                   </button>
                 </div>
               </div>

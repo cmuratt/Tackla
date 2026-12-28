@@ -19,6 +19,7 @@ import {
   createSamplePdf,
   downloadBlob,
 } from './utils';
+import { t } from '../../../i18n';
 
 export const PdfSplitterTab: FC = () => {
   const [currentFile, setCurrentFile] = useState<SinglePdfFile | null>(null);
@@ -34,7 +35,7 @@ export const PdfSplitterTab: FC = () => {
   const handleFile = async (file: File) => {
     setErrorMessage(null);
     if (!file.name.toLowerCase().endsWith('.pdf') && file.type !== 'application/pdf') {
-      setErrorMessage('Lütfen geçerli bir PDF dosyası seçin.');
+      setErrorMessage(t('Lütfen geçerli bir PDF dosyası seçin.'));
       return;
     }
 
@@ -56,7 +57,7 @@ export const PdfSplitterTab: FC = () => {
       }
     } catch (err) {
       const error = err as Error;
-      setErrorMessage(`PDF okunamadı: ${error.message}`);
+      setErrorMessage(t('PDF okunamadı: {0}', error.message));
     }
   };
 
@@ -85,7 +86,7 @@ export const PdfSplitterTab: FC = () => {
     try {
       const sample = await createSamplePdf('Tackla Cok Sayfali Belge', 6);
       setCurrentFile({
-        name: 'ornek_belge_6_sayfa.pdf',
+        name: t('ornek_belge_6_sayfa.pdf'),
         size: sample.byteLength,
         pageCount: 6,
         buffer: sample,
@@ -93,7 +94,7 @@ export const PdfSplitterTab: FC = () => {
       setRangeInput('1-3, 5');
     } catch (err) {
       const error = err as Error;
-      setErrorMessage(`Örnek dosya oluşturulamadı: ${error.message}`);
+      setErrorMessage(t('Örnek dosya oluşturulamadı: {0}', error.message));
     } finally {
       setIsProcessing(false);
     }
@@ -144,7 +145,7 @@ export const PdfSplitterTab: FC = () => {
   const handleExtractRange = async () => {
     if (!currentFile) return;
     if (selectedPages.length === 0) {
-      setErrorMessage('Lütfen en az bir sayfa seçin.');
+      setErrorMessage(t('Lütfen en az bir sayfa seçin.'));
       return;
     }
 
@@ -153,10 +154,10 @@ export const PdfSplitterTab: FC = () => {
     try {
       const blob = await extractPdfPages(currentFile.buffer, selectedPages);
       const cleanName = currentFile.name.replace(/\.pdf$/i, '');
-      downloadBlob(blob, `${cleanName}_secili_sayfalar.pdf`);
+      downloadBlob(blob, `${cleanName}_${t('secili_sayfalar')}.pdf`);
     } catch (err) {
       const error = err as Error;
-      setErrorMessage(`Sayfalar ayıklanırken hata oluştu: ${error.message}`);
+      setErrorMessage(t('Sayfalar ayıklanırken hata oluştu: {0}', error.message));
     } finally {
       setIsProcessing(false);
     }
@@ -171,10 +172,10 @@ export const PdfSplitterTab: FC = () => {
     try {
       const zipBlob = await splitAllPagesToZip(currentFile.buffer, currentFile.name);
       const cleanName = currentFile.name.replace(/\.pdf$/i, '');
-      downloadBlob(zipBlob, `${cleanName}_tum_sayfalar.zip`);
+      downloadBlob(zipBlob, `${cleanName}_${t('tum_sayfalar')}.zip`);
     } catch (err) {
       const error = err as Error;
-      setErrorMessage(`ZIP paketi oluşturulurken hata oluştu: ${error.message}`);
+      setErrorMessage(t('ZIP paketi oluşturulurken hata oluştu: {0}', error.message));
     } finally {
       setIsProcessing(false);
     }
@@ -200,20 +201,20 @@ export const PdfSplitterTab: FC = () => {
           <button
             onClick={() => fileInputRef.current?.click()}
             className="btn-accent text-xs sm:text-sm px-3.5 py-1.5"
-            title="Bölmek istediğiniz PDF dosyasını seçin"
+            title={t('Bölmek istediğiniz PDF dosyasını seçin')}
           >
             <FileUp size={14} />
-            <span>{currentFile ? 'Farklı Dosya Seç' : 'PDF Dosyası Yükle'}</span>
+            <span>{currentFile ? t('Farklı Dosya Seç') : t('PDF Dosyası Yükle')}</span>
           </button>
 
           <button
             onClick={handleLoadSample}
             disabled={isProcessing}
             className="btn-ghost text-xs sm:text-sm px-3.5 py-1.5"
-            title="Test etmek için 6 sayfalık örnek bir PDF yükler"
+            title={t('Test etmek için 6 sayfalık örnek bir PDF yükler')}
           >
             <RotateCcw size={14} />
-            <span>Örnek PDF Yükle</span>
+            <span>{t('Örnek PDF Yükle')}</span>
           </button>
         </div>
 
@@ -224,10 +225,10 @@ export const PdfSplitterTab: FC = () => {
               setErrorMessage(null);
             }}
             className="btn-ghost text-xs sm:text-sm px-3.5 py-1.5 text-muted ml-auto hover:text-bad"
-            title="Yüklenen dosyayı kaldır"
+            title={t('Yüklenen dosyayı kaldır')}
           >
             <Trash2 size={14} />
-            <span>Temizle</span>
+            <span>{t('Temizle')}</span>
           </button>
         )}
       </div>
@@ -257,10 +258,10 @@ export const PdfSplitterTab: FC = () => {
             <Scissors size={26} />
           </div>
           <p className="text-sm font-semibold text-ink">
-            Bölmek veya sayfalarını ayıklamak istediğiniz PDF'i buraya bırakın
+            {t("Bölmek veya sayfalarını ayıklamak istediğiniz PDF'i buraya bırakın")}
           </p>
           <p className="text-xs text-faint mt-1">
-            veya cihazınızdan dosya seçmek için tıklayın
+            {t('veya cihazınızdan dosya seçmek için tıklayın')}
           </p>
           <button
             onClick={(e) => {
@@ -269,7 +270,7 @@ export const PdfSplitterTab: FC = () => {
             }}
             className="btn-ghost text-xs px-3 py-1.5 mt-4"
           >
-            <span>Hızlı Test: 6 Sayfalık Örnek PDF Oluştur</span>
+            <span>{t('Hızlı Test: 6 Sayfalık Örnek PDF Oluştur')}</span>
           </button>
         </div>
       ) : (
@@ -286,7 +287,7 @@ export const PdfSplitterTab: FC = () => {
                   {currentFile.name}
                 </span>
                 <div className="flex items-center gap-2 text-xs text-faint">
-                  <span className="text-good font-semibold">{currentFile.pageCount} Sayfa</span>
+                  <span className="text-good font-semibold">{t('{0} Sayfa', currentFile.pageCount)}</span>
                   <span>•</span>
                   <span>{formatBytes(currentFile.size)}</span>
                 </div>
@@ -304,7 +305,7 @@ export const PdfSplitterTab: FC = () => {
                 }`}
               >
                 <Scissors size={14} />
-                <span>Aralık Belirterek Ayıkla</span>
+                <span>{t('Aralık Belirterek Ayıkla')}</span>
               </button>
 
               <button
@@ -316,7 +317,7 @@ export const PdfSplitterTab: FC = () => {
                 }`}
               >
                 <FileArchive size={14} />
-                <span>Tek Tek Sayfaları Ayır (ZIP)</span>
+                <span>{t('Tek Tek Sayfaları Ayır (ZIP)')}</span>
               </button>
             </div>
           </div>
@@ -326,7 +327,7 @@ export const PdfSplitterTab: FC = () => {
             <div className="surface p-5 flex flex-col gap-5">
               <div className="flex flex-col gap-2">
                 <label htmlFor="range-input" className="text-xs font-semibold text-muted">
-                  Ayıklanacak Sayfa Numaraları veya Aralıkları:
+                  {t('Ayıklanacak Sayfa Numaraları veya Aralıkları:')}
                 </label>
                 <div className="flex items-center gap-2">
                   <input
@@ -334,15 +335,15 @@ export const PdfSplitterTab: FC = () => {
                     type="text"
                     value={rangeInput}
                     onChange={(e: ChangeEvent<HTMLInputElement>) => setRangeInput(e.target.value)}
-                    placeholder="Örn: 1-3, 5, 7-9"
+                    placeholder={t('Örn: 1-3, 5, 7-9')}
                     className="input-base text-sm font-mono max-w-md"
                   />
                   <span className="text-xs text-faint">
-                    (Toplam: {currentFile.pageCount} sayfa)
+                    {t('(Toplam: {0} sayfa)', currentFile.pageCount)}
                   </span>
                 </div>
                 <p className="text-xs text-faint">
-                  Aralıkları tire (-) ile, farklı sayfaları virgül (,) ile ayırabilirsiniz. Aşağıdaki kutucuklara tıklayarak da seçim yapabilirsiniz.
+                  {t('Aralıkları tire (-) ile, farklı sayfaları virgül (,) ile ayırabilirsiniz. Aşağıdaki kutucuklara tıklayarak da seçim yapabilirsiniz.')}
                 </p>
               </div>
 
@@ -350,10 +351,10 @@ export const PdfSplitterTab: FC = () => {
               <div className="flex flex-col gap-2 pt-2 border-t border-line">
                 <div className="flex items-center justify-between text-xs">
                   <span className="text-muted font-medium">
-                    Hızlı Sayfa Seçimi:
+                    {t('Hızlı Sayfa Seçimi:')}
                   </span>
                   <span className="text-ink font-semibold font-mono">
-                    {selectedPages.length} sayfa seçili
+                    {t('{0} sayfa seçili', selectedPages.length)}
                   </span>
                 </div>
 
@@ -370,7 +371,7 @@ export const PdfSplitterTab: FC = () => {
                             ? 'bg-ink text-paper ring-1 ring-ink'
                             : 'bg-sunken hover:bg-line text-faint hover:text-ink'
                         }`}
-                        title={`Sayfa ${num} ${isSelected ? '(Seçimi kaldır)' : '(Seçime ekle)'}`}
+                        title={isSelected ? t('Sayfa {0} (Seçimi kaldır)', num) : t('Sayfa {0} (Seçime ekle)', num)}
                       >
                         {num}
                       </button>
@@ -389,12 +390,12 @@ export const PdfSplitterTab: FC = () => {
                   {isProcessing ? (
                     <>
                       <div className="spinner w-3.5 h-3.5" />
-                      <span>Ayıklanıyor...</span>
+                      <span>{t('Ayıklanıyor...')}</span>
                     </>
                   ) : (
                     <>
                       <Download size={15} />
-                      <span>Seçili Sayfaları İndir ({selectedPages.length} Sayfa)</span>
+                      <span>{t('Seçili Sayfaları İndir ({0} Sayfa)', selectedPages.length)}</span>
                     </>
                   )}
                 </button>
@@ -411,10 +412,13 @@ export const PdfSplitterTab: FC = () => {
 
               <div className="flex flex-col gap-1 max-w-md">
                 <h3 className="text-base font-semibold text-ink">
-                  Her Sayfayı Bağımsız PDF Olarak Ayır
+                  {t('Her Sayfayı Bağımsız PDF Olarak Ayır')}
                 </h3>
                 <p className="text-xs text-faint leading-relaxed">
-                  Belgedeki toplam <strong className="text-ink">{currentFile.pageCount} sayfanın</strong> her biri ayrı bir PDF dosyası olarak üretilecek ve tek bir ZIP arşivinde indirilecektir.
+                  {t(
+                    'Belgedeki {0} sayfanın her biri ayrı bir PDF dosyası olarak üretilecek ve tek bir ZIP arşivinde indirilecektir.',
+                    currentFile.pageCount
+                  )}
                 </p>
               </div>
 
@@ -427,12 +431,12 @@ export const PdfSplitterTab: FC = () => {
                   {isProcessing ? (
                     <>
                       <div className="spinner w-3.5 h-3.5" />
-                      <span>ZIP Arşivi Paketleniyor...</span>
+                      <span>{t('ZIP Arşivi Paketleniyor...')}</span>
                     </>
                   ) : (
                     <>
                       <Download size={15} />
-                      <span>Tüm Sayfaları ZIP Olarak İndir ({currentFile.pageCount} PDF)</span>
+                      <span>{t('Tüm Sayfaları ZIP Olarak İndir ({0} PDF)', currentFile.pageCount)}</span>
                     </>
                   )}
                 </button>

@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import type { ScanMethod } from './types';
 import { isUrl, parseWifi } from './utils';
+import { t } from '../../../i18n';
 
 export const QrScanner: FC = () => {
   const [scanMethod, setScanMethod] = useState<ScanMethod>('file');
@@ -82,7 +83,7 @@ export const QrScanner: FC = () => {
           setScannedResult(code.data);
           navigator.vibrate?.(100);
         } else {
-          setErrorMessage('Görselde okunabilir bir QR kod bulunamadı. Lütfen daha net veya aydınlık bir görsel deneyin.');
+          setErrorMessage(t('Görselde okunabilir bir QR kod bulunamadı. Lütfen daha net veya aydınlık bir görsel deneyin.'));
         }
       };
       img.src = dataUrl;
@@ -107,7 +108,7 @@ export const QrScanner: FC = () => {
     if (files.length > 0 && files[0].type.startsWith('image/')) {
       handleImageFile(files[0]);
     } else {
-      setErrorMessage('Lütfen geçerli bir resim dosyası (PNG, JPG, WebP) yükleyin.');
+      setErrorMessage(t('Lütfen geçerli bir resim dosyası (PNG, JPG, WebP) yükleyin.'));
     }
   };
 
@@ -132,7 +133,7 @@ export const QrScanner: FC = () => {
     } catch (err) {
       const error = err as Error;
       setIsCameraActive(false);
-      setErrorMessage(`Kamera erişimi sağlanamadı: ${error.message}. Tarayıcı izinlerini kontrol edin.`);
+      setErrorMessage(t('Kamera erişimi sağlanamadı: {0}. Tarayıcı izinlerini kontrol edin.', error.message));
     }
   };
 
@@ -195,7 +196,7 @@ export const QrScanner: FC = () => {
           }`}
         >
           <Upload size={14} />
-          <span>Görsel Yükle</span>
+          <span>{t('Görsel Yükle')}</span>
         </button>
 
         <button
@@ -210,7 +211,7 @@ export const QrScanner: FC = () => {
           }`}
         >
           <Camera size={14} />
-          <span>Kamera ile Tara</span>
+          <span>{t('Kamera ile Tara')}</span>
         </button>
       </div>
 
@@ -253,11 +254,11 @@ export const QrScanner: FC = () => {
             <div className="flex flex-col items-center gap-3">
               <img
                 src={imagePreview}
-                alt="Taranan Görsel"
+                alt={t('Taranan Görsel')}
                 className="max-h-48 rounded-lg object-contain border border-line"
               />
               <span className="text-xs text-faint">
-                Farklı bir görsel seçmek için tıklayın
+                {t('Farklı bir görsel seçmek için tıklayın')}
               </span>
             </div>
           ) : (
@@ -266,10 +267,10 @@ export const QrScanner: FC = () => {
                 <FileUp size={28} />
               </div>
               <p className="text-sm font-semibold text-ink">
-                QR kod görselini buraya sürükleyin veya seçin
+                {t('QR kod görselini buraya sürükleyin veya seçin')}
               </p>
               <p className="text-xs text-faint">
-                PNG, JPG, WebP veya GIF formatları desteklenir.
+                {t('PNG, JPG, WebP veya GIF formatları desteklenir.')}
               </p>
             </div>
           )}
@@ -307,7 +308,7 @@ export const QrScanner: FC = () => {
                 className="absolute bottom-3 left-1/2 -translate-x-1/2 btn-accent text-sm"
               >
                 <CameraOff size={14} />
-                <span>Kamerayı Kapat</span>
+                <span>{t('Kamerayı Kapat')}</span>
               </button>
             </div>
           ) : (
@@ -316,17 +317,17 @@ export const QrScanner: FC = () => {
                 <Camera size={28} />
               </div>
               <p className="text-sm font-semibold text-ink">
-                Canlı Kamera Taraması
+                {t('Canlı Kamera Taraması')}
               </p>
               <p className="text-xs text-faint max-w-sm">
-                Web kameranızı kullanarak cihazınızın önünde tutulan QR kodları anında okuyabilirsiniz.
+                {t('Web kameranızı kullanarak cihazınızın önünde tutulan QR kodları anında okuyabilirsiniz.')}
               </p>
               <button
                 onClick={startCamera}
                 className="btn-accent text-xs px-5 py-2.5 mt-2"
               >
                 <Camera size={15} />
-                <span>Kamerayı Başlat</span>
+                <span>{t('Kamerayı Başlat')}</span>
               </button>
             </div>
           )}
@@ -338,7 +339,7 @@ export const QrScanner: FC = () => {
         <div className="p-5 rounded-lg bg-panel border border-good/40 flex flex-col gap-4">
           <div className="flex items-center justify-between pb-2 border-b border-line">
             <span className="text-xs font-semibold text-good flex items-center gap-1.5">
-              QR Kod Başarıyla Çözüldü
+              {t('QR Kod Başarıyla Çözüldü')}
             </span>
             <button
               onClick={() => {
@@ -348,7 +349,7 @@ export const QrScanner: FC = () => {
               className="btn-ghost text-xs px-2 py-1"
             >
               <RotateCcw size={12} />
-              <span>Yeniden Tara</span>
+              <span>{t('Yeniden Tara')}</span>
             </button>
           </div>
 
@@ -357,16 +358,16 @@ export const QrScanner: FC = () => {
             <div className="p-3.5 rounded-lg bg-sunken border border-line-strong flex flex-col gap-2">
               <div className="flex items-center gap-2 text-ink font-semibold text-xs">
                 <Wifi size={14} />
-                <span>Wi-Fi Bağlantı Bilgisi Tespit Edildi</span>
+                <span>{t('Wi-Fi Bağlantı Bilgisi Tespit Edildi')}</span>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
                 <div>
-                  <span className="text-faint">Ağ Adı (SSID): </span>
+                  <span className="text-faint">{t('Ağ Adı (SSID):')} </span>
                   <strong className="text-ink">{detectedWifi.ssid}</strong>
                 </div>
                 {detectedWifi.password && (
                   <div>
-                    <span className="text-faint">Şifre: </span>
+                    <span className="text-faint">{t('Şifre:')} </span>
                     <strong className="text-good font-mono">{detectedWifi.password}</strong>
                   </div>
                 )}
@@ -388,12 +389,12 @@ export const QrScanner: FC = () => {
               {copied ? (
                 <>
                   <Check size={14} className="text-good" />
-                  <span>Kopyalandı!</span>
+                  <span>{t('Kopyalandı!')}</span>
                 </>
               ) : (
                 <>
                   <Copy size={14} />
-                  <span>Metni Kopyala</span>
+                  <span>{t('Metni Kopyala')}</span>
                 </>
               )}
             </button>
@@ -406,7 +407,7 @@ export const QrScanner: FC = () => {
                 className="btn-ghost text-xs px-4 py-2 text-ink hover:text-ink"
               >
                 <ExternalLink size={14} />
-                <span>Bağlantıyı Aç</span>
+                <span>{t('Bağlantıyı Aç')}</span>
               </a>
             )}
           </div>

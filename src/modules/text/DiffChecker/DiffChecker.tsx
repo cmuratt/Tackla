@@ -14,7 +14,8 @@ import {
 import { ToolLayout } from '../../../components/layout/ToolLayout';
 import { getToolById } from '../../../config/tools';
 import type { ViewMode, WordToken } from './types';
-import { computeDiff, generatePatchReport, SAMPLE_ORIGINAL, SAMPLE_MODIFIED } from './utils';
+import { computeDiff, generatePatchReport, sampleOriginal, sampleModified } from './utils';
+import { t } from '../../../i18n';
 
 const tool = getToolById('diff-checker')!;
 
@@ -54,8 +55,8 @@ function RenderWordTokens({
 }
 
 export default function DiffChecker(): ReturnType<FC> {
-  const [originalText, setOriginalText] = useState<string>(SAMPLE_ORIGINAL);
-  const [modifiedText, setModifiedText] = useState<string>(SAMPLE_MODIFIED);
+  const [originalText, setOriginalText] = useState<string>(sampleOriginal);
+  const [modifiedText, setModifiedText] = useState<string>(sampleModified);
   const [viewMode, setViewMode] = useState<ViewMode>('split');
   const [copiedReport, setCopiedReport] = useState<boolean>(false);
 
@@ -101,8 +102,8 @@ export default function DiffChecker(): ReturnType<FC> {
 
   // Load sample comparison
   const handleLoadSample = () => {
-    setOriginalText(SAMPLE_ORIGINAL);
-    setModifiedText(SAMPLE_MODIFIED);
+    setOriginalText(sampleOriginal());
+    setModifiedText(sampleModified());
   };
 
   // Copy patch report
@@ -126,19 +127,19 @@ export default function DiffChecker(): ReturnType<FC> {
             <button
               onClick={handleLoadSample}
               className="btn-ghost text-xs sm:text-sm px-3 py-1.5"
-              title="Örnek karşılaştırma metinlerini yükler"
+              title={t('Örnek karşılaştırma metinlerini yükler')}
             >
               <RotateCcw size={14} />
-              <span>Örnek Veri Yükle</span>
+              <span>{t('Örnek Veri Yükle')}</span>
             </button>
 
             <button
               onClick={handleSwap}
               className="btn-ghost text-xs sm:text-sm px-3 py-1.5"
-              title="Orijinal ve değiştirilmiş metinleri birbiriyle değiştirir"
+              title={t('Orijinal ve değiştirilmiş metinleri birbiriyle değiştirir')}
             >
               <ArrowLeftRight size={14} />
-              <span>Metinleri Değiştir</span>
+              <span>{t('Metinleri Değiştir')}</span>
             </button>
           </div>
 
@@ -146,10 +147,10 @@ export default function DiffChecker(): ReturnType<FC> {
             <button
               onClick={handleClearAll}
               className="btn-ghost text-xs sm:text-sm px-3 py-1.5 text-muted ml-auto hover:text-bad"
-              title="Her iki metin alanını temizler"
+              title={t('Her iki metin alanını temizler')}
             >
               <Trash2 size={14} />
-              <span>Tümünü Temizle</span>
+              <span>{t('Tümünü Temizle')}</span>
             </button>
           )}
         </div>
@@ -162,10 +163,10 @@ export default function DiffChecker(): ReturnType<FC> {
               <div className="flex items-center gap-2">
                 <span className="w-2.5 h-2.5 rounded-full bg-bad" />
                 <span className="text-xs sm:text-sm font-semibold text-ink">
-                  Orijinal Metin
+                  {t('Orijinal Metin')}
                 </span>
                 <span className="text-xs text-faint">
-                  ({originalText.split('\n').length} satır)
+                  {t('({0} satır)', originalText.split('\n').length)}
                 </span>
               </div>
               <div className="flex items-center gap-1">
@@ -173,17 +174,17 @@ export default function DiffChecker(): ReturnType<FC> {
                   type="button"
                   onClick={() => handlePaste('original')}
                   className="btn-ghost text-xs px-2 py-1"
-                  title="Panodan yapıştır"
+                  title={t('Panodan yapıştır')}
                 >
                   <ClipboardPaste size={12} />
-                  <span className="hidden sm:inline">Yapıştır</span>
+                  <span className="hidden sm:inline">{t('Yapıştır')}</span>
                 </button>
                 {originalText.length > 0 && (
                   <button
                     type="button"
                     onClick={() => setOriginalText('')}
                     className="btn-ghost text-xs px-2 py-1 text-muted hover:text-bad"
-                    title="Temizle"
+                    title={t('Temizle')}
                   >
                     <Trash2 size={12} />
                   </button>
@@ -193,7 +194,7 @@ export default function DiffChecker(): ReturnType<FC> {
             <textarea
               value={originalText}
               onChange={(e: ChangeEvent<HTMLTextAreaElement>) => setOriginalText(e.target.value)}
-              placeholder="Karşılaştırmak istediğiniz orijinal metni buraya yapıştırın..."
+              placeholder={t('Karşılaştırmak istediğiniz orijinal metni buraya yapıştırın...')}
               spellCheck={false}
               rows={8}
               className="w-full p-3 font-mono text-xs sm:text-sm leading-6 bg-transparent text-ink placeholder-faint outline-none resize-y min-h-[160px] max-h-[400px]"
@@ -206,10 +207,10 @@ export default function DiffChecker(): ReturnType<FC> {
               <div className="flex items-center gap-2">
                 <span className="w-2.5 h-2.5 rounded-full bg-good" />
                 <span className="text-xs sm:text-sm font-semibold text-ink">
-                  Değiştirilmiş Metin
+                  {t('Değiştirilmiş Metin')}
                 </span>
                 <span className="text-xs text-faint">
-                  ({modifiedText.split('\n').length} satır)
+                  {t('({0} satır)', modifiedText.split('\n').length)}
                 </span>
               </div>
               <div className="flex items-center gap-1">
@@ -217,17 +218,17 @@ export default function DiffChecker(): ReturnType<FC> {
                   type="button"
                   onClick={() => handlePaste('modified')}
                   className="btn-ghost text-xs px-2 py-1"
-                  title="Panodan yapıştır"
+                  title={t('Panodan yapıştır')}
                 >
                   <ClipboardPaste size={12} />
-                  <span className="hidden sm:inline">Yapıştır</span>
+                  <span className="hidden sm:inline">{t('Yapıştır')}</span>
                 </button>
                 {modifiedText.length > 0 && (
                   <button
                     type="button"
                     onClick={() => setModifiedText('')}
                     className="btn-ghost text-xs px-2 py-1 text-muted hover:text-bad"
-                    title="Temizle"
+                    title={t('Temizle')}
                   >
                     <Trash2 size={12} />
                   </button>
@@ -237,7 +238,7 @@ export default function DiffChecker(): ReturnType<FC> {
             <textarea
               value={modifiedText}
               onChange={(e: ChangeEvent<HTMLTextAreaElement>) => setModifiedText(e.target.value)}
-              placeholder="Yeni veya değiştirilmiş metni buraya yapıştırın..."
+              placeholder={t('Yeni veya değiştirilmiş metni buraya yapıştırın...')}
               spellCheck={false}
               rows={8}
               className="w-full p-3 font-mono text-xs sm:text-sm leading-6 bg-transparent text-ink placeholder-faint outline-none resize-y min-h-[160px] max-h-[400px]"
@@ -250,22 +251,22 @@ export default function DiffChecker(): ReturnType<FC> {
           {/* Stats Badges */}
           <div className="flex items-center flex-wrap gap-2">
             <span className="text-xs font-semibold text-faint mr-1">
-              Fark Özeti:
+              {t('Fark Özeti:')}
             </span>
             <span
               className="badge bg-good-soft text-good"
             >
-              +{stats.added} Eklenen
+              {t('+{0} Eklenen', stats.added)}
             </span>
             <span
               className="badge bg-bad-soft text-bad"
             >
-              -{stats.removed} Silinen
+              {t('-{0} Silinen', stats.removed)}
             </span>
             <span
               className="badge bg-sunken text-muted"
             >
-              {stats.unchanged} Değişmeyen
+              {t('{0} Değişmeyen', stats.unchanged)}
             </span>
           </div>
 
@@ -280,10 +281,10 @@ export default function DiffChecker(): ReturnType<FC> {
                     ? 'bg-ink text-paper'
                     : 'text-muted hover:text-ink'
                 }`}
-                title="Yan yana karşılaştırma görünümü"
+                title={t('Yan yana karşılaştırma görünümü')}
               >
                 <Columns2 size={14} />
-                <span className="hidden sm:inline">Yan Yana</span>
+                <span className="hidden sm:inline">{t('Yan Yana')}</span>
               </button>
               <button
                 onClick={() => setViewMode('unified')}
@@ -292,10 +293,10 @@ export default function DiffChecker(): ReturnType<FC> {
                     ? 'bg-ink text-paper'
                     : 'text-muted hover:text-ink'
                 }`}
-                title="Birleşik tek akış görünümü"
+                title={t('Birleşik tek akış görünümü')}
               >
                 <Rows size={14} />
-                <span>Birleşik</span>
+                <span>{t('Birleşik')}</span>
               </button>
             </div>
 
@@ -304,18 +305,18 @@ export default function DiffChecker(): ReturnType<FC> {
               onClick={handleCopyReport}
               disabled={isEmpty}
               className="btn-ghost text-xs px-3 py-1.5 disabled:opacity-40 disabled:cursor-not-allowed"
-              title="Standart diff yama raporunu panoya kopyalar"
+              title={t('Standart diff yama raporunu panoya kopyalar')}
             >
               {copiedReport ? (
                 <>
                   <Check size={14} className="text-good" />
-                  <span className="text-good font-medium">Rapor Kopyalandı!</span>
+                  <span className="text-good font-medium">{t('Rapor Kopyalandı!')}</span>
                 </>
               ) : (
                 <>
                   <Copy size={14} />
-                  <span className="hidden sm:inline">Fark Raporunu Kopyala</span>
-                  <span className="sm:hidden">Kopyala</span>
+                  <span className="hidden sm:inline">{t('Fark Raporunu Kopyala')}</span>
+                  <span className="sm:hidden">{t('Kopyala')}</span>
                 </>
               )}
             </button>
@@ -329,22 +330,22 @@ export default function DiffChecker(): ReturnType<FC> {
               <GitCompare size={24} />
             </div>
             <p className="text-sm font-medium text-ink">
-              Karşılaştırılacak metin bulunamadı
+              {t('Karşılaştırılacak metin bulunamadı')}
             </p>
             <p className="text-xs text-faint max-w-sm">
-              Yukarıdaki alanlara metin girebilir veya tek tıkla örnek verileri yükleyebilirsiniz.
+              {t('Yukarıdaki alanlara metin girebilir veya tek tıkla örnek verileri yükleyebilirsiniz.')}
             </p>
             <button onClick={handleLoadSample} className="btn-accent text-xs px-4 py-2 mt-2">
-              Örnek Metinleri Yükle
+              {t('Örnek Metinleri Yükle')}
             </button>
           </div>
         ) : areIdentical ? (
           <div className="flex items-center gap-3 p-4 rounded-lg bg-good-soft border border-good/40 text-good">
             <CheckCircle2 size={20} className="shrink-0 text-good" />
             <div className="flex flex-col gap-0.5">
-              <span className="font-semibold text-sm">Metinler Birebir Aynı!</span>
+              <span className="font-semibold text-sm">{t('Metinler Birebir Aynı!')}</span>
               <span className="text-xs text-good">
-                Orijinal ve değiştirilmiş metin arasında hiçbir fark bulunamadı (0 fark).
+                {t('Orijinal ve değiştirilmiş metin arasında hiçbir fark bulunamadı (0 fark).')}
               </span>
             </div>
           </div>
@@ -355,11 +356,11 @@ export default function DiffChecker(): ReturnType<FC> {
             <div className="grid grid-cols-2 bg-sunken border-b border-line font-medium text-xs">
               <div className="px-4 py-2 text-bad border-r border-line flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-bad" />
-                Orijinal Metin
+                {t('Orijinal Metin')}
               </div>
               <div className="px-4 py-2 text-good flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-good" />
-                Değiştirilmiş Metin
+                {t('Değiştirilmiş Metin')}
               </div>
             </div>
 

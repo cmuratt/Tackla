@@ -1,9 +1,11 @@
 import type { IndentOption, JsonError, JsonStats } from './types';
 
-export const SAMPLE_JSON = `{
+import { t } from '../../../i18n';
+
+export const sampleJson = () => `{
   "project": "Tackla",
   "version": "1.3.0",
-  "description": "Gizlilik odaklı, tamamen istemci taraflı çalışan web araç seti.",
+  "description": "${t('Gizlilik odaklı, tamamen istemci taraflı çalışan web araç seti.')}",
   "active": true,
   "stats": {
     "totalTools": 8,
@@ -14,7 +16,7 @@ export const SAMPLE_JSON = `{
   "categories": [
     {
       "id": "text",
-      "name": "Metin Araçları",
+      "name": "${t('Metin Araçları')}",
       "tools": [
         "word-counter",
         "markdown-editor",
@@ -24,16 +26,16 @@ export const SAMPLE_JSON = `{
     },
     {
       "id": "daily",
-      "name": "Günlük Araçlar",
+      "name": "${t('Günlük Araçlar')}",
       "tools": [
         "age-calculator"
       ]
     }
   ],
   "features": [
-    "Sıfır Sunucu Maliyeti",
-    "Yerel Veri Güvenliği",
-    "Anlık Hız ve Çevrimdışı Çalışma"
+    "${t('Sıfır Sunucu Maliyeti')}",
+    "${t('Yerel Veri Güvenliği')}",
+    "${t('Anlık Hız ve Çevrimdışı Çalışma')}"
   ]
 }`;
 

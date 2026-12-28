@@ -1,8 +1,10 @@
-import { Suspense, lazy } from 'react';
+import { Suspense, lazy, useEffect } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { Header } from './components/layout/Header';
 import { Footer } from './components/layout/Footer';
 import { PageLoader } from './components/common/Loaders';
+import { applyTheme, usePreferences } from './config/preferences';
+import { t } from './i18n';
 
 // ─── Eagerly loaded pages ─────────────────────────────────────────────────────
 import Dashboard from './pages/Dashboard';
@@ -29,6 +31,15 @@ const MediaInfo = lazy(() => import('./modules/media/media-info/MediaInfo'));
 
 // ─── App ─────────────────────────────────────────────────────────────────────
 export default function App() {
+  const { theme, lang } = usePreferences(); // dil değişince bütün ağaç yeniden çizilir
+
+  useEffect(() => applyTheme(theme), [theme]);
+
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    document.title = t('Tackla: Tarayıcınızda Çalışan Ücretsiz Araçlar');
+  }, [lang]);
+
   return (
     <BrowserRouter basename={import.meta.env.BASE_URL}>
       <div className="flex flex-col min-h-screen">

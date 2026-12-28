@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import type { EditorSettings, AspectRatioOption, OutputFormat, OriginalImageInfo } from './types';
 import { formatBytes } from './utils';
+import { t } from '../../../i18n';
 
 interface EditorSidebarProps {
   imageInfo: OriginalImageInfo;
@@ -99,9 +100,9 @@ export const EditorSidebar: FC<EditorSidebarProps> = ({
             <Sliders size={18} />
           </div>
           <div>
-            <h3 className="text-sm font-semibold text-ink">Düzenleme Araçları</h3>
+            <h3 className="text-sm font-semibold text-ink">{t('Düzenleme Araçları')}</h3>
             <p className="text-xs text-muted">
-              Kırp, boyutlandır ve yönlendir
+              {t('Kırp, boyutlandır ve yönlendir')}
             </p>
           </div>
         </div>
@@ -109,11 +110,11 @@ export const EditorSidebar: FC<EditorSidebarProps> = ({
         <button
           type="button"
           onClick={onReset}
-          title="Tüm düzenlemeleri sıfırla"
+          title={t('Tüm düzenlemeleri sıfırla')}
           className="flex items-center gap-1 py-1 px-2.5 rounded-md bg-sunken hover:bg-line text-muted hover:text-ink border border-line text-xs font-medium transition-colors"
         >
           <Undo2 size={13} />
-          <span>Sıfırla</span>
+          <span>{t('Sıfırla')}</span>
         </button>
       </div>
 
@@ -122,7 +123,7 @@ export const EditorSidebar: FC<EditorSidebarProps> = ({
         <div className="flex items-center justify-between">
           <label className="text-xs font-semibold text-ink flex items-center gap-1.5">
             <Crop size={14} className="text-muted" />
-            Kırpma Oranı
+            {t('Kırpma Oranı')}
           </label>
           {hasActiveCrop && (
             <button
@@ -130,7 +131,7 @@ export const EditorSidebar: FC<EditorSidebarProps> = ({
               onClick={onClearCrop}
               className="text-xs text-bad hover:text-bad transition-colors"
             >
-              Kırpmayı Temizle
+              {t('Kırpmayı Temizle')}
             </button>
           )}
         </div>
@@ -138,7 +139,7 @@ export const EditorSidebar: FC<EditorSidebarProps> = ({
         <div className="grid grid-cols-5 gap-1 p-1 rounded-lg bg-sunken border border-line">
           {(
             [
-              { id: 'free', label: 'Serbest' },
+              { id: 'free', label: t('Serbest') },
               { id: '1:1', label: '1:1' },
               { id: '16:9', label: '16:9' },
               { id: '4:3', label: '4:3' },
@@ -167,7 +168,7 @@ export const EditorSidebar: FC<EditorSidebarProps> = ({
             className="w-full py-2 px-3 rounded-lg bg-sunken hover:bg-sunken text-ink border border-line-strong text-xs font-semibold transition-colors flex items-center justify-center gap-1.5"
           >
             <Crop size={13} />
-            <span>Kırpmayı Kes & Uygula</span>
+            <span>{t('Kırpmayı Kes & Uygula')}</span>
           </button>
         )}
       </div>
@@ -177,7 +178,7 @@ export const EditorSidebar: FC<EditorSidebarProps> = ({
         <label className="text-xs font-semibold text-ink flex items-center justify-between">
           <span className="flex items-center gap-1.5">
             <RotateCw size={14} className="text-muted" />
-            Döndürme & Çevirme
+            {t('Döndürme & Çevirme')}
           </span>
           <span className="text-xs font-mono text-ink font-semibold">
             {settings.rotation}°
@@ -188,7 +189,7 @@ export const EditorSidebar: FC<EditorSidebarProps> = ({
           <button
             type="button"
             onClick={handleRotateCcw}
-            title="90° Sola Döndür"
+            title={t('90° Sola Döndür')}
             className="flex flex-col items-center justify-center gap-1 py-2 rounded-lg bg-sunken hover:bg-line border border-line hover:border-line-strong text-ink hover:text-ink transition-colors"
           >
             <RotateCcw size={16} />
@@ -198,7 +199,7 @@ export const EditorSidebar: FC<EditorSidebarProps> = ({
           <button
             type="button"
             onClick={handleRotateCw}
-            title="90° Sağa Döndür"
+            title={t('90° Sağa Döndür')}
             className="flex flex-col items-center justify-center gap-1 py-2 rounded-lg bg-sunken hover:bg-line border border-line hover:border-line-strong text-ink hover:text-ink transition-colors"
           >
             <RotateCw size={16} />
@@ -208,7 +209,7 @@ export const EditorSidebar: FC<EditorSidebarProps> = ({
           <button
             type="button"
             onClick={() => onUpdateSettings({ flipH: !settings.flipH })}
-            title="Yatayda Çevir (Ayna)"
+            title={t('Yatayda Çevir (Ayna)')}
             className={`flex flex-col items-center justify-center gap-1 py-2 rounded-lg border transition-colors ${
               settings.flipH
                 ? 'bg-sunken border-ink text-ink'
@@ -216,13 +217,13 @@ export const EditorSidebar: FC<EditorSidebarProps> = ({
             }`}
           >
             <FlipHorizontal size={16} />
-            <span className="text-xs">Yatay</span>
+            <span className="text-xs">{t('Yatay')}</span>
           </button>
 
           <button
             type="button"
             onClick={() => onUpdateSettings({ flipV: !settings.flipV })}
-            title="Dikeyde Çevir"
+            title={t('Dikeyde Çevir')}
             className={`flex flex-col items-center justify-center gap-1 py-2 rounded-lg border transition-colors ${
               settings.flipV
                 ? 'bg-sunken border-ink text-ink'
@@ -230,7 +231,7 @@ export const EditorSidebar: FC<EditorSidebarProps> = ({
             }`}
           >
             <FlipVertical size={16} />
-            <span className="text-xs">Dikey</span>
+            <span className="text-xs">{t('Dikey')}</span>
           </button>
         </div>
       </div>
@@ -240,13 +241,13 @@ export const EditorSidebar: FC<EditorSidebarProps> = ({
         <div className="flex items-center justify-between">
           <label className="text-xs font-semibold text-ink flex items-center gap-1.5">
             <Maximize2 size={14} className="text-muted" />
-            Piksel Boyutu (Resize)
+            {t('Piksel Boyutu (Resize)')}
           </label>
 
           <button
             type="button"
             onClick={() => onUpdateSettings({ aspectLocked: !settings.aspectLocked })}
-            title={settings.aspectLocked ? 'Oran Kilidi Açık' : 'Oran Kilidi Kapalı'}
+            title={settings.aspectLocked ? t('Oran Kilidi Açık') : t('Oran Kilidi Kapalı')}
             className={`flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-semibold transition-colors ${
               settings.aspectLocked
                 ? 'bg-sunken text-ink border border-line-strong'
@@ -254,14 +255,14 @@ export const EditorSidebar: FC<EditorSidebarProps> = ({
             }`}
           >
             {settings.aspectLocked ? <Link2 size={12} /> : <Unlink2 size={12} />}
-            <span>{settings.aspectLocked ? 'Kilitli' : 'Serbest'}</span>
+            <span>{settings.aspectLocked ? t('Kilitli') : t('Serbest')}</span>
           </button>
         </div>
 
         {/* Inputs Width x Height */}
         <div className="grid grid-cols-2 gap-2">
           <div className="flex flex-col gap-1">
-            <span className="text-xs text-muted font-mono">Genişlik (W)</span>
+            <span className="text-xs text-muted font-mono">{t('Genişlik (W)')}</span>
             <div className="relative flex items-center">
               <input
                 type="number"
@@ -278,7 +279,7 @@ export const EditorSidebar: FC<EditorSidebarProps> = ({
           </div>
 
           <div className="flex flex-col gap-1">
-            <span className="text-xs text-muted font-mono">Yükseklik (H)</span>
+            <span className="text-xs text-muted font-mono">{t('Yükseklik (H)')}</span>
             <div className="relative flex items-center">
               <input
                 type="number"
@@ -298,7 +299,7 @@ export const EditorSidebar: FC<EditorSidebarProps> = ({
         {/* Quick Percent Presets */}
         <div className="flex items-center gap-1.5 pt-1">
           <span className="text-xs text-muted font-medium mr-1">
-            Ölçek:
+            {t('Ölçek:')}
           </span>
           {[25, 50, 75, 100].map((pct) => (
             <button
@@ -307,7 +308,7 @@ export const EditorSidebar: FC<EditorSidebarProps> = ({
               onClick={() => handleScalePercent(pct)}
               className="flex-1 py-1 rounded-md bg-sunken hover:bg-line border border-line text-xs font-mono text-ink hover:text-ink transition-colors text-center"
             >
-              %{pct}
+              {t('%{0}', pct)}
             </button>
           ))}
         </div>
@@ -318,7 +319,7 @@ export const EditorSidebar: FC<EditorSidebarProps> = ({
         <label className="text-xs font-semibold text-ink flex items-center justify-between">
           <span className="flex items-center gap-1.5">
             <Layers size={14} className="text-muted" />
-            Çıktı Formatı
+            {t('Çıktı Formatı')}
           </span>
           <span className="text-xs font-mono text-muted">
             {currentOutputW} × {currentOutputH} px
@@ -328,7 +329,7 @@ export const EditorSidebar: FC<EditorSidebarProps> = ({
         <div className="grid grid-cols-4 gap-1 p-1 rounded-lg bg-sunken border border-line">
           {(
             [
-              { id: 'original', label: 'Orijinal' },
+              { id: 'original', label: t('Orijinal') },
               { id: 'png', label: 'PNG' },
               { id: 'jpeg', label: 'JPG' },
               { id: 'webp', label: 'WEBP' },
@@ -352,9 +353,9 @@ export const EditorSidebar: FC<EditorSidebarProps> = ({
         {(settings.outputFormat === 'jpeg' || settings.outputFormat === 'webp') && (
           <div className="flex flex-col gap-1.5 mt-1 p-2.5 rounded-lg bg-sunken border border-line">
             <div className="flex items-center justify-between text-xs">
-              <span className="text-xs text-muted">Kalite:</span>
+              <span className="text-xs text-muted">{t('Kalite:')}</span>
               <span className="font-mono text-ink font-semibold text-xs">
-                %{settings.quality}
+                {t('%{0}', settings.quality)}
               </span>
             </div>
             <input
@@ -378,11 +379,11 @@ export const EditorSidebar: FC<EditorSidebarProps> = ({
         className="w-full flex items-center justify-center gap-2.5 py-3.5 px-5 rounded-lg font-semibold text-sm transition-colors bg-enamel raised hover:bg-enamel-hover text-white"
       >
         <Download size={18} />
-        <span>Görseli İndir</span>
+        <span>{t('Görseli İndir')}</span>
       </button>
 
       <div className="flex items-center justify-between text-xs text-muted px-1">
-        <span>Orijinal: {formatBytes(imageInfo.size)}</span>
+        <span>{t('Orijinal: {0}', formatBytes(imageInfo.size))}</span>
         <span className="text-good font-mono">
           {currentOutputW} × {currentOutputH} px
         </span>

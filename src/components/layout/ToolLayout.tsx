@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import { Implement } from './Implement';
 import type { Tool } from '../../types/tool';
+import { t } from '../../i18n';
 
 interface ToolLayoutProps {
   tool: Tool;
@@ -22,13 +23,13 @@ export const ToolLayout: FC<ToolLayoutProps> = ({ tool, children }) => (
         className="mb-3 inline-flex items-center gap-1.5 text-sm font-medium text-muted underline-offset-4 hover:text-ink hover:underline"
       >
         <ArrowLeft size={15} />
-        Tüm araçlar
+        {t('Tüm araçlar')}
       </Link>
       <Implement category={tool.category} className="unfold -mb-6 h-20 w-auto shrink-0" />
     </div>
     <div className="handle rounded-[1.375rem] px-5 py-3.5 sm:px-7">
-      <h1 className="display text-xl sm:text-2xl">{tool.title}</h1>
-      <p className="mt-0.5 text-sm text-white/90">{tool.description}</p>
+      <h1 className="display text-xl sm:text-2xl">{t(tool.title)}</h1>
+      <p className="mt-0.5 text-sm text-white/90">{t(tool.description)}</p>
     </div>
     <main className="mt-6" id="tool-content">
       {children}

@@ -29,13 +29,14 @@ import {
   exportToCsv,
   exportToJson,
   exportToTsv,
-  SAMPLE_DATASET,
+  sampleDataset,
 } from './utils';
+import { t } from '../../../i18n';
 
 const tool = getToolById('table-viewer')!;
 
 export default function TableViewer(): ReturnType<FC> {
-  const [dataset, setDataset] = useState<TableDataset | null>(SAMPLE_DATASET);
+  const [dataset, setDataset] = useState<TableDataset | null>(sampleDataset);
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [sortConfig, setSortConfig] = useState<SortConfig | null>(null);
   const [currentPage, setCurrentPage] = useState<number>(1);
@@ -92,7 +93,7 @@ export default function TableViewer(): ReturnType<FC> {
       }
     } catch (err) {
       const error = err as Error;
-      setErrorMessage(`Dosya işlenirken hata oluştu: ${error.message}`);
+      setErrorMessage(t('Dosya işlenirken hata oluştu: {0}', error.message));
     }
   };
 
@@ -135,7 +136,7 @@ export default function TableViewer(): ReturnType<FC> {
       setInputMode('upload');
     } catch (err) {
       const error = err as Error;
-      setErrorMessage(`Yapıştırılan metin işlenemedi: ${error.message}`);
+      setErrorMessage(t('Yapıştırılan metin işlenemedi: {0}', error.message));
     }
   };
 
@@ -263,7 +264,7 @@ export default function TableViewer(): ReturnType<FC> {
               }`}
             >
               <Upload size={14} />
-              <span>Dosya Yükle</span>
+              <span>{t('Dosya Yükle')}</span>
             </button>
             <button
               onClick={() => setInputMode('paste')}
@@ -272,7 +273,7 @@ export default function TableViewer(): ReturnType<FC> {
               }`}
             >
               <FileText size={14} />
-              <span>Metin Yapıştır</span>
+              <span>{t('Metin Yapıştır')}</span>
             </button>
           </div>
 
@@ -280,17 +281,17 @@ export default function TableViewer(): ReturnType<FC> {
           <div className="flex items-center gap-2 ml-auto">
             <button
               onClick={() => {
-                setDataset(SAMPLE_DATASET);
+                setDataset(sampleDataset());
                 setCurrentPage(1);
                 setSearchQuery('');
                 setSortConfig(null);
                 setErrorMessage(null);
               }}
               className="btn-ghost text-xs px-3 py-1.5"
-              title="Örnek çalışan listesi tablosunu yükle"
+              title={t('Örnek çalışan listesi tablosunu yükle')}
             >
               <RotateCcw size={14} />
-              <span className="hidden sm:inline">Örnek Veri Yükle</span>
+              <span className="hidden sm:inline">{t('Örnek Veri Yükle')}</span>
             </button>
 
             {dataset && (
@@ -302,10 +303,10 @@ export default function TableViewer(): ReturnType<FC> {
                   setErrorMessage(null);
                 }}
                 className="btn-ghost text-xs px-3 py-1.5 text-muted hover:text-bad"
-                title="Tabloyu temizle"
+                title={t('Tabloyu temizle')}
               >
                 <Trash2 size={14} />
-                <span>Tabloyu Temizle</span>
+                <span>{t('Tabloyu Temizle')}</span>
               </button>
             )}
           </div>
@@ -350,10 +351,10 @@ export default function TableViewer(): ReturnType<FC> {
             </div>
 
             <p className="text-sm font-semibold text-ink mb-1">
-              Dosyanızı buraya sürükleyin veya seçmek için tıklayın
+              {t('Dosyanızı buraya sürükleyin veya seçmek için tıklayın')}
             </p>
             <p className="text-xs text-faint max-w-md">
-              Desteklenen formatlar: <strong className="text-ink">.CSV</strong>,{' '}
+              {t('Desteklenen formatlar:')} <strong className="text-ink">.CSV</strong>,{' '}
               <strong className="text-good">.XLSX</strong>,{' '}
               <strong className="text-ink">.XLS</strong>,{' '}
               <strong className="text-warn">.JSON</strong>
@@ -363,13 +364,13 @@ export default function TableViewer(): ReturnType<FC> {
           <div className="surface flex flex-col gap-3 p-4">
             <div className="flex items-center justify-between">
               <span className="text-xs font-semibold text-muted">
-                Ham CSV veya JSON Metni Yapıştırın
+                {t('Ham CSV veya JSON Metni Yapıştırın')}
               </span>
             </div>
             <textarea
               value={pasteText}
               onChange={(e: ChangeEvent<HTMLTextAreaElement>) => setPasteText(e.target.value)}
-              placeholder="Ad,Soyad,Şehir&#10;Ahmet,Yılmaz,İstanbul&#10;Ayşe,Demir,Ankara&#10;&#10;veya JSON formatında veri..."
+              placeholder={t('Ad,Soyad,Şehir\nAhmet,Yılmaz,İstanbul\nAyşe,Demir,Ankara\n\nveya JSON formatında veri...')}
               rows={5}
               className="w-full p-3 font-mono text-xs sm:text-sm bg-sunken border border-line rounded-md text-ink outline-none resize-y"
             />
@@ -378,13 +379,13 @@ export default function TableViewer(): ReturnType<FC> {
                 onClick={() => setPasteText('')}
                 className="btn-ghost text-xs px-3 py-1.5"
               >
-                Temizle
+                {t('Temizle')}
               </button>
               <button
                 onClick={handleProcessPastedText}
                 className="btn-accent text-xs px-4 py-1.5"
               >
-                Tabloyu Oluştur
+                {t('Tabloyu Oluştur')}
               </button>
             </div>
           </div>
@@ -408,7 +409,7 @@ export default function TableViewer(): ReturnType<FC> {
                     setSearchQuery(e.target.value);
                     setCurrentPage(1);
                   }}
-                  placeholder="Hücrelerde ara... (tüm sütunlar)"
+                  placeholder={t('Hücrelerde ara... (tüm sütunlar)')}
                   className="input-base pl-9 pr-3 py-1.5 text-xs sm:text-sm rounded-md"
                 />
               </div>
@@ -417,11 +418,11 @@ export default function TableViewer(): ReturnType<FC> {
               <div className="flex flex-wrap items-center gap-2">
                 {/* Info Badges */}
                 <span className="text-xs px-2.5 py-1 rounded-md bg-sunken border border-line text-muted font-medium">
-                  {processedRows.length} satır
-                  {processedRows.length !== dataset.rows.length && ` (filtrelendi / ${dataset.rows.length})`}
+                  {t('{0} satır', processedRows.length)}
+                  {processedRows.length !== dataset.rows.length && t(' (filtrelendi / {0})', dataset.rows.length)}
                 </span>
                 <span className="text-xs px-2.5 py-1 rounded-md bg-sunken border border-line text-muted font-medium">
-                  {dataset.columns.length} sütun
+                  {t('{0} sütun', dataset.columns.length)}
                 </span>
 
                 <div className="h-4 w-px bg-sunken hidden sm:block mx-1" />
@@ -430,35 +431,35 @@ export default function TableViewer(): ReturnType<FC> {
                 <button
                   onClick={handleDownloadCsv}
                   className="btn-ghost text-xs px-2.5 py-1.5"
-                  title="Görüntülenen veriyi CSV olarak indir"
+                  title={t('Görüntülenen veriyi CSV olarak indir')}
                 >
                   <FileSpreadsheet size={13} className="text-good" />
-                  <span>CSV İndir</span>
+                  <span>{t('CSV İndir')}</span>
                 </button>
 
                 <button
                   onClick={handleDownloadJson}
                   className="btn-ghost text-xs px-2.5 py-1.5"
-                  title="Görüntülenen veriyi JSON olarak indir"
+                  title={t('Görüntülenen veriyi JSON olarak indir')}
                 >
                   <FileJson size={13} className="text-warn" />
-                  <span>JSON İndir</span>
+                  <span>{t('JSON İndir')}</span>
                 </button>
 
                 <button
                   onClick={handleCopy}
                   className="btn-ghost text-xs px-2.5 py-1.5"
-                  title="Tabloyu panoya kopyala (Excel ve E-Tablolar ile uyumlu)"
+                  title={t('Tabloyu panoya kopyala (Excel ve E-Tablolar ile uyumlu)')}
                 >
                   {copied ? (
                     <>
                       <Check size={13} className="text-good" />
-                      <span className="text-good font-medium">Kopyalandı!</span>
+                      <span className="text-good font-medium">{t('Kopyalandı!')}</span>
                     </>
                   ) : (
                     <>
                       <Copy size={13} />
-                      <span>Kopyala</span>
+                      <span>{t('Kopyala')}</span>
                     </>
                   )}
                 </button>
@@ -485,7 +486,7 @@ export default function TableViewer(): ReturnType<FC> {
                             key={col}
                             onClick={() => handleSort(col)}
                             className="py-3 px-4 font-semibold hover:bg-sunken cursor-pointer transition-colors border-r border-line last:border-r-0 whitespace-nowrap"
-                            title={`${col} sütununa göre sırala`}
+                            title={t('{0} sütununa göre sırala', col)}
                           >
                             <div className="flex items-center justify-between gap-2">
                               <span>{col}</span>
@@ -513,7 +514,7 @@ export default function TableViewer(): ReturnType<FC> {
                           colSpan={dataset.columns.length + 1}
                           className="py-12 text-center text-faint"
                         >
-                          Arama kriterlerine uygun satır bulunamadı.
+                          {t('Arama kriterlerine uygun satır bulunamadı.')}
                         </td>
                       </tr>
                     ) : (
@@ -557,7 +558,7 @@ export default function TableViewer(): ReturnType<FC> {
               <div className="flex flex-col sm:flex-row items-center justify-between gap-3 p-3 bg-sunken border-t border-line text-xs text-muted">
                 {/* Page Size Selector */}
                 <div className="flex items-center gap-2">
-                  <span>Sayfa başına:</span>
+                  <span>{t('Sayfa başına:')}</span>
                   <select
                     value={pageSize}
                     onChange={(e: ChangeEvent<HTMLSelectElement>) => {
@@ -566,17 +567,17 @@ export default function TableViewer(): ReturnType<FC> {
                     }}
                     className="input-base py-1 px-2 text-xs rounded bg-panel w-auto"
                   >
-                    <option value={10}>10 satır</option>
-                    <option value={25}>25 satır</option>
-                    <option value={50}>50 satır</option>
-                    <option value={100}>100 satır</option>
+                    <option value={10}>{t('10 satır')}</option>
+                    <option value={25}>{t('25 satır')}</option>
+                    <option value={50}>{t('50 satır')}</option>
+                    <option value={100}>{t('100 satır')}</option>
                   </select>
                 </div>
 
                 {/* Page Navigation */}
                 <div className="flex items-center gap-2">
                   <span className="font-mono">
-                    Sayfa <strong className="text-ink">{currentPage}</strong> / {totalPages}
+                    {t('Sayfa')} <strong className="text-ink">{currentPage}</strong> / {totalPages}
                   </span>
 
                   <div className="flex items-center gap-1">
@@ -584,7 +585,7 @@ export default function TableViewer(): ReturnType<FC> {
                       onClick={() => setCurrentPage(1)}
                       disabled={currentPage === 1}
                       className="p-1 rounded hover:bg-sunken disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
-                      title="İlk Sayfa"
+                      title={t('İlk Sayfa')}
                     >
                       <ChevronsLeft size={16} />
                     </button>
@@ -592,7 +593,7 @@ export default function TableViewer(): ReturnType<FC> {
                       onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
                       disabled={currentPage === 1}
                       className="p-1 rounded hover:bg-sunken disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
-                      title="Önceki Sayfa"
+                      title={t('Önceki Sayfa')}
                     >
                       <ChevronLeft size={16} />
                     </button>
@@ -601,7 +602,7 @@ export default function TableViewer(): ReturnType<FC> {
                       onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
                       disabled={currentPage === totalPages}
                       className="p-1 rounded hover:bg-sunken disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
-                      title="Sonraki Sayfa"
+                      title={t('Sonraki Sayfa')}
                     >
                       <ChevronRight size={16} />
                     </button>
@@ -609,7 +610,7 @@ export default function TableViewer(): ReturnType<FC> {
                       onClick={() => setCurrentPage(totalPages)}
                       disabled={currentPage === totalPages}
                       className="p-1 rounded hover:bg-sunken disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
-                      title="Son Sayfa"
+                      title={t('Son Sayfa')}
                     >
                       <ChevronsRight size={16} />
                     </button>

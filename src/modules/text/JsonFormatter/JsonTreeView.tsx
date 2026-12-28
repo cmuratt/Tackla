@@ -1,5 +1,6 @@
 import { useState, type FC } from 'react';
 import { ChevronRight, ChevronDown } from 'lucide-react';
+import { t } from '../../../i18n';
 
 interface JsonTreeNodeProps {
   keyName?: string;
@@ -92,7 +93,7 @@ export const JsonTreeNode: FC<JsonTreeNodeProps> = ({
           <span className="text-muted">[</span>
           {!isExpanded && (
             <span className="text-xs text-muted px-1 rounded bg-sunken border border-line mx-1">
-              {itemCount} {itemCount === 1 ? 'öğe' : 'öğe'}
+              {t('{0} öğe', itemCount)}
             </span>
           )}
           {!isExpanded && <span className="text-muted">]</span>}
@@ -207,14 +208,14 @@ export const JsonTreeView: FC<JsonTreeViewProps> = ({ data }) => {
     <div className="flex flex-col gap-3">
       {/* Tree View Controls */}
       <div className="flex items-center justify-between text-xs text-faint pb-2 border-b border-line">
-        <span>Ağaç Görünümü (Tıklayarak açıp kapatabilirsiniz)</span>
+        <span>{t('Ağaç Görünümü (Tıklayarak açıp kapatabilirsiniz)')}</span>
         <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={handleExpandAll}
             className="hover:text-ink transition-colors underline underline-offset-2"
           >
-            Tümünü Genişlet
+            {t('Tümünü Genişlet')}
           </button>
           <span>•</span>
           <button
@@ -222,7 +223,7 @@ export const JsonTreeView: FC<JsonTreeViewProps> = ({ data }) => {
             onClick={handleCollapseAll}
             className="hover:text-ink transition-colors underline underline-offset-2"
           >
-            Tümünü Daralt
+            {t('Tümünü Daralt')}
           </button>
         </div>
       </div>

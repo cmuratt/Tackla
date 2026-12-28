@@ -1,5 +1,6 @@
 import { PDFDocument, rgb, StandardFonts } from 'pdf-lib';
 import JSZip from 'jszip';
+import { t } from '../../../i18n';
 
 export function formatBytes(bytes: number): string {
   if (bytes < 1024) return `${bytes} B`;
@@ -40,7 +41,7 @@ export async function extractPdfPages(
     .filter((idx) => idx >= 0 && idx < total);
 
   if (indices.length === 0) {
-    throw new Error('Geçerli bir sayfa aralığı seçilmedi.');
+    throw new Error(t('Geçerli bir sayfa aralığı seçilmedi.'));
   }
 
   const pages = await newDoc.copyPages(srcDoc, indices);
@@ -69,7 +70,7 @@ export async function splitAllPagesToZip(
     singleDoc.addPage(page);
     const pdfBytes = await singleDoc.save();
     const pageNumStr = String(i + 1).padStart(padLength, '0');
-    zip.file(`${cleanBase}_sayfa_${pageNumStr}.pdf`, pdfBytes);
+    zip.file(`${cleanBase}_${t('sayfa')}_${pageNumStr}.pdf`, pdfBytes);
   }
 
   return await zip.generateAsync({ type: 'blob' });
