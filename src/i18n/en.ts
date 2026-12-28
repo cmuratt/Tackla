@@ -1090,6 +1090,26 @@ export const en = {
   'Bu PDF zaten küçük, daha fazla sıkıştırılamadı.': 'This PDF is already small and could not be compressed further.',
   'Yalnızca görseller küçültülür. Yazılar net ve seçilebilir kalır.': 'Only images are reduced. Text stays sharp and selectable.',
 
+  // ─── Ses kırp ve birleştir ─────────────────────────────────────────────────
+  'Ses Kırp ve Birleştir': 'Trim and Join Audio',
+  'Ses dosyalarını kesin, arka arkaya ekleyin.': 'Cut audio files and join them together.',
+  '"{0}" açılamadı. Tarayıcı bu ses biçimini desteklemiyor olabilir.': '"{0}" could not be opened. The browser may not support this audio format.',
+  'Ses dosyası oluşturulamadı.': 'The audio file could not be created.',
+  'Dinle': 'Play',
+  'Ses dosyası açılıyor': 'Opening audio file',
+  '{0} parça': ['{0} clip', '{0} clips'],
+  'Ses dosyalarını buraya sürükleyin': 'Drag audio files here',
+  'Tek dosyayı kırpabilir, birkaç dosyayı arka arkaya ekleyebilirsiniz.': 'Trim a single file or join several one after another.',
+  'Ses ekle': 'Add audio',
+  'Ses seç': 'Choose audio',
+  'Toplam süre': 'Total length',
+  'Dosya türü': 'File type',
+  'Başını ve sonunu yumuşat': 'Fade in and out',
+  'duzenlenmis_ses': 'edited_audio',
+  'Sesi indir': 'Download audio',
+  'Kırp ve birleştir': 'Trim and join',
+  'Kırp': 'Trim',
+
   // ─── İndirilen ve örnek dosya adları ──────────────────────────────────────
   'sayfa': 'page',
   'gorsel': 'images',

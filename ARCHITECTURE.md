@@ -258,6 +258,7 @@ Kullanıcının gördüğü her metin `t()` ile yazılır (`src/i18n`). Anahtar 
 | 2026-12-29 | Çark çevirme (SpinWheel) | Claude Code |
 | 2026-12-29 | Görsel dönüştürücü: HEIC (iPhone) desteği, heic-to | Claude Code |
 | 2026-12-29 | PDF sıkıştır (PdfCompress) | Claude Code |
+| 2026-12-29 | Ses kırp ve birleştir (AudioEditor), mediabunny | Claude Code |
 
 ---
 

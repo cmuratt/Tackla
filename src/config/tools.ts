@@ -322,6 +322,16 @@ export const tools: Tool[] = [
     tags: ['ekran kaydı', 'ses kaydı', 'mikrofon', 'screen', 'recorder', 'video'],
     isNew: true,
   },
+  {
+    id: 'audio-editor',
+    title: 'Ses Kırp ve Birleştir',
+    description: 'Ses dosyalarını kesin, arka arkaya ekleyin.',
+    category: 'media',
+    path: '/tools/audio-editor',
+    icon: 'Scissors',
+    tags: ['ses', 'kırp', 'kes', 'birleştir', 'mp3', 'zil sesi', 'audio', 'müzik'],
+    isNew: true,
+  },
 ];
 
 /** Helper: find a tool by its id */
