@@ -943,6 +943,7 @@ export const en = {
   'Metre/saniye (m/s)': 'Meters per second (m/s)',
   'Mil/saat (mph)': 'Miles per hour (mph)',
   'Knot (kn)': 'Knot (kn)',
+  'Dijital veri': 'Digital data',
   'Kilobayt (KB)': 'Kilobyte (KB)',
   'Megabayt (MB)': 'Megabyte (MB)',
   'Gigabayt (GB)': 'Gigabyte (GB)',

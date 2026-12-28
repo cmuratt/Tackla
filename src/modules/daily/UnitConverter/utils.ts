@@ -98,7 +98,7 @@ export const GROUPS: UnitGroup[] = [
   },
   {
     id: 'data',
-    label: 'Veri',
+    label: 'Dijital veri',
     initial: ['gb', 'mb'],
     units: [
       { id: 'kb', label: 'Kilobayt (KB)', factor: 1e3 },
