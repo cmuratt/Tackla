@@ -68,13 +68,14 @@ export default function PdfToImage(): ReturnType<FC> {
         if (p.thumbnailUrl) URL.revokeObjectURL(p.thumbnailUrl);
       });
 
+      const size = buffer.byteLength; // pdf.js buffer'ı devralır, sonrasında 0 olur
       const loadedDoc = await loadPdfDocument(buffer);
       const totalPages = loadedDoc.numPages;
 
       setDoc(loadedDoc);
       setDocInfo({
         name: fileName,
-        size: buffer.byteLength,
+        size,
         pageCount: totalPages,
         buffer,
       });

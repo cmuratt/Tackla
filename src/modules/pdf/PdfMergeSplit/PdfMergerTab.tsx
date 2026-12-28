@@ -113,15 +113,15 @@ export const PdfMergerTab: FC = () => {
     setErrorMessage(null);
     setIsProcessing(true);
     try {
-      const sample1 = await createSamplePdf('Tackla Bölüm 1: Giriş', 2);
+      const sample1 = await createSamplePdf('Tackla Bölüm 1: Özet', 2);
       const sample2 = await createSamplePdf('Tackla Bölüm 2: Teknik Detaylar', 3);
       const sample3 = await createSamplePdf('Tackla Bölüm 3: Sonuç ve Ekler', 1);
 
       setFiles([
         {
           id: `sample1-${Date.now()}`,
-          file: new File([sample1], 'bolum_1_giris.pdf', { type: 'application/pdf' }),
-          name: 'bolum_1_giris.pdf',
+          file: new File([sample1], 'bolum_1_ozet.pdf', { type: 'application/pdf' }),
+          name: 'bolum_1_ozet.pdf',
           size: sample1.byteLength,
           pageCount: 2,
           buffer: sample1,
