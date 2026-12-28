@@ -36,6 +36,7 @@ const PassportPhoto = lazy(() => import('./modules/image/PassportPhoto/PassportP
 const PdfPages = lazy(() => import('./modules/pdf/PdfPages/PdfPages'));
 const PdfStamp = lazy(() => import('./modules/pdf/PdfStamp/PdfStamp'));
 const Recorder = lazy(() => import('./modules/media/Recorder/Recorder'));
+const UnitConverter = lazy(() => import('./modules/daily/UnitConverter/UnitConverter'));
 
 // ─── App ─────────────────────────────────────────────────────────────────────
 export default function App() {
@@ -89,6 +90,7 @@ export default function App() {
             <Route path="/tools/pdf-pages" element={<PdfPages />} />
             <Route path="/tools/pdf-stamp" element={<PdfStamp />} />
             <Route path="/tools/recorder" element={<Recorder />} />
+            <Route path="/tools/unit-converter" element={<UnitConverter />} />
             {/* 404 catch-all */}
             <Route path="*" element={<NotFound />} />
           </Routes>

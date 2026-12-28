@@ -101,6 +101,16 @@ export const tools: Tool[] = [
     tags: ['qr', 'karekod', 'üretici', 'tara', 'scanner', 'generator', 'wifi'],
     isNew: true,
   },
+  {
+    id: 'unit-converter',
+    title: 'Birim Çevirici',
+    description: 'Uzunluk, ağırlık, sıcaklık, hacim ve daha fazlası.',
+    category: 'daily',
+    path: '/tools/unit-converter',
+    icon: 'Ruler',
+    tags: ['birim', 'çevirici', 'cm', 'inç', 'kg', 'libre', 'derece', 'fahrenheit', 'dönüm', 'unit'],
+    isNew: true,
+  },
 
   // ──────────────────────────────────────────────
   // PDF TOOLS (placeholder — module coming soon)
