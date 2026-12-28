@@ -179,6 +179,16 @@ export const tools: Tool[] = [
     tags: ['bulanık', 'blur', 'sansür', 'mozaik', 'piksel', 'gizle', 'yüz', 'plaka', 'fotoğraf'],
     isNew: true,
   },
+  {
+    id: 'image-collage',
+    title: 'Kolaj',
+    description: 'Birden çok fotoğrafı tek karede birleştirin.',
+    category: 'image',
+    path: '/tools/image-collage',
+    icon: 'LayoutGrid',
+    tags: ['kolaj', 'collage', 'birleştir', 'fotoğraf', 'ızgara', 'instagram', 'story'],
+    isNew: true,
+  },
 
   // ──────────────────────────────────────────────
   // MEDIA TOOLS (placeholder — module coming soon)

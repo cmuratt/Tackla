@@ -242,6 +242,7 @@ Kullanıcının gördüğü her metin `t()` ile yazılır (`src/i18n`). Anahtar 
 | 2026-12-29 | Not Ortalaması (GpaCalculator): ayrı GPA Calculator sitesine yönlendirir | Claude Code |
 | 2026-12-29 | Fotoğrafa Yazı Ekle (ImageText); ortak FileDrop, Notice, Segmented, Slider bileşenleri | Claude Code |
 | 2026-12-29 | Bulanıklaştır ve Gizle (ImageBlur) | Claude Code |
+| 2026-12-29 | Kolaj (ImageCollage) | Claude Code |
 
 ---
 

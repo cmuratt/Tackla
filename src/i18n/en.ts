@@ -752,6 +752,27 @@ export const en = {
   'gizli': 'hidden',
   'ornek_kart.png': 'sample_card.png',
 
+  // ─── Kolaj ─────────────────────────────────────────────────────────────────
+  'Kolaj': 'Collage',
+  'Birden çok fotoğrafı tek karede birleştirin.': 'Combine several photos in one frame.',
+  'En fazla {0} fotoğraf eklenebilir.': 'You can add up to {0} photos.',
+  '{0} fotoğraf': ['{0} photo', '{0} photos'],
+  'Fotoğrafları buraya sürükleyin': 'Drag photos here',
+  'Fotoğraf ekle': 'Add photos',
+  'Fotoğraf seç': 'Choose photos',
+  'Kolaj önizlemesi': 'Collage preview',
+  'Fotoğrafın görünen kısmını sürükleyerek ayarlayın.': 'Drag a photo to adjust the visible part.',
+  'Öne al': 'Move earlier',
+  'Arkaya al': 'Move later',
+  'Düzen': 'Layout',
+  'Düzen {0}': 'Layout {0}',
+  'Oran': 'Ratio',
+  'Boşluk': 'Spacing',
+  'Köşe yuvarlaklığı': 'Corner radius',
+  'Zemin': 'Background',
+  'Kolajı indir': 'Download collage',
+  'kolaj.jpg': 'collage.jpg',
+
   // ─── İndirilen ve örnek dosya adları ──────────────────────────────────────
   'sayfa': 'page',
   'gorsel': 'images',
