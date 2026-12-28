@@ -11,7 +11,6 @@ import {
   FileUp,
   AlertCircle,
   RotateCcw,
-  Sparkles,
 } from 'lucide-react';
 import type { ScanMethod } from './types';
 import { isUrl, parseWifi } from './utils';
@@ -182,17 +181,17 @@ export const QrScanner: FC = () => {
   return (
     <div className="flex flex-col gap-6 max-w-4xl mx-auto">
       {/* ─── Mode Switcher ─── */}
-      <div className="flex items-center justify-center p-1 rounded-xl bg-[var(--bg-card)] border border-[var(--border-subtle)] max-w-md mx-auto w-full">
+      <div className="surface flex items-center justify-center p-1 max-w-md w-full">
         <button
           onClick={() => {
             stopCamera();
             setScanMethod('file');
             setErrorMessage(null);
           }}
-          className={`flex-1 flex items-center justify-center gap-2 py-2 text-xs font-semibold rounded-lg transition-all ${
+          className={`flex-1 flex items-center justify-center gap-2 py-2 text-xs font-semibold rounded-md transition-colors ${
             scanMethod === 'file'
-              ? 'bg-violet-600 text-white shadow-sm'
-              : 'text-[var(--text-secondary)] hover:text-white'
+              ? 'bg-ink text-paper'
+              : 'text-muted hover:text-ink'
           }`}
         >
           <Upload size={14} />
@@ -204,10 +203,10 @@ export const QrScanner: FC = () => {
             setScanMethod('camera');
             setErrorMessage(null);
           }}
-          className={`flex-1 flex items-center justify-center gap-2 py-2 text-xs font-semibold rounded-lg transition-all ${
+          className={`flex-1 flex items-center justify-center gap-2 py-2 text-xs font-semibold rounded-md transition-colors ${
             scanMethod === 'camera'
-              ? 'bg-violet-600 text-white shadow-sm'
-              : 'text-[var(--text-secondary)] hover:text-white'
+              ? 'bg-ink text-paper'
+              : 'text-muted hover:text-ink'
           }`}
         >
           <Camera size={14} />
@@ -217,8 +216,8 @@ export const QrScanner: FC = () => {
 
       {/* ─── Error Notification ─── */}
       {errorMessage && (
-        <div className="flex items-center gap-2.5 p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs sm:text-sm animate-fade-in">
-          <AlertCircle size={18} className="shrink-0 text-rose-400" />
+        <div className="flex items-center gap-2.5 p-3.5 rounded-lg bg-bad-soft border border-bad/40 text-bad text-xs sm:text-sm">
+          <AlertCircle size={18} className="shrink-0 text-bad" />
           <span>{errorMessage}</span>
         </div>
       )}
@@ -231,10 +230,10 @@ export const QrScanner: FC = () => {
           onDragLeave={handleDragLeave}
           onDrop={handleDrop}
           onClick={() => fileInputRef.current?.click()}
-          className={`relative flex flex-col items-center justify-center p-10 rounded-2xl border-2 border-dashed cursor-pointer transition-all text-center min-h-[260px] ${
+          className={`relative flex flex-col items-center justify-center p-10 rounded-lg border border-dashed cursor-pointer transition-colors text-center min-h-[260px] ${
             isDragging
-              ? 'border-violet-500 bg-violet-950/20 shadow-xl'
-              : 'border-[var(--border-subtle)] hover:border-violet-500/40 bg-[var(--bg-card)]'
+              ? 'border-ink bg-sunken'
+              : 'border-line-strong hover:border-brand bg-panel'
           }`}
         >
           <input
@@ -255,21 +254,21 @@ export const QrScanner: FC = () => {
               <img
                 src={imagePreview}
                 alt="Taranan Görsel"
-                className="max-h-48 rounded-xl object-contain border border-white/10 shadow-lg"
+                className="max-h-48 rounded-lg object-contain border border-line"
               />
-              <span className="text-xs text-[var(--text-muted)]">
+              <span className="text-xs text-faint">
                 Farklı bir görsel seçmek için tıklayın
               </span>
             </div>
           ) : (
             <div className="flex flex-col items-center gap-2">
-              <div className="w-14 h-14 rounded-2xl bg-violet-500/10 border border-violet-500/20 flex items-center justify-center text-violet-400 mb-2">
+              <div className="w-14 h-14 rounded-lg bg-sunken border border-line-strong flex items-center justify-center text-muted mb-2">
                 <FileUp size={28} />
               </div>
-              <p className="text-sm font-semibold text-[var(--text-primary)]">
+              <p className="text-sm font-semibold text-ink">
                 QR kod görselini buraya sürükleyin veya seçin
               </p>
-              <p className="text-xs text-[var(--text-muted)]">
+              <p className="text-xs text-faint">
                 PNG, JPG, WebP veya GIF formatları desteklenir.
               </p>
             </div>
@@ -277,37 +276,35 @@ export const QrScanner: FC = () => {
         </div>
       ) : (
         /* Camera Live View */
-        <div className="relative rounded-2xl overflow-hidden bg-[var(--bg-card)] border border-[var(--border-subtle)] flex flex-col items-center justify-center min-h-[340px] p-4 shadow-xl">
+        <div className="surface relative overflow-hidden flex flex-col items-center justify-center min-h-[340px] p-4">
           <canvas ref={canvasRef} className="hidden" />
 
           {isCameraActive ? (
-            <div className="relative w-full max-w-md aspect-square rounded-2xl overflow-hidden bg-black flex items-center justify-center">
+            <div className="relative w-full max-w-md aspect-square rounded-lg overflow-hidden bg-black flex items-center justify-center">
               <video
                 ref={videoRef}
                 className="w-full h-full object-cover"
               />
 
               {/* Laser Scan Guide Frame */}
-              <div className="absolute inset-8 border-2 border-violet-400/80 rounded-2xl pointer-events-none flex flex-col justify-between p-2 shadow-[0_0_20px_rgba(139,92,246,0.3)]">
+              <div className="absolute inset-8 pointer-events-none flex flex-col justify-between p-2">
                 {/* Corner markers */}
                 <div className="w-full flex justify-between">
-                  <div className="w-4 h-4 border-t-2 border-l-2 border-violet-400" />
-                  <div className="w-4 h-4 border-t-2 border-r-2 border-violet-400" />
+                  <div className="w-4 h-4 border-t-2 border-l-2 border-white" />
+                  <div className="w-4 h-4 border-t-2 border-r-2 border-white" />
                 </div>
 
-                {/* Animated Scanline */}
-                <div className="w-full h-0.5 bg-gradient-to-r from-transparent via-violet-400 to-transparent animate-pulse" />
 
                 <div className="w-full flex justify-between">
-                  <div className="w-4 h-4 border-b-2 border-l-2 border-violet-400" />
-                  <div className="w-4 h-4 border-b-2 border-r-2 border-violet-400" />
+                  <div className="w-4 h-4 border-b-2 border-l-2 border-white" />
+                  <div className="w-4 h-4 border-b-2 border-r-2 border-white" />
                 </div>
               </div>
 
               {/* Stop camera button overlay */}
               <button
                 onClick={stopCamera}
-                className="absolute bottom-3 left-1/2 -translate-x-1/2 btn-ghost text-xs bg-black/60 backdrop-blur-md px-3 py-1.5"
+                className="absolute bottom-3 left-1/2 -translate-x-1/2 btn-accent text-sm"
               >
                 <CameraOff size={14} />
                 <span>Kamerayı Kapat</span>
@@ -315,13 +312,13 @@ export const QrScanner: FC = () => {
             </div>
           ) : (
             <div className="flex flex-col items-center gap-3 py-12 text-center">
-              <div className="w-14 h-14 rounded-2xl bg-violet-500/10 border border-violet-500/20 flex items-center justify-center text-violet-400">
+              <div className="text-muted">
                 <Camera size={28} />
               </div>
-              <p className="text-sm font-semibold text-[var(--text-primary)]">
+              <p className="text-sm font-semibold text-ink">
                 Canlı Kamera Taraması
               </p>
-              <p className="text-xs text-[var(--text-muted)] max-w-sm">
+              <p className="text-xs text-faint max-w-sm">
                 Web kameranızı kullanarak cihazınızın önünde tutulan QR kodları anında okuyabilirsiniz.
               </p>
               <button
@@ -338,10 +335,9 @@ export const QrScanner: FC = () => {
 
       {/* ─── Decoded Result Card ─── */}
       {scannedResult && (
-        <div className="p-5 rounded-2xl bg-[var(--bg-card)] border border-emerald-500/30 shadow-2xl flex flex-col gap-4 animate-slide-up">
-          <div className="flex items-center justify-between pb-2 border-b border-white/5">
-            <span className="text-xs font-semibold uppercase tracking-wider text-emerald-400 flex items-center gap-1.5">
-              <Sparkles size={14} />
+        <div className="p-5 rounded-lg bg-panel border border-good/40 flex flex-col gap-4">
+          <div className="flex items-center justify-between pb-2 border-b border-line">
+            <span className="text-xs font-semibold text-good flex items-center gap-1.5">
               QR Kod Başarıyla Çözüldü
             </span>
             <button
@@ -358,20 +354,20 @@ export const QrScanner: FC = () => {
 
           {/* Wi-Fi Details Card if detected */}
           {detectedWifi && (
-            <div className="p-3.5 rounded-xl bg-violet-500/10 border border-violet-500/20 flex flex-col gap-2">
-              <div className="flex items-center gap-2 text-violet-300 font-semibold text-xs">
+            <div className="p-3.5 rounded-lg bg-sunken border border-line-strong flex flex-col gap-2">
+              <div className="flex items-center gap-2 text-ink font-semibold text-xs">
                 <Wifi size={14} />
                 <span>Wi-Fi Bağlantı Bilgisi Tespit Edildi</span>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
                 <div>
-                  <span className="text-[var(--text-muted)]">Ağ Adı (SSID): </span>
-                  <strong className="text-white">{detectedWifi.ssid}</strong>
+                  <span className="text-faint">Ağ Adı (SSID): </span>
+                  <strong className="text-ink">{detectedWifi.ssid}</strong>
                 </div>
                 {detectedWifi.password && (
                   <div>
-                    <span className="text-[var(--text-muted)]">Şifre: </span>
-                    <strong className="text-emerald-300 font-mono">{detectedWifi.password}</strong>
+                    <span className="text-faint">Şifre: </span>
+                    <strong className="text-good font-mono">{detectedWifi.password}</strong>
                   </div>
                 )}
               </div>
@@ -379,7 +375,7 @@ export const QrScanner: FC = () => {
           )}
 
           {/* Decoded Raw Text Box */}
-          <div className="p-4 rounded-xl bg-[var(--bg-secondary)] border border-[var(--border-subtle)] font-mono text-xs sm:text-sm text-[var(--text-primary)] break-all select-text leading-relaxed">
+          <div className="p-4 rounded-lg bg-sunken border border-line font-mono text-xs sm:text-sm text-ink break-all select-text leading-relaxed">
             {scannedResult}
           </div>
 
@@ -391,7 +387,7 @@ export const QrScanner: FC = () => {
             >
               {copied ? (
                 <>
-                  <Check size={14} className="text-emerald-300" />
+                  <Check size={14} className="text-good" />
                   <span>Kopyalandı!</span>
                 </>
               ) : (
@@ -407,7 +403,7 @@ export const QrScanner: FC = () => {
                 href={scannedResult.startsWith('http') ? scannedResult : `https://${scannedResult}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-ghost text-xs px-4 py-2 text-violet-300 hover:text-white"
+                className="btn-ghost text-xs px-4 py-2 text-ink hover:text-ink"
               >
                 <ExternalLink size={14} />
                 <span>Bağlantıyı Aç</span>

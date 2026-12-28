@@ -42,7 +42,7 @@ export default function AgeCalculator() {
 
   return (
     <ToolLayout tool={tool}>
-      <div className="flex flex-col gap-6 max-w-lg mx-auto">
+      <div className="flex flex-col gap-6 max-w-lg">
         {/* Input */}
         <div className="flex flex-col gap-2">
           <label
@@ -59,72 +59,27 @@ export default function AgeCalculator() {
             onChange={(e) => setBirthValue(e.target.value)}
             max={new Date().toISOString().split('T')[0]}
             className="input-base"
-            style={{ colorScheme: 'dark' }}
           />
         </div>
 
         {/* Result */}
         {result && (
-          <div className="animate-slide-up flex flex-col gap-4">
-            {/* Primary */}
-            <div
-              className="rounded-2xl p-6 text-center"
-              style={{
-                background: 'rgba(139, 92, 246, 0.1)',
-                border: '1px solid rgba(139,92,246,0.3)',
-              }}
-            >
-              <div className="flex items-end justify-center gap-3">
-                {[
-                  { value: result.years, label: 'Yıl' },
-                  { value: result.months, label: 'Ay' },
-                  { value: result.days, label: 'Gün' },
-                ].map(({ value, label }) => (
-                  <div key={label} className="flex flex-col items-center">
-                    <span className="text-4xl font-black gradient-text">
-                      {value}
-                    </span>
-                    <span
-                      className="text-xs font-medium mt-1"
-                      style={{ color: 'var(--text-muted)' }}
-                    >
-                      {label}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Secondary stats */}
-            <div className="grid grid-cols-3 gap-3">
+          <div className="surface overflow-hidden">
+            <p className="display px-5 py-6 text-2xl sm:text-3xl">
+              {result.years} yıl, {result.months} ay, {result.days} gün
+            </p>
+            <dl className="grid grid-cols-3 divide-x divide-line border-t border-line bg-sunken">
               {[
-                { label: 'Toplam Gün', value: result.totalDays.toLocaleString('tr-TR') },
-                { label: 'Toplam Hafta', value: result.totalWeeks.toLocaleString('tr-TR') },
-                { label: 'Toplam Saat', value: result.totalHours.toLocaleString('tr-TR') },
+                { label: 'gün', value: result.totalDays },
+                { label: 'hafta', value: result.totalWeeks },
+                { label: 'saat', value: result.totalHours },
               ].map(({ label, value }) => (
-                <div
-                  key={label}
-                  className="rounded-xl p-3 text-center"
-                  style={{
-                    background: 'var(--bg-card)',
-                    border: '1px solid var(--border-subtle)',
-                  }}
-                >
-                  <div
-                    className="text-xl font-bold"
-                    style={{ color: 'var(--text-primary)' }}
-                  >
-                    {value}
-                  </div>
-                  <div
-                    className="text-xs mt-0.5"
-                    style={{ color: 'var(--text-muted)' }}
-                  >
-                    {label}
-                  </div>
+                <div key={label} className="flex flex-col-reverse px-4 py-3">
+                  <dt className="text-sm text-muted">{label}</dt>
+                  <dd className="text-lg font-semibold tabular-nums">{value.toLocaleString('tr-TR')}</dd>
                 </div>
               ))}
-            </div>
+            </dl>
           </div>
         )}
       </div>

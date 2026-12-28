@@ -9,7 +9,6 @@ import {
   Copy,
   Check,
   Sliders,
-  Sparkles,
   Eye,
   EyeOff,
 } from 'lucide-react';
@@ -176,7 +175,7 @@ export const QrGenerator: FC = () => {
       {/* ─── Left Configuration Column (7 cols) ─── */}
       <div className="lg:col-span-7 flex flex-col gap-5">
         {/* Type Selector Tabs */}
-        <div className="flex flex-wrap items-center gap-1.5 p-1 rounded-xl bg-[var(--bg-card)] border border-[var(--border-subtle)]">
+        <div className="surface flex flex-wrap items-center gap-1.5 p-1">
           {[
             { id: 'url', label: 'Web URL', icon: Globe },
             { id: 'text', label: 'Düz Metin', icon: Type },
@@ -187,10 +186,10 @@ export const QrGenerator: FC = () => {
             <button
               key={id}
               onClick={() => setDataType(id as QrDataType)}
-              className={`flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-medium transition-all ${
+              className={`flex items-center gap-2 px-3.5 py-2 rounded-md text-xs font-medium transition-colors ${
                 dataType === id
-                  ? 'bg-violet-600 text-white shadow-sm'
-                  : 'text-[var(--text-secondary)] hover:text-white hover:bg-white/5'
+                  ? 'bg-ink text-paper'
+                  : 'text-muted hover:text-ink hover:bg-sunken'
               }`}
             >
               <Icon size={14} />
@@ -200,12 +199,12 @@ export const QrGenerator: FC = () => {
         </div>
 
         {/* Content Input Card */}
-        <div className="p-5 rounded-2xl bg-[var(--bg-card)] border border-[var(--border-subtle)] flex flex-col gap-4 shadow-xl">
-          <div className="flex items-center justify-between pb-2 border-b border-white/5">
-            <span className="text-sm font-semibold text-[var(--text-primary)]">
+        <div className="surface p-5 flex flex-col gap-4">
+          <div className="flex items-center justify-between pb-2 border-b border-line">
+            <span className="text-sm font-semibold text-ink">
               İçerik Bilgileri
             </span>
-            <span className="text-xs text-[var(--text-muted)]">
+            <span className="text-xs text-faint">
               {rawValue.length} karakter
             </span>
           </div>
@@ -213,7 +212,7 @@ export const QrGenerator: FC = () => {
           {/* Type: URL */}
           {dataType === 'url' && (
             <div className="flex flex-col gap-2">
-              <label htmlFor="url-input" className="text-xs font-medium text-[var(--text-secondary)]">
+              <label htmlFor="url-input" className="text-xs font-medium text-muted">
                 Web Sitesi Adresi (URL)
               </label>
               <input
@@ -230,7 +229,7 @@ export const QrGenerator: FC = () => {
           {/* Type: Text */}
           {dataType === 'text' && (
             <div className="flex flex-col gap-2">
-              <label htmlFor="text-input" className="text-xs font-medium text-[var(--text-secondary)]">
+              <label htmlFor="text-input" className="text-xs font-medium text-muted">
                 Metin İçeriği
               </label>
               <textarea
@@ -248,7 +247,7 @@ export const QrGenerator: FC = () => {
           {dataType === 'wifi' && (
             <div className="flex flex-col gap-3">
               <div className="flex flex-col gap-1.5">
-                <label htmlFor="wifi-ssid" className="text-xs font-medium text-[var(--text-secondary)]">
+                <label htmlFor="wifi-ssid" className="text-xs font-medium text-muted">
                   Ağ Adı (SSID)
                 </label>
                 <input
@@ -265,7 +264,7 @@ export const QrGenerator: FC = () => {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className="flex flex-col gap-1.5">
-                  <label htmlFor="wifi-encryption" className="text-xs font-medium text-[var(--text-secondary)]">
+                  <label htmlFor="wifi-encryption" className="text-xs font-medium text-muted">
                     Şifreleme Türü
                   </label>
                   <select
@@ -287,7 +286,7 @@ export const QrGenerator: FC = () => {
 
                 {wifiData.encryption !== 'nopass' && (
                   <div className="flex flex-col gap-1.5">
-                    <label htmlFor="wifi-password" className="text-xs font-medium text-[var(--text-secondary)]">
+                    <label htmlFor="wifi-password" className="text-xs font-medium text-muted">
                       Ağ Şifresi
                     </label>
                     <div className="relative">
@@ -304,7 +303,7 @@ export const QrGenerator: FC = () => {
                       <button
                         type="button"
                         onClick={() => setShowWifiPassword((v) => !v)}
-                        className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[var(--text-muted)] hover:text-white"
+                        className="absolute right-2.5 top-1/2 -translate-y-1/2 text-faint hover:text-ink"
                       >
                         {showWifiPassword ? <EyeOff size={15} /> : <Eye size={15} />}
                       </button>
@@ -313,14 +312,14 @@ export const QrGenerator: FC = () => {
                 )}
               </div>
 
-              <label className="flex items-center gap-2 mt-1 cursor-pointer select-none text-xs text-[var(--text-secondary)]">
+              <label className="flex items-center gap-2 mt-1 cursor-pointer select-none text-xs text-muted">
                 <input
                   type="checkbox"
                   checked={wifiData.hidden || false}
                   onChange={(e: ChangeEvent<HTMLInputElement>) =>
                     setWifiData({ ...wifiData, hidden: e.target.checked })
                   }
-                  className="rounded bg-white/10 border-white/20 text-violet-600 focus:ring-0"
+                  className="rounded bg-sunken border-line text-muted focus:ring-0"
                 />
                 <span>Gizli Ağ (SSID yayınlanmıyor)</span>
               </label>
@@ -331,7 +330,7 @@ export const QrGenerator: FC = () => {
           {dataType === 'email' && (
             <div className="flex flex-col gap-3">
               <div className="flex flex-col gap-1.5">
-                <label htmlFor="email-to" className="text-xs font-medium text-[var(--text-secondary)]">
+                <label htmlFor="email-to" className="text-xs font-medium text-muted">
                   Alıcı E-posta
                 </label>
                 <input
@@ -347,7 +346,7 @@ export const QrGenerator: FC = () => {
               </div>
 
               <div className="flex flex-col gap-1.5">
-                <label htmlFor="email-subject" className="text-xs font-medium text-[var(--text-secondary)]">
+                <label htmlFor="email-subject" className="text-xs font-medium text-muted">
                   Konu
                 </label>
                 <input
@@ -363,7 +362,7 @@ export const QrGenerator: FC = () => {
               </div>
 
               <div className="flex flex-col gap-1.5">
-                <label htmlFor="email-body" className="text-xs font-medium text-[var(--text-secondary)]">
+                <label htmlFor="email-body" className="text-xs font-medium text-muted">
                   Mesaj Gövdesi
                 </label>
                 <textarea
@@ -383,7 +382,7 @@ export const QrGenerator: FC = () => {
           {/* Type: Phone */}
           {dataType === 'phone' && (
             <div className="flex flex-col gap-2">
-              <label htmlFor="phone-input" className="text-xs font-medium text-[var(--text-secondary)]">
+              <label htmlFor="phone-input" className="text-xs font-medium text-muted">
                 Telefon Numarası
               </label>
               <input
@@ -401,17 +400,17 @@ export const QrGenerator: FC = () => {
         </div>
 
         {/* Customization Card */}
-        <div className="p-5 rounded-2xl bg-[var(--bg-card)] border border-[var(--border-subtle)] flex flex-col gap-4 shadow-xl">
-          <div className="flex items-center gap-2 pb-2 border-b border-white/5">
-            <Sliders size={16} className="text-violet-400" />
-            <span className="text-sm font-semibold text-[var(--text-primary)]">
+        <div className="surface p-5 flex flex-col gap-4">
+          <div className="flex items-center gap-2 pb-2 border-b border-line">
+            <Sliders size={16} className="text-muted" />
+            <span className="text-sm font-semibold text-ink">
               Görsel Kişiselleştirme
             </span>
           </div>
 
           {/* Preset Palettes */}
           <div className="flex flex-col gap-2">
-            <span className="text-xs font-medium text-[var(--text-secondary)]">
+            <span className="text-xs font-medium text-muted">
               Hazır Renk Paletleri
             </span>
             <div className="flex flex-wrap gap-2">
@@ -423,10 +422,10 @@ export const QrGenerator: FC = () => {
                     setFgColor(preset.fg);
                     setBgColor(preset.bg);
                   }}
-                  className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs bg-white/5 hover:bg-white/10 border border-white/5 transition-colors"
+                  className="flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs bg-sunken hover:bg-line border border-line transition-colors"
                 >
                   <span
-                    className="w-3 h-3 rounded-full border border-white/20 shrink-0"
+                    className="w-3 h-3 rounded-full border border-line shrink-0"
                     style={{ background: preset.fg }}
                   />
                   <span>{preset.name}</span>
@@ -438,7 +437,7 @@ export const QrGenerator: FC = () => {
           {/* Custom Colors */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="flex flex-col gap-1.5">
-              <label className="text-xs font-medium text-[var(--text-secondary)]">
+              <label className="text-xs font-medium text-muted">
                 Ön Plan Rengi (Kod Rengi)
               </label>
               <div className="flex items-center gap-2">
@@ -446,7 +445,7 @@ export const QrGenerator: FC = () => {
                   type="color"
                   value={fgColor}
                   onChange={(e: ChangeEvent<HTMLInputElement>) => setFgColor(e.target.value)}
-                  className="w-9 h-9 rounded-lg cursor-pointer bg-transparent border-0 p-0"
+                  className="w-9 h-9 rounded-md cursor-pointer bg-transparent border-0 p-0"
                 />
                 <input
                   type="text"
@@ -458,7 +457,7 @@ export const QrGenerator: FC = () => {
             </div>
 
             <div className="flex flex-col gap-1.5">
-              <label className="text-xs font-medium text-[var(--text-secondary)]">
+              <label className="text-xs font-medium text-muted">
                 Arka Plan Rengi
               </label>
               <div className="flex items-center gap-2">
@@ -466,7 +465,7 @@ export const QrGenerator: FC = () => {
                   type="color"
                   value={bgColor}
                   onChange={(e: ChangeEvent<HTMLInputElement>) => setBgColor(e.target.value)}
-                  className="w-9 h-9 rounded-lg cursor-pointer bg-transparent border-0 p-0"
+                  className="w-9 h-9 rounded-md cursor-pointer bg-transparent border-0 p-0"
                 />
                 <input
                   type="text"
@@ -479,9 +478,9 @@ export const QrGenerator: FC = () => {
           </div>
 
           {/* Size & Error Correction */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-white/5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-line">
             <div className="flex flex-col gap-1.5">
-              <label className="text-xs font-medium text-[var(--text-secondary)]">
+              <label className="text-xs font-medium text-muted">
                 Çıktı Çözünürlüğü
               </label>
               <div className="grid grid-cols-4 gap-1.5">
@@ -490,10 +489,10 @@ export const QrGenerator: FC = () => {
                     key={s}
                     type="button"
                     onClick={() => setSize(s)}
-                    className={`py-1.5 text-xs font-mono rounded-lg transition-all ${
+                    className={`py-1.5 text-xs font-mono rounded-md transition-colors ${
                       size === s
-                        ? 'bg-violet-600 text-white font-bold'
-                        : 'bg-white/5 hover:bg-white/10 text-[var(--text-secondary)]'
+                        ? 'bg-ink text-paper font-semibold'
+                        : 'bg-sunken hover:bg-line text-muted'
                     }`}
                   >
                     {s}px
@@ -503,7 +502,7 @@ export const QrGenerator: FC = () => {
             </div>
 
             <div className="flex flex-col gap-1.5">
-              <label className="text-xs font-medium text-[var(--text-secondary)]">
+              <label className="text-xs font-medium text-muted">
                 Hata Düzeltme Seviyesi
               </label>
               <div className="grid grid-cols-4 gap-1.5">
@@ -517,15 +516,15 @@ export const QrGenerator: FC = () => {
                     key={lvl}
                     type="button"
                     onClick={() => setErrorCorrectionLevel(lvl as ErrorCorrectionLevel)}
-                    className={`py-1.5 text-xs rounded-lg transition-all flex flex-col items-center ${
+                    className={`py-1.5 text-xs rounded-md transition-colors flex flex-col items-center ${
                       errorCorrectionLevel === lvl
-                        ? 'bg-violet-600 text-white font-bold'
-                        : 'bg-white/5 hover:bg-white/10 text-[var(--text-secondary)]'
+                        ? 'bg-ink text-paper font-semibold'
+                        : 'bg-sunken hover:bg-line text-muted'
                     }`}
                     title={`Seviye ${lvl} (~${desc} hasar toleransı)`}
                   >
                     <span>{lvl}</span>
-                    <span className="text-[10px] opacity-75">{desc}</span>
+                    <span className="text-xs opacity-75">{desc}</span>
                   </button>
                 ))}
               </div>
@@ -536,24 +535,23 @@ export const QrGenerator: FC = () => {
 
       {/* ─── Right Live Preview Column (5 cols) ─── */}
       <div className="lg:col-span-5 flex flex-col gap-4 sticky top-20">
-        <div className="p-6 rounded-2xl bg-[var(--bg-card)] border border-[var(--border-subtle)] flex flex-col items-center gap-5 shadow-2xl">
-          <div className="w-full flex items-center justify-between pb-3 border-b border-white/5">
-            <span className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)] flex items-center gap-1.5">
-              <Sparkles size={13} className="text-violet-400" />
+        <div className="surface p-6 flex flex-col items-center gap-5">
+          <div className="w-full flex items-center justify-between pb-3 border-b border-line">
+            <span className="text-xs font-semibold text-faint flex items-center gap-1.5">
               Canlı Önizleme
             </span>
-            <span className="text-xs text-[var(--text-muted)] font-mono">
+            <span className="text-xs text-faint font-mono">
               {size}x{size}px
             </span>
           </div>
 
           {/* QR Code Container */}
           <div
-            className="p-4 rounded-2xl shadow-xl flex items-center justify-center transition-all min-h-[260px] w-full max-w-[280px]"
+            className="p-4 rounded-lg flex items-center justify-center transition-colors min-h-[260px] w-full max-w-[280px]"
             style={{ background: bgColor }}
           >
             {isGenerating ? (
-              <div className="flex flex-col items-center justify-center gap-2 py-12 text-slate-400">
+              <div className="flex flex-col items-center justify-center gap-2 py-12 text-muted">
                 <div className="spinner w-8 h-8" />
                 <span className="text-xs font-mono">Üretiliyor...</span>
               </div>
@@ -561,10 +559,10 @@ export const QrGenerator: FC = () => {
               <img
                 src={qrDataUrl}
                 alt="Üretilen QR Kod"
-                className="w-full h-auto object-contain rounded-lg transition-transform hover:scale-105"
+                className="w-full h-auto object-contain rounded-md"
               />
             ) : (
-              <div className="py-12 text-xs text-slate-400 text-center">
+              <div className="py-12 text-xs text-muted text-center">
                 İçerik giriniz
               </div>
             )}
@@ -602,8 +600,8 @@ export const QrGenerator: FC = () => {
             >
               {copied ? (
                 <>
-                  <Check size={14} className="text-emerald-400" />
-                  <span className="text-emerald-400 font-medium">Panoya Kopyalandı!</span>
+                  <Check size={14} className="text-good" />
+                  <span className="text-good font-medium">Panoya Kopyalandı!</span>
                 </>
               ) : (
                 <>
