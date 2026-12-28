@@ -54,6 +54,8 @@ export const en = {
   'CSV, Excel ve JSON açın, arayın, sıralayın.': 'Open, search and sort CSV, Excel and JSON.',
   'Yaş Hesaplayıcı': 'Age Calculator',
   'Doğum tarihinden yıl, ay ve gün olarak yaş.': 'Your age in years, months and days.',
+  'Not Ortalaması': 'GPA Calculator',
+  'Üniversite için dönem ve genel not ortalaması.': 'Semester and cumulative GPA for university.',
   'QR Kod': 'QR Code',
   'Bağlantı, Wi-Fi veya metinden QR üretin ya da okutun.': 'Create a QR code from a link, Wi-Fi or text, or scan one.',
   'PDF Birleştir ve Böl': 'Merge and Split PDF',
@@ -129,6 +131,12 @@ export const en = {
   'gün': 'days',
   'hafta': 'weeks',
   'saat': 'hours',
+
+  // ─── Not ortalaması ───────────────────────────────────────────────────────
+  'Derslerinizi dönem dönem kaydedin, GPA ve CGPA değerinizi görün, not senaryolarını deneyin.':
+    'Save your courses by semester, see your GPA and CGPA, and try out grade scenarios.',
+  'Not hesaplayıcıyı aç': 'Open the GPA calculator',
+  'Yeni sekmede açılır.': 'Opens in a new tab.',
 
   // ─── QR kod ───────────────────────────────────────────────────────────────
   'QR Kod Oluştur': 'Create QR Code',

@@ -82,6 +82,16 @@ export const tools: Tool[] = [
     tags: ['yaş', 'tarih', 'hesap', 'doğum'],
   },
   {
+    id: 'gpa-calculator',
+    title: 'Not Ortalaması',
+    description: 'Üniversite için dönem ve genel not ortalaması.',
+    category: 'daily',
+    path: '/tools/gpa-calculator',
+    icon: 'GraduationCap',
+    tags: ['gpa', 'cgpa', 'agno', 'gano', 'not', 'ortalama', 'ders', 'kredi', 'üniversite'],
+    isNew: true,
+  },
+  {
     id: 'qr-tool',
     title: 'QR Kod',
     description: 'Bağlantı, Wi-Fi veya metinden QR üretin ya da okutun.',

@@ -18,6 +18,7 @@ import {
   RefreshCw,
   Crop,
   Braces,
+  GraduationCap,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { Badge } from '../components/common/Badge';
@@ -44,6 +45,7 @@ const ICON_MAP: Record<string, LucideIcon> = {
   RefreshCw,
   Crop,
   Braces,
+  GraduationCap,
 };
 
 const CATEGORIES: ToolCategory[] = ['text', 'daily', 'pdf', 'image', 'media'];

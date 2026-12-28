@@ -21,6 +21,7 @@ const DiffChecker = lazy(() => import('./modules/text/DiffChecker/DiffChecker'))
 const JsonFormatter = lazy(() => import('./modules/text/JsonFormatter/JsonFormatter'));
 const TableViewer = lazy(() => import('./modules/text/TableViewer/TableViewer'));
 const AgeCalculator = lazy(() => import('./modules/daily/age-calculator/AgeCalculator'));
+const GpaCalculator = lazy(() => import('./modules/daily/GpaCalculator/GpaCalculator'));
 const QrTool = lazy(() => import('./modules/daily/QrTool/QrTool'));
 const PdfMergeSplit = lazy(() => import('./modules/pdf/PdfMergeSplit/PdfMergeSplit'));
 const ImageToPdf = lazy(() => import('./modules/pdf/ImageToPdf/ImageToPdf'));
@@ -59,6 +60,7 @@ export default function App() {
 
             {/* ── Daily tools ── */}
             <Route path="/tools/age-calculator" element={<AgeCalculator />} />
+            <Route path="/tools/gpa-calculator" element={<GpaCalculator />} />
             <Route path="/tools/qr-tool" element={<QrTool />} />
 
             {/* ── PDF tools ── */}
