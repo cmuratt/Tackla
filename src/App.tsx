@@ -39,6 +39,7 @@ const Recorder = lazy(() => import('./modules/media/Recorder/Recorder'));
 const UnitConverter = lazy(() => import('./modules/daily/UnitConverter/UnitConverter'));
 const PasswordGenerator = lazy(() => import('./modules/daily/PasswordGenerator/PasswordGenerator'));
 const BmiCalculator = lazy(() => import('./modules/daily/BmiCalculator/BmiCalculator'));
+const DateCalculator = lazy(() => import('./modules/daily/DateCalculator/DateCalculator'));
 
 // ─── App ─────────────────────────────────────────────────────────────────────
 export default function App() {
@@ -95,6 +96,7 @@ export default function App() {
             <Route path="/tools/unit-converter" element={<UnitConverter />} />
             <Route path="/tools/password-generator" element={<PasswordGenerator />} />
             <Route path="/tools/bmi-calculator" element={<BmiCalculator />} />
+            <Route path="/tools/date-calculator" element={<DateCalculator />} />
             {/* 404 catch-all */}
             <Route path="*" element={<NotFound />} />
           </Routes>

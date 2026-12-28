@@ -131,6 +131,16 @@ export const tools: Tool[] = [
     tags: ['vki', 'bmi', 'kilo', 'boy', 'ideal kilo', 'sağlık'],
     isNew: true,
   },
+  {
+    id: 'date-calculator',
+    title: 'Tarih Hesaplayıcı',
+    description: 'İki tarih arasını bulun, kaç gün kaldığını görün.',
+    category: 'daily',
+    path: '/tools/date-calculator',
+    icon: 'CalendarDays',
+    tags: ['tarih', 'gün', 'kaç gün kaldı', 'sayaç', 'date', 'fark'],
+    isNew: true,
+  },
 
   // ──────────────────────────────────────────────
   // PDF TOOLS (placeholder — module coming soon)

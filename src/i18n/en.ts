@@ -989,6 +989,28 @@ export const en = {
   'Boyunuza göre normal aralık: {0} – {1} kg': 'Normal range for your height: {0} – {1} kg',
   'Yetişkinler için genel bir göstergedir. Kas oranını hesaba katmaz; çocuklar ve hamileler için uygun değildir.': 'A general guide for adults. It ignores muscle mass and does not apply to children or pregnancy.',
 
+  // ─── Tarih hesaplayıcı ─────────────────────────────────────────────────────
+  'Tarih Hesaplayıcı': 'Date Calculator',
+  'İki tarih arasını bulun, kaç gün kaldığını görün.': 'Find the days between dates or count down to one.',
+  '{0} hafta': ['{0} week', '{0} weeks'],
+  'Hesap': 'Calculation',
+  'İki tarih arası': 'Between two dates',
+  'Tarihe ekle / çıkar': 'Add / subtract',
+  'Başlangıç': 'Start',
+  'Bitiş': 'End',
+  'Süre': 'Duration',
+  'Süre birimi': 'Duration unit',
+  'ay': 'months',
+  'yıl': 'years',
+  'Yön': 'Direction',
+  'Sonrası': 'After',
+  'Öncesi': 'Before',
+  'Bitiş tarihi başlangıçtan önce.': 'The end date is before the start date.',
+  'Hafta olarak': 'In weeks',
+  'Hafta içi gün (resmî tatiller dahil)': 'Weekdays (including public holidays)',
+  'Başlangıç günü sayılır, bitiş günü sayılmaz.': 'The start day is counted, the end day is not.',
+  'Sınav, tatil veya doğum günü gibi bir bitiş tarihi seçin.': 'Choose an end date such as an exam, holiday or birthday.',
+
   // ─── İndirilen ve örnek dosya adları ──────────────────────────────────────
   'sayfa': 'page',
   'gorsel': 'images',
