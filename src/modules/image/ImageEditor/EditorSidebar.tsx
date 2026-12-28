@@ -19,6 +19,9 @@ import { t } from '../../../i18n';
 
 interface EditorSidebarProps {
   imageInfo: OriginalImageInfo;
+  /** Kırpma varsa kırpılan alanın, yoksa görselin gerçek boyutu */
+  sourceWidth: number;
+  sourceHeight: number;
   settings: EditorSettings;
   onUpdateSettings: (patch: Partial<EditorSettings>) => void;
   onReset: () => void;
@@ -31,6 +34,8 @@ interface EditorSidebarProps {
 
 export const EditorSidebar: FC<EditorSidebarProps> = ({
   imageInfo,
+  sourceWidth,
+  sourceHeight,
   settings,
   onUpdateSettings,
   onReset,
@@ -70,8 +75,8 @@ export const EditorSidebar: FC<EditorSidebarProps> = ({
 
   // Quick percentage scaling
   const handleScalePercent = (percent: number) => {
-    const baseW = imageInfo.width;
-    const baseH = imageInfo.height;
+    const baseW = sourceWidth;
+    const baseH = sourceHeight;
     onUpdateSettings({
       targetWidth: Math.round((baseW * percent) / 100),
       targetHeight: Math.round((baseH * percent) / 100),

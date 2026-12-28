@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect, type FC, type RefObject } from 'react';
+import { useRef, useEffect, type FC, type RefObject } from 'react';
 import ReactCrop, { type Crop, type PixelCrop, type PercentCrop } from 'react-image-crop';
 import 'react-image-crop/dist/ReactCrop.css';
 import {
@@ -14,9 +14,11 @@ interface EditorCanvasAreaProps {
   imageRef: RefObject<HTMLImageElement | null>;
   settings: EditorSettings;
   crop: Crop | undefined;
-  onCropChange: (crop: PixelCrop, percentCrop: PercentCrop) => void;
+  onCropChange: (percentCrop: PercentCrop) => void;
   onImageLoad: (e: React.SyntheticEvent<HTMLImageElement>) => void;
   completedCrop: PixelCrop | undefined;
+  view: 'crop' | 'preview';
+  onViewChange: (view: 'crop' | 'preview') => void;
 }
 
 export const EditorCanvasArea: FC<EditorCanvasAreaProps> = ({
@@ -27,8 +29,9 @@ export const EditorCanvasArea: FC<EditorCanvasAreaProps> = ({
   onCropChange,
   onImageLoad,
   completedCrop,
+  view: activeTab,
+  onViewChange: setActiveTab,
 }) => {
-  const [activeTab, setActiveTab] = useState<'crop' | 'preview'>('crop');
   const previewCanvasRef = useRef<HTMLCanvasElement | null>(null);
 
   const aspect = getNumericAspectRatio(settings.aspectRatio);
@@ -99,12 +102,11 @@ export const EditorCanvasArea: FC<EditorCanvasAreaProps> = ({
       {/* ─── Main Workspace Box ─── */}
       <div className="relative min-h-[460px] sm:min-h-[520px] max-h-[75vh] rounded-lg border border-line bg-sunken flex items-center justify-center p-4 overflow-auto select-none">
 
-        {activeTab === 'crop' ? (
-          /* ─── Mode 1: Interactive ReactCrop View ─── */
-          <div className="relative flex flex-col items-center justify-center max-w-full">
+        {/* İki görünüm de bağlı kalır: önizleme ve indirme gizli <img> öğesini kaynak alır */}
+          <div className={`relative flex-col items-center justify-center max-w-full ${activeTab === 'crop' ? 'flex' : 'hidden'}`}>
             <ReactCrop
               crop={crop}
-              onChange={(c, percentCrop) => onCropChange(c, percentCrop)}
+              onChange={(_, percentCrop) => onCropChange(percentCrop)}
               aspect={aspect}
               className="max-h-[65vh] max-w-full rounded-lg overflow-hidden border border-line"
             >
@@ -114,13 +116,9 @@ export const EditorCanvasArea: FC<EditorCanvasAreaProps> = ({
                 alt={imageInfo.name}
                 onLoad={onImageLoad}
                 style={{
-                  transform: `rotate(${settings.rotation}deg) scaleX(${
-                    settings.flipH ? -1 : 1
-                  }) scaleY(${settings.flipV ? -1 : 1})`,
                   maxHeight: '65vh',
                   maxWidth: '100%',
                   objectFit: 'contain',
-                  transition: 'transform 0.15s ease-out',
                 }}
               />
             </ReactCrop>
@@ -134,9 +132,7 @@ export const EditorCanvasArea: FC<EditorCanvasAreaProps> = ({
               </div>
             )}
           </div>
-        ) : (
-          /* ─── Mode 2: Live Canvas Output Preview ─── */
-          <div className="relative flex flex-col items-center justify-center max-w-full">
+          <div className={`relative flex-col items-center justify-center max-w-full ${activeTab === 'preview' ? 'flex' : 'hidden'}`}>
             <canvas
               ref={previewCanvasRef}
               className="max-h-[65vh] max-w-full rounded-lg border border-line object-contain"
@@ -148,7 +144,6 @@ export const EditorCanvasArea: FC<EditorCanvasAreaProps> = ({
               </span>
             </div>
           </div>
-        )}
       </div>
     </div>
   );

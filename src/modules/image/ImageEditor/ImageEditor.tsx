@@ -1,5 +1,5 @@
 import { useState, useRef, type FC, type ChangeEvent, type DragEvent } from 'react';
-import type { Crop, PixelCrop } from 'react-image-crop';
+import type { Crop, PercentCrop, PixelCrop } from 'react-image-crop';
 import {
   UploadCloud,
   AlertCircle,
@@ -43,6 +43,8 @@ export default function ImageEditor(): ReturnType<FC> {
     quality: 90,
   });
 
+  const [view, setView] = useState<'crop' | 'preview'>('crop');
+
   const [isProcessing, setIsProcessing] = useState<boolean>(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
@@ -54,6 +56,9 @@ export default function ImageEditor(): ReturnType<FC> {
   // Update specific settings
   const handleUpdateSettings = (patch: Partial<EditorSettings>) => {
     setSettings((prev) => ({ ...prev, ...patch }));
+    // Kırpma sekmesi özgün görseli gösterir; dönüşün sonucu önizlemede görünür
+    if ('rotation' in patch || 'flipH' in patch || 'flipV' in patch) setView('preview');
+    if ('aspectRatio' in patch) setView('crop');
   };
 
   // Load image file into editor
@@ -69,6 +74,7 @@ export default function ImageEditor(): ReturnType<FC> {
 
       const info = await loadOriginalImage(file);
       setImageInfo(info);
+      setView('crop');
 
       // Reset editor parameters to fresh image state
       setCrop(undefined);
@@ -163,9 +169,24 @@ export default function ImageEditor(): ReturnType<FC> {
   };
 
   // Crop change callback from ReactCrop
-  const handleCropChange = (pixelCrop: PixelCrop) => {
-    setCrop(pixelCrop);
-    setCompletedCrop(pixelCrop);
+  const handleCropChange = (percentCrop: PercentCrop) => {
+    if (!imageInfo) return;
+    setCrop(percentCrop);
+    // Ekrandaki görsel küçültülmüş olabilir; dışa aktarma gerçek pikselle çalışır
+    const natural: PixelCrop = {
+      unit: 'px',
+      x: (percentCrop.x / 100) * imageInfo.width,
+      y: (percentCrop.y / 100) * imageInfo.height,
+      width: (percentCrop.width / 100) * imageInfo.width,
+      height: (percentCrop.height / 100) * imageInfo.height,
+    };
+    const isActive = natural.width >= 1 && natural.height >= 1;
+    setCompletedCrop(isActive ? natural : undefined);
+    setSettings((prev) => ({
+      ...prev,
+      targetWidth: isActive ? Math.round(natural.width) : imageInfo.width,
+      targetHeight: isActive ? Math.round(natural.height) : imageInfo.height,
+    }));
   };
 
   // When image loads in the DOM, sync pixel crop if aspect ratio is set
@@ -229,6 +250,9 @@ export default function ImageEditor(): ReturnType<FC> {
   const handleClearCrop = () => {
     setCrop(undefined);
     setCompletedCrop(undefined);
+    if (imageInfo) {
+      setSettings((prev) => ({ ...prev, targetWidth: imageInfo.width, targetHeight: imageInfo.height }));
+    }
   };
 
   // Reset to original image parameters
@@ -483,6 +507,8 @@ export default function ImageEditor(): ReturnType<FC> {
                 onCropChange={handleCropChange}
                 onImageLoad={handleImageLoad}
                 completedCrop={completedCrop}
+                view={view}
+                onViewChange={setView}
               />
             </div>
 
@@ -490,6 +516,8 @@ export default function ImageEditor(): ReturnType<FC> {
             <div className="min-w-0">
               <EditorSidebar
                 imageInfo={imageInfo}
+                sourceWidth={Math.round(completedCrop?.width ?? imageInfo.width)}
+                sourceHeight={Math.round(completedCrop?.height ?? imageInfo.height)}
                 settings={settings}
                 onUpdateSettings={handleUpdateSettings}
                 onReset={handleReset}
