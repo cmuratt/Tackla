@@ -232,11 +232,11 @@ export const tools: Tool[] = [
   {
     id: 'image-converter',
     title: 'Görsel Dönüştür ve Sıkıştır',
-    description: 'PNG, JPG ve WebP arasında çevirin, boyutu küçültün.',
+    description: 'HEIC, PNG, JPG ve WebP çevirin, boyutu küçültün.',
     category: 'image',
     path: '/tools/image-converter',
     icon: 'RefreshCw',
-    tags: ['kb', 'boyut düşürme', 'görsel', 'resim', 'dönüştürücü', 'sıkıştır', 'compress', 'webp', 'png', 'jpg', 'jpeg', 'avif', 'convert'],
+    tags: ['kb', 'boyut düşürme', 'heic', 'iphone', 'görsel', 'resim', 'dönüştürücü', 'sıkıştır', 'compress', 'webp', 'png', 'jpg', 'jpeg', 'avif', 'convert'],
     isNew: true,
   },
   {

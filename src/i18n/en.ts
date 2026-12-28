@@ -65,7 +65,7 @@ export const en = {
   "PDF'ten Görsel": 'PDF to Image',
   'Sayfaları PNG veya JPEG olarak kaydedin.': 'Save pages as PNG or JPEG.',
   'Görsel Dönüştür ve Sıkıştır': 'Convert and Compress Images',
-  'PNG, JPG ve WebP arasında çevirin, boyutu küçültün.': 'Convert between PNG, JPG and WebP, shrink file size.',
+  'HEIC, PNG, JPG ve WebP çevirin, boyutu küçültün.': 'Convert HEIC, PNG, JPG and WebP, shrink file size.',
   'Görsel Düzenleyici': 'Image Editor',
   'Kırpın, boyutlandırın, döndürün, renkleri ayarlayın.': 'Crop, resize, rotate and adjust colors.',
   'Medya Bilgisi': 'Media Info',
@@ -1067,6 +1067,10 @@ export const en = {
   'Her satıra bir seçenek yazın': 'Write one option per line',
   'En az iki seçenek yazın.': 'Write at least two options.',
   'Yalnızca ilk {0} seçenek çarka girer.': 'Only the first {0} options go on the wheel.',
+
+  // ─── HEIC ──────────────────────────────────────────────────────────────────
+  'Dosya bozuk olabilir.': 'The file may be damaged.',
+  '"{0}" açılıyor, iPhone fotoğrafları birkaç saniye sürebilir.': 'Opening "{0}". iPhone photos can take a few seconds.',
 
   // ─── İndirilen ve örnek dosya adları ──────────────────────────────────────
   'sayfa': 'page',

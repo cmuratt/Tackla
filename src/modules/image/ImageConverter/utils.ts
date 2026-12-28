@@ -104,6 +104,27 @@ async function fitToSize(source: HTMLCanvasElement, type: string, maxBytes: numb
   }
 }
 
+export const isHeic = (file: File) => /\.(heic|heif)$/i.test(file.name) || /^image\/hei[cf]/.test(file.type);
+
+/**
+ * iPhone fotoğrafını açar. Safari HEIC'i kendisi okur; diğer tarayıcılarda
+ * ~3 MB'lık çözücü yalnızca bu anda yüklenir.
+ */
+export async function loadHeicInfo(file: File) {
+  try {
+    return await loadImageInfo(file);
+  } catch {
+    // Tarayıcı HEIC bilmiyor, çözücüye geçilir
+  }
+  try {
+    const { heicTo } = await import('heic-to');
+    const decoded = await heicTo({ blob: file, type: 'image/jpeg', quality: 0.95 });
+    return await loadImageInfo(new File([decoded], file.name, { type: 'image/jpeg' }));
+  } catch (err) {
+    throw new Error(t('Dosya bozuk olabilir.'), { cause: err });
+  }
+}
+
 /**
  * Converts and compresses an image item based on given settings.
  */

@@ -256,6 +256,7 @@ Kullanıcının gördüğü her metin `t()` ile yazılır (`src/i18n`). Anahtar 
 | 2026-12-29 | Kronometre ve geri sayım (Stopwatch) | Claude Code |
 | 2026-12-29 | Çekiliş (Raffle) | Claude Code |
 | 2026-12-29 | Çark çevirme (SpinWheel) | Claude Code |
+| 2026-12-29 | Görsel dönüştürücü: HEIC (iPhone) desteği, heic-to | Claude Code |
 
 ---
 

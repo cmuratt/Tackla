@@ -14,6 +14,8 @@ import { ToolLayout } from '../../../components/layout/ToolLayout';
 import { getToolById } from '../../../config/tools';
 import type { ConverterSettings, ImageItem, TargetFormat } from './types';
 import {
+  isHeic,
+  loadHeicInfo,
   loadImageInfo,
   convertSingleImage,
   createSampleImages,
@@ -41,6 +43,7 @@ export default function ImageConverter(): ReturnType<FC> {
   const [progressStatus, setProgressStatus] = useState<string>('');
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
+  const [openingName, setOpeningName] = useState<string | null>(null);
   const [isDragging, setIsDragging] = useState<boolean>(false);
   const [previewItem, setPreviewItem] = useState<ImageItem | null>(null);
 
@@ -138,7 +141,7 @@ export default function ImageConverter(): ReturnType<FC> {
   const handleFiles = async (fileList: FileList | File[]) => {
     setErrorMessage(null);
     setSuccessMessage(null);
-    const validExtensions = ['.png', '.jpg', '.jpeg', '.webp', '.avif', '.bmp', '.gif', '.svg'];
+    const validExtensions = ['.png', '.jpg', '.jpeg', '.webp', '.avif', '.bmp', '.gif', '.svg', '.heic', '.heif'];
     const newItems: ImageItem[] = [];
 
     for (let i = 0; i < fileList.length; i++) {
@@ -151,7 +154,8 @@ export default function ImageConverter(): ReturnType<FC> {
       if (!isValid) continue;
 
       try {
-        const info = await loadImageInfo(file);
+        if (isHeic(file)) setOpeningName(file.name);
+        const info = await (isHeic(file) ? loadHeicInfo(file) : loadImageInfo(file));
         const newItem: ImageItem = {
           id: `${file.name}-${Date.now()}-${Math.random().toString(36).substring(2, 7)}`,
           file,
@@ -169,6 +173,8 @@ export default function ImageConverter(): ReturnType<FC> {
       }
     }
 
+    setOpeningName(null);
+
     if (newItems.length > 0) {
       setItems((prev) => [...prev, ...newItems]);
 
@@ -179,7 +185,7 @@ export default function ImageConverter(): ReturnType<FC> {
 
   const handleFileInputChange = (e: ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files.length > 0) {
-      handleFiles(e.target.files);
+      handleFiles(Array.from(e.target.files)); // kopya: girdi sıfırlanınca FileList boşalır
       e.target.value = '';
     }
   };
@@ -199,7 +205,7 @@ export default function ImageConverter(): ReturnType<FC> {
     e.preventDefault();
     setIsDragging(false);
     if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
-      handleFiles(e.dataTransfer.files);
+      handleFiles(Array.from(e.dataTransfer.files));
     }
   };
 
@@ -341,10 +347,16 @@ export default function ImageConverter(): ReturnType<FC> {
           ref={fileInputRef}
           type="file"
           multiple
-          accept="image/png,image/jpeg,image/jpg,image/webp,image/avif,image/bmp,image/gif"
+          accept="image/png,image/jpeg,image/jpg,image/webp,image/avif,image/bmp,image/gif,image/heic,image/heif,.heic,.heif"
           onChange={handleFileInputChange}
           className="hidden"
         />
+
+        {openingName && (
+          <p role="status" className="surface p-4 text-sm font-semibold">
+            {t('"{0}" açılıyor, iPhone fotoğrafları birkaç saniye sürebilir.', openingName)}
+          </p>
+        )}
 
         {/* ─── Top Action & Summary Bar ─── */}
         <div className="surface flex flex-wrap items-center justify-between gap-3 p-4">
