@@ -3,7 +3,6 @@ import {
   UploadCloud,
   Plus,
   Trash2,
-  Sparkles,
   AlertCircle,
   CheckCircle2,
   X,
@@ -346,21 +345,21 @@ export default function ImageConverter(): ReturnType<FC> {
         />
 
         {/* ─── Top Action & Summary Bar ─── */}
-        <div className="flex flex-wrap items-center justify-between gap-3 p-4 rounded-3xl bg-[var(--bg-card)] border border-[var(--border-subtle)] shadow-lg">
+        <div className="surface flex flex-wrap items-center justify-between gap-3 p-4">
           <div className="flex items-center gap-3">
-            <div className="p-2.5 rounded-2xl bg-violet-600/15 border border-violet-500/25 text-violet-400">
+            <div className="text-muted">
               <Layers size={20} />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h2 className="text-sm sm:text-base font-bold text-white">
+                <h2 className="text-sm sm:text-base font-semibold text-ink">
                   Görsel Listesi
                 </h2>
-                <span className="px-2 py-0.5 rounded-full text-xs font-semibold bg-violet-500/20 text-violet-300 border border-violet-500/30">
+                <span className="shrink-0 whitespace-nowrap px-2 py-0.5 rounded text-xs font-medium bg-sunken text-muted">
                   {items.length} Dosya
                 </span>
               </div>
-              <p className="text-xs text-[var(--text-secondary)]">
+              <p className="text-xs text-muted">
                 {items.length === 0
                   ? 'Formatını dönüştürmek veya sıkıştırmak istediğiniz görselleri ekleyin'
                   : `Toplam boyut: ${formatBytes(totalOriginalSize)} — Gerçek zamanlı optimize ediliyor`}
@@ -372,7 +371,7 @@ export default function ImageConverter(): ReturnType<FC> {
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
-              className="flex items-center gap-1.5 py-2 px-3.5 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-xs font-semibold shadow-md shadow-violet-600/25 transition-all active:scale-95"
+              className="flex items-center gap-1.5 py-2 px-3.5 rounded-lg bg-enamel raised hover:bg-enamel-hover text-white text-xs font-semibold transition-colors"
             >
               <Plus size={15} />
               <span>Yeni Görseller Ekle</span>
@@ -382,9 +381,8 @@ export default function ImageConverter(): ReturnType<FC> {
               type="button"
               disabled={isProcessing}
               onClick={handleLoadSamples}
-              className="flex items-center gap-1.5 py-2 px-3 rounded-xl bg-white/5 hover:bg-white/10 text-zinc-300 hover:text-white border border-white/10 text-xs font-medium transition-all active:scale-95 disabled:opacity-50"
+              className="flex items-center gap-1.5 py-2 px-3 rounded-lg bg-sunken hover:bg-line text-ink hover:text-ink border border-line text-xs font-medium transition-colors disabled:opacity-50"
             >
-              <Sparkles size={14} className="text-amber-400" />
               <span>Örnek Yükle</span>
             </button>
 
@@ -393,7 +391,7 @@ export default function ImageConverter(): ReturnType<FC> {
                 type="button"
                 disabled={isProcessing}
                 onClick={handleClearAll}
-                className="flex items-center gap-1.5 py-2 px-3 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-300 border border-rose-500/20 text-xs font-medium transition-all active:scale-95 disabled:opacity-50"
+                className="flex items-center gap-1.5 py-2 px-3 rounded-lg text-muted border text-xs font-medium transition-colors disabled:opacity-50 hover:text-bad border-line"
               >
                 <Trash2 size={14} />
                 <span>Tümünü Temizle</span>
@@ -404,14 +402,14 @@ export default function ImageConverter(): ReturnType<FC> {
 
         {/* ─── Feedback Alerts ─── */}
         {errorMessage && (
-          <div className="flex items-center justify-between p-4 rounded-2xl bg-rose-950/40 border border-rose-500/40 text-rose-300 text-xs sm:text-sm animate-fade-in shadow-lg">
+          <div className="flex items-center justify-between p-4 rounded-lg bg-bad-soft border border-bad/40 text-bad text-xs sm:text-sm">
             <div className="flex items-center gap-2.5">
-              <AlertCircle size={18} className="text-rose-400 flex-shrink-0" />
+              <AlertCircle size={18} className="text-bad flex-shrink-0" />
               <span>{errorMessage}</span>
             </div>
             <button
               onClick={() => setErrorMessage(null)}
-              className="p-1 rounded-lg hover:bg-white/10 text-rose-400"
+              className="p-1 rounded-md hover:bg-sunken text-bad"
             >
               <X size={16} />
             </button>
@@ -419,14 +417,14 @@ export default function ImageConverter(): ReturnType<FC> {
         )}
 
         {successMessage && (
-          <div className="flex items-center justify-between p-4 rounded-2xl bg-emerald-950/40 border border-emerald-500/40 text-emerald-300 text-xs sm:text-sm animate-fade-in shadow-lg">
+          <div className="flex items-center justify-between p-4 rounded-lg bg-good-soft border border-good/40 text-good text-xs sm:text-sm">
             <div className="flex items-center gap-2.5">
-              <CheckCircle2 size={18} className="text-emerald-400 flex-shrink-0" />
+              <CheckCircle2 size={18} className="text-good flex-shrink-0" />
               <span>{successMessage}</span>
             </div>
             <button
               onClick={() => setSuccessMessage(null)}
-              className="p-1 rounded-lg hover:bg-white/10 text-emerald-400"
+              className="p-1 rounded-md hover:bg-sunken text-good"
             >
               <X size={16} />
             </button>
@@ -434,9 +432,9 @@ export default function ImageConverter(): ReturnType<FC> {
         )}
 
         {/* ─── Main Content Layout ─── */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_20rem] gap-5 items-start">
           {/* Left Side: Drag-and-Drop & Image List (2 cols) */}
-          <div className="lg:col-span-2 flex flex-col gap-4">
+          <div className="flex flex-col gap-4">
             {items.length === 0 ? (
               /* Empty State: Large Dropzone */
               <div
@@ -444,20 +442,20 @@ export default function ImageConverter(): ReturnType<FC> {
                 onDragLeave={handleDragLeave}
                 onDrop={handleDrop}
                 onClick={() => fileInputRef.current?.click()}
-                className={`relative flex flex-col items-center justify-center p-8 sm:p-14 rounded-3xl border-2 border-dashed transition-all cursor-pointer select-none group text-center ${
+                className={`relative flex flex-col items-center justify-center p-8 sm:p-14 rounded-lg border border-dashed transition-colors cursor-pointer select-none group text-center ${
                   isDragging
-                    ? 'border-violet-500 bg-violet-600/10 scale-[1.01]'
-                    : 'border-[var(--border-subtle)] hover:border-violet-500/50 bg-[var(--bg-card)]/50 hover:bg-[var(--bg-card)]'
+                    ? 'border-ink bg-sunken'
+                    : 'border-line-strong hover:border-brand bg-panel hover:bg-panel'
                 }`}
               >
-                <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-3xl bg-violet-600/10 border border-violet-500/20 text-violet-400 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform shadow-inner">
+                <div className="mb-3 text-muted">
                   <UploadCloud size={36} />
                 </div>
 
-                <h3 className="text-base sm:text-lg font-bold text-white mb-1">
+                <h3 className="text-base sm:text-lg font-semibold text-ink mb-1">
                   Görsellerinizi buraya sürükleyip bırakın
                 </h3>
-                <p className="text-xs sm:text-sm text-[var(--text-secondary)] max-w-md mb-5">
+                <p className="text-xs sm:text-sm text-muted max-w-md mb-5">
                   veya bilgisayarınızdan çoklu görsel seçmek için tıklayın.
                 </p>
 
@@ -465,7 +463,7 @@ export default function ImageConverter(): ReturnType<FC> {
                   {['PNG', 'JPG', 'JPEG', 'WEBP', 'AVIF', 'BMP'].map((fmt) => (
                     <span
                       key={fmt}
-                      className="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 font-mono text-[11px] text-zinc-300 font-semibold"
+                      className="px-2.5 py-1 rounded-md bg-sunken border border-line font-mono text-xs text-ink font-semibold"
                     >
                       {fmt}
                     </span>
@@ -479,7 +477,7 @@ export default function ImageConverter(): ReturnType<FC> {
                       e.stopPropagation();
                       fileInputRef.current?.click();
                     }}
-                    className="py-2.5 px-5 rounded-xl bg-violet-600 hover:bg-violet-500 text-white font-semibold text-xs sm:text-sm shadow-lg shadow-violet-600/30 transition-all active:scale-95"
+                    className="py-2.5 px-5 rounded-lg bg-enamel raised hover:bg-enamel-hover text-white font-semibold text-xs sm:text-sm transition-colors"
                   >
                     Görselleri Seç
                   </button>
@@ -490,9 +488,8 @@ export default function ImageConverter(): ReturnType<FC> {
                       e.stopPropagation();
                       handleLoadSamples();
                     }}
-                    className="flex items-center gap-1.5 py-2.5 px-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-300 hover:text-white text-xs sm:text-sm font-medium transition-all active:scale-95"
+                    className="flex items-center gap-1.5 py-2.5 px-4 rounded-lg bg-sunken hover:bg-line border border-line text-ink hover:text-ink text-xs sm:text-sm font-medium transition-colors"
                   >
-                    <Sparkles size={14} className="text-amber-400" />
                     <span>Örnek Görsellerle Dene</span>
                   </button>
                 </div>
@@ -505,13 +502,13 @@ export default function ImageConverter(): ReturnType<FC> {
                   onDragLeave={handleDragLeave}
                   onDrop={handleDrop}
                   onClick={() => fileInputRef.current?.click()}
-                  className={`flex items-center justify-center gap-2.5 p-3 rounded-2xl border-2 border-dashed transition-all cursor-pointer text-xs font-medium select-none ${
+                  className={`flex items-center justify-center gap-2.5 p-3 rounded-lg border border-dashed transition-colors cursor-pointer text-xs font-medium select-none ${
                     isDragging
-                      ? 'border-violet-500 bg-violet-600/10 text-violet-300'
-                      : 'border-[var(--border-subtle)] hover:border-violet-500/50 bg-[var(--bg-card)]/40 text-[var(--text-secondary)] hover:text-white'
+                      ? 'border-ink bg-sunken text-ink'
+                      : 'border-line-strong hover:border-brand bg-panel text-muted hover:text-ink'
                   }`}
                 >
-                  <UploadCloud size={16} className="text-violet-400" />
+                  <UploadCloud size={16} className="text-muted" />
                   <span>Daha fazla görsel eklemek için buraya sürükleyin veya tıklayın</span>
                 </div>
 
@@ -533,7 +530,7 @@ export default function ImageConverter(): ReturnType<FC> {
           </div>
 
           {/* Right Side: Converter Settings & ZIP Action (1 col) */}
-          <div className="lg:col-span-1">
+          <div className="min-w-0">
             <ConverterSettingsPanel
               settings={settings}
               onUpdateSettings={handleUpdateSettings}
@@ -552,48 +549,48 @@ export default function ImageConverter(): ReturnType<FC> {
         {previewItem && (
           <div
             onClick={() => setPreviewItem(null)}
-            className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 animate-fade-in"
+            className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4"
           >
             <div
               onClick={(e) => e.stopPropagation()}
-              className="relative max-w-4xl w-full max-h-[92vh] bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-3xl overflow-hidden shadow-2xl flex flex-col"
+              className="surface relative max-w-4xl w-full max-h-[92vh] overflow-hidden flex flex-col"
             >
               {/* Modal Header */}
-              <div className="flex items-center justify-between p-4 border-b border-white/5 bg-black/30">
+              <div className="flex items-center justify-between p-4 border-b border-line bg-sunken">
                 <div className="flex items-center gap-2 truncate pr-4">
-                  <FileImage size={18} className="text-violet-400 flex-shrink-0" />
-                  <span className="text-sm font-semibold text-white truncate">
+                  <FileImage size={18} className="text-muted flex-shrink-0" />
+                  <span className="text-sm font-semibold text-ink truncate">
                     {previewItem.name}
                   </span>
-                  <span className="text-xs text-[var(--text-secondary)] font-mono">
+                  <span className="text-xs text-muted font-mono">
                     ({previewItem.width} × {previewItem.height} px)
                   </span>
                 </div>
                 <button
                   onClick={() => setPreviewItem(null)}
-                  className="p-1.5 rounded-xl hover:bg-white/10 text-[var(--text-secondary)] hover:text-white transition-colors"
+                  className="p-1.5 rounded-lg hover:bg-sunken text-muted hover:text-ink transition-colors"
                 >
                   <X size={18} />
                 </button>
               </div>
 
               {/* Modal Body */}
-              <div className="p-4 flex items-center justify-center bg-black/50 overflow-auto max-h-[75vh]">
+              <div className="p-4 flex items-center justify-center bg-sunken overflow-auto max-h-[75vh]">
                 <img
                   src={previewItem.convertedUrl || previewItem.previewUrl}
                   alt={previewItem.name}
-                  className="max-h-[70vh] w-auto object-contain rounded-xl shadow-lg border border-white/10"
+                  className="max-h-[70vh] w-auto object-contain rounded-lg border border-line"
                 />
               </div>
 
               {/* Modal Footer */}
-              <div className="p-3.5 bg-black/30 border-t border-white/5 flex items-center justify-between text-xs">
+              <div className="p-3.5 bg-sunken border-t border-line flex items-center justify-between text-xs">
                 <div className="flex items-center gap-3">
-                  <span className="text-[var(--text-secondary)]">
+                  <span className="text-muted">
                     Orijinal: {formatBytes(previewItem.originalSize)}
                   </span>
                   {previewItem.convertedSize && (
-                    <span className="font-semibold text-emerald-400">
+                    <span className="font-semibold text-good">
                       Optimize: {formatBytes(previewItem.convertedSize)}
                     </span>
                   )}
@@ -603,7 +600,7 @@ export default function ImageConverter(): ReturnType<FC> {
                   <button
                     type="button"
                     onClick={() => handleDownloadSingle(previewItem)}
-                    className="flex items-center gap-1.5 py-1.5 px-3 rounded-xl bg-violet-600 hover:bg-violet-500 text-white font-semibold transition-all active:scale-95"
+                    className="flex items-center gap-1.5 py-1.5 px-3 rounded-lg bg-enamel raised hover:bg-enamel-hover text-white font-semibold transition-colors"
                   >
                     <Download size={14} />
                     <span>Bu Görseli İndir</span>
@@ -612,7 +609,7 @@ export default function ImageConverter(): ReturnType<FC> {
                   <button
                     type="button"
                     onClick={() => setPreviewItem(null)}
-                    className="py-1.5 px-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-medium transition-colors"
+                    className="py-1.5 px-3 rounded-lg bg-sunken hover:bg-line text-ink font-medium transition-colors"
                   >
                     Kapat
                   </button>

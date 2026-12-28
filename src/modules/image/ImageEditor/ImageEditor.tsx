@@ -2,7 +2,6 @@ import { useState, useRef, type FC, type ChangeEvent, type DragEvent } from 'rea
 import type { Crop, PixelCrop } from 'react-image-crop';
 import {
   UploadCloud,
-  Sparkles,
   AlertCircle,
   CheckCircle2,
   X,
@@ -315,23 +314,23 @@ export default function ImageEditor(): ReturnType<FC> {
         />
 
         {/* ─── Top Info & Action Bar ─── */}
-        <div className="flex flex-wrap items-center justify-between gap-3 p-4 rounded-3xl bg-[var(--bg-card)] border border-[var(--border-subtle)] shadow-lg">
-          <div className="flex items-center gap-3">
-            <div className="p-2.5 rounded-2xl bg-violet-600/15 border border-violet-500/25 text-violet-400">
+        <div className="surface flex flex-wrap items-center justify-between gap-3 p-4">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="text-muted">
               <FileImage size={20} />
             </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <h2 className="text-sm sm:text-base font-bold text-white truncate max-w-[280px] sm:max-w-md">
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-x-2">
+                <h2 className="text-sm sm:text-base font-semibold text-ink truncate max-w-full sm:max-w-md">
                   {imageInfo ? imageInfo.name : 'Görsel Yükleyin'}
                 </h2>
                 {imageInfo && (
-                  <span className="px-2 py-0.5 rounded-full text-xs font-semibold bg-violet-500/20 text-violet-300 border border-violet-500/30 font-mono">
+                  <span className="shrink-0 whitespace-nowrap px-2 py-0.5 rounded text-xs font-medium bg-sunken text-muted font-mono">
                     {imageInfo.width} × {imageInfo.height} px
                   </span>
                 )}
               </div>
-              <p className="text-xs text-[var(--text-secondary)]">
+              <p className="text-xs text-muted">
                 {imageInfo
                   ? `Boyut: ${formatBytes(imageInfo.size)} — İstediğiniz oranda kırpın, boyutlandırın veya döndürün`
                   : 'Görselinizi yükleyerek dilediğiniz gibi kırpın, boyutlandırın ve döndürün'}
@@ -343,7 +342,7 @@ export default function ImageEditor(): ReturnType<FC> {
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
-              className="flex items-center gap-1.5 py-2 px-3.5 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-xs font-semibold shadow-md shadow-violet-600/25 transition-all active:scale-95"
+              className="flex items-center gap-1.5 py-2 px-3.5 rounded-lg bg-enamel raised hover:bg-enamel-hover text-white text-xs font-semibold transition-colors"
             >
               <FileImage size={15} />
               <span>{imageInfo ? 'Farklı Görsel Seç' : 'Görsel Seç'}</span>
@@ -354,9 +353,8 @@ export default function ImageEditor(): ReturnType<FC> {
                 type="button"
                 disabled={isProcessing}
                 onClick={handleLoadSample}
-                className="flex items-center gap-1.5 py-2 px-3.5 rounded-xl bg-white/5 hover:bg-white/10 text-zinc-300 hover:text-white border border-white/10 text-xs font-medium transition-all active:scale-95 disabled:opacity-50"
+                className="flex items-center gap-1.5 py-2 px-3.5 rounded-lg bg-sunken hover:bg-line text-ink hover:text-ink border border-line text-xs font-medium transition-colors disabled:opacity-50"
               >
-                <Sparkles size={14} className="text-amber-400" />
                 <span>Örnek Görsel ile Dene</span>
               </button>
             )}
@@ -366,7 +364,7 @@ export default function ImageEditor(): ReturnType<FC> {
                 type="button"
                 disabled={isProcessing}
                 onClick={handleRemoveImage}
-                className="flex items-center gap-1.5 py-2 px-3 rounded-xl bg-white/5 hover:bg-white/10 text-zinc-400 hover:text-white border border-white/10 text-xs font-medium transition-all active:scale-95 disabled:opacity-50"
+                className="flex items-center gap-1.5 py-2 px-3 rounded-lg bg-sunken hover:bg-line text-muted hover:text-ink border border-line text-xs font-medium transition-colors disabled:opacity-50"
               >
                 <RotateCcw size={14} />
                 <span>Kaldır</span>
@@ -377,14 +375,14 @@ export default function ImageEditor(): ReturnType<FC> {
 
         {/* ─── Feedback Alerts ─── */}
         {errorMessage && (
-          <div className="flex items-center justify-between p-4 rounded-2xl bg-rose-950/40 border border-rose-500/40 text-rose-300 text-xs sm:text-sm animate-fade-in shadow-lg">
+          <div className="flex items-center justify-between p-4 rounded-lg bg-bad-soft border border-bad/40 text-bad text-xs sm:text-sm">
             <div className="flex items-center gap-2.5">
-              <AlertCircle size={18} className="text-rose-400 flex-shrink-0" />
+              <AlertCircle size={18} className="text-bad flex-shrink-0" />
               <span>{errorMessage}</span>
             </div>
             <button
               onClick={() => setErrorMessage(null)}
-              className="p-1 rounded-lg hover:bg-white/10 text-rose-400"
+              className="p-1 rounded-md hover:bg-sunken text-bad"
             >
               <X size={16} />
             </button>
@@ -392,14 +390,14 @@ export default function ImageEditor(): ReturnType<FC> {
         )}
 
         {successMessage && (
-          <div className="flex items-center justify-between p-4 rounded-2xl bg-emerald-950/40 border border-emerald-500/40 text-emerald-300 text-xs sm:text-sm animate-fade-in shadow-lg">
+          <div className="flex items-center justify-between p-4 rounded-lg bg-good-soft border border-good/40 text-good text-xs sm:text-sm">
             <div className="flex items-center gap-2.5">
-              <CheckCircle2 size={18} className="text-emerald-400 flex-shrink-0" />
+              <CheckCircle2 size={18} className="text-good flex-shrink-0" />
               <span>{successMessage}</span>
             </div>
             <button
               onClick={() => setSuccessMessage(null)}
-              className="p-1 rounded-lg hover:bg-white/10 text-emerald-400"
+              className="p-1 rounded-md hover:bg-sunken text-good"
             >
               <X size={16} />
             </button>
@@ -414,20 +412,20 @@ export default function ImageEditor(): ReturnType<FC> {
             onDragLeave={handleDragLeave}
             onDrop={handleDrop}
             onClick={() => fileInputRef.current?.click()}
-            className={`relative flex flex-col items-center justify-center p-8 sm:p-14 rounded-3xl border-2 border-dashed transition-all cursor-pointer select-none group text-center ${
+            className={`relative flex flex-col items-center justify-center p-8 sm:p-14 rounded-lg border border-dashed transition-colors cursor-pointer select-none group text-center ${
               isDragging
-                ? 'border-violet-500 bg-violet-600/10 scale-[1.01]'
-                : 'border-[var(--border-subtle)] hover:border-violet-500/50 bg-[var(--bg-card)]/50 hover:bg-[var(--bg-card)]'
+                ? 'border-ink bg-sunken'
+                : 'border-line-strong hover:border-brand bg-panel hover:bg-panel'
             }`}
           >
-            <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-3xl bg-violet-600/10 border border-violet-500/20 text-violet-400 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform shadow-inner">
+            <div className="mb-3 text-muted">
               <UploadCloud size={36} />
             </div>
 
-            <h3 className="text-base sm:text-lg font-bold text-white mb-1">
+            <h3 className="text-base sm:text-lg font-semibold text-ink mb-1">
               Düzenlemek istediğiniz görseli buraya sürükleyin
             </h3>
-            <p className="text-xs sm:text-sm text-[var(--text-secondary)] max-w-md mb-5">
+            <p className="text-xs sm:text-sm text-muted max-w-md mb-5">
               veya bilgisayarınızdan bir görsel seçmek için tıklayın (PNG, JPG, WebP).
             </p>
 
@@ -440,7 +438,7 @@ export default function ImageEditor(): ReturnType<FC> {
               ].map((feat) => (
                 <span
                   key={feat}
-                  className="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-[11px] text-zinc-300 font-medium"
+                  className="px-2.5 py-1 rounded-md bg-sunken border border-line text-xs text-ink font-medium"
                 >
                   {feat}
                 </span>
@@ -454,7 +452,7 @@ export default function ImageEditor(): ReturnType<FC> {
                   e.stopPropagation();
                   fileInputRef.current?.click();
                 }}
-                className="py-2.5 px-5 rounded-xl bg-violet-600 hover:bg-violet-500 text-white font-semibold text-xs sm:text-sm shadow-lg shadow-violet-600/30 transition-all active:scale-95"
+                className="py-2.5 px-5 rounded-lg bg-enamel raised hover:bg-enamel-hover text-white font-semibold text-xs sm:text-sm transition-colors"
               >
                 Görsel Dosyası Seç
               </button>
@@ -465,18 +463,17 @@ export default function ImageEditor(): ReturnType<FC> {
                   e.stopPropagation();
                   handleLoadSample();
                 }}
-                className="flex items-center gap-1.5 py-2.5 px-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-300 hover:text-white text-xs sm:text-sm font-medium transition-all active:scale-95"
+                className="flex items-center gap-1.5 py-2.5 px-4 rounded-lg bg-sunken hover:bg-line border border-line text-ink hover:text-ink text-xs sm:text-sm font-medium transition-colors"
               >
-                <Sparkles size={14} className="text-amber-400" />
                 <span>Örnek Görsel ile Başla</span>
               </button>
             </div>
           </div>
         ) : (
           /* Populated State: Workspace Canvas Area (2 cols) + Controls Sidebar (1 col) */
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_20rem] gap-5 items-start">
             {/* Left 2 Columns: Canvas Workspace */}
-            <div className="lg:col-span-2">
+            <div className="min-w-0">
               <EditorCanvasArea
                 imageInfo={imageInfo}
                 imageRef={imageElementRef}
@@ -489,7 +486,7 @@ export default function ImageEditor(): ReturnType<FC> {
             </div>
 
             {/* Right 1 Column: Tools Sidebar */}
-            <div className="lg:col-span-1">
+            <div className="min-w-0">
               <EditorSidebar
                 imageInfo={imageInfo}
                 settings={settings}

@@ -40,47 +40,47 @@ export const ImageCard: FC<ImageCardProps> = ({
   }
 
   return (
-    <div className="group relative flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-4 rounded-2xl bg-[var(--bg-card)] border border-[var(--border-subtle)] hover:border-violet-500/40 transition-all shadow-md hover:shadow-lg">
+    <div className="surface group relative flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-4 hover:border-line-strong transition-colors">
       {/* ─── Left: Thumbnail & Original Info ─── */}
       <div className="flex items-center gap-3.5 min-w-0 w-full sm:w-auto">
         {/* Thumbnail Preview */}
         <div
           onClick={() => onPreview(item)}
-          className="relative group/thumb w-16 h-16 sm:w-20 sm:h-20 flex-shrink-0 rounded-xl overflow-hidden bg-black/40 border border-white/10 cursor-pointer shadow-inner flex items-center justify-center"
+          className="relative group/thumb w-16 h-16  flex-shrink-0 rounded-lg overflow-hidden bg-sunken border border-line cursor-pointer flex items-center justify-center"
           title="Büyük boyutta incele"
         >
           <img
             src={item.convertedUrl || item.previewUrl}
             alt={item.name}
-            className="w-full h-full object-cover transition-transform duration-200 group-hover/thumb:scale-110"
+            className="w-full h-full object-cover"
             loading="lazy"
           />
-          <div className="absolute inset-0 bg-black/40 opacity-0 group-hover/thumb:opacity-100 flex items-center justify-center transition-opacity">
-            <Eye size={18} className="text-white drop-shadow" />
+          <div className="absolute inset-0 bg-black/50 opacity-0 group-hover/thumb:opacity-100 flex items-center justify-center transition-opacity">
+            <Eye size={18} className="text-white" />
           </div>
         </div>
 
         {/* File Name & Original Metadata */}
         <div className="flex-1 min-w-0 pr-2">
           <div className="flex items-center gap-2">
-            <ImageIcon size={14} className="text-violet-400 flex-shrink-0" />
+            <ImageIcon size={14} className="text-muted flex-shrink-0" />
             <h4
-              className="text-xs sm:text-sm font-semibold text-white truncate max-w-[200px] sm:max-w-[260px] md:max-w-[320px]"
+              className="text-xs sm:text-sm font-semibold text-ink truncate max-w-[200px] sm:max-w-[260px] md:max-w-[320px]"
               title={item.name}
             >
               {item.name}
             </h4>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2 mt-1.5 text-xs text-[var(--text-secondary)]">
-            <span className="px-1.5 py-0.5 rounded bg-white/5 border border-white/10 font-mono text-[10px] text-zinc-300">
+          <div className="flex flex-wrap items-center gap-2 mt-1.5 text-xs text-muted">
+            <span className="px-1.5 py-0.5 rounded bg-sunken border border-line font-mono whitespace-nowrap text-xs text-ink">
               {originalExt}
             </span>
-            <span className="font-mono text-[11px] text-zinc-300">
+            <span className="font-mono whitespace-nowrap text-xs text-ink">
               {formatBytes(item.originalSize)}
             </span>
-            <span className="text-[var(--text-secondary)]/50">•</span>
-            <span className="font-mono text-[11px] text-zinc-400">
+            <span className="text-muted">•</span>
+            <span className="font-mono whitespace-nowrap text-xs text-muted">
               {item.width} × {item.height}
             </span>
           </div>
@@ -88,8 +88,8 @@ export const ImageCard: FC<ImageCardProps> = ({
       </div>
 
       {/* ─── Center: Conversion & Optimization Status ─── */}
-      <div className="flex items-center gap-3 w-full sm:w-auto justify-between sm:justify-start border-t sm:border-t-0 pt-3 sm:pt-0 border-white/5">
-        <div className="hidden md:flex items-center text-zinc-600">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-2 w-full sm:w-auto sm:flex-nowrap justify-between sm:justify-start border-t sm:border-t-0 pt-3 sm:pt-0 border-line">
+        <div className="hidden md:flex items-center text-muted">
           <ArrowRight size={16} />
         </div>
 
@@ -99,7 +99,7 @@ export const ImageCard: FC<ImageCardProps> = ({
           <select
             value={currentFormat}
             onChange={(e) => onChangeFormat(item.id, e.target.value as TargetFormat)}
-            className="bg-black/30 border border-white/10 hover:border-violet-500/50 rounded-lg px-2 py-1 text-xs font-semibold text-violet-300 outline-none cursor-pointer uppercase transition-colors"
+            className="bg-sunken border border-line hover:border-line-strong rounded-md px-2 py-1 text-xs font-semibold text-ink outline-none cursor-pointer transition-colors"
           >
             <option value="webp">WEBP</option>
             <option value="jpeg">JPG</option>
@@ -107,18 +107,18 @@ export const ImageCard: FC<ImageCardProps> = ({
           </select>
 
           {item.isConverting ? (
-            <div className="flex items-center gap-1.5 text-xs text-violet-400">
+            <div className="flex items-center gap-1.5 text-xs text-muted">
               <Loader2 size={13} className="animate-spin" />
               <span>Dönüştürülüyor...</span>
             </div>
           ) : item.convertedSize ? (
             <div className="flex items-center gap-2">
               <div className="flex flex-col text-right sm:text-left">
-                <span className="text-xs font-bold font-mono text-white">
+                <span className="text-xs font-semibold font-mono whitespace-nowrap text-ink">
                   {formatBytes(item.convertedSize)}
                 </span>
                 {item.convertedWidth && item.convertedHeight && (
-                  <span className="text-[10px] font-mono text-[var(--text-secondary)]">
+                  <span className="text-xs font-mono whitespace-nowrap text-muted">
                     {item.convertedWidth} × {item.convertedHeight}
                   </span>
                 )}
@@ -127,12 +127,12 @@ export const ImageCard: FC<ImageCardProps> = ({
               {/* Savings Badge */}
               {savingsPercent !== null && (
                 <span
-                  className={`px-2 py-0.5 rounded-full text-[10px] font-bold font-mono ${
+                  className={`px-2 py-0.5 rounded-full text-xs font-semibold font-mono whitespace-nowrap ${
                     savingsPercent > 0
-                      ? 'bg-emerald-500/15 border border-emerald-500/30 text-emerald-400'
+                      ? 'bg-good-soft border border-good/40 text-good'
                       : savingsPercent === 0
-                      ? 'bg-zinc-800 text-zinc-400'
-                      : 'bg-amber-500/15 border border-amber-500/30 text-amber-400'
+                      ? 'bg-sunken text-muted'
+                      : 'bg-warn-soft border border-warn/40 text-warn'
                   }`}
                 >
                   {savingsPercent > 0 ? `-${savingsPercent}%` : `${savingsPercent}%`}
@@ -140,7 +140,7 @@ export const ImageCard: FC<ImageCardProps> = ({
               )}
             </div>
           ) : (
-            <span className="text-[11px] text-[var(--text-secondary)] italic">
+            <span className="text-xs text-muted italic">
               Hazır
             </span>
           )}
@@ -153,12 +153,12 @@ export const ImageCard: FC<ImageCardProps> = ({
             onClick={() => onDownloadSingle(item)}
             disabled={item.isConverting}
             title="Dönüştürülmüş Görseli İndir"
-            className="flex items-center gap-1.5 py-1.5 px-3 rounded-xl bg-violet-600/15 hover:bg-violet-600 text-violet-300 hover:text-white border border-violet-500/25 hover:border-violet-500 text-xs font-medium transition-all active:scale-95 disabled:opacity-40"
+            className="flex items-center gap-1.5 py-1.5 px-3 rounded-lg bg-sunken hover:bg-ink text-ink hover:text-paper border border-line-strong hover:border-line-strong text-xs font-medium transition-colors disabled:opacity-40"
           >
             {item.isConverting ? (
               <Loader2 size={13} className="animate-spin" />
             ) : item.convertedSize ? (
-              <CheckCircle2 size={13} className="text-emerald-400" />
+              <CheckCircle2 size={13} className="text-good" />
             ) : (
               <Download size={13} />
             )}
@@ -169,7 +169,7 @@ export const ImageCard: FC<ImageCardProps> = ({
             type="button"
             onClick={() => onRemove(item.id)}
             title="Listeden Çıkar"
-            className="p-1.5 rounded-xl text-rose-400/80 hover:text-rose-300 hover:bg-rose-500/15 transition-all active:scale-95"
+            className="p-1.5 rounded-lg text-muted transition-colors hover:text-bad"
           >
             <Trash2 size={15} />
           </button>
