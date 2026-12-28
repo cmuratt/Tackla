@@ -253,13 +253,13 @@ export default function TableViewer(): ReturnType<FC> {
     <ToolLayout tool={tool}>
       <div className="flex flex-col gap-6">
         {/* ─── Top Control & Input Header ─── */}
-        <div className="flex flex-wrap items-center justify-between gap-3 p-3 rounded-xl bg-[var(--bg-card)] border border-[var(--border-subtle)]">
+        <div className="surface flex flex-wrap items-center justify-between gap-3 p-3">
           {/* Input Mode Selector */}
           <div className="flex items-center gap-1.5">
             <button
               onClick={() => setInputMode('upload')}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
-                inputMode === 'upload' ? 'bg-violet-600 text-white shadow' : 'btn-ghost'
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium transition-colors ${
+                inputMode === 'upload' ? 'bg-ink text-paper' : 'btn-ghost'
               }`}
             >
               <Upload size={14} />
@@ -267,8 +267,8 @@ export default function TableViewer(): ReturnType<FC> {
             </button>
             <button
               onClick={() => setInputMode('paste')}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
-                inputMode === 'paste' ? 'bg-violet-600 text-white shadow' : 'btn-ghost'
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium transition-colors ${
+                inputMode === 'paste' ? 'bg-ink text-paper' : 'btn-ghost'
               }`}
             >
               <FileText size={14} />
@@ -301,7 +301,7 @@ export default function TableViewer(): ReturnType<FC> {
                   setSortConfig(null);
                   setErrorMessage(null);
                 }}
-                className="btn-ghost text-xs px-3 py-1.5 text-rose-400 hover:text-rose-300 hover:border-rose-500/40"
+                className="btn-ghost text-xs px-3 py-1.5 text-muted hover:text-bad"
                 title="Tabloyu temizle"
               >
                 <Trash2 size={14} />
@@ -313,8 +313,8 @@ export default function TableViewer(): ReturnType<FC> {
 
         {/* ─── Error Notification ─── */}
         {errorMessage && (
-          <div className="flex items-center gap-2.5 p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-sm animate-fade-in">
-            <AlertCircle size={18} className="shrink-0 text-rose-400" />
+          <div className="flex items-center gap-2.5 p-3.5 rounded-lg bg-bad-soft border border-bad/40 text-bad text-sm">
+            <AlertCircle size={18} className="shrink-0 text-bad" />
             <span>{errorMessage}</span>
           </div>
         )}
@@ -326,10 +326,10 @@ export default function TableViewer(): ReturnType<FC> {
             onDragLeave={handleDragLeave}
             onDrop={handleDrop}
             onClick={() => fileInputRef.current?.click()}
-            className={`relative flex flex-col items-center justify-center p-8 rounded-2xl border-2 border-dashed cursor-pointer transition-all text-center ${
+            className={`relative flex flex-col items-center justify-center p-8 rounded-lg border border-dashed cursor-pointer transition-colors text-center ${
               isDragging
-                ? 'border-violet-500 bg-violet-950/20 shadow-lg'
-                : 'border-[var(--border-subtle)] hover:border-violet-500/40 bg-[var(--bg-card)]'
+                ? 'border-ink bg-sunken'
+                : 'border-line-strong hover:border-brand bg-panel'
             }`}
           >
             <input
@@ -345,24 +345,24 @@ export default function TableViewer(): ReturnType<FC> {
               }}
             />
 
-            <div className="w-12 h-12 rounded-2xl bg-violet-500/10 border border-violet-500/20 flex items-center justify-center text-violet-400 mb-3">
+            <div className="w-12 h-12 rounded-lg bg-sunken border border-line-strong flex items-center justify-center text-muted mb-3">
               <FileUp size={24} />
             </div>
 
-            <p className="text-sm font-semibold text-[var(--text-primary)] mb-1">
+            <p className="text-sm font-semibold text-ink mb-1">
               Dosyanızı buraya sürükleyin veya seçmek için tıklayın
             </p>
-            <p className="text-xs text-[var(--text-muted)] max-w-md">
-              Desteklenen formatlar: <strong className="text-violet-300">.CSV</strong>,{' '}
-              <strong className="text-emerald-300">.XLSX</strong>,{' '}
-              <strong className="text-sky-300">.XLS</strong>,{' '}
-              <strong className="text-amber-300">.JSON</strong>
+            <p className="text-xs text-faint max-w-md">
+              Desteklenen formatlar: <strong className="text-ink">.CSV</strong>,{' '}
+              <strong className="text-good">.XLSX</strong>,{' '}
+              <strong className="text-ink">.XLS</strong>,{' '}
+              <strong className="text-warn">.JSON</strong>
             </p>
           </div>
         ) : (
-          <div className="flex flex-col gap-3 p-4 rounded-xl bg-[var(--bg-card)] border border-[var(--border-subtle)]">
+          <div className="surface flex flex-col gap-3 p-4">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold text-[var(--text-secondary)]">
+              <span className="text-xs font-semibold text-muted">
                 Ham CSV veya JSON Metni Yapıştırın
               </span>
             </div>
@@ -371,7 +371,7 @@ export default function TableViewer(): ReturnType<FC> {
               onChange={(e: ChangeEvent<HTMLTextAreaElement>) => setPasteText(e.target.value)}
               placeholder="Ad,Soyad,Şehir&#10;Ahmet,Yılmaz,İstanbul&#10;Ayşe,Demir,Ankara&#10;&#10;veya JSON formatında veri..."
               rows={5}
-              className="w-full p-3 font-mono text-xs sm:text-sm bg-[var(--bg-secondary)] border border-[var(--border-subtle)] rounded-lg text-[var(--text-primary)] outline-none resize-y"
+              className="w-full p-3 font-mono text-xs sm:text-sm bg-sunken border border-line rounded-md text-ink outline-none resize-y"
             />
             <div className="flex justify-end gap-2">
               <button
@@ -392,14 +392,14 @@ export default function TableViewer(): ReturnType<FC> {
 
         {/* ─── Table Section ─── */}
         {dataset && dataset.columns.length > 0 && (
-          <div className="flex flex-col gap-4 animate-fade-in">
+          <div className="flex flex-col gap-4">
             {/* Table Header: Search, Info Badges & Exports */}
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 p-4 rounded-xl bg-[var(--bg-card)] border border-[var(--border-subtle)]">
+            <div className="surface flex flex-col md:flex-row md:items-center justify-between gap-4 p-4">
               {/* Search Bar */}
               <div className="relative flex-1 max-w-md">
                 <Search
                   size={15}
-                  className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--text-muted)] pointer-events-none"
+                  className="absolute left-3.5 top-1/2 -translate-y-1/2 text-faint pointer-events-none"
                 />
                 <input
                   type="search"
@@ -409,22 +409,22 @@ export default function TableViewer(): ReturnType<FC> {
                     setCurrentPage(1);
                   }}
                   placeholder="Hücrelerde ara... (tüm sütunlar)"
-                  className="input-base pl-9 pr-3 py-1.5 text-xs sm:text-sm rounded-lg"
+                  className="input-base pl-9 pr-3 py-1.5 text-xs sm:text-sm rounded-md"
                 />
               </div>
 
               {/* Badges + Export Buttons */}
               <div className="flex flex-wrap items-center gap-2">
                 {/* Info Badges */}
-                <span className="text-xs px-2.5 py-1 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-subtle)] text-[var(--text-secondary)] font-medium">
+                <span className="text-xs px-2.5 py-1 rounded-md bg-sunken border border-line text-muted font-medium">
                   {processedRows.length} satır
                   {processedRows.length !== dataset.rows.length && ` (filtrelendi / ${dataset.rows.length})`}
                 </span>
-                <span className="text-xs px-2.5 py-1 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-subtle)] text-[var(--text-secondary)] font-medium">
+                <span className="text-xs px-2.5 py-1 rounded-md bg-sunken border border-line text-muted font-medium">
                   {dataset.columns.length} sütun
                 </span>
 
-                <div className="h-4 w-px bg-white/10 hidden sm:block mx-1" />
+                <div className="h-4 w-px bg-sunken hidden sm:block mx-1" />
 
                 {/* Export Buttons */}
                 <button
@@ -432,7 +432,7 @@ export default function TableViewer(): ReturnType<FC> {
                   className="btn-ghost text-xs px-2.5 py-1.5"
                   title="Görüntülenen veriyi CSV olarak indir"
                 >
-                  <FileSpreadsheet size={13} className="text-emerald-400" />
+                  <FileSpreadsheet size={13} className="text-good" />
                   <span>CSV İndir</span>
                 </button>
 
@@ -441,7 +441,7 @@ export default function TableViewer(): ReturnType<FC> {
                   className="btn-ghost text-xs px-2.5 py-1.5"
                   title="Görüntülenen veriyi JSON olarak indir"
                 >
-                  <FileJson size={13} className="text-amber-400" />
+                  <FileJson size={13} className="text-warn" />
                   <span>JSON İndir</span>
                 </button>
 
@@ -452,8 +452,8 @@ export default function TableViewer(): ReturnType<FC> {
                 >
                   {copied ? (
                     <>
-                      <Check size={13} className="text-emerald-400" />
-                      <span className="text-emerald-400 font-medium">Kopyalandı!</span>
+                      <Check size={13} className="text-good" />
+                      <span className="text-good font-medium">Kopyalandı!</span>
                     </>
                   ) : (
                     <>
@@ -466,13 +466,13 @@ export default function TableViewer(): ReturnType<FC> {
             </div>
 
             {/* ── Dynamic Table Container ── */}
-            <div className="rounded-xl overflow-hidden bg-[var(--bg-card)] border border-[var(--border-subtle)] shadow-xl">
+            <div className="surface overflow-hidden">
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs sm:text-sm border-collapse">
                   <thead>
-                    <tr className="bg-[var(--bg-secondary)] border-b border-[var(--border-subtle)] text-[var(--text-secondary)] select-none">
+                    <tr className="bg-sunken border-b border-line text-muted select-none">
                       {/* Row Index Column */}
-                      <th className="py-3 px-3 w-12 text-center text-xs font-mono text-[var(--text-muted)] border-r border-white/5">
+                      <th className="py-3 px-3 w-12 text-center text-xs font-mono text-faint border-r border-line">
                         #
                       </th>
                       {/* Dynamic Columns */}
@@ -484,12 +484,12 @@ export default function TableViewer(): ReturnType<FC> {
                           <th
                             key={col}
                             onClick={() => handleSort(col)}
-                            className="py-3 px-4 font-semibold hover:bg-white/5 cursor-pointer transition-colors border-r border-white/5 last:border-r-0 whitespace-nowrap"
+                            className="py-3 px-4 font-semibold hover:bg-sunken cursor-pointer transition-colors border-r border-line last:border-r-0 whitespace-nowrap"
                             title={`${col} sütununa göre sırala`}
                           >
                             <div className="flex items-center justify-between gap-2">
                               <span>{col}</span>
-                              <span className="text-violet-400">
+                              <span className="text-muted">
                                 {isSorted ? (
                                   direction === 'asc' ? (
                                     <ArrowUp size={13} />
@@ -506,12 +506,12 @@ export default function TableViewer(): ReturnType<FC> {
                       })}
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-white/5 font-mono text-xs sm:text-sm">
+                  <tbody className="divide-y divide-line font-mono text-xs sm:text-sm">
                     {paginatedRows.length === 0 ? (
                       <tr>
                         <td
                           colSpan={dataset.columns.length + 1}
-                          className="py-12 text-center text-[var(--text-muted)]"
+                          className="py-12 text-center text-faint"
                         >
                           Arama kriterlerine uygun satır bulunamadı.
                         </td>
@@ -523,10 +523,10 @@ export default function TableViewer(): ReturnType<FC> {
                         return (
                           <tr
                             key={rowIdx}
-                            className="hover:bg-white/[0.025] transition-colors"
+                            className="hover:bg-sunken transition-colors"
                           >
                             {/* Row Index */}
-                            <td className="py-2.5 px-3 text-center text-[11px] text-[var(--text-muted)] border-r border-white/5 select-none bg-[var(--bg-secondary)]/30">
+                            <td className="py-2.5 px-3 text-center text-xs text-faint border-r border-line select-none bg-sunken">
                               {actualRowNumber}
                             </td>
 
@@ -536,11 +536,11 @@ export default function TableViewer(): ReturnType<FC> {
                               return (
                                 <td
                                   key={col}
-                                  className="py-2.5 px-4 text-[var(--text-primary)] border-r border-white/5 last:border-r-0 whitespace-nowrap overflow-hidden text-ellipsis max-w-xs"
+                                  className="py-2.5 px-4 text-ink border-r border-line last:border-r-0 whitespace-nowrap overflow-hidden text-ellipsis max-w-xs"
                                   title={val !== null && val !== undefined ? String(val) : ''}
                                 >
                                   {val !== null && val !== undefined ? String(val) : (
-                                    <span className="text-[var(--text-muted)] italic">null</span>
+                                    <span className="text-faint italic">null</span>
                                   )}
                                 </td>
                               );
@@ -554,7 +554,7 @@ export default function TableViewer(): ReturnType<FC> {
               </div>
 
               {/* ── Pagination Controls ── */}
-              <div className="flex flex-col sm:flex-row items-center justify-between gap-3 p-3 bg-[var(--bg-secondary)] border-t border-[var(--border-subtle)] text-xs text-[var(--text-secondary)]">
+              <div className="flex flex-col sm:flex-row items-center justify-between gap-3 p-3 bg-sunken border-t border-line text-xs text-muted">
                 {/* Page Size Selector */}
                 <div className="flex items-center gap-2">
                   <span>Sayfa başına:</span>
@@ -564,7 +564,7 @@ export default function TableViewer(): ReturnType<FC> {
                       setPageSize(Number(e.target.value));
                       setCurrentPage(1);
                     }}
-                    className="input-base py-1 px-2 text-xs rounded bg-[var(--bg-card)] w-auto"
+                    className="input-base py-1 px-2 text-xs rounded bg-panel w-auto"
                   >
                     <option value={10}>10 satır</option>
                     <option value={25}>25 satır</option>
@@ -576,14 +576,14 @@ export default function TableViewer(): ReturnType<FC> {
                 {/* Page Navigation */}
                 <div className="flex items-center gap-2">
                   <span className="font-mono">
-                    Sayfa <strong className="text-white">{currentPage}</strong> / {totalPages}
+                    Sayfa <strong className="text-ink">{currentPage}</strong> / {totalPages}
                   </span>
 
                   <div className="flex items-center gap-1">
                     <button
                       onClick={() => setCurrentPage(1)}
                       disabled={currentPage === 1}
-                      className="p-1 rounded hover:bg-white/10 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+                      className="p-1 rounded hover:bg-sunken disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
                       title="İlk Sayfa"
                     >
                       <ChevronsLeft size={16} />
@@ -591,7 +591,7 @@ export default function TableViewer(): ReturnType<FC> {
                     <button
                       onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
                       disabled={currentPage === 1}
-                      className="p-1 rounded hover:bg-white/10 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+                      className="p-1 rounded hover:bg-sunken disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
                       title="Önceki Sayfa"
                     >
                       <ChevronLeft size={16} />
@@ -600,7 +600,7 @@ export default function TableViewer(): ReturnType<FC> {
                     <button
                       onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
                       disabled={currentPage === totalPages}
-                      className="p-1 rounded hover:bg-white/10 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+                      className="p-1 rounded hover:bg-sunken disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
                       title="Sonraki Sayfa"
                     >
                       <ChevronRight size={16} />
@@ -608,7 +608,7 @@ export default function TableViewer(): ReturnType<FC> {
                     <button
                       onClick={() => setCurrentPage(totalPages)}
                       disabled={currentPage === totalPages}
-                      className="p-1 rounded hover:bg-white/10 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+                      className="p-1 rounded hover:bg-sunken disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
                       title="Son Sayfa"
                     >
                       <ChevronsRight size={16} />

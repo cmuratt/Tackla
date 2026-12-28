@@ -152,17 +152,17 @@ export default function JsonFormatter(): ReturnType<FC> {
     <ToolLayout tool={tool}>
       <div className="flex flex-col gap-5">
         {/* ─── Top Main Actions & Formatting Controls ─── */}
-        <div className="flex flex-wrap items-center justify-between gap-3 p-3 rounded-xl bg-[var(--bg-card)] border border-[var(--border-subtle)]">
+        <div className="surface flex flex-wrap items-center justify-between gap-3 p-3">
           {/* Indent / Format Switcher */}
           <div className="flex items-center gap-1.5 flex-wrap">
-            <span className="text-xs font-semibold text-[var(--text-muted)] uppercase tracking-wider mr-1">
+            <span className="text-xs font-semibold text-faint mr-1">
               Girinti:
             </span>
             <button
               onClick={() => setIndentOption('2')}
-              className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
+              className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors ${
                 indentOption === '2'
-                  ? 'bg-violet-600 text-white shadow'
+                  ? 'bg-ink text-paper'
                   : 'btn-ghost'
               }`}
               title="2 Boşluk Girinti"
@@ -171,9 +171,9 @@ export default function JsonFormatter(): ReturnType<FC> {
             </button>
             <button
               onClick={() => setIndentOption('4')}
-              className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
+              className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors ${
                 indentOption === '4'
-                  ? 'bg-violet-600 text-white shadow'
+                  ? 'bg-ink text-paper'
                   : 'btn-ghost'
               }`}
               title="4 Boşluk Girinti"
@@ -182,9 +182,9 @@ export default function JsonFormatter(): ReturnType<FC> {
             </button>
             <button
               onClick={() => setIndentOption('tab')}
-              className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
+              className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors ${
                 indentOption === 'tab'
-                  ? 'bg-violet-600 text-white shadow'
+                  ? 'bg-ink text-paper'
                   : 'btn-ghost'
               }`}
               title="Tab (Sekme) Girinti"
@@ -193,9 +193,9 @@ export default function JsonFormatter(): ReturnType<FC> {
             </button>
             <button
               onClick={() => setIndentOption('minify')}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium transition-colors ${
                 indentOption === 'minify'
-                  ? 'bg-violet-600 text-white shadow'
+                  ? 'bg-ink text-paper'
                   : 'btn-ghost'
               }`}
               title="Tek satıra sıkıştır (Minify)"
@@ -219,7 +219,7 @@ export default function JsonFormatter(): ReturnType<FC> {
             {inputText.length > 0 && (
               <button
                 onClick={handleClear}
-                className="btn-ghost text-xs px-3 py-1.5 text-rose-400 hover:text-rose-300 hover:border-rose-500/40"
+                className="btn-ghost text-xs px-3 py-1.5 text-muted hover:text-bad"
                 title="İçeriği temizle"
               >
                 <Trash2 size={14} />
@@ -232,24 +232,24 @@ export default function JsonFormatter(): ReturnType<FC> {
         {/* ─── Validation Status Bar ─── */}
         {inputText.trim().length > 0 && (
           <div
-            className={`p-3.5 rounded-xl border flex items-center justify-between gap-3 transition-all ${
+            className={`p-3.5 rounded-lg border flex items-center justify-between gap-3 transition-colors ${
               parseResult.valid
-                ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-300'
-                : 'bg-rose-500/10 border-rose-500/30 text-rose-300'
+                ? 'bg-good-soft border-good/40 text-good'
+                : 'bg-bad-soft border-bad/40 text-bad'
             }`}
           >
             <div className="flex items-start sm:items-center gap-2.5">
               {parseResult.valid ? (
-                <CheckCircle size={18} className="shrink-0 text-emerald-400 mt-0.5 sm:mt-0" />
+                <CheckCircle size={18} className="shrink-0 text-good mt-0.5 sm:mt-0" />
               ) : (
-                <AlertCircle size={18} className="shrink-0 text-rose-400 mt-0.5 sm:mt-0" />
+                <AlertCircle size={18} className="shrink-0 text-bad mt-0.5 sm:mt-0" />
               )}
               <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3 text-xs sm:text-sm">
                 <span className="font-semibold">
                   {parseResult.valid ? 'Geçerli JSON' : 'Sözdizimi Hatası (Geçersiz JSON)'}
                 </span>
                 {!parseResult.valid && parseResult.error && (
-                  <span className="text-xs text-rose-200/90 font-mono">
+                  <span className="text-xs text-bad font-mono">
                     {parseResult.error.line !== null && `Satır ${parseResult.error.line}, `}
                     {parseResult.error.column !== null && `Sütun ${parseResult.error.column}: `}
                     {parseResult.error.message}
@@ -259,7 +259,7 @@ export default function JsonFormatter(): ReturnType<FC> {
             </div>
 
             {parseResult.valid && (
-              <span className="text-xs px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 shrink-0 font-medium hidden sm:inline">
+              <span className="text-xs px-2 py-0.5 rounded bg-good-soft text-good border border-good/40 shrink-0 font-medium hidden sm:inline">
                 Doğrulandı
               </span>
             )}
@@ -273,18 +273,18 @@ export default function JsonFormatter(): ReturnType<FC> {
             onDragOver={handleDragOver}
             onDragLeave={handleDragLeave}
             onDrop={handleDrop}
-            className={`relative flex flex-col rounded-xl overflow-hidden bg-[var(--bg-card)] border transition-all shadow-xl ${
-              isDragging ? 'border-violet-500 ring-2 ring-violet-500/40' : 'border-[var(--border-subtle)]'
+            className={`relative flex flex-col rounded-lg overflow-hidden bg-panel border transition-colors ${
+              isDragging ? 'border-ink ring-2 ring-ink' : 'border-line'
             }`}
           >
             {/* Input Header */}
-            <div className="flex items-center justify-between px-4 py-2.5 bg-[var(--bg-secondary)] border-b border-[var(--border-subtle)]">
+            <div className="flex items-center justify-between px-4 py-2.5 bg-sunken border-b border-line">
               <div className="flex items-center gap-2">
-                <FileJson size={16} className="text-violet-400" />
-                <span className="text-xs sm:text-sm font-semibold text-[var(--text-primary)]">
+                <FileJson size={16} className="text-muted" />
+                <span className="text-xs sm:text-sm font-semibold text-ink">
                   JSON Girişi
                 </span>
-                <span className="text-xs text-[var(--text-muted)]">
+                <span className="text-xs text-faint">
                   ({inputText.split('\n').length} satır)
                 </span>
               </div>
@@ -327,8 +327,8 @@ export default function JsonFormatter(): ReturnType<FC> {
 
             {/* Drag & Drop Visual Indicator Overlay */}
             {isDragging && (
-              <div className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-violet-950/80 backdrop-blur-sm border-2 border-dashed border-violet-400 rounded-xl pointer-events-none gap-2 text-violet-200">
-                <Upload size={32} className="animate-bounce" />
+              <div className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-sunken border border-dashed border-ink rounded-lg pointer-events-none gap-2 text-ink">
+                <Upload size={32} className="" />
                 <p className="text-sm font-medium">.json dosyasını buraya bırakın</p>
               </div>
             )}
@@ -340,28 +340,28 @@ export default function JsonFormatter(): ReturnType<FC> {
               onChange={(e: ChangeEvent<HTMLTextAreaElement>) => setInputText(e.target.value)}
               placeholder="JSON verinizi buraya yapıştırın veya sol üstteki butonla dosya yükleyin..."
               spellCheck={false}
-              className="flex-1 w-full p-4 font-mono text-xs sm:text-sm leading-6 bg-transparent text-[var(--text-primary)] placeholder-[var(--text-muted)] outline-none resize-none overflow-y-auto min-h-[440px]"
+              className="flex-1 w-full p-4 font-mono text-xs sm:text-sm leading-6 bg-transparent text-ink placeholder-faint outline-none resize-none overflow-y-auto min-h-[440px]"
             />
 
             {/* Input Footer Helper */}
-            <div className="px-4 py-2 bg-[var(--bg-secondary)] border-t border-[var(--border-subtle)] text-[11px] text-[var(--text-muted)] flex items-center justify-between">
+            <div className="px-4 py-2 bg-sunken border-t border-line text-xs text-faint flex items-center justify-between">
               <span>Dosyayı sürükleyip bırakabilirsiniz</span>
               <span>{inputText.length} karakter</span>
             </div>
           </div>
 
           {/* ── Right Panel: Output Area ── */}
-          <div className="flex flex-col rounded-xl overflow-hidden bg-[var(--bg-card)] border border-[var(--border-subtle)] shadow-xl">
+          <div className="surface flex flex-col overflow-hidden">
             {/* Output Header */}
-            <div className="flex items-center justify-between px-4 py-2 bg-[var(--bg-secondary)] border-b border-[var(--border-subtle)]">
+            <div className="flex items-center justify-between px-4 py-2 bg-sunken border-b border-line">
               {/* View Switcher: Code / Tree */}
-              <div className="flex items-center p-0.5 rounded-lg bg-[var(--bg-card)] border border-[var(--border-subtle)]">
+              <div className="flex items-center p-0.5 rounded-md bg-panel border border-line">
                 <button
                   onClick={() => setViewMode('code')}
-                  className={`flex items-center gap-1.5 px-2.5 py-1 rounded text-xs font-medium transition-all ${
+                  className={`flex items-center gap-1.5 px-2.5 py-1 rounded text-xs font-medium transition-colors ${
                     viewMode === 'code'
-                      ? 'bg-violet-600 text-white shadow'
-                      : 'text-[var(--text-secondary)] hover:text-white'
+                      ? 'bg-ink text-paper'
+                      : 'text-muted hover:text-ink'
                   }`}
                   title="Renklendirilmiş kod görünümü"
                 >
@@ -371,10 +371,10 @@ export default function JsonFormatter(): ReturnType<FC> {
                 <button
                   onClick={() => setViewMode('tree')}
                   disabled={!parseResult.valid}
-                  className={`flex items-center gap-1.5 px-2.5 py-1 rounded text-xs font-medium transition-all disabled:opacity-40 disabled:cursor-not-allowed ${
+                  className={`flex items-center gap-1.5 px-2.5 py-1 rounded text-xs font-medium transition-colors disabled:opacity-40 disabled:cursor-not-allowed ${
                     viewMode === 'tree'
-                      ? 'bg-violet-600 text-white shadow'
-                      : 'text-[var(--text-secondary)] hover:text-white'
+                      ? 'bg-ink text-paper'
+                      : 'text-muted hover:text-ink'
                   }`}
                   title="Katlanabilir hiyerarşik ağaç görünümü"
                 >
@@ -393,8 +393,8 @@ export default function JsonFormatter(): ReturnType<FC> {
                 >
                   {isCopied ? (
                     <>
-                      <Check size={13} className="text-emerald-400" />
-                      <span className="text-emerald-400 font-medium">Kopyalandı!</span>
+                      <Check size={13} className="text-good" />
+                      <span className="text-good font-medium">Kopyalandı!</span>
                     </>
                   ) : (
                     <>
@@ -419,8 +419,8 @@ export default function JsonFormatter(): ReturnType<FC> {
             {/* Output Display Body */}
             <div className="flex-1 p-4 overflow-y-auto min-h-[440px]">
               {inputText.trim() === '' ? (
-                <div className="h-full min-h-[360px] flex flex-col items-center justify-center text-center gap-3 text-[var(--text-muted)]">
-                  <div className="w-12 h-12 rounded-xl bg-violet-500/10 border border-violet-500/20 flex items-center justify-center text-violet-400">
+                <div className="h-full min-h-[360px] flex flex-col items-center justify-center text-center gap-3 text-faint">
+                  <div className="text-muted">
                     <Braces size={24} />
                   </div>
                   <p className="text-sm">Henüz bir JSON girilmedi.</p>
@@ -429,14 +429,14 @@ export default function JsonFormatter(): ReturnType<FC> {
                   </button>
                 </div>
               ) : !parseResult.valid ? (
-                <div className="h-full min-h-[360px] flex flex-col items-center justify-center text-center gap-3 text-rose-300 p-6">
-                  <AlertCircle size={32} className="text-rose-400" />
+                <div className="h-full min-h-[360px] flex flex-col items-center justify-center text-center gap-3 text-bad p-6">
+                  <AlertCircle size={32} className="text-bad" />
                   <p className="font-semibold text-sm">JSON Formatı Geçersiz</p>
-                  <p className="text-xs text-[var(--text-muted)] max-w-md">
+                  <p className="text-xs text-faint max-w-md">
                     {parseResult.error?.message}
                   </p>
                   {parseResult.error?.line && (
-                    <span className="text-xs px-2.5 py-1 rounded bg-rose-500/10 border border-rose-500/30 text-rose-300 font-mono">
+                    <span className="text-xs px-2.5 py-1 rounded bg-bad-soft border border-bad/40 text-bad font-mono">
                       Hata Satırı: {parseResult.error.line}, Sütun: {parseResult.error.column}
                     </span>
                   )}
@@ -455,37 +455,37 @@ export default function JsonFormatter(): ReturnType<FC> {
 
         {/* ─── Bottom Statistics Bar ─── */}
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
-          <div className="rounded-xl p-3 bg-[var(--bg-card)] border border-[var(--border-subtle)] flex flex-col gap-1">
-            <span className="text-xs text-[var(--text-muted)] font-medium">Ham Boyut</span>
-            <span className="text-base sm:text-lg font-bold text-[var(--text-primary)]">
+          <div className="surface p-3 flex flex-col gap-1">
+            <span className="text-xs text-faint font-medium">Ham Boyut</span>
+            <span className="text-base sm:text-lg font-semibold text-ink">
               {formatBytes(stats.rawBytes)}
             </span>
           </div>
 
-          <div className="rounded-xl p-3 bg-[var(--bg-card)] border border-[var(--border-subtle)] flex flex-col gap-1">
-            <span className="text-xs text-[var(--text-muted)] font-medium">Formatlanmış</span>
-            <span className="text-base sm:text-lg font-bold text-violet-300">
+          <div className="surface p-3 flex flex-col gap-1">
+            <span className="text-xs text-faint font-medium">Formatlanmış</span>
+            <span className="text-base sm:text-lg font-semibold text-ink">
               {formatBytes(stats.formattedBytes)}
             </span>
           </div>
 
-          <div className="rounded-xl p-3 bg-[var(--bg-card)] border border-[var(--border-subtle)] flex flex-col gap-1">
-            <span className="text-xs text-[var(--text-muted)] font-medium">Sıkıştırılmış</span>
-            <span className="text-base sm:text-lg font-bold text-emerald-300">
+          <div className="surface p-3 flex flex-col gap-1">
+            <span className="text-xs text-faint font-medium">Sıkıştırılmış</span>
+            <span className="text-base sm:text-lg font-semibold text-good">
               {formatBytes(stats.minifiedBytes)}
             </span>
           </div>
 
-          <div className="rounded-xl p-3 bg-[var(--bg-card)] border border-[var(--border-subtle)] flex flex-col gap-1">
-            <span className="text-xs text-[var(--text-muted)] font-medium">Toplam Anahtar</span>
-            <span className="text-base sm:text-lg font-bold text-sky-300">
+          <div className="surface p-3 flex flex-col gap-1">
+            <span className="text-xs text-faint font-medium">Toplam Anahtar</span>
+            <span className="text-base sm:text-lg font-semibold text-ink">
               {stats.keyCount}
             </span>
           </div>
 
-          <div className="rounded-xl p-3 bg-[var(--bg-card)] border border-[var(--border-subtle)] flex flex-col gap-1 col-span-2 sm:col-span-1">
-            <span className="text-xs text-[var(--text-muted)] font-medium">Derinlik Seviyesi</span>
-            <span className="text-base sm:text-lg font-bold text-amber-300">
+          <div className="surface p-3 flex flex-col gap-1 col-span-2 sm:col-span-1">
+            <span className="text-xs text-faint font-medium">Derinlik Seviyesi</span>
+            <span className="text-base sm:text-lg font-semibold text-warn">
               {stats.maxDepth}
             </span>
           </div>

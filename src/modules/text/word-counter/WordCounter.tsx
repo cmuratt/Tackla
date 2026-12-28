@@ -41,32 +41,6 @@ function computeStats(text: string): Stats {
   return { chars, charsNoSpace, words, sentences, paragraphs, readingTime };
 }
 
-interface StatCardProps {
-  label: string;
-  value: string | number;
-  accent?: boolean;
-}
-
-const StatCard: React.FC<StatCardProps> = ({ label, value, accent }) => (
-  <div
-    className="rounded-xl p-4 flex flex-col gap-1 text-center transition-all"
-    style={{
-      background: accent ? 'rgba(139, 92, 246, 0.12)' : 'var(--bg-card)',
-      border: `1px solid ${accent ? 'rgba(139,92,246,0.35)' : 'var(--border-subtle)'}`,
-    }}
-  >
-    <span
-      className="text-2xl font-bold"
-      style={{ color: accent ? '#c4b5fd' : 'var(--text-primary)' }}
-    >
-      {value}
-    </span>
-    <span className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>
-      {label}
-    </span>
-  </div>
-);
-
 export default function WordCounter() {
   const [text, setText] = useState('');
 
@@ -90,26 +64,26 @@ export default function WordCounter() {
             onChange={(e) => setText(e.target.value)}
             placeholder="Merhaba dünya! Bu araç metninizi anında analiz eder..."
             rows={10}
-            className="input-base resize-y rounded-xl font-mono text-sm leading-relaxed"
+            className="input-base resize-y rounded-lg font-mono text-sm leading-relaxed"
             style={{ minHeight: '200px' }}
           />
-          <div
-            className="flex justify-end text-xs"
-            style={{ color: 'var(--text-muted)' }}
-          >
-            {text.length} karakter
-          </div>
         </div>
 
-        {/* Stats grid */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-          <StatCard label="Kelime" value={stats.words} accent />
-          <StatCard label="Karakter" value={stats.chars} />
-          <StatCard label="Boşluksuz" value={stats.charsNoSpace} />
-          <StatCard label="Cümle" value={stats.sentences} />
-          <StatCard label="Paragraf" value={stats.paragraphs} />
-          <StatCard label="Okuma Süresi" value={stats.readingTime} />
-        </div>
+        <dl className="grid grid-cols-2 surface gap-x-6 gap-y-4 px-5 py-4 sm:grid-cols-3 lg:grid-cols-6">
+          {[
+            { label: 'Kelime', value: stats.words },
+            { label: 'Karakter', value: stats.chars },
+            { label: 'Boşluksuz karakter', value: stats.charsNoSpace },
+            { label: 'Cümle', value: stats.sentences },
+            { label: 'Paragraf', value: stats.paragraphs },
+            { label: 'Okuma süresi', value: stats.readingTime },
+          ].map(({ label, value }) => (
+            <div key={label} className="flex flex-col-reverse">
+              <dt className="text-sm text-muted">{label}</dt>
+              <dd className="text-2xl font-semibold tabular-nums">{value}</dd>
+            </div>
+          ))}
+        </dl>
 
         {/* Clear button */}
         {text.length > 0 && (

@@ -20,10 +20,10 @@ export const JsonTreeNode: FC<JsonTreeNodeProps> = ({
     return (
       <div className="flex items-center gap-1 font-mono text-xs sm:text-sm py-0.5 leading-relaxed">
         {keyName !== undefined && (
-          <span className="text-violet-300 font-semibold">"{keyName}": </span>
+          <span className="text-ink font-semibold">"{keyName}": </span>
         )}
-        <span className="text-rose-400 font-medium">null</span>
-        {!isLast && <span className="text-slate-500">,</span>}
+        <span className="text-bad font-medium">null</span>
+        {!isLast && <span className="text-muted">,</span>}
       </div>
     );
   }
@@ -32,10 +32,10 @@ export const JsonTreeNode: FC<JsonTreeNodeProps> = ({
     return (
       <div className="flex items-center gap-1 font-mono text-xs sm:text-sm py-0.5 leading-relaxed">
         {keyName !== undefined && (
-          <span className="text-violet-300 font-semibold">"{keyName}": </span>
+          <span className="text-ink font-semibold">"{keyName}": </span>
         )}
-        <span className="text-amber-400 font-medium">{String(value)}</span>
-        {!isLast && <span className="text-slate-500">,</span>}
+        <span className="text-warn font-medium">{String(value)}</span>
+        {!isLast && <span className="text-muted">,</span>}
       </div>
     );
   }
@@ -44,10 +44,10 @@ export const JsonTreeNode: FC<JsonTreeNodeProps> = ({
     return (
       <div className="flex items-center gap-1 font-mono text-xs sm:text-sm py-0.5 leading-relaxed">
         {keyName !== undefined && (
-          <span className="text-violet-300 font-semibold">"{keyName}": </span>
+          <span className="text-ink font-semibold">"{keyName}": </span>
         )}
-        <span className="text-sky-300 font-medium">{value}</span>
-        {!isLast && <span className="text-slate-500">,</span>}
+        <span className="text-ink font-medium">{value}</span>
+        {!isLast && <span className="text-muted">,</span>}
       </div>
     );
   }
@@ -56,10 +56,10 @@ export const JsonTreeNode: FC<JsonTreeNodeProps> = ({
     return (
       <div className="flex items-start gap-1 font-mono text-xs sm:text-sm py-0.5 leading-relaxed break-all">
         {keyName !== undefined && (
-          <span className="text-violet-300 font-semibold shrink-0">"{keyName}": </span>
+          <span className="text-ink font-semibold shrink-0">"{keyName}": </span>
         )}
-        <span className="text-emerald-300">"{value}"</span>
-        {!isLast && <span className="text-slate-500 shrink-0">,</span>}
+        <span className="text-good">"{value}"</span>
+        {!isLast && <span className="text-muted shrink-0">,</span>}
       </div>
     );
   }
@@ -71,10 +71,10 @@ export const JsonTreeNode: FC<JsonTreeNodeProps> = ({
       return (
         <div className="flex items-center gap-1 font-mono text-xs sm:text-sm py-0.5 leading-relaxed">
           {keyName !== undefined && (
-            <span className="text-violet-300 font-semibold">"{keyName}": </span>
+            <span className="text-ink font-semibold">"{keyName}": </span>
           )}
-          <span className="text-slate-400">[]</span>
-          {!isLast && <span className="text-slate-500">,</span>}
+          <span className="text-muted">[]</span>
+          {!isLast && <span className="text-muted">,</span>}
         </div>
       );
     }
@@ -83,24 +83,24 @@ export const JsonTreeNode: FC<JsonTreeNodeProps> = ({
       <div className="flex flex-col font-mono text-xs sm:text-sm py-0.5 leading-relaxed">
         <div
           onClick={() => setIsExpanded((prev) => !prev)}
-          className="inline-flex items-center gap-1 cursor-pointer select-none text-[var(--text-secondary)] hover:text-white transition-colors"
+          className="inline-flex items-center gap-1 cursor-pointer select-none text-muted hover:text-ink transition-colors"
         >
           {isExpanded ? <ChevronDown size={14} /> : <ChevronRight size={14} />}
           {keyName !== undefined && (
-            <span className="text-violet-300 font-semibold">"{keyName}": </span>
+            <span className="text-ink font-semibold">"{keyName}": </span>
           )}
-          <span className="text-slate-400">[</span>
+          <span className="text-muted">[</span>
           {!isExpanded && (
-            <span className="text-[11px] text-slate-500 px-1 rounded bg-white/5 border border-white/5 mx-1">
+            <span className="text-xs text-muted px-1 rounded bg-sunken border border-line mx-1">
               {itemCount} {itemCount === 1 ? 'öğe' : 'öğe'}
             </span>
           )}
-          {!isExpanded && <span className="text-slate-400">]</span>}
-          {!isExpanded && !isLast && <span className="text-slate-500">,</span>}
+          {!isExpanded && <span className="text-muted">]</span>}
+          {!isExpanded && !isLast && <span className="text-muted">,</span>}
         </div>
 
         {isExpanded && (
-          <div className="pl-4 sm:pl-5 border-l border-white/10 ml-2 mt-0.5 flex flex-col">
+          <div className="pl-4 sm:pl-5 border-l border-line ml-2 mt-0.5 flex flex-col">
             {value.map((item, idx) => (
               <JsonTreeNode
                 key={idx}
@@ -113,9 +113,9 @@ export const JsonTreeNode: FC<JsonTreeNodeProps> = ({
         )}
 
         {isExpanded && (
-          <div className="flex items-center text-slate-400">
+          <div className="flex items-center text-muted">
             <span>]</span>
-            {!isLast && <span className="text-slate-500">,</span>}
+            {!isLast && <span className="text-muted">,</span>}
           </div>
         )}
       </div>
@@ -130,10 +130,10 @@ export const JsonTreeNode: FC<JsonTreeNodeProps> = ({
       return (
         <div className="flex items-center gap-1 font-mono text-xs sm:text-sm py-0.5 leading-relaxed">
           {keyName !== undefined && (
-            <span className="text-violet-300 font-semibold">"{keyName}": </span>
+            <span className="text-ink font-semibold">"{keyName}": </span>
           )}
-          <span className="text-slate-400">{}</span>
-          {!isLast && <span className="text-slate-500">,</span>}
+          <span className="text-muted">{}</span>
+          {!isLast && <span className="text-muted">,</span>}
         </div>
       );
     }
@@ -142,24 +142,24 @@ export const JsonTreeNode: FC<JsonTreeNodeProps> = ({
       <div className="flex flex-col font-mono text-xs sm:text-sm py-0.5 leading-relaxed">
         <div
           onClick={() => setIsExpanded((prev) => !prev)}
-          className="inline-flex items-center gap-1 cursor-pointer select-none text-[var(--text-secondary)] hover:text-white transition-colors"
+          className="inline-flex items-center gap-1 cursor-pointer select-none text-muted hover:text-ink transition-colors"
         >
           {isExpanded ? <ChevronDown size={14} /> : <ChevronRight size={14} />}
           {keyName !== undefined && (
-            <span className="text-violet-300 font-semibold">"{keyName}": </span>
+            <span className="text-ink font-semibold">"{keyName}": </span>
           )}
-          <span className="text-slate-400">&#123;</span>
+          <span className="text-muted">&#123;</span>
           {!isExpanded && (
-            <span className="text-[11px] text-slate-500 px-1 rounded bg-white/5 border border-white/5 mx-1">
+            <span className="text-xs text-muted px-1 rounded bg-sunken border border-line mx-1">
               {keyCount} {keyCount === 1 ? 'alan' : 'alan'}
             </span>
           )}
-          {!isExpanded && <span className="text-slate-400">&#125;</span>}
-          {!isExpanded && !isLast && <span className="text-slate-500">,</span>}
+          {!isExpanded && <span className="text-muted">&#125;</span>}
+          {!isExpanded && !isLast && <span className="text-muted">,</span>}
         </div>
 
         {isExpanded && (
-          <div className="pl-4 sm:pl-5 border-l border-white/10 ml-2 mt-0.5 flex flex-col">
+          <div className="pl-4 sm:pl-5 border-l border-line ml-2 mt-0.5 flex flex-col">
             {entries.map(([k, v], idx) => (
               <JsonTreeNode
                 key={k}
@@ -173,9 +173,9 @@ export const JsonTreeNode: FC<JsonTreeNodeProps> = ({
         )}
 
         {isExpanded && (
-          <div className="flex items-center text-slate-400">
+          <div className="flex items-center text-muted">
             <span>&#125;</span>
-            {!isLast && <span className="text-slate-500">,</span>}
+            {!isLast && <span className="text-muted">,</span>}
           </div>
         )}
       </div>
@@ -206,13 +206,13 @@ export const JsonTreeView: FC<JsonTreeViewProps> = ({ data }) => {
   return (
     <div className="flex flex-col gap-3">
       {/* Tree View Controls */}
-      <div className="flex items-center justify-between text-xs text-[var(--text-muted)] pb-2 border-b border-white/5">
+      <div className="flex items-center justify-between text-xs text-faint pb-2 border-b border-line">
         <span>Ağaç Görünümü (Tıklayarak açıp kapatabilirsiniz)</span>
         <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={handleExpandAll}
-            className="hover:text-white transition-colors underline underline-offset-2"
+            className="hover:text-ink transition-colors underline underline-offset-2"
           >
             Tümünü Genişlet
           </button>
@@ -220,7 +220,7 @@ export const JsonTreeView: FC<JsonTreeViewProps> = ({ data }) => {
           <button
             type="button"
             onClick={handleCollapseAll}
-            className="hover:text-white transition-colors underline underline-offset-2"
+            className="hover:text-ink transition-colors underline underline-offset-2"
           >
             Tümünü Daralt
           </button>

@@ -170,17 +170,17 @@ export function syntaxHighlightJson(json: string): string {
   return escaped.replace(
     /("(\\u[a-zA-Z0-9]{4}|\\[^u]|[^\\"])*"(\s*:)?|\b(true|false|null)\b|-?\d+(?:\.\d*)?(?:[eE][+-]?\d+)?)/g,
     (match) => {
-      let cls = 'text-sky-300';
+      let cls = 'text-warn';
       if (/^"/.test(match)) {
         if (/:$/.test(match)) {
-          cls = 'text-violet-300 font-semibold';
+          cls = 'text-ink font-semibold';
         } else {
-          cls = 'text-emerald-300';
+          cls = 'text-good';
         }
       } else if (/true|false/.test(match)) {
-        cls = 'text-amber-400 font-medium';
+        cls = 'text-warn';
       } else if (/null/.test(match)) {
-        cls = 'text-rose-400 font-medium';
+        cls = 'text-muted';
       }
       return `<span class="${cls}">${match}</span>`;
     }
