@@ -135,6 +135,16 @@ export const tools: Tool[] = [
     tags: ['pdf', 'görsel', 'resim', 'png', 'jpg', 'jpeg', 'ayıkla', 'dönüştür', 'extract', 'zip'],
     isNew: true,
   },
+  {
+    id: 'pdf-pages',
+    title: 'PDF Sayfalarını Düzenle',
+    description: 'Sayfaları sıralayın, döndürün, silin.',
+    category: 'pdf',
+    path: '/tools/pdf-pages',
+    icon: 'Files',
+    tags: ['pdf', 'sayfa', 'sırala', 'döndür', 'sil', 'rotate', 'organize'],
+    isNew: true,
+  },
 
   // ──────────────────────────────────────────────
   // IMAGE TOOLS

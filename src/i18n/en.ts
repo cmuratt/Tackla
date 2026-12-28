@@ -812,6 +812,27 @@ export const en = {
   'vesikalik_{0}.jpg': 'id_photo_{0}.jpg',
   'ornek_portre.jpg': 'sample_portrait.jpg',
 
+  // ─── PDF sayfaları ─────────────────────────────────────────────────────────
+  'PDF Sayfalarını Düzenle': 'Organize PDF Pages',
+  'Sayfaları sıralayın, döndürün, silin.': 'Reorder, rotate and delete pages.',
+  '"{0}" parola korumalı, açılamadı.': '"{0}" is password protected and could not be opened.',
+  '"{0}" açılamadı. Dosya bozuk olabilir.': '"{0}" could not be opened. The file may be damaged.',
+  'ornek.pdf': 'sample.pdf',
+  'Sayfa önizlemeleri çizilemedi. Sayfaları yine de düzenleyebilirsiniz.': 'Page previews could not be drawn. You can still organize the pages.',
+  '{0}_duzenlenmis.pdf': '{0}_organized.pdf',
+  'PDF oluşturulamadı: {0}': 'Could not create the PDF: {0}',
+  'PDF dosyasını buraya sürükleyin': 'Drag a PDF here',
+  'Birden fazla PDF ekleyip sayfalarını karıştırabilirsiniz.': 'You can add several PDFs and mix their pages.',
+  'PDF ekle': 'Add PDF',
+  'PDF seç': 'Choose PDF',
+  'Örnek PDF ile dene': 'Try a sample PDF',
+  'Silmeyi geri al': 'Undo delete',
+  'Hepsini döndür': 'Rotate all',
+  'PDF indir': 'Download PDF',
+  'Hazırlanıyor': 'Preparing',
+  'Döndür': 'Rotate',
+  'Sayfayı sil': 'Delete page',
+
   // ─── İndirilen ve örnek dosya adları ──────────────────────────────────────
   'sayfa': 'page',
   'gorsel': 'images',

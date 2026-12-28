@@ -8,36 +8,35 @@ Tamamen tarayıcıda çalışan, GitHub Pages'te yayınlanan araç seti. Araç e
 
 ### Kolay
 
-1. [ ] PDF sayfalarını düzenle: sırala, döndür, sil
-2. [ ] PDF'e imza, sayfa numarası & filigran ekle
-3. [ ] Ekran & ses kaydı
-4. [ ] Birim çevirici
-5. [ ] Şifre üretici
-6. [ ] Vücut kitle indeksi
-7. [ ] Tarih hesaplayıcı: iki tarih arası, kaç gün kaldı
-8. [ ] Kronometre & geri sayım
-9. [ ] Çekiliş: listeden rastgele isim, rastgele sayı
-10. [ ] Çark çevirme: seçenekleri yaz, çarkı döndür
+1. [ ] PDF'e imza, sayfa numarası & filigran ekle
+2. [ ] Ekran & ses kaydı
+3. [ ] Birim çevirici
+4. [ ] Şifre üretici
+5. [ ] Vücut kitle indeksi
+6. [ ] Tarih hesaplayıcı: iki tarih arası, kaç gün kaldı
+7. [ ] Kronometre & geri sayım
+8. [ ] Çekiliş: listeden rastgele isim, rastgele sayı
+9. [ ] Çark çevirme: seçenekleri yaz, çarkı döndür
 
 ### Orta
 
-11. [ ] HEIC'ten JPG: iPhone fotoğrafları (dönüştürücüye eklenir)
-12. [ ] PDF sıkıştır (taranmış ve görsel ağırlıklı dosyalar)
-13. [ ] Ses kırp & birleştir
-14. [ ] Videodan ses (MP3)
-15. [ ] Videodan GIF
-16. [ ] Excel'den PDF
-17. [ ] Fotoğraftan yazı okuma (OCR)
+10. [ ] HEIC'ten JPG: iPhone fotoğrafları (dönüştürücüye eklenir)
+11. [ ] PDF sıkıştır (taranmış ve görsel ağırlıklı dosyalar)
+12. [ ] Ses kırp & birleştir
+13. [ ] Videodan ses (MP3)
+14. [ ] Videodan GIF
+15. [ ] Excel'den PDF
+16. [ ] Fotoğraftan yazı okuma (OCR)
 
 ### Zor (önce küçük deneme, sonuç temizse araç olur)
 
-18. [ ] Fotoğraf büyütme / netleştirme: ESRGAN modeli ~1-3 MB, tarayıcıda çalışır
-19. [ ] Arka plan silme: model boyutu ve lisansı kontrol edilecek
-20. [ ] Video kırp & sıkıştır
-21. [ ] Word'den PDF: `docx-preview` denenecek
-22. [ ] PDF'ten Excel ve Word: sayfa düzeni birebir korunmaz
-23. [ ] PowerPoint'ten PDF
-24. [ ] Fotoğraftan nesne / kişi silme: en son
+17. [ ] Fotoğraf büyütme / netleştirme: ESRGAN modeli ~1-3 MB, tarayıcıda çalışır
+18. [ ] Arka plan silme: model boyutu ve lisansı kontrol edilecek
+19. [ ] Video kırp & sıkıştır
+20. [ ] Word'den PDF: `docx-preview` denenecek
+21. [ ] PDF'ten Excel ve Word: sayfa düzeni birebir korunmaz
+22. [ ] PowerPoint'ten PDF
+23. [ ] Fotoğraftan nesne / kişi silme: en son
 
 Office dönüşümlerinde hafif yol yetmezse seçenek: tarayıcıda çalışan LibreOffice (WebAssembly), ama paketi çok büyük (npm'deki bir sürüm açılmış ~250 MB).
 
@@ -47,7 +46,7 @@ Medya bilgisi: ana sayfada kayıtlı ama sayfası "Yapım Aşamasında", düşü
 
 - **Metin:** kelime sayacı, Markdown düzenleyici, metin karşılaştırma, JSON biçimlendirici, tablo görüntüleyici
 - **Günlük:** yaş hesaplayıcı, not ortalaması (ayrı GPA sitesine yönlendirir), QR kod üretici & tarayıcı
-- **PDF:** birleştir & böl, görselden PDF, PDF'ten görsel
+- **PDF:** birleştir & böl, görselden PDF, PDF'ten görsel, sayfaları düzenle (sırala, döndür, sil)
 - **Görsel:** dönüştür & sıkıştır, düzenleyici (kırp, boyutlandır, döndür, çevir), yazı & filigran ekleme, bulanıklaştır & gizle, kolaj, vesikalık fotoğraf
 - **Altyapı:** GitHub Pages yayını, açık/koyu tema, Türkçe/İngilizce
 
