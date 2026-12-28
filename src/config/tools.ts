@@ -141,6 +141,16 @@ export const tools: Tool[] = [
     tags: ['tarih', 'gün', 'kaç gün kaldı', 'sayaç', 'date', 'fark'],
     isNew: true,
   },
+  {
+    id: 'stopwatch',
+    title: 'Kronometre ve Geri Sayım',
+    description: 'Süre tutun veya süre dolunca sesle uyarılın.',
+    category: 'daily',
+    path: '/tools/stopwatch',
+    icon: 'Timer',
+    tags: ['kronometre', 'geri sayım', 'zamanlayıcı', 'timer', 'stopwatch', 'pomodoro', 'süre'],
+    isNew: true,
+  },
 
   // ──────────────────────────────────────────────
   // PDF TOOLS (placeholder — module coming soon)

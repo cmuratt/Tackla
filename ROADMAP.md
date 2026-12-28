@@ -8,29 +8,28 @@ Tamamen tarayıcıda çalışan, GitHub Pages'te yayınlanan araç seti. Araç e
 
 ### Kolay
 
-1. [ ] Kronometre & geri sayım
-2. [ ] Çekiliş: listeden rastgele isim, rastgele sayı
-3. [ ] Çark çevirme: seçenekleri yaz, çarkı döndür
+1. [ ] Çekiliş: listeden rastgele isim, rastgele sayı
+2. [ ] Çark çevirme: seçenekleri yaz, çarkı döndür
 
 ### Orta
 
-4. [ ] HEIC'ten JPG: iPhone fotoğrafları (dönüştürücüye eklenir)
-5. [ ] PDF sıkıştır (taranmış ve görsel ağırlıklı dosyalar)
-6. [ ] Ses kırp & birleştir
-7. [ ] Videodan ses (MP3)
-8. [ ] Videodan GIF
-9. [ ] Excel'den PDF
-10. [ ] Fotoğraftan yazı okuma (OCR)
+3. [ ] HEIC'ten JPG: iPhone fotoğrafları (dönüştürücüye eklenir)
+4. [ ] PDF sıkıştır (taranmış ve görsel ağırlıklı dosyalar)
+5. [ ] Ses kırp & birleştir
+6. [ ] Videodan ses (MP3)
+7. [ ] Videodan GIF
+8. [ ] Excel'den PDF
+9. [ ] Fotoğraftan yazı okuma (OCR)
 
 ### Zor (önce küçük deneme, sonuç temizse araç olur)
 
-11. [ ] Fotoğraf büyütme / netleştirme: ESRGAN modeli ~1-3 MB, tarayıcıda çalışır
-12. [ ] Arka plan silme: model boyutu ve lisansı kontrol edilecek
-13. [ ] Video kırp & sıkıştır
-14. [ ] Word'den PDF: `docx-preview` denenecek
-15. [ ] PDF'ten Excel ve Word: sayfa düzeni birebir korunmaz
-16. [ ] PowerPoint'ten PDF
-17. [ ] Fotoğraftan nesne / kişi silme: en son
+10. [ ] Fotoğraf büyütme / netleştirme: ESRGAN modeli ~1-3 MB, tarayıcıda çalışır
+11. [ ] Arka plan silme: model boyutu ve lisansı kontrol edilecek
+12. [ ] Video kırp & sıkıştır
+13. [ ] Word'den PDF: `docx-preview` denenecek
+14. [ ] PDF'ten Excel ve Word: sayfa düzeni birebir korunmaz
+15. [ ] PowerPoint'ten PDF
+16. [ ] Fotoğraftan nesne / kişi silme: en son
 
 Office dönüşümlerinde hafif yol yetmezse seçenek: tarayıcıda çalışan LibreOffice (WebAssembly), ama paketi çok büyük (npm'deki bir sürüm açılmış ~250 MB).
 
@@ -39,7 +38,7 @@ Medya bilgisi: ana sayfada kayıtlı ama sayfası "Yapım Aşamasında", düşü
 ## Bitenler
 
 - **Metin:** kelime sayacı, Markdown düzenleyici, metin karşılaştırma, JSON biçimlendirici, tablo görüntüleyici
-- **Günlük:** yaş hesaplayıcı, not ortalaması (ayrı GPA sitesine yönlendirir), QR kod üretici & tarayıcı, birim çevirici, şifre üretici, vücut kitle indeksi, tarih hesaplayıcı
+- **Günlük:** yaş hesaplayıcı, not ortalaması (ayrı GPA sitesine yönlendirir), QR kod üretici & tarayıcı, birim çevirici, şifre üretici, vücut kitle indeksi, tarih hesaplayıcı, kronometre & geri sayım
 - **PDF:** birleştir & böl, görselden PDF, PDF'ten görsel, sayfaları düzenle (sırala, döndür, sil), imza, sayfa numarası & filigran
 - **Görsel:** dönüştür & sıkıştır, düzenleyici (kırp, boyutlandır, döndür, çevir), yazı & filigran ekleme, bulanıklaştır & gizle, kolaj, vesikalık fotoğraf
 - **Medya:** ekran & ses kaydı

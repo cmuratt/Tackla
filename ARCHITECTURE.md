@@ -253,6 +253,7 @@ Kullanıcının gördüğü her metin `t()` ile yazılır (`src/i18n`). Anahtar 
 | 2026-12-29 | Şifre üretici (PasswordGenerator) | Claude Code |
 | 2026-12-29 | Vücut kitle indeksi (BmiCalculator) | Claude Code |
 | 2026-12-29 | Tarih hesaplayıcı (DateCalculator) | Claude Code |
+| 2026-12-29 | Kronometre ve geri sayım (Stopwatch) | Claude Code |
 
 ---
 

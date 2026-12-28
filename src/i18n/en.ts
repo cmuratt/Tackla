@@ -1011,6 +1011,23 @@ export const en = {
   'Başlangıç günü sayılır, bitiş günü sayılmaz.': 'The start day is counted, the end day is not.',
   'Sınav, tatil veya doğum günü gibi bir bitiş tarihi seçin.': 'Choose an end date such as an exam, holiday or birthday.',
 
+  // ─── Kronometre ────────────────────────────────────────────────────────────
+  'Kronometre ve Geri Sayım': 'Stopwatch and Timer',
+  'Süre tutun veya süre dolunca sesle uyarılın.': 'Measure time or get a sound alert when it runs out.',
+  'Durdur': 'Stop',
+  'Başlat': 'Start',
+  'Tur': 'Lap',
+  '{0}. tur': 'Lap {0}',
+  'Saat': 'Hours',
+  'Dakika': 'Minutes',
+  'Saniye': 'Seconds',
+  '{0} dk': '{0} min',
+  'Süre doldu!': 'Time is up!',
+  'Yeni süre': 'New timer',
+  'Mod': 'Mode',
+  'Kronometre': 'Stopwatch',
+  'Geri sayım': 'Timer',
+
   // ─── İndirilen ve örnek dosya adları ──────────────────────────────────────
   'sayfa': 'page',
   'gorsel': 'images',
