@@ -10,6 +10,7 @@ export const en = {
   'Projenin GitHub sayfası': 'Project on GitHub',
   'Yapımcının GitHub profili': 'Creator’s GitHub profile',
   'Yapımcı': 'Creator',
+  'Yapımcı:': 'Made by',
   'Ayarlar': 'Settings',
   'Tema': 'Theme',
   'Sistem': 'System',
