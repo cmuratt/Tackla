@@ -121,6 +121,16 @@ export const tools: Tool[] = [
     tags: ['şifre', 'parola', 'password', 'rastgele', 'güvenlik'],
     isNew: true,
   },
+  {
+    id: 'bmi-calculator',
+    title: 'Vücut Kitle İndeksi',
+    description: 'Boy ve kilonuza göre indeksinizi hesaplayın.',
+    category: 'daily',
+    path: '/tools/bmi-calculator',
+    icon: 'Scale',
+    tags: ['vki', 'bmi', 'kilo', 'boy', 'ideal kilo', 'sağlık'],
+    isNew: true,
+  },
 
   // ──────────────────────────────────────────────
   // PDF TOOLS (placeholder — module coming soon)

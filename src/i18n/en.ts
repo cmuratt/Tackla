@@ -973,6 +973,21 @@ export const en = {
   'Karışan karakterleri kullanma (0/O, 1/l/I)': 'Avoid look-alike characters (0/O, 1/l/I)',
   'Şifre cihazınızda üretilir, hiçbir yere kaydedilmez.': 'The password is created on your device and is not stored anywhere.',
 
+  // ─── Vücut kitle indeksi ───────────────────────────────────────────────────
+  'Vücut Kitle İndeksi': 'BMI Calculator',
+  'Boy ve kilonuza göre indeksinizi hesaplayın.': 'Find your body mass index from height and weight.',
+  'Zayıf (18,5 altı)': 'Underweight (below 18.5)',
+  'Normal (18,5 – 24,9)': 'Normal (18.5 – 24.9)',
+  'Fazla kilolu (25 – 29,9)': 'Overweight (25 – 29.9)',
+  'Obez (30 ve üzeri)': 'Obese (30 and above)',
+  'Boy (cm)': 'Height (cm)',
+  'Kilo (kg)': 'Weight (kg)',
+  '100 ile 250 arasında yazın.': 'Enter a value between 100 and 250.',
+  '20 ile 400 arasında yazın.': 'Enter a value between 20 and 400.',
+  'Vücut kitle indeksiniz': 'Your body mass index',
+  'Boyunuza göre normal aralık: {0} – {1} kg': 'Normal range for your height: {0} – {1} kg',
+  'Yetişkinler için genel bir göstergedir. Kas oranını hesaba katmaz; çocuklar ve hamileler için uygun değildir.': 'A general guide for adults. It ignores muscle mass and does not apply to children or pregnancy.',
+
   // ─── İndirilen ve örnek dosya adları ──────────────────────────────────────
   'sayfa': 'page',
   'gorsel': 'images',

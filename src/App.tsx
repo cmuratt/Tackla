@@ -38,6 +38,7 @@ const PdfStamp = lazy(() => import('./modules/pdf/PdfStamp/PdfStamp'));
 const Recorder = lazy(() => import('./modules/media/Recorder/Recorder'));
 const UnitConverter = lazy(() => import('./modules/daily/UnitConverter/UnitConverter'));
 const PasswordGenerator = lazy(() => import('./modules/daily/PasswordGenerator/PasswordGenerator'));
+const BmiCalculator = lazy(() => import('./modules/daily/BmiCalculator/BmiCalculator'));
 
 // ─── App ─────────────────────────────────────────────────────────────────────
 export default function App() {
@@ -93,6 +94,7 @@ export default function App() {
             <Route path="/tools/recorder" element={<Recorder />} />
             <Route path="/tools/unit-converter" element={<UnitConverter />} />
             <Route path="/tools/password-generator" element={<PasswordGenerator />} />
+            <Route path="/tools/bmi-calculator" element={<BmiCalculator />} />
             {/* 404 catch-all */}
             <Route path="*" element={<NotFound />} />
           </Routes>
