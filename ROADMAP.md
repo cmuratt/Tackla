@@ -8,42 +8,41 @@ Tamamen tarayıcıda çalışan, GitHub Pages'te yayınlanan araç seti. Araç e
 
 ### Kolay
 
-1. [ ] Fotoğrafa yazı & filigran ekle (caps yazısı dahil)
-2. [ ] Fotoğrafta bulanıklaştır / gizle: yüz, plaka, kişisel bilgi (alan elle seçilir)
-3. [ ] Kolaj: birden çok fotoğrafı tek karede birleştir
-4. [ ] Fotoğraf ayarları: parlaklık, kontrast, doygunluk, siyah beyaz (düzenleyiciye eklenir)
-5. [ ] Vesikalık fotoğraf: hazır ölçüler ve baskı için çoğaltma
-6. [ ] Hedef boyuta küçült: "200 KB altına indir" (dönüştürücüye eklenir)
-7. [ ] PDF sayfalarını düzenle: sırala, döndür, sil
-8. [ ] PDF'e imza, sayfa numarası & filigran ekle
-9. [ ] Ekran & ses kaydı
-10. [ ] Birim çevirici
-11. [ ] Şifre üretici
-12. [ ] Vücut kitle indeksi
-13. [ ] Tarih hesaplayıcı: iki tarih arası, kaç gün kaldı
-14. [ ] Kronometre & geri sayım
-15. [ ] Çekiliş: listeden rastgele isim, rastgele sayı
-16. [ ] Çark çevirme: seçenekleri yaz, çarkı döndür
+1. [ ] Fotoğrafta bulanıklaştır / gizle: yüz, plaka, kişisel bilgi (alan elle seçilir)
+2. [ ] Kolaj: birden çok fotoğrafı tek karede birleştir
+3. [ ] Fotoğraf ayarları: parlaklık, kontrast, doygunluk, siyah beyaz (düzenleyiciye eklenir)
+4. [ ] Vesikalık fotoğraf: hazır ölçüler ve baskı için çoğaltma
+5. [ ] Hedef boyuta küçült: "200 KB altına indir" (dönüştürücüye eklenir)
+6. [ ] PDF sayfalarını düzenle: sırala, döndür, sil
+7. [ ] PDF'e imza, sayfa numarası & filigran ekle
+8. [ ] Ekran & ses kaydı
+9. [ ] Birim çevirici
+10. [ ] Şifre üretici
+11. [ ] Vücut kitle indeksi
+12. [ ] Tarih hesaplayıcı: iki tarih arası, kaç gün kaldı
+13. [ ] Kronometre & geri sayım
+14. [ ] Çekiliş: listeden rastgele isim, rastgele sayı
+15. [ ] Çark çevirme: seçenekleri yaz, çarkı döndür
 
 ### Orta
 
-17. [ ] HEIC'ten JPG: iPhone fotoğrafları (dönüştürücüye eklenir)
-18. [ ] PDF sıkıştır (taranmış ve görsel ağırlıklı dosyalar)
-19. [ ] Ses kırp & birleştir
-20. [ ] Videodan ses (MP3)
-21. [ ] Videodan GIF
-22. [ ] Excel'den PDF
-23. [ ] Fotoğraftan yazı okuma (OCR)
+16. [ ] HEIC'ten JPG: iPhone fotoğrafları (dönüştürücüye eklenir)
+17. [ ] PDF sıkıştır (taranmış ve görsel ağırlıklı dosyalar)
+18. [ ] Ses kırp & birleştir
+19. [ ] Videodan ses (MP3)
+20. [ ] Videodan GIF
+21. [ ] Excel'den PDF
+22. [ ] Fotoğraftan yazı okuma (OCR)
 
 ### Zor (önce küçük deneme, sonuç temizse araç olur)
 
-24. [ ] Fotoğraf büyütme / netleştirme: ESRGAN modeli ~1-3 MB, tarayıcıda çalışır
-25. [ ] Arka plan silme: model boyutu ve lisansı kontrol edilecek
-26. [ ] Video kırp & sıkıştır
-27. [ ] Word'den PDF: `docx-preview` denenecek
-28. [ ] PDF'ten Excel ve Word: sayfa düzeni birebir korunmaz
-29. [ ] PowerPoint'ten PDF
-30. [ ] Fotoğraftan nesne / kişi silme: en son
+23. [ ] Fotoğraf büyütme / netleştirme: ESRGAN modeli ~1-3 MB, tarayıcıda çalışır
+24. [ ] Arka plan silme: model boyutu ve lisansı kontrol edilecek
+25. [ ] Video kırp & sıkıştır
+26. [ ] Word'den PDF: `docx-preview` denenecek
+27. [ ] PDF'ten Excel ve Word: sayfa düzeni birebir korunmaz
+28. [ ] PowerPoint'ten PDF
+29. [ ] Fotoğraftan nesne / kişi silme: en son
 
 Office dönüşümlerinde hafif yol yetmezse seçenek: tarayıcıda çalışan LibreOffice (WebAssembly), ama paketi çok büyük (npm'deki bir sürüm açılmış ~250 MB).
 
@@ -54,7 +53,7 @@ Medya bilgisi: ana sayfada kayıtlı ama sayfası "Yapım Aşamasında", düşü
 - **Metin:** kelime sayacı, Markdown düzenleyici, metin karşılaştırma, JSON biçimlendirici, tablo görüntüleyici
 - **Günlük:** yaş hesaplayıcı, not ortalaması (ayrı GPA sitesine yönlendirir), QR kod üretici & tarayıcı
 - **PDF:** birleştir & böl, görselden PDF, PDF'ten görsel
-- **Görsel:** dönüştür & sıkıştır, düzenleyici (kırp, boyutlandır, döndür, çevir)
+- **Görsel:** dönüştür & sıkıştır, düzenleyici (kırp, boyutlandır, döndür, çevir), yazı & filigran ekleme
 - **Altyapı:** GitHub Pages yayını, açık/koyu tema, Türkçe/İngilizce
 
 ## Bilerek dışarıda bırakılanlar

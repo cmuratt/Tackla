@@ -29,6 +29,7 @@ const PdfToImage = lazy(() => import('./modules/pdf/PdfToImage/PdfToImage'));
 const ImageConverter = lazy(() => import('./modules/image/ImageConverter/ImageConverter'));
 const ImageEditor = lazy(() => import('./modules/image/ImageEditor/ImageEditor'));
 const MediaInfo = lazy(() => import('./modules/media/media-info/MediaInfo'));
+const ImageText = lazy(() => import('./modules/image/ImageText/ImageText'));
 
 // ─── App ─────────────────────────────────────────────────────────────────────
 export default function App() {
@@ -75,7 +76,7 @@ export default function App() {
 
             {/* ── Media tools ── */}
             <Route path="/tools/media-info" element={<MediaInfo />} />
-
+            <Route path="/tools/image-text" element={<ImageText />} />
             {/* 404 catch-all */}
             <Route path="*" element={<NotFound />} />
           </Routes>

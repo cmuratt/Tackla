@@ -159,6 +159,16 @@ export const tools: Tool[] = [
     tags: ['görsel', 'resim', 'kırp', 'crop', 'boyutlandır', 'resize', 'döndür', 'rotate', 'flip'],
     isNew: true,
   },
+  {
+    id: 'image-text',
+    title: 'Fotoğrafa Yazı Ekle',
+    description: 'Yazı, caps veya filigran ekleyip indirin.',
+    category: 'image',
+    path: '/tools/image-text',
+    icon: 'Type',
+    tags: ['yazı', 'filigran', 'watermark', 'caps', 'meme', 'metin', 'text', 'fotoğraf'],
+    isNew: true,
+  },
 
   // ──────────────────────────────────────────────
   // MEDIA TOOLS (placeholder — module coming soon)

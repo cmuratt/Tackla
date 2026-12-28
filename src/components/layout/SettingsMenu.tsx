@@ -2,39 +2,7 @@ import { useEffect, useRef, useState, type FC } from 'react';
 import { Settings } from 'lucide-react';
 import { setPreferences, usePreferences, type Lang, type Theme } from '../../config/preferences';
 import { t } from '../../i18n';
-
-interface ChoiceProps<T extends string> {
-  name: string;
-  legend: string;
-  value: T;
-  options: { value: T; label: string }[];
-  onChange: (value: T) => void;
-}
-
-function Choice<T extends string>({ name, legend, value, options, onChange }: ChoiceProps<T>) {
-  return (
-    <fieldset>
-      <legend className="mb-1.5 text-sm font-semibold">{legend}</legend>
-      <div className="flex rounded-lg bg-sunken p-1">
-        {options.map((option) => (
-          <label
-            key={option.value}
-            className="flex-1 cursor-pointer rounded-md px-3 py-1.5 text-center text-sm font-medium text-muted hover:text-ink has-checked:bg-ink has-checked:text-paper has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ink"
-          >
-            <input
-              type="radio"
-              name={name}
-              className="sr-only"
-              checked={value === option.value}
-              onChange={() => onChange(option.value)}
-            />
-            {option.label}
-          </label>
-        ))}
-      </div>
-    </fieldset>
-  );
-}
+import { Segmented } from '../common/Segmented';
 
 export const SettingsMenu: FC = () => {
   const { theme, lang } = usePreferences();
@@ -79,7 +47,7 @@ export const SettingsMenu: FC = () => {
           id="settings-panel"
           className="surface absolute top-full right-0 z-40 mt-2 flex w-72 flex-col gap-4 p-4"
         >
-          <Choice<Theme>
+          <Segmented<Theme>
             name="theme"
             legend={t('Tema')}
             value={theme}
@@ -90,7 +58,7 @@ export const SettingsMenu: FC = () => {
               { value: 'dark', label: t('Koyu') },
             ]}
           />
-          <Choice<Lang>
+          <Segmented<Lang>
             name="lang"
             legend={t('Dil')}
             value={lang}

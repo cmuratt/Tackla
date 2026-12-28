@@ -240,6 +240,7 @@ Kullanıcının gördüğü her metin `t()` ile yazılır (`src/i18n`). Anahtar 
 | 2026-10-19 | Sprint 4.2: Görsel Kırpma, Yeniden Boyutlandırma & Döndürme (ImageEditor) | Antigravity AI |
 | 2026-12-29 | Açık/koyu tema ve Türkçe/İngilizce dil seçenekleri, ayarlar menüsü | Claude Code |
 | 2026-12-29 | Not Ortalaması (GpaCalculator): ayrı GPA Calculator sitesine yönlendirir | Claude Code |
+| 2026-12-29 | Fotoğrafa Yazı Ekle (ImageText); ortak FileDrop, Notice, Segmented, Slider bileşenleri | Claude Code |
 
 ---
 
