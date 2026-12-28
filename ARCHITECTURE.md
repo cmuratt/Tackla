@@ -1,4 +1,4 @@
-# ToolKit — Architecture Guide
+# Tackla — Architecture Guide
 
 > **Hedef Kitle:** Bu dosya, projeye yeni modül ekleyecek AI ajanları (Gemini Flash, Claude vb.) ve
 > insan geliştiriciler için zorunlu referans belgesidir. Kurallara uymayan pull request'ler reddedilir.
@@ -128,11 +128,7 @@ export default function CaseConverter() {
 }
 ```
 
-`ToolLayout` şunları otomatik olarak sağlar:
-- ← Tüm Araçlar geri butonu
-- Araç adı ve açıklaması
-- Kategori + Yeni/Beta rozetleri
-- "Tamamen Tarayıcınızda Çalışır" güven rozeti
+`ToolLayout` geri bağlantısını, araç adını ve açıklamasını otomatik olarak sağlar.
 
 ---
 
@@ -166,19 +162,27 @@ Tüm dosya işlemleri aşağıdaki tarayıcı API'leri içinde kalmalıdır:
 - Inline `style` prop kullanımı yalnızca CSS custom property (`var(--*)`) referansları için kabul edilir.
 - Harici CSS kütüphaneleri (Bootstrap, MUI, Styled Components vb.) **yasaktır**.
 
-### Design Tokens (CSS Variables):
-```css
---bg-primary: #0a0a0f       /* Ana arka plan */
---bg-secondary: #12121a     /* İkincil arka plan */
---bg-card: #1a1a26          /* Kart arka planı */
---accent-primary: #8b5cf6   /* Ana vurgu rengi (violet) */
---accent-secondary: #6366f1 /* İkincil vurgu (indigo) */
---text-primary: #f0f0ff     /* Ana metin */
---text-secondary: #a0a0c0   /* İkincil metin */
---text-muted: #60607a       /* Soluk metin */
---border-subtle: rgba(255,255,255,0.06)   /* İnce kenarlık */
---border-active: rgba(139,92,246,0.5)    /* Aktif kenarlık */
-```
+### Tasarım dili
+
+Site bir **çakı** gibi tasarlandı. Ana sayfadaki çakının parçaları (`Implement.tsx`) kategorilerdir, sapı başlık ve aramadır; araç sayfalarında `ToolLayout` aynı sapı ve kategorinin parçasını gösterir.
+
+- Karakter yalnızca çakıda toplanır. Araçların içi sakin kalır: kutular `surface`, ek süs, gradyan veya blur yok.
+- Emaye kırmızısı sayfanın ana işi içindir (`btn-accent` veya `bg-enamel raised text-white`). Seçili sekme/seçenek `bg-ink text-paper`. Silme/temizleme butonları nötrdür, `hover:text-bad` alır.
+- Başlıklarda `display` sınıfı (geniş Archivo), sayfa genişliği için `page` sınıfı kullanılır. Yazı tipi pakete dahildir, dışarıdan yüklenmez.
+- Hareket yalnızca çakının açılışında ve kategori seçiminde vardır.
+- Yeni kategori eklenirse `Implement.tsx`'e bir parça, `Dashboard.tsx`'teki `ANGLES`'a bir açı eklenmelidir.
+
+Renkler `src/index.css` içinde tanımlıdır ve sistemin açık/koyu tercihini izler. Tailwind'in hazır paletleri (`violet-500`, `zinc-300`...) yerine şu adlar kullanılır:
+
+| Sınıf eki | Kullanım |
+|---|---|
+| `paper`, `panel`, `sunken` | Sayfa zemini, kutu, gömülü alan / hover |
+| `enamel`, `brand` | Birincil buton zemini, kırmızı ikon/metin |
+| `line`, `line-strong` | Kenarlık, vurgulu kenarlık |
+| `ink`, `muted`, `faint` | Ana metin, ikincil metin, yer tutucu |
+| `good`, `bad`, `warn` (+ `-soft`) | Başarı, hata/silme, uyarı |
+
+
 
 ---
 
