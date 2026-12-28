@@ -9,7 +9,6 @@ import {
   Plus,
   AlertCircle,
   FileText,
-  Sparkles,
 } from 'lucide-react';
 import type { PdfFileItem } from './types';
 import {
@@ -184,7 +183,7 @@ export const PdfMergerTab: FC = () => {
   return (
     <div className="flex flex-col gap-6">
       {/* ─── Top Actions Bar ─── */}
-      <div className="flex flex-wrap items-center justify-between gap-3 p-3 rounded-xl bg-[var(--bg-card)] border border-[var(--border-subtle)]">
+      <div className="surface flex flex-wrap items-center justify-between gap-3 p-3">
         <div className="flex items-center gap-2">
           <input
             ref={fileInputRef}
@@ -223,7 +222,7 @@ export const PdfMergerTab: FC = () => {
         {files.length > 0 && (
           <button
             onClick={() => setFiles([])}
-            className="btn-ghost text-xs sm:text-sm px-3.5 py-1.5 text-rose-400 hover:text-rose-300 hover:border-rose-500/40 ml-auto"
+            className="btn-ghost text-xs sm:text-sm px-3.5 py-1.5 text-muted ml-auto hover:text-bad"
             title="Listeyi temizle"
           >
             <Trash2 size={14} />
@@ -234,8 +233,8 @@ export const PdfMergerTab: FC = () => {
 
       {/* ─── Error Notification ─── */}
       {errorMessage && (
-        <div className="flex items-center gap-2.5 p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs sm:text-sm animate-fade-in">
-          <AlertCircle size={18} className="shrink-0 text-rose-400" />
+        <div className="flex items-center gap-2.5 p-3.5 rounded-lg bg-bad-soft border border-bad/40 text-bad text-xs sm:text-sm">
+          <AlertCircle size={18} className="shrink-0 text-bad" />
           <span>{errorMessage}</span>
         </div>
       )}
@@ -246,36 +245,36 @@ export const PdfMergerTab: FC = () => {
         onDragLeave={handleDragLeave}
         onDrop={handleDrop}
         onClick={() => fileInputRef.current?.click()}
-        className={`relative flex flex-col items-center justify-center p-8 rounded-2xl border-2 border-dashed cursor-pointer transition-all text-center ${
+        className={`relative flex flex-col items-center justify-center p-8 rounded-lg border border-dashed cursor-pointer transition-colors text-center ${
           isDragging
-            ? 'border-violet-500 bg-violet-950/20 shadow-xl'
-            : 'border-[var(--border-subtle)] hover:border-violet-500/40 bg-[var(--bg-card)]'
+            ? 'border-ink bg-sunken'
+            : 'border-line-strong hover:border-brand bg-panel'
         }`}
       >
-        <div className="w-12 h-12 rounded-2xl bg-violet-500/10 border border-violet-500/20 flex items-center justify-center text-violet-400 mb-2">
+        <div className="w-12 h-12 rounded-lg bg-sunken border border-line-strong flex items-center justify-center text-muted mb-2">
           <FileUp size={24} />
         </div>
-        <p className="text-sm font-semibold text-[var(--text-primary)]">
+        <p className="text-sm font-semibold text-ink">
           Birleştirmek istediğiniz PDF dosyalarını buraya sürükleyin
         </p>
-        <p className="text-xs text-[var(--text-muted)] mt-1">
+        <p className="text-xs text-faint mt-1">
           veya cihazınızdan seçmek için tıklayın (birden fazla dosya seçebilirsiniz)
         </p>
       </div>
 
       {/* ─── Uploaded Files List ─── */}
       {files.length > 0 && (
-        <div className="flex flex-col gap-4 animate-slide-up">
+        <div className="flex flex-col gap-4">
           {/* Summary Banner */}
-          <div className="flex flex-wrap items-center justify-between gap-3 p-4 rounded-xl bg-[var(--bg-card)] border border-[var(--border-subtle)]">
+          <div className="surface flex flex-wrap items-center justify-between gap-3 p-4">
             <div className="flex items-center gap-3">
-              <span className="badge px-3 py-1 rounded-lg bg-violet-500/10 text-violet-300 border border-violet-500/20 font-bold text-xs">
+              <span className="badge px-3 py-1 rounded-md bg-sunken text-ink border border-line-strong font-semibold text-xs">
                 {files.length} Belge
               </span>
-              <span className="badge px-3 py-1 rounded-lg bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 font-bold text-xs">
+              <span className="badge px-3 py-1 rounded-md bg-good-soft text-good border border-good/40 font-semibold text-xs">
                 {totalPages} Sayfa Toplam
               </span>
-              <span className="text-xs text-[var(--text-muted)] hidden sm:inline">
+              <span className="text-xs text-faint hidden sm:inline">
                 Toplam Boyut: {formatBytes(totalSize)}
               </span>
             </div>
@@ -283,7 +282,7 @@ export const PdfMergerTab: FC = () => {
             <button
               onClick={handleMerge}
               disabled={isProcessing || files.length < 2}
-              className="btn-accent text-xs sm:text-sm px-5 py-2 disabled:opacity-40 disabled:cursor-not-allowed shadow-lg"
+              className="btn-accent text-xs sm:text-sm px-5 py-2 disabled:opacity-40 disabled:cursor-not-allowed"
             >
               {isProcessing ? (
                 <>
@@ -301,7 +300,7 @@ export const PdfMergerTab: FC = () => {
 
           {/* Reorderable Files List */}
           <div className="flex flex-col gap-2">
-            <span className="text-xs font-semibold text-[var(--text-secondary)] uppercase tracking-wider px-1">
+            <span className="text-xs font-semibold text-muted px-1">
               Birleştirme Sırası (Oklarla sırayı değiştirebilirsiniz):
             </span>
 
@@ -309,23 +308,23 @@ export const PdfMergerTab: FC = () => {
               {files.map((item, idx) => (
                 <div
                   key={item.id}
-                  className="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-[var(--bg-card)] border border-[var(--border-subtle)] hover:border-violet-500/30 transition-all shadow-md group"
+                  className="surface flex items-center justify-between gap-3 p-3.5 hover:border-line-strong transition-colors group"
                 >
                   {/* Left: Index & Name */}
                   <div className="flex items-center gap-3 min-w-0">
-                    <span className="w-7 h-7 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center font-mono text-xs font-bold text-violet-300 shrink-0">
+                    <span className="w-7 h-7 rounded-md bg-sunken border border-line flex items-center justify-center font-mono text-xs font-semibold text-ink shrink-0">
                       {idx + 1}
                     </span>
 
-                    <div className="w-9 h-9 rounded-lg bg-rose-500/10 border border-rose-500/20 flex items-center justify-center text-rose-400 shrink-0">
+                    <div className="w-9 h-9 rounded-md bg-bad-soft border border-bad/40 flex items-center justify-center text-bad shrink-0">
                       <FileText size={18} />
                     </div>
 
                     <div className="flex flex-col min-w-0">
-                      <span className="text-xs sm:text-sm font-medium text-[var(--text-primary)] truncate">
+                      <span className="text-xs sm:text-sm font-medium text-ink truncate">
                         {item.name}
                       </span>
-                      <div className="flex items-center gap-2 text-[11px] text-[var(--text-muted)]">
+                      <div className="flex items-center gap-2 text-xs text-faint">
                         <span>{item.pageCount} sayfa</span>
                         <span>•</span>
                         <span>{formatBytes(item.size)}</span>
@@ -338,7 +337,7 @@ export const PdfMergerTab: FC = () => {
                     <button
                       onClick={() => handleMoveUp(idx)}
                       disabled={idx === 0}
-                      className="p-1.5 rounded-lg hover:bg-white/10 text-[var(--text-secondary)] hover:text-white disabled:opacity-20 disabled:cursor-not-allowed transition-colors"
+                      className="p-1.5 rounded-md hover:bg-sunken text-muted hover:text-ink disabled:opacity-20 disabled:cursor-not-allowed transition-colors"
                       title="Yukarı Taşı"
                     >
                       <ArrowUp size={15} />
@@ -347,17 +346,17 @@ export const PdfMergerTab: FC = () => {
                     <button
                       onClick={() => handleMoveDown(idx)}
                       disabled={idx === files.length - 1}
-                      className="p-1.5 rounded-lg hover:bg-white/10 text-[var(--text-secondary)] hover:text-white disabled:opacity-20 disabled:cursor-not-allowed transition-colors"
+                      className="p-1.5 rounded-md hover:bg-sunken text-muted hover:text-ink disabled:opacity-20 disabled:cursor-not-allowed transition-colors"
                       title="Aşağı Taşı"
                     >
                       <ArrowDown size={15} />
                     </button>
 
-                    <div className="h-4 w-px bg-white/10 mx-1" />
+                    <div className="h-4 w-px bg-sunken mx-1" />
 
                     <button
                       onClick={() => handleRemove(item.id)}
-                      className="p-1.5 rounded-lg hover:bg-rose-500/10 text-[var(--text-muted)] hover:text-rose-400 transition-colors"
+                      className="p-1.5 rounded-md hover:bg-bad-soft text-faint hover:text-bad transition-colors"
                       title="Listeden Kaldır"
                     >
                       <Trash2 size={15} />
@@ -371,9 +370,8 @@ export const PdfMergerTab: FC = () => {
       )}
 
       {files.length === 0 && (
-        <div className="p-8 rounded-2xl bg-[var(--bg-card)] border border-[var(--border-subtle)] flex flex-col items-center justify-center text-center gap-3">
-          <Sparkles size={24} className="text-violet-400" />
-          <p className="text-sm font-medium text-[var(--text-secondary)]">
+        <div className="surface p-8 flex flex-col items-center justify-center text-center gap-3">
+          <p className="text-sm font-medium text-muted">
             Henüz birleştirilecek dosya yüklenmedi.
           </p>
           <button

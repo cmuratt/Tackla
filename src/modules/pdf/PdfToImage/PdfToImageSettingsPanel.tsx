@@ -3,7 +3,6 @@ import {
   Archive,
   Image,
   Sliders,
-  Sparkles,
   Loader2,
   CheckSquare,
   Square,
@@ -43,22 +42,22 @@ export const PdfToImageSettingsPanel: FC<PdfToImageSettingsPanelProps> = ({
   };
 
   return (
-    <div className="flex flex-col gap-5 p-5 rounded-3xl bg-[var(--bg-card)] border border-[var(--border-subtle)] shadow-xl sticky top-24">
+    <div className="surface flex flex-col gap-5 p-5 sticky top-24">
       {/* ─── Panel Header ─── */}
-      <div className="flex items-center justify-between border-b border-white/5 pb-4">
+      <div className="flex items-center justify-between border-b border-line pb-4">
         <div className="flex items-center gap-2.5">
-          <div className="p-2 rounded-xl bg-violet-600/15 border border-violet-500/25 text-violet-400">
+          <div className="text-muted">
             <Sliders size={18} />
           </div>
           <div>
-            <h3 className="text-sm font-semibold text-white">Dışa Aktarma Ayarları</h3>
-            <p className="text-[11px] text-[var(--text-secondary)]">
+            <h3 className="text-sm font-semibold text-ink">Dışa Aktarma Ayarları</h3>
+            <p className="text-xs text-muted">
               Görsel formatı ve kalite seçenekleri
             </p>
           </div>
         </div>
 
-        <span className="px-2.5 py-1 rounded-full text-[10px] font-semibold bg-violet-500/10 border border-violet-500/20 text-violet-300">
+        <span className="shrink-0 whitespace-nowrap px-2 py-0.5 rounded text-xs font-medium bg-sunken text-muted">
           {selectedCount} / {totalCount} Sayfa
         </span>
       </div>
@@ -69,9 +68,9 @@ export const PdfToImageSettingsPanel: FC<PdfToImageSettingsPanelProps> = ({
           type="button"
           disabled={isProcessing || selectedCount === totalCount}
           onClick={onSelectAll}
-          className="flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-zinc-300 hover:text-white transition-all disabled:opacity-40"
+          className="flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg bg-sunken hover:bg-line border border-line text-xs font-medium text-ink hover:text-ink transition-colors disabled:opacity-40"
         >
-          <CheckSquare size={14} className="text-violet-400" />
+          <CheckSquare size={14} className="text-muted" />
           <span>Tümünü Seç</span>
         </button>
 
@@ -79,21 +78,21 @@ export const PdfToImageSettingsPanel: FC<PdfToImageSettingsPanelProps> = ({
           type="button"
           disabled={isProcessing || selectedCount === 0}
           onClick={onDeselectAll}
-          className="flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-zinc-300 hover:text-white transition-all disabled:opacity-40"
+          className="flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg bg-sunken hover:bg-line border border-line text-xs font-medium text-ink hover:text-ink transition-colors disabled:opacity-40"
         >
-          <Square size={14} className="text-zinc-500" />
+          <Square size={14} className="text-muted" />
           <span>Seçimi Kaldır</span>
         </button>
       </div>
 
       {/* ─── 1. Format Selection ─── */}
       <div className="flex flex-col gap-2">
-        <label className="text-xs font-semibold text-zinc-300 flex items-center justify-between">
+        <label className="text-xs font-semibold text-ink flex items-center justify-between">
           <span className="flex items-center gap-1.5">
-            <Image size={14} className="text-violet-400" />
+            <Image size={14} className="text-muted" />
             Görsel Formatı
           </span>
-          <span className="text-[10px] text-[var(--text-secondary)] font-normal">
+          <span className="text-xs text-muted font-normal">
             {settings.format === 'png' ? 'Kayıpsız & Saydam' : 'Sıkıştırılmış'}
           </span>
         </label>
@@ -103,14 +102,14 @@ export const PdfToImageSettingsPanel: FC<PdfToImageSettingsPanelProps> = ({
             type="button"
             disabled={isProcessing}
             onClick={() => onUpdateSettings({ format: 'png' as ImageFormat })}
-            className={`flex flex-col items-start p-2.5 rounded-xl border transition-all text-left ${
+            className={`flex flex-col items-start p-2.5 rounded-lg border transition-colors text-left ${
               settings.format === 'png'
-                ? 'bg-violet-600/15 border-violet-500 text-white'
-                : 'bg-black/20 border-white/5 text-[var(--text-secondary)] hover:text-white hover:border-white/20'
+                ? 'bg-sunken border-ink text-ink'
+                : 'bg-sunken border-line text-muted hover:text-ink hover:border-line-strong'
             }`}
           >
             <span className="text-xs font-semibold">PNG</span>
-            <span className="text-[10px] text-[var(--text-secondary)] mt-0.5">
+            <span className="text-xs text-muted mt-0.5">
               Net metinler & grafikler
             </span>
           </button>
@@ -119,14 +118,14 @@ export const PdfToImageSettingsPanel: FC<PdfToImageSettingsPanelProps> = ({
             type="button"
             disabled={isProcessing}
             onClick={() => onUpdateSettings({ format: 'jpeg' as ImageFormat })}
-            className={`flex flex-col items-start p-2.5 rounded-xl border transition-all text-left ${
+            className={`flex flex-col items-start p-2.5 rounded-lg border transition-colors text-left ${
               settings.format === 'jpeg'
-                ? 'bg-violet-600/15 border-violet-500 text-white'
-                : 'bg-black/20 border-white/5 text-[var(--text-secondary)] hover:text-white hover:border-white/20'
+                ? 'bg-sunken border-ink text-ink'
+                : 'bg-sunken border-line text-muted hover:text-ink hover:border-line-strong'
             }`}
           >
             <span className="text-xs font-semibold">JPEG</span>
-            <span className="text-[10px] text-[var(--text-secondary)] mt-0.5">
+            <span className="text-xs text-muted mt-0.5">
               Küçük dosya boyutu
             </span>
           </button>
@@ -135,10 +134,10 @@ export const PdfToImageSettingsPanel: FC<PdfToImageSettingsPanelProps> = ({
 
       {/* ─── 2. JPEG Quality Slider (if JPEG is selected) ─── */}
       {isJpeg && (
-        <div className="flex flex-col gap-2 p-3 rounded-2xl bg-black/20 border border-white/5 animate-fade-in">
+        <div className="flex flex-col gap-2 p-3 rounded-lg bg-sunken border border-line">
           <div className="flex items-center justify-between text-xs">
-            <span className="text-zinc-300 font-medium">JPEG Kalitesi</span>
-            <span className="font-mono text-violet-400 font-semibold">
+            <span className="text-ink font-medium">JPEG Kalitesi</span>
+            <span className="font-mono text-ink font-semibold">
               %{settings.quality}
             </span>
           </div>
@@ -151,10 +150,10 @@ export const PdfToImageSettingsPanel: FC<PdfToImageSettingsPanelProps> = ({
             disabled={isProcessing}
             value={settings.quality}
             onChange={handleQualityChange}
-            className="w-full accent-violet-500 cursor-pointer"
+            className="w-full accent-ink cursor-pointer"
           />
 
-          <div className="flex items-center justify-between text-[10px] text-[var(--text-secondary)]">
+          <div className="flex items-center justify-between text-xs text-muted">
             <span>Düşük Boyut (%50)</span>
             <span>Maksimum (%100)</span>
           </div>
@@ -163,19 +162,19 @@ export const PdfToImageSettingsPanel: FC<PdfToImageSettingsPanelProps> = ({
 
       {/* ─── 3. Resolution / Scale ─── */}
       <div className="flex flex-col gap-2">
-        <label className="text-xs font-semibold text-zinc-300 flex items-center justify-between">
+        <label className="text-xs font-semibold text-ink flex items-center justify-between">
           <span className="flex items-center gap-1.5">
-            <ZoomIn size={14} className="text-violet-400" />
+            <ZoomIn size={14} className="text-muted" />
             Çözünürlük / Ölçek
           </span>
-          <span className="text-[10px] text-[var(--text-secondary)] font-normal">
+          <span className="text-xs text-muted font-normal">
             {settings.scale === 1 && 'Standart ~72 DPI'}
             {settings.scale === 1.5 && 'Net ~108 DPI'}
             {settings.scale === 2 && 'Yüksek ~300 DPI'}
           </span>
         </label>
 
-        <div className="grid grid-cols-3 gap-1.5 p-1 rounded-xl bg-black/20 border border-white/5">
+        <div className="grid grid-cols-3 gap-1.5 p-1 rounded-lg bg-sunken border border-line">
           {(
             [
               { id: 1, label: '1x Standart' },
@@ -188,10 +187,10 @@ export const PdfToImageSettingsPanel: FC<PdfToImageSettingsPanelProps> = ({
               type="button"
               disabled={isProcessing}
               onClick={() => onUpdateSettings({ scale: item.id as ImageScale })}
-              className={`py-2 px-1 rounded-lg text-xs font-medium transition-all text-center ${
+              className={`py-2 px-1 rounded-md text-xs font-medium transition-colors text-center ${
                 settings.scale === item.id
-                  ? 'bg-violet-600 text-white shadow-md'
-                  : 'text-[var(--text-secondary)] hover:text-white hover:bg-white/5'
+                  ? 'bg-ink text-paper'
+                  : 'text-muted hover:text-ink hover:bg-sunken'
               }`}
             >
               {item.label}
@@ -202,18 +201,18 @@ export const PdfToImageSettingsPanel: FC<PdfToImageSettingsPanelProps> = ({
 
       {/* ─── Progress Bar ─── */}
       {isProcessing && (
-        <div className="flex flex-col gap-1.5 p-3 rounded-2xl bg-violet-950/30 border border-violet-500/30 animate-fade-in">
+        <div className="flex flex-col gap-1.5 p-3 rounded-lg bg-sunken border border-line-strong">
           <div className="flex items-center justify-between text-xs font-medium">
-            <span className="text-violet-200 flex items-center gap-1.5 truncate max-w-[200px]">
-              <Loader2 size={13} className="animate-spin text-violet-400 flex-shrink-0" />
+            <span className="text-ink flex items-center gap-1.5 truncate max-w-[200px]">
+              <Loader2 size={13} className="animate-spin text-muted flex-shrink-0" />
               <span className="truncate">{progressStatus || 'İşleniyor...'}</span>
             </span>
-            <span className="font-mono text-violet-300">{progressPercent}%</span>
+            <span className="font-mono text-ink">{progressPercent}%</span>
           </div>
 
-          <div className="w-full h-2 rounded-full bg-black/40 overflow-hidden p-0.5 border border-violet-500/20">
+          <div className="w-full h-2 rounded-full bg-sunken overflow-hidden p-0.5 border border-line-strong">
             <div
-              className="h-full rounded-full bg-gradient-to-r from-violet-500 via-indigo-500 to-purple-400 transition-all duration-300"
+              className="h-full rounded-full bg-enamel transition-colors"
               style={{ width: `${Math.max(5, progressPercent)}%` }}
             />
           </div>
@@ -225,10 +224,10 @@ export const PdfToImageSettingsPanel: FC<PdfToImageSettingsPanelProps> = ({
         type="button"
         disabled={selectedCount === 0 || isProcessing}
         onClick={onExportZip}
-        className={`w-full flex items-center justify-center gap-2.5 py-3.5 px-5 rounded-2xl font-semibold text-sm transition-all shadow-lg active:scale-[0.98] ${
+        className={`w-full flex items-center justify-center gap-2.5 py-3.5 px-5 rounded-lg font-semibold text-sm transition-colors ${
           selectedCount === 0 || isProcessing
-            ? 'opacity-40 cursor-not-allowed bg-zinc-800 text-zinc-400 border border-zinc-700/50'
-            : 'bg-gradient-to-r from-violet-600 via-purple-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 text-white shadow-violet-600/30 hover:shadow-violet-600/50'
+            ? 'opacity-40 cursor-not-allowed bg-sunken text-muted border border-line'
+            : 'bg-enamel raised hover:bg-enamel-hover text-white'
         }`}
       >
         {isProcessing ? (
@@ -249,8 +248,7 @@ export const PdfToImageSettingsPanel: FC<PdfToImageSettingsPanelProps> = ({
       </button>
 
       {totalCount > 0 && selectedCount === 0 && (
-        <p className="text-[11px] text-center text-amber-400/80 flex items-center justify-center gap-1">
-          <Sparkles size={12} />
+        <p className="text-xs text-center text-warn flex items-center justify-center gap-1">
           İndirmek istediğiniz sayfaları işaretleyin
         </p>
       )}

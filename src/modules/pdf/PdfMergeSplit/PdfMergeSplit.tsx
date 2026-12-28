@@ -15,13 +15,13 @@ export default function PdfMergeSplit(): ReturnType<FC> {
     <ToolLayout tool={tool}>
       <div className="flex flex-col gap-6">
         {/* ─── Top Main Navigation Tabs ─── */}
-        <div className="flex items-center justify-center p-1.5 rounded-2xl bg-[var(--bg-card)] border border-[var(--border-subtle)] max-w-md mx-auto w-full shadow-lg">
+        <div className="surface flex items-center justify-center p-1.5 max-w-md w-full">
           <button
             onClick={() => setActiveTab('merge')}
-            className={`flex-1 flex items-center justify-center gap-2 py-2.5 px-4 text-xs sm:text-sm font-semibold rounded-xl transition-all ${
+            className={`flex-1 flex items-center justify-center gap-2 py-2.5 px-4 text-xs sm:text-sm font-semibold rounded-lg transition-colors ${
               activeTab === 'merge'
-                ? 'bg-violet-600 text-white shadow-md'
-                : 'text-[var(--text-secondary)] hover:text-white hover:bg-white/5'
+                ? 'bg-ink text-paper'
+                : 'text-muted hover:text-ink hover:bg-sunken'
             }`}
           >
             <FileStack size={16} />
@@ -30,10 +30,10 @@ export default function PdfMergeSplit(): ReturnType<FC> {
 
           <button
             onClick={() => setActiveTab('split')}
-            className={`flex-1 flex items-center justify-center gap-2 py-2.5 px-4 text-xs sm:text-sm font-semibold rounded-xl transition-all ${
+            className={`flex-1 flex items-center justify-center gap-2 py-2.5 px-4 text-xs sm:text-sm font-semibold rounded-lg transition-colors ${
               activeTab === 'split'
-                ? 'bg-violet-600 text-white shadow-md'
-                : 'text-[var(--text-secondary)] hover:text-white hover:bg-white/5'
+                ? 'bg-ink text-paper'
+                : 'text-muted hover:text-ink hover:bg-sunken'
             }`}
           >
             <Scissors size={16} />
@@ -42,7 +42,7 @@ export default function PdfMergeSplit(): ReturnType<FC> {
         </div>
 
         {/* ─── Active Tab Content ─── */}
-        <div className="animate-fade-in">
+        <div className="">
           {activeTab === 'merge' ? <PdfMergerTab /> : <PdfSplitterTab />}
         </div>
       </div>

@@ -41,27 +41,27 @@ export const PageThumbnailCard: FC<PageThumbnailCardProps> = ({
   return (
     <div
       onClick={() => onToggleSelect(page.pageNumber)}
-      className={`group relative flex flex-col rounded-2xl border transition-all cursor-pointer overflow-hidden bg-[var(--bg-card)] shadow-md hover:shadow-xl ${
+      className={`group relative flex flex-col rounded-lg border transition-colors cursor-pointer overflow-hidden bg-panel ${
         page.isSelected
-          ? 'border-violet-500 ring-2 ring-violet-500/30'
-          : 'border-[var(--border-subtle)] hover:border-violet-500/40'
+          ? 'border-ink ring-2 ring-ink'
+          : 'border-line-strong hover:border-brand'
       }`}
     >
       {/* ─── Top Floating Badges ─── */}
       <div className="absolute top-2.5 left-2.5 z-10 flex items-center gap-1.5">
         {/* Custom Checkbox */}
         <div
-          className={`w-6 h-6 rounded-lg flex items-center justify-center transition-all shadow-md ${
+          className={`w-6 h-6 rounded-md flex items-center justify-center transition-colors ${
             page.isSelected
-              ? 'bg-violet-600 text-white border border-violet-400'
-              : 'bg-black/60 border border-white/20 text-transparent hover:border-white/40'
+              ? 'bg-ink text-paper border border-ink'
+              : 'bg-panel border border-line-strong text-transparent'
           }`}
         >
           <Check size={14} className={page.isSelected ? 'opacity-100' : 'opacity-0'} />
         </div>
 
         {/* Page Number Pill */}
-        <span className="px-2 py-0.5 rounded-md bg-black/65 backdrop-blur-md border border-white/10 text-[11px] font-mono font-semibold text-white shadow-md">
+        <span className="px-2 py-0.5 rounded-md bg-panel border border-line text-xs font-medium">
           Sayfa {page.pageNumber}
         </span>
       </div>
@@ -75,7 +75,7 @@ export const PageThumbnailCard: FC<PageThumbnailCardProps> = ({
             onPreview(page);
           }}
           title="Büyük Boyutta İncele"
-          className="p-1.5 rounded-lg bg-black/70 backdrop-blur-md border border-white/20 text-white hover:bg-violet-600 hover:border-violet-500 transition-all shadow-md"
+          className="p-1.5 rounded-md bg-panel border border-line text-ink hover:bg-sunken transition-colors"
         >
           <Eye size={14} />
         </button>
@@ -85,10 +85,10 @@ export const PageThumbnailCard: FC<PageThumbnailCardProps> = ({
           disabled={isProcessing || isDownloadingThis}
           onClick={handleDownloadClick}
           title={`Bu Sayfayı İndir (${settings.format.toUpperCase()})`}
-          className="p-1.5 rounded-lg bg-black/70 backdrop-blur-md border border-white/20 text-white hover:bg-emerald-600 hover:border-emerald-500 transition-all shadow-md disabled:opacity-50"
+          className="hidden sm:block p-1.5 rounded-md bg-panel border border-line text-ink hover:bg-sunken transition-colors disabled:opacity-50"
         >
           {isDownloadingThis ? (
-            <Loader2 size={14} className="animate-spin text-emerald-400" />
+            <Loader2 size={14} className="animate-spin text-good" />
           ) : (
             <Download size={14} />
           )}
@@ -96,30 +96,30 @@ export const PageThumbnailCard: FC<PageThumbnailCardProps> = ({
       </div>
 
       {/* ─── Thumbnail Image Container ─── */}
-      <div className="relative aspect-[3/4] w-full bg-black/40 flex items-center justify-center overflow-hidden p-2">
+      <div className="relative aspect-[3/4] w-full bg-sunken flex items-center justify-center overflow-hidden p-2">
         {page.isLoadingThumbnail ? (
-          <div className="flex flex-col items-center justify-center gap-2 text-[var(--text-secondary)]">
-            <Loader2 size={24} className="animate-spin text-violet-400" />
-            <span className="text-[11px]">Sayfa yükleniyor...</span>
+          <div className="flex flex-col items-center justify-center gap-2 text-muted">
+            <Loader2 size={24} className="animate-spin text-muted" />
+            <span className="text-xs">Sayfa yükleniyor...</span>
           </div>
         ) : page.thumbnailUrl ? (
           <img
             src={page.thumbnailUrl}
             alt={`Sayfa ${page.pageNumber}`}
-            className="w-full h-full object-contain rounded-lg transition-transform duration-200 group-hover:scale-[1.02]"
+            className="w-full h-full object-contain rounded-md"
             loading="lazy"
           />
         ) : (
-          <div className="flex flex-col items-center justify-center gap-1 text-[var(--text-secondary)]">
-            <FileText size={28} className="text-zinc-600" />
-            <span className="text-[11px]">Önizleme yok</span>
+          <div className="flex flex-col items-center justify-center gap-1 text-muted">
+            <FileText size={28} className="text-muted" />
+            <span className="text-xs">Önizleme yok</span>
           </div>
         )}
       </div>
 
       {/* ─── Card Footer ─── */}
-      <div className="flex items-center justify-between p-2.5 px-3 border-t border-white/5 bg-black/20 text-xs">
-        <span className="text-[11px] font-mono text-[var(--text-secondary)]">
+      <div className="flex items-center justify-between p-2.5 px-3 border-t border-line bg-sunken text-xs">
+        <span className="text-xs font-mono text-muted">
           {page.width} × {page.height} pt
         </span>
 
@@ -127,7 +127,7 @@ export const PageThumbnailCard: FC<PageThumbnailCardProps> = ({
           type="button"
           disabled={isProcessing || isDownloadingThis}
           onClick={handleDownloadClick}
-          className="flex items-center gap-1 text-[11px] font-medium text-violet-400 hover:text-violet-300 transition-colors disabled:opacity-50"
+          className="flex items-center gap-1 text-xs font-medium text-muted hover:text-ink transition-colors disabled:opacity-50"
         >
           {isDownloadingThis ? (
             <Loader2 size={12} className="animate-spin" />

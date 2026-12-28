@@ -8,7 +8,6 @@ import {
   Trash2,
   AlertCircle,
   FileText,
-  Sparkles,
 } from 'lucide-react';
 import type { SinglePdfFile, SplitMode } from './types';
 import {
@@ -184,7 +183,7 @@ export const PdfSplitterTab: FC = () => {
   return (
     <div className="flex flex-col gap-6">
       {/* ─── Top Control Bar ─── */}
-      <div className="flex flex-wrap items-center justify-between gap-3 p-3 rounded-xl bg-[var(--bg-card)] border border-[var(--border-subtle)]">
+      <div className="surface flex flex-wrap items-center justify-between gap-3 p-3">
         <div className="flex items-center gap-2">
           <input
             ref={fileInputRef}
@@ -224,7 +223,7 @@ export const PdfSplitterTab: FC = () => {
               setCurrentFile(null);
               setErrorMessage(null);
             }}
-            className="btn-ghost text-xs sm:text-sm px-3.5 py-1.5 text-rose-400 hover:text-rose-300 hover:border-rose-500/40 ml-auto"
+            className="btn-ghost text-xs sm:text-sm px-3.5 py-1.5 text-muted ml-auto hover:text-bad"
             title="Yüklenen dosyayı kaldır"
           >
             <Trash2 size={14} />
@@ -235,8 +234,8 @@ export const PdfSplitterTab: FC = () => {
 
       {/* ─── Error Notification ─── */}
       {errorMessage && (
-        <div className="flex items-center gap-2.5 p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs sm:text-sm animate-fade-in">
-          <AlertCircle size={18} className="shrink-0 text-rose-400" />
+        <div className="flex items-center gap-2.5 p-3.5 rounded-lg bg-bad-soft border border-bad/40 text-bad text-xs sm:text-sm">
+          <AlertCircle size={18} className="shrink-0 text-bad" />
           <span>{errorMessage}</span>
         </div>
       )}
@@ -248,19 +247,19 @@ export const PdfSplitterTab: FC = () => {
           onDragLeave={handleDragLeave}
           onDrop={handleDrop}
           onClick={() => fileInputRef.current?.click()}
-          className={`relative flex flex-col items-center justify-center p-12 rounded-2xl border-2 border-dashed cursor-pointer transition-all text-center ${
+          className={`relative flex flex-col items-center justify-center p-12 rounded-lg border border-dashed cursor-pointer transition-colors text-center ${
             isDragging
-              ? 'border-violet-500 bg-violet-950/20 shadow-xl'
-              : 'border-[var(--border-subtle)] hover:border-violet-500/40 bg-[var(--bg-card)]'
+              ? 'border-ink bg-sunken'
+              : 'border-line-strong hover:border-brand bg-panel'
           }`}
         >
-          <div className="w-14 h-14 rounded-2xl bg-violet-500/10 border border-violet-500/20 flex items-center justify-center text-violet-400 mb-3">
+          <div className="w-14 h-14 rounded-lg bg-sunken border border-line-strong flex items-center justify-center text-muted mb-3">
             <Scissors size={26} />
           </div>
-          <p className="text-sm font-semibold text-[var(--text-primary)]">
+          <p className="text-sm font-semibold text-ink">
             Bölmek veya sayfalarını ayıklamak istediğiniz PDF'i buraya bırakın
           </p>
-          <p className="text-xs text-[var(--text-muted)] mt-1">
+          <p className="text-xs text-faint mt-1">
             veya cihazınızdan dosya seçmek için tıklayın
           </p>
           <button
@@ -270,25 +269,24 @@ export const PdfSplitterTab: FC = () => {
             }}
             className="btn-ghost text-xs px-3 py-1.5 mt-4"
           >
-            <Sparkles size={13} className="text-violet-400" />
             <span>Hızlı Test: 6 Sayfalık Örnek PDF Oluştur</span>
           </button>
         </div>
       ) : (
         /* ─── Active File Settings & Split Panel ─── */
-        <div className="flex flex-col gap-6 animate-slide-up">
+        <div className="flex flex-col gap-6">
           {/* File Information Card */}
-          <div className="p-4 rounded-xl bg-[var(--bg-card)] border border-[var(--border-subtle)] flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-lg">
+          <div className="surface p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-center gap-3">
-              <div className="w-11 h-11 rounded-xl bg-rose-500/10 border border-rose-500/20 flex items-center justify-center text-rose-400 shrink-0">
+              <div className="w-11 h-11 rounded-lg bg-bad-soft border border-bad/40 flex items-center justify-center text-bad shrink-0">
                 <FileText size={22} />
               </div>
               <div className="flex flex-col">
-                <span className="font-semibold text-sm text-[var(--text-primary)] truncate max-w-md">
+                <span className="font-semibold text-sm text-ink truncate max-w-md">
                   {currentFile.name}
                 </span>
-                <div className="flex items-center gap-2 text-xs text-[var(--text-muted)]">
-                  <span className="text-emerald-400 font-semibold">{currentFile.pageCount} Sayfa</span>
+                <div className="flex items-center gap-2 text-xs text-faint">
+                  <span className="text-good font-semibold">{currentFile.pageCount} Sayfa</span>
                   <span>•</span>
                   <span>{formatBytes(currentFile.size)}</span>
                 </div>
@@ -296,13 +294,13 @@ export const PdfSplitterTab: FC = () => {
             </div>
 
             {/* Split Mode Selector Tabs */}
-            <div className="flex items-center p-1 rounded-xl bg-[var(--bg-secondary)] border border-[var(--border-subtle)]">
+            <div className="flex items-center p-1 rounded-lg bg-sunken border border-line">
               <button
                 onClick={() => setSplitMode('range')}
-                className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg transition-all ${
+                className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md transition-colors ${
                   splitMode === 'range'
-                    ? 'bg-violet-600 text-white shadow'
-                    : 'text-[var(--text-secondary)] hover:text-white'
+                    ? 'bg-ink text-paper'
+                    : 'text-muted hover:text-ink'
                 }`}
               >
                 <Scissors size={14} />
@@ -311,10 +309,10 @@ export const PdfSplitterTab: FC = () => {
 
               <button
                 onClick={() => setSplitMode('all')}
-                className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg transition-all ${
+                className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md transition-colors ${
                   splitMode === 'all'
-                    ? 'bg-violet-600 text-white shadow'
-                    : 'text-[var(--text-secondary)] hover:text-white'
+                    ? 'bg-ink text-paper'
+                    : 'text-muted hover:text-ink'
                 }`}
               >
                 <FileArchive size={14} />
@@ -325,9 +323,9 @@ export const PdfSplitterTab: FC = () => {
 
           {/* Mode 1: Range Split Content */}
           {splitMode === 'range' && (
-            <div className="p-5 rounded-2xl bg-[var(--bg-card)] border border-[var(--border-subtle)] flex flex-col gap-5 shadow-xl">
+            <div className="surface p-5 flex flex-col gap-5">
               <div className="flex flex-col gap-2">
-                <label htmlFor="range-input" className="text-xs font-semibold text-[var(--text-secondary)]">
+                <label htmlFor="range-input" className="text-xs font-semibold text-muted">
                   Ayıklanacak Sayfa Numaraları veya Aralıkları:
                 </label>
                 <div className="flex items-center gap-2">
@@ -339,22 +337,22 @@ export const PdfSplitterTab: FC = () => {
                     placeholder="Örn: 1-3, 5, 7-9"
                     className="input-base text-sm font-mono max-w-md"
                   />
-                  <span className="text-xs text-[var(--text-muted)]">
+                  <span className="text-xs text-faint">
                     (Toplam: {currentFile.pageCount} sayfa)
                   </span>
                 </div>
-                <p className="text-[11px] text-[var(--text-muted)]">
+                <p className="text-xs text-faint">
                   Aralıkları tire (-) ile, farklı sayfaları virgül (,) ile ayırabilirsiniz. Aşağıdaki kutucuklara tıklayarak da seçim yapabilirsiniz.
                 </p>
               </div>
 
               {/* Interactive Page Chips Grid */}
-              <div className="flex flex-col gap-2 pt-2 border-t border-white/5">
+              <div className="flex flex-col gap-2 pt-2 border-t border-line">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="text-[var(--text-secondary)] font-medium">
+                  <span className="text-muted font-medium">
                     Hızlı Sayfa Seçimi:
                   </span>
-                  <span className="text-violet-300 font-semibold font-mono">
+                  <span className="text-ink font-semibold font-mono">
                     {selectedPages.length} sayfa seçili
                   </span>
                 </div>
@@ -367,10 +365,10 @@ export const PdfSplitterTab: FC = () => {
                         key={num}
                         type="button"
                         onClick={() => handleTogglePage(num)}
-                        className={`w-9 h-9 rounded-lg font-mono text-xs font-semibold transition-all flex items-center justify-center ${
+                        className={`w-9 h-9 rounded-md font-mono text-xs font-semibold transition-colors flex items-center justify-center ${
                           isSelected
-                            ? 'bg-violet-600 text-white shadow-sm ring-1 ring-violet-400'
-                            : 'bg-white/5 hover:bg-white/10 text-[var(--text-muted)] hover:text-white'
+                            ? 'bg-ink text-paper ring-1 ring-ink'
+                            : 'bg-sunken hover:bg-line text-faint hover:text-ink'
                         }`}
                         title={`Sayfa ${num} ${isSelected ? '(Seçimi kaldır)' : '(Seçime ekle)'}`}
                       >
@@ -382,11 +380,11 @@ export const PdfSplitterTab: FC = () => {
               </div>
 
               {/* Download Action */}
-              <div className="flex items-center justify-end gap-3 pt-4 border-t border-white/5">
+              <div className="flex items-center justify-end gap-3 pt-4 border-t border-line">
                 <button
                   onClick={handleExtractRange}
                   disabled={isProcessing || selectedPages.length === 0}
-                  className="btn-accent text-xs sm:text-sm px-6 py-2.5 disabled:opacity-40 disabled:cursor-not-allowed shadow-lg"
+                  className="btn-accent text-xs sm:text-sm px-6 py-2.5 disabled:opacity-40 disabled:cursor-not-allowed"
                 >
                   {isProcessing ? (
                     <>
@@ -406,17 +404,17 @@ export const PdfSplitterTab: FC = () => {
 
           {/* Mode 2: Split All Pages into ZIP */}
           {splitMode === 'all' && (
-            <div className="p-6 rounded-2xl bg-[var(--bg-card)] border border-[var(--border-subtle)] flex flex-col items-center justify-center text-center gap-4 shadow-xl">
-              <div className="w-14 h-14 rounded-2xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400">
+            <div className="surface p-6 flex flex-col items-center justify-center text-center gap-4">
+              <div className="w-14 h-14 rounded-lg bg-warn-soft border border-warn/40 flex items-center justify-center text-warn">
                 <FileArchive size={28} />
               </div>
 
               <div className="flex flex-col gap-1 max-w-md">
-                <h3 className="text-base font-semibold text-[var(--text-primary)]">
+                <h3 className="text-base font-semibold text-ink">
                   Her Sayfayı Bağımsız PDF Olarak Ayır
                 </h3>
-                <p className="text-xs text-[var(--text-muted)] leading-relaxed">
-                  Belgedeki toplam <strong className="text-white">{currentFile.pageCount} sayfanın</strong> her biri ayrı bir PDF dosyası olarak üretilecek ve tek bir ZIP arşivinde indirilecektir.
+                <p className="text-xs text-faint leading-relaxed">
+                  Belgedeki toplam <strong className="text-ink">{currentFile.pageCount} sayfanın</strong> her biri ayrı bir PDF dosyası olarak üretilecek ve tek bir ZIP arşivinde indirilecektir.
                 </p>
               </div>
 
@@ -424,7 +422,7 @@ export const PdfSplitterTab: FC = () => {
                 <button
                   onClick={handleSplitAllToZip}
                   disabled={isProcessing}
-                  className="btn-accent text-xs sm:text-sm px-6 py-2.5 disabled:opacity-40 disabled:cursor-not-allowed shadow-lg"
+                  className="btn-accent text-xs sm:text-sm px-6 py-2.5 disabled:opacity-40 disabled:cursor-not-allowed"
                 >
                   {isProcessing ? (
                     <>
