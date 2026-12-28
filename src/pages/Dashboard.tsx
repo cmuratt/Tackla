@@ -123,14 +123,11 @@ export default function Dashboard() {
           ))}
         </div>
         <div className="handle knife-handle">
-          <h1 className="display text-[2rem] sm:text-5xl">Tarayıcınızda açılan çakı</h1>
-          <p className="mt-3 max-w-lg text-white/90 sm:text-lg">
-            Metin, PDF ve görsel işleri için küçük araçlar. Dosyalarınız bilgisayarınızdan çıkmaz.
-          </p>
-          <label className="relative mt-6 block w-full max-w-md">
+          <h1 className="display text-xl sm:text-2xl">Tarayıcınızda açılan çakı</h1>
+          <label className="relative block w-full sm:max-w-xs">
             <span className="sr-only">Araç ara</span>
             <Search
-              size={19}
+              size={17}
               className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-[#5a6167]"
             />
             <input
@@ -146,7 +143,7 @@ export default function Dashboard() {
         </div>
       </div>
 
-      <div className="mt-8" aria-live="polite">
+      <div className="mt-6" aria-live="polite">
         {(category || query) && groups.length > 0 && (
           <button
             type="button"

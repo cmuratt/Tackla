@@ -15,9 +15,9 @@
   --text-muted: light-dark(#5f696f, #98a2a8);
   --accent-primary: var(--text-primary);
   --accent-hover: light-dark(#394249, #cdd3d6);
-  --brand: light-dark(#bd151b, #f0635c);
-  --enamel: #bd151b;
-  --enamel-hover: #a21016;
+  --brand: light-dark(#8f1419, #e8736c);
+  --enamel: light-dark(#8f1419, #861418);
+  --enamel-hover: light-dark(#780f14, #981a1f);
 
   --good: light-dark(#1d6b3a, #7cc796);
   --good-soft: light-dark(#e8f4ec, #1c3024);
@@ -102,9 +102,14 @@
   .handle {
     position: relative;
     color: #fff;
-    background: linear-gradient(#cf2529, #bd151b 28%, #ab1016 80%, #8d0a10);
+    background: linear-gradient(
+      light-dark(#9c1b20, #7f181c),
+      light-dark(#8a1217, #6d1115) 28%,
+      light-dark(#7a0d12, #5f0d11) 80%,
+      light-dark(#62080c, #4c080b)
+    );
     box-shadow:
-      inset 0 2px 1px rgb(255 255 255 / 0.35),
+      inset 0 2px 1px rgb(255 255 255 / 0.2),
       inset 0 -3px 3px rgb(70 0 4 / 0.4),
       0 14px 24px -14px rgb(40 10 12 / 0.55);
   }
@@ -114,16 +119,16 @@
   }
 
   .knife {
-    --steel: clamp(8.5rem, 24vw, 13.5rem);
-    --label: 3rem;
+    --steel: clamp(5rem, 13vw, 6.5rem);
+    --label: 2.25rem;
     position: relative;
-    padding-top: calc(var(--steel) + 0.75rem);
+    padding-top: calc(var(--steel) + 0.25rem);
   }
 
   .knife-tools {
     position: absolute;
     z-index: 1;
-    inset: 0.75rem clamp(0.75rem, 7vw, 5rem) auto;
+    inset: 0.25rem clamp(0.75rem, 7vw, 5rem) auto;
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
   }
@@ -170,7 +175,7 @@
     height: var(--label);
     color: #fff;
     font-weight: 600;
-    font-size: clamp(0.8125rem, 2.4vw, 1rem);
+    font-size: clamp(0.8125rem, 2.4vw, 0.9375rem);
     text-underline-offset: 6px;
     text-decoration-thickness: 2px;
   }
@@ -180,11 +185,12 @@
 
   .knife-handle {
     display: flex;
-    flex-direction: column;
+    flex-wrap: wrap;
     align-items: center;
-    text-align: center;
-    padding: calc(var(--label) + 1.25rem) clamp(1.25rem, 6vw, 5rem) 2.5rem;
-    border-radius: clamp(2rem, 9vw, 5.5rem);
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+    padding: calc(var(--label) + 0.375rem) clamp(1.25rem, 7vw, 4.25rem) 1.125rem;
+    border-radius: clamp(1.75rem, 6vw, 3.5rem);
   }
 
   /* Perçinler */
@@ -193,15 +199,15 @@
     content: '';
     position: absolute;
     top: 50%;
-    width: 1.125rem;
-    height: 1.125rem;
+    width: 0.75rem;
+    height: 0.75rem;
     border-radius: 50%;
     background: linear-gradient(135deg, #fff, #9aa5ac);
     box-shadow: 0 0 0 2px rgb(80 0 4 / 0.35);
   }
 
-  .knife-handle::before { left: 2.25rem; }
-  .knife-handle::after { right: 2.25rem; }
+  .knife-handle::before { left: 1.5rem; }
+  .knife-handle::after { right: 1.5rem; }
 
   @media (max-width: 40rem) {
     .knife-handle::before,
@@ -210,9 +216,9 @@
 
   .knife-search {
     width: 100%;
-    height: 3.25rem;
-    padding: 0 1rem 0 2.875rem;
-    border-radius: 1.625rem;
+    height: 2.625rem;
+    padding: 0 1rem 0 2.625rem;
+    border-radius: 1.3125rem;
     background: #fff;
     color: #1c2226;
     color-scheme: light;
