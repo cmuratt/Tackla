@@ -172,7 +172,7 @@ Site bir **çakı** gibi tasarlandı. Ana sayfadaki çakının parçaları (`Imp
 - Hareket yalnızca çakının açılışında ve kategori seçiminde vardır.
 - Yeni kategori eklenirse `Implement.tsx`'e bir parça, `Dashboard.tsx`'teki `ANGLES`'a bir açı eklenmelidir.
 
-Renkler `src/index.css` içinde tanımlıdır ve sistemin açık/koyu tercihini izler. Tailwind'in hazır paletleri (`violet-500`, `zinc-300`...) yerine şu adlar kullanılır:
+Renkler `src/index.css` içinde `light-dark()` ile tanımlıdır; varsayılan sistem tercihidir, ayarlar menüsünden seçilen tema `data-theme` ile zorlanır (`src/config/preferences.ts`). Tailwind'in hazır paletleri (`violet-500`, `zinc-300`...) yerine şu adlar kullanılır:
 
 | Sınıf eki | Kullanım |
 |---|---|
@@ -183,6 +183,19 @@ Renkler `src/index.css` içinde tanımlıdır ve sistemin açık/koyu tercihini 
 | `good`, `bad`, `warn` (+ `-soft`) | Başarı, hata/silme, uyarı |
 
 
+### Dil (Türkçe / İngilizce)
+
+Kullanıcının gördüğü her metin `t()` ile yazılır (`src/i18n`). Anahtar Türkçe metnin kendisidir, İngilizcesi `src/i18n/en.ts`'e eklenir; eksik çeviri derleme hatası verir.
+
+```tsx
+<button>{t('PDF Seç')}</button>
+<span>{t('{0} sayfa', count)}</span> // en.ts: ['{0} page', '{0} pages']
+```
+
+- Değişken metne eklenmez, `{0}`, `{1}` ile geçilir.
+- `t()` modül seviyesinde çağrılmaz, yoksa dil değişince eski dilde kalır. Sabit listelerde metin `MessageKey` tipinde tutulup render sırasında `t(item.label)` yazılır.
+- `tools.ts`'teki `title` ve `description` da anahtardır.
+- Sayı ve tarihlerde `toLocaleString(locale())` kullanılır.
 
 ---
 
@@ -225,6 +238,7 @@ Renkler `src/index.css` içinde tanımlıdır ve sistemin açık/koyu tercihini 
 | 2026-10-19 | Sprint 3.3: PDF'ten Görsel Ayıklayıcı (PdfToImage) | Antigravity AI |
 | 2026-10-19 | Sprint 4.1: Görsel Format Dönüştürücü & Sıkıştırıcı (ImageConverter) | Antigravity AI |
 | 2026-10-19 | Sprint 4.2: Görsel Kırpma, Yeniden Boyutlandırma & Döndürme (ImageEditor) | Antigravity AI |
+| 2026-12-29 | Açık/koyu tema ve Türkçe/İngilizce dil seçenekleri, ayarlar menüsü | Claude Code |
 
 ---
 
