@@ -6,6 +6,7 @@ import { Segmented } from '../../../components/common/Segmented';
 import { Slider } from '../../../components/common/Slider';
 import { ToolLayout } from '../../../components/layout/ToolLayout';
 import { getToolById } from '../../../config/tools';
+import { ZoomPane } from '../../../components/common/ZoomPane';
 import { t } from '../../../i18n';
 import { SignaturePad } from './SignaturePad';
 import type { NumberSettings, PageSize, Placement, Stamp, WatermarkSettings } from './types';
@@ -75,9 +76,12 @@ export default function PdfStamp() {
     };
   }, [file, pageIndex]);
 
-  useEffect(() => () => {
-    file?.view.loadingTask.destroy();
-  }, [file]);
+  useEffect(
+    () => () => {
+      file?.view.loadingTask.destroy();
+    },
+    [file]
+  );
 
   const open = async ([next]: File[]) => {
     if (!next) return;
@@ -187,88 +191,91 @@ export default function PdfStamp() {
         {file && (
           <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_22rem]">
             <div className="surface p-3">
-              <div
-                ref={pageRef}
-                className="@container relative mx-auto overflow-hidden border border-line"
-                style={{
-                  aspectRatio: `${pageSize.width} / ${pageSize.height}`,
-                  maxWidth: `min(100%, calc(75vh * ${pageSize.width / pageSize.height}))`,
-                }}
+              <ZoomPane
+                key={file.view.fingerprints[0]}
+                width={pageSize.width}
+                height={pageSize.height}
+                isStretched
+                className="@container border border-line"
+                controls={
+                  <div className="flex items-center gap-3">
+                    <button
+                      type="button"
+                      aria-label={t('Önceki sayfa')}
+                      disabled={pageIndex === 0}
+                      onClick={() => goTo(pageIndex - 1)}
+                      className="rounded p-2 hover:bg-sunken disabled:opacity-30"
+                    >
+                      <ChevronLeft size={18} />
+                    </button>
+                    <span className="tabular-nums">
+                      {pageIndex + 1} / {pageCount}
+                    </span>
+                    <button
+                      type="button"
+                      aria-label={t('Sonraki sayfa')}
+                      disabled={pageIndex === pageCount - 1}
+                      onClick={() => goTo(pageIndex + 1)}
+                      className="rounded p-2 hover:bg-sunken disabled:opacity-30"
+                    >
+                      <ChevronRight size={18} />
+                    </button>
+                  </div>
+                }
               >
-                <canvas
-                  ref={canvasRef}
-                  role="img"
-                  aria-label={t('Sayfa {0}', pageIndex + 1)}
-                  className="block h-full w-full"
-                />
-                {mark && markAt && (
-                  <img
-                    src={mark.url}
-                    alt=""
-                    className="pointer-events-none absolute"
-                    style={{ left: `${markAt.x * 100}%`, top: `${markAt.y * 100}%`, width: `${markAt.width * 100}%` }}
+                <div ref={pageRef} className="relative size-full overflow-hidden">
+                  <canvas
+                    ref={canvasRef}
+                    role="img"
+                    aria-label={t('Sayfa {0}', pageIndex + 1)}
+                    className="block h-full w-full"
                   />
-                )}
-                {numbers.enabled && (
-                  <span
-                    className="pointer-events-none absolute leading-none"
-                    style={{
-                      color: '#262626',
-                      fontFamily: 'Helvetica, Arial, sans-serif',
-                      fontSize: `${(numbers.size / pageSize.width) * 100}cqw`,
-                      bottom: `${(NUMBER_MARGIN / pageSize.height) * 100}%`,
-                      left: `${(NUMBER_MARGIN / pageSize.width) * 100}%`,
-                      right: `${(NUMBER_MARGIN / pageSize.width) * 100}%`,
-                      textAlign: numbers.position,
-                    }}
-                  >
-                    {numberLabel(pageIndex, pageCount, numbers)}
-                  </span>
-                )}
-                {signature && placement && (
-                  <img
-                    src={signature.url}
-                    alt={t('İmza')}
-                    draggable={false}
-                    onPointerDown={(e) => {
-                      e.currentTarget.setPointerCapture(e.pointerId);
-                      drag.current = { x: e.clientX, y: e.clientY };
-                    }}
-                    onPointerMove={handlePointerMove}
-                    onPointerUp={() => (drag.current = null)}
-                    onPointerCancel={() => (drag.current = null)}
-                    className="absolute max-w-none cursor-move touch-none outline-1 outline-offset-4 outline-enamel outline-dashed"
-                    style={{
-                      left: `${placement.x * 100}%`,
-                      top: `${placement.y * 100}%`,
-                      width: `${placement.width * 100}%`,
-                    }}
-                  />
-                )}
-              </div>
-              <div className="mt-3 flex items-center justify-center gap-3 text-sm">
-                <button
-                  type="button"
-                  aria-label={t('Önceki sayfa')}
-                  disabled={pageIndex === 0}
-                  onClick={() => goTo(pageIndex - 1)}
-                  className="rounded p-2 hover:bg-sunken disabled:opacity-30"
-                >
-                  <ChevronLeft size={18} />
-                </button>
-                <span className="tabular-nums">
-                  {pageIndex + 1} / {pageCount}
-                </span>
-                <button
-                  type="button"
-                  aria-label={t('Sonraki sayfa')}
-                  disabled={pageIndex === pageCount - 1}
-                  onClick={() => goTo(pageIndex + 1)}
-                  className="rounded p-2 hover:bg-sunken disabled:opacity-30"
-                >
-                  <ChevronRight size={18} />
-                </button>
-              </div>
+                  {mark && markAt && (
+                    <img
+                      src={mark.url}
+                      alt=""
+                      className="pointer-events-none absolute"
+                      style={{ left: `${markAt.x * 100}%`, top: `${markAt.y * 100}%`, width: `${markAt.width * 100}%` }}
+                    />
+                  )}
+                  {numbers.enabled && (
+                    <span
+                      className="pointer-events-none absolute leading-none"
+                      style={{
+                        color: '#262626',
+                        fontFamily: 'Helvetica, Arial, sans-serif',
+                        fontSize: `${(numbers.size / pageSize.width) * 100}cqw`,
+                        bottom: `${(NUMBER_MARGIN / pageSize.height) * 100}%`,
+                        left: `${(NUMBER_MARGIN / pageSize.width) * 100}%`,
+                        right: `${(NUMBER_MARGIN / pageSize.width) * 100}%`,
+                        textAlign: numbers.position,
+                      }}
+                    >
+                      {numberLabel(pageIndex, pageCount, numbers)}
+                    </span>
+                  )}
+                  {signature && placement && (
+                    <img
+                      src={signature.url}
+                      alt={t('İmza')}
+                      draggable={false}
+                      onPointerDown={(e) => {
+                        e.currentTarget.setPointerCapture(e.pointerId);
+                        drag.current = { x: e.clientX, y: e.clientY };
+                      }}
+                      onPointerMove={handlePointerMove}
+                      onPointerUp={() => (drag.current = null)}
+                      onPointerCancel={() => (drag.current = null)}
+                      className="absolute max-w-none cursor-move touch-none outline-1 outline-offset-4 outline-enamel outline-dashed"
+                      style={{
+                        left: `${placement.x * 100}%`,
+                        top: `${placement.y * 100}%`,
+                        width: `${placement.width * 100}%`,
+                      }}
+                    />
+                  )}
+                </div>
+              </ZoomPane>
             </div>
 
             <div className="flex flex-col gap-4">
@@ -366,7 +373,9 @@ export default function PdfStamp() {
                         type="number"
                         min={0}
                         value={numbers.start}
-                        onChange={(e) => setNumbers({ ...numbers, start: Math.max(0, Math.round(Number(e.target.value))) })}
+                        onChange={(e) =>
+                          setNumbers({ ...numbers, start: Math.max(0, Math.round(Number(e.target.value))) })
+                        }
                         className="input-base w-24"
                       />
                     </label>
@@ -422,9 +431,7 @@ export default function PdfStamp() {
                 <Download size={18} />
                 {t('PDF indir')}
               </button>
-              <p className="text-sm text-muted">
-                {t('Bu görsel bir imzadır, resmî e-imza yerine geçmez.')}
-              </p>
+              <p className="text-sm text-muted">{t('Bu görsel bir imzadır, resmî e-imza yerine geçmez.')}</p>
             </div>
           </div>
         )}

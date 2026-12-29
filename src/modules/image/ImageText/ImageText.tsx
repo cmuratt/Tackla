@@ -4,6 +4,7 @@ import { FileDrop } from '../../../components/common/FileDrop';
 import { Notice } from '../../../components/common/Notice';
 import { ToolLayout } from '../../../components/layout/ToolLayout';
 import { getToolById } from '../../../config/tools';
+import { ZoomPane } from '../../../components/common/ZoomPane';
 import { t } from '../../../i18n';
 import { LayerPanel } from './LayerPanel';
 import type { LoadedImage, TextLayer } from './types';
@@ -47,7 +48,10 @@ export default function ImageText() {
     draw();
     // Yazı tipi ilk çizimde hazır olmayabilir
     let active = true;
-    document.fonts.load('800 20px "Archivo Variable"').then(() => active && draw(), () => {});
+    document.fonts.load('800 20px "Archivo Variable"').then(
+      () => active && draw(),
+      () => {}
+    );
     return () => {
       active = false;
     };
@@ -165,17 +169,19 @@ export default function ImageText() {
         {image && (
           <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_20rem]">
             <div className="surface p-3">
-              <canvas
-                ref={canvasRef}
-                tabIndex={0}
-                aria-label={t('Önizleme. Seçili yazıyı ok tuşlarıyla taşıyabilirsiniz.')}
-                onPointerDown={handlePointerDown}
-                onPointerMove={handlePointerMove}
-                onPointerUp={() => (drag.current = null)}
-                onPointerCancel={() => (drag.current = null)}
-                onKeyDown={handleKeyDown}
-                className={`mx-auto block max-h-[70vh] max-w-full rounded-lg ${selected && !selected.tile ? 'touch-none' : ''} cursor-move`}
-              />
+              <ZoomPane key={image.element.src} width={image.element.naturalWidth} height={image.element.naturalHeight}>
+                <canvas
+                  ref={canvasRef}
+                  tabIndex={0}
+                  aria-label={t('Önizleme. Seçili yazıyı ok tuşlarıyla taşıyabilirsiniz.')}
+                  onPointerDown={handlePointerDown}
+                  onPointerMove={handlePointerMove}
+                  onPointerUp={() => (drag.current = null)}
+                  onPointerCancel={() => (drag.current = null)}
+                  onKeyDown={handleKeyDown}
+                  className={`block size-full rounded-lg ${selected && !selected.tile ? 'touch-none' : ''} cursor-move`}
+                />
+              </ZoomPane>
               <p className="mt-2 text-center text-sm text-muted">{t('Yazıyı sürükleyerek yerleştirin.')}</p>
             </div>
 

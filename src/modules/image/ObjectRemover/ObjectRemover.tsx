@@ -5,6 +5,7 @@ import { Notice } from '../../../components/common/Notice';
 import { Slider } from '../../../components/common/Slider';
 import { ToolLayout } from '../../../components/layout/ToolLayout';
 import { getToolById } from '../../../config/tools';
+import { ZoomPane } from '../../../components/common/ZoomPane';
 import { t } from '../../../i18n';
 import { createFillWorker, downloadPhoto, fillPainted, loadPhoto } from './utils';
 
@@ -141,8 +142,8 @@ export default function ObjectRemover() {
         {photo && (
           <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_20rem]">
             <div className="surface p-3">
-              <div className="relative mx-auto w-fit">
-                <canvas ref={photoRef} className="block max-h-[70vh] max-w-full rounded-lg" />
+              <ZoomPane key={name} width={photo.width} height={photo.height}>
+                <canvas ref={photoRef} className="block size-full rounded-lg" />
                 <canvas
                   ref={paintRef}
                   role="img"
@@ -161,7 +162,7 @@ export default function ObjectRemover() {
                     isBusy ? 'animate-pulse cursor-wait' : 'cursor-crosshair'
                   }`}
                 />
-              </div>
+              </ZoomPane>
               <p className="mt-2 text-center text-sm text-muted">
                 {t('Silinecek nesneyi veya kişiyi, gölgesiyle birlikte biraz taşırarak boyayın.')}
               </p>
@@ -209,7 +210,9 @@ export default function ObjectRemover() {
                   </button>
                 </div>
                 <p className="text-sm text-muted">
-                  {t('İlk kullanımda yaklaşık 30 MB model iner. Sade arka planlarda en iyi sonucu verir, iz kalırsa üstünden tekrar geçin.')}
+                  {t(
+                    'İlk kullanımda yaklaşık 30 MB model iner. Sade arka planlarda en iyi sonucu verir, iz kalırsa üstünden tekrar geçin.'
+                  )}
                 </p>
               </div>
               <button

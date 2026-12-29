@@ -18,8 +18,6 @@ import {
   Type,
   Undo2,
   X,
-  ZoomIn,
-  ZoomOut,
   type LucideIcon,
 } from 'lucide-react';
 import { FileDrop } from '../../../components/common/FileDrop';
@@ -59,7 +57,6 @@ const SHAPES: { id: ShapeType; icon: LucideIcon; label: MessageKey }[] = [
 /** Belgeye basılan renkler; arayüz teması değildir */
 const INK_COLORS = ['#111111', '#c01818', '#1546b0', '#1a7a3a', '#e07b00', '#ffffff'];
 const MARKER_COLORS = ['#ffe600', '#7df06a', '#66d9ff', '#ff9ad5', '#ffb347'];
-const ZOOMS = [1, 1.5, 2, 3];
 const MAX_HISTORY = 100;
 
 const HINTS: Record<EditTool, MessageKey> = {
@@ -76,7 +73,6 @@ export default function PdfEdit() {
   const [file, setFile] = useState<{ name: string; data: ArrayBuffer; view: PdfView } | null>(null);
   const [pageIndex, setPageIndex] = useState(0);
   const [pageSize, setPageSize] = useState<PageSize>({ width: 595, height: 842 });
-  const [zoom, setZoom] = useState(1);
   const [items, setItems] = useState<Item[]>([]);
   const [history, setHistory] = useState<Item[][]>([]);
   const [active, setActive] = useState<EditTool>('text');
@@ -100,9 +96,12 @@ export default function PdfEdit() {
   const selected = items.find((item) => item.id === selectedId) ?? null;
   const hasRedaction = items.some((item) => item.kind === 'redact');
 
-  useEffect(() => () => {
-    file?.view.loadingTask.destroy();
-  }, [file]);
+  useEffect(
+    () => () => {
+      file?.view.loadingTask.destroy();
+    },
+    [file]
+  );
 
   const change = (next: Item[]) => {
     setHistory((prev) => [...prev, items].slice(-MAX_HISTORY));
@@ -212,7 +211,6 @@ export default function PdfEdit() {
       const [{ data, view }] = await Promise.all([openPdf(next), loadPreviewFonts()]);
       setFile({ name: next.name, data, view });
       setPageIndex(0);
-      setZoom(1);
       setItems([]);
       setHistory([]);
       setSelectedId(null);
@@ -272,8 +270,7 @@ export default function PdfEdit() {
   const target = selected?.kind === 'pen' ? (selected.highlight ? 'highlight' : 'pen') : (selected?.kind ?? active);
   const isMarker = target === 'highlight';
   const colors = isMarker ? MARKER_COLORS : INK_COLORS;
-  const currentColor =
-    selected && 'color' in selected ? selected.color : isMarker ? markerColor : style.color;
+  const currentColor = selected && 'color' in selected ? selected.color : isMarker ? markerColor : style.color;
   const currentStroke =
     selected?.kind === 'pen' && selected.highlight
       ? selected.stroke / 6
@@ -282,8 +279,7 @@ export default function PdfEdit() {
         : style.stroke;
   const textStyle = selected?.kind === 'text' ? selected : style;
   const canFill =
-    target === 'shape' &&
-    ['rect', 'ellipse'].includes(selected?.kind === 'shape' ? selected.type : style.shape);
+    target === 'shape' && ['rect', 'ellipse'].includes(selected?.kind === 'shape' ? selected.type : style.shape);
 
   const setCustomColor = (color: string) => {
     if (isMarker) setMarkerColor(color);
@@ -323,7 +319,11 @@ export default function PdfEdit() {
         {file && (
           <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_20rem]">
             <div className="surface min-w-0 p-3">
-              <div role="toolbar" aria-label={t('Düzenleme araçları')} className="mb-3 flex flex-wrap items-center gap-1">
+              <div
+                role="toolbar"
+                aria-label={t('Düzenleme araçları')}
+                className="mb-3 flex flex-wrap items-center gap-1"
+              >
                 {TOOLS.map(({ id, icon: Icon, label }) => (
                   <button
                     key={id}
@@ -361,9 +361,34 @@ export default function PdfEdit() {
                 }}
               />
               <PageCanvas
+                key={file.view.fingerprints[0]}
                 view={file.view}
                 pageIndex={pageIndex}
-                zoom={zoom}
+                controls={
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      aria-label={t('Önceki sayfa')}
+                      disabled={pageIndex === 0}
+                      onClick={() => goTo(pageIndex - 1)}
+                      className="rounded p-2 hover:bg-sunken disabled:opacity-30"
+                    >
+                      <ChevronLeft size={18} />
+                    </button>
+                    <span className="tabular-nums">
+                      {pageIndex + 1} / {pageCount}
+                    </span>
+                    <button
+                      type="button"
+                      aria-label={t('Sonraki sayfa')}
+                      disabled={pageIndex === pageCount - 1}
+                      onClick={() => goTo(pageIndex + 1)}
+                      className="rounded p-2 hover:bg-sunken disabled:opacity-30"
+                    >
+                      <ChevronRight size={18} />
+                    </button>
+                  </div>
+                }
                 items={items}
                 tool={active}
                 style={active === 'highlight' ? { ...style, color: markerColor } : style}
@@ -376,52 +401,6 @@ export default function PdfEdit() {
                 onPageSize={setPageSize}
                 onError={setError}
               />
-              <div className="mt-3 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm">
-                <div className="flex items-center gap-2">
-                  <button
-                    type="button"
-                    aria-label={t('Önceki sayfa')}
-                    disabled={pageIndex === 0}
-                    onClick={() => goTo(pageIndex - 1)}
-                    className="rounded p-2 hover:bg-sunken disabled:opacity-30"
-                  >
-                    <ChevronLeft size={18} />
-                  </button>
-                  <span className="tabular-nums">
-                    {pageIndex + 1} / {pageCount}
-                  </span>
-                  <button
-                    type="button"
-                    aria-label={t('Sonraki sayfa')}
-                    disabled={pageIndex === pageCount - 1}
-                    onClick={() => goTo(pageIndex + 1)}
-                    className="rounded p-2 hover:bg-sunken disabled:opacity-30"
-                  >
-                    <ChevronRight size={18} />
-                  </button>
-                </div>
-                <div className="flex items-center gap-2">
-                  <button
-                    type="button"
-                    aria-label={t('Uzaklaştır')}
-                    disabled={zoom === ZOOMS[0]}
-                    onClick={() => setZoom(ZOOMS[ZOOMS.indexOf(zoom) - 1])}
-                    className="rounded p-2 hover:bg-sunken disabled:opacity-30"
-                  >
-                    <ZoomOut size={18} />
-                  </button>
-                  <span className="w-12 text-center tabular-nums">%{zoom * 100}</span>
-                  <button
-                    type="button"
-                    aria-label={t('Yakınlaştır')}
-                    disabled={zoom === ZOOMS.at(-1)}
-                    onClick={() => setZoom(ZOOMS[ZOOMS.indexOf(zoom) + 1])}
-                    className="rounded p-2 hover:bg-sunken disabled:opacity-30"
-                  >
-                    <ZoomIn size={18} />
-                  </button>
-                </div>
-              </div>
             </div>
 
             <div className="flex flex-col gap-4">
@@ -429,7 +408,11 @@ export default function PdfEdit() {
                 <p className="text-sm text-muted">{t(HINTS[active])}</p>
 
                 {active === 'image' && !selected && (
-                  <button type="button" onClick={() => imageInputRef.current?.click()} className="btn-ghost justify-center text-sm">
+                  <button
+                    type="button"
+                    onClick={() => imageInputRef.current?.click()}
+                    className="btn-ghost justify-center text-sm"
+                  >
                     <ImageIcon size={16} />
                     {t('Resim seç')}
                   </button>

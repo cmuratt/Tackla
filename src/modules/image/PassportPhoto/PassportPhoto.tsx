@@ -6,6 +6,7 @@ import { Segmented } from '../../../components/common/Segmented';
 import { Slider } from '../../../components/common/Slider';
 import { ToolLayout } from '../../../components/layout/ToolLayout';
 import { getToolById } from '../../../config/tools';
+import { useZoomGesture } from '../../../components/common/useZoomGesture';
 import { t, type MessageKey } from '../../../i18n';
 import type { Framing, SheetId } from './types';
 import {
@@ -30,6 +31,7 @@ const SIZE_LABELS: Record<string, MessageKey> = {
   '51x51': 'ABD vizesi',
 };
 
+const MAX_ZOOM = 4;
 const CENTERED: Framing = { zoom: 1, panX: 0.5, panY: 0.5 };
 
 export default function PassportPhoto() {
@@ -41,6 +43,7 @@ export default function PassportPhoto() {
   const [error, setError] = useState<string | null>(null);
 
   const photoRef = useRef<HTMLCanvasElement>(null);
+  const [frame, setFrame] = useState<HTMLDivElement | null>(null);
   const sheetRef = useRef<HTMLCanvasElement>(null);
   const drag = useRef<{ x: number; y: number } | null>(null);
 
@@ -53,9 +56,12 @@ export default function PassportPhoto() {
     if (sheetRef.current) renderSheet(sheetRef.current, image, size, framing, sheet);
   }, [image, size, framing, sheet]);
 
-  useEffect(() => () => {
-    if (image) URL.revokeObjectURL(image.src);
-  }, [image]);
+  useEffect(
+    () => () => {
+      if (image) URL.revokeObjectURL(image.src);
+    },
+    [image]
+  );
 
   const open = async (files: File[]) => {
     const [file] = files;
@@ -69,6 +75,11 @@ export default function PassportPhoto() {
       setError((err as Error).message);
     }
   };
+
+  const changeZoom = (pick: (zoom: number) => number) =>
+    setFraming((prev) => ({ ...prev, zoom: Math.min(MAX_ZOOM, Math.max(1, pick(prev.zoom))) }));
+
+  useZoomGesture(frame, ({ factor }) => changeZoom((zoom) => zoom * factor));
 
   const handlePointerDown = (e: PointerEvent<HTMLDivElement>) => {
     e.currentTarget.setPointerCapture(e.pointerId);
@@ -134,6 +145,7 @@ export default function PassportPhoto() {
               <div className="surface p-4">
                 <h2 className="mb-3 text-sm font-semibold">{t('Fotoğraf')}</h2>
                 <div
+                  ref={setFrame}
                   onPointerDown={handlePointerDown}
                   onPointerMove={handlePointerMove}
                   onPointerUp={endDrag}
@@ -191,10 +203,10 @@ export default function PassportPhoto() {
                   label={t('Yakınlaştır')}
                   value={framing.zoom}
                   min={1}
-                  max={4}
+                  max={MAX_ZOOM}
                   step={0.05}
                   display={`${framing.zoom.toFixed(2)}×`}
-                  onChange={(zoom) => setFraming((prev) => ({ ...prev, zoom }))}
+                  onChange={(zoom) => changeZoom(() => zoom)}
                 />
                 <Segmented
                   name="passport-sheet"
@@ -207,7 +219,9 @@ export default function PassportPhoto() {
                   ]}
                 />
                 <p className="text-sm text-muted">
-                  {t('Yazdırırken ölçeği %100 (gerçek boyut) seçin. Resmî başvurudan önce kurumun fotoğraf şartlarını kontrol edin.')}
+                  {t(
+                    'Yazdırırken ölçeği %100 (gerçek boyut) seçin. Resmî başvurudan önce kurumun fotoğraf şartlarını kontrol edin.'
+                  )}
                 </p>
               </div>
               <button

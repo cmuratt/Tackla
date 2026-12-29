@@ -49,6 +49,8 @@ export const en = {
   '{0} dosya': ['{0} file', '{0} files'],
   'Bu dosyaları birlikte açan bir araç yok. Aynı türden dosyaları veya tek bir dosyayı deneyin.': 'No tool opens these files together. Try files of the same type, or a single file.',
   'Dosyayı bırakın': 'Drop the file',
+  'Yakınlaştırma': 'Zoom',
+  'Ctrl + kaydırma veya iki parmakla da yakınlaştırabilirsiniz': 'You can also zoom with Ctrl + scroll or two fingers',
 
   // ─── Kategoriler ve araç kaydı ────────────────────────────────────────────
   'Tümü': 'All',

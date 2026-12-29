@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState, type FC, type PointerEvent } from 'react';
+import { useEffect, useRef, useState, type FC, type PointerEvent, type ReactNode } from 'react';
+import { ZoomPane } from '../../../components/common/ZoomPane';
 import { t } from '../../../i18n';
 import { BASELINE, bounds, fontStack, handleAt, LINE_HEIGHT, moveBy, penPath, resizeTo, shapePath } from './geometry';
 import type { EditTool, Item, PageSize, Point, Style, TextItem } from './types';
@@ -7,7 +8,8 @@ import { drawPage, type PdfView } from './utils';
 interface PageCanvasProps {
   view: PdfView;
   pageIndex: number;
-  zoom: number;
+  /** Sayfa geçiş düğmeleri */
+  controls: ReactNode;
   items: Item[];
   tool: EditTool;
   style: Style;
@@ -23,13 +25,11 @@ interface PageCanvasProps {
   onError: (message: string) => void;
 }
 
-type Drag =
-  | { kind: 'move' | 'resize'; from: Point; original: Item }
-  | { kind: 'draw'; from: Point }
-  | null;
+type Drag = { kind: 'move' | 'resize'; from: Point; original: Item } | { kind: 'draw'; from: Point } | null;
 
 /** Bundan kısa sürükleme tıklama sayılır, punto */
 const CLICK_SLOP = 4;
+const SHARP_DPI = 330;
 
 const ItemView: FC<{ item: Item }> = ({ item }) => {
   switch (item.kind) {
@@ -56,7 +56,14 @@ const ItemView: FC<{ item: Item }> = ({ item }) => {
     }
     case 'image':
       return (
-        <image href={item.url} x={item.x} y={item.y} width={item.width} height={item.height} preserveAspectRatio="none" />
+        <image
+          href={item.url}
+          x={item.x}
+          y={item.y}
+          width={item.width}
+          height={item.height}
+          preserveAspectRatio="none"
+        />
       );
     case 'shape': {
       const isFilled = item.filled && (item.type === 'rect' || item.type === 'ellipse');
@@ -65,7 +72,12 @@ const ItemView: FC<{ item: Item }> = ({ item }) => {
         <g transform={`translate(${item.x} ${item.y})`} strokeLinecap="round">
           {/* İnce çizgi parmakla da tutulabilsin */}
           <path d={path} fill="none" stroke="transparent" strokeWidth={item.stroke + 12} />
-          <path d={path} fill={isFilled ? item.color : 'none'} stroke={isFilled ? 'none' : item.color} strokeWidth={item.stroke} />
+          <path
+            d={path}
+            fill={isFilled ? item.color : 'none'}
+            stroke={isFilled ? 'none' : item.color}
+            strokeWidth={item.stroke}
+          />
         </g>
       );
     }
@@ -89,7 +101,7 @@ const ItemView: FC<{ item: Item }> = ({ item }) => {
 export const PageCanvas: FC<PageCanvasProps> = ({
   view,
   pageIndex,
-  zoom,
+  controls,
   items,
   tool,
   style,
@@ -104,13 +116,15 @@ export const PageCanvas: FC<PageCanvasProps> = ({
 }) => {
   const [size, setSize] = useState<PageSize>({ width: 595, height: 842 });
   const [draft, setDraft] = useState<Item | null>(null);
+  /** Yakından bakınca sayfa daha yüksek çözünürlükte çizilir */
+  const [isSharp, setIsSharp] = useState(false);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
   const drag = useRef<Drag>(null);
 
   useEffect(() => {
     let isCancelled = false;
-    drawPage(view, pageIndex)
+    drawPage(view, pageIndex, isSharp ? SHARP_DPI : undefined)
       .then(({ canvas, size: next }) => {
         const target = canvasRef.current;
         if (isCancelled || !target) return;
@@ -126,7 +140,7 @@ export const PageCanvas: FC<PageCanvasProps> = ({
     return () => {
       isCancelled = true;
     };
-  }, [view, pageIndex, onPageSize, onError]);
+  }, [view, pageIndex, isSharp, onPageSize, onError]);
 
   const pointAt = (e: PointerEvent): Point => {
     const rect = svgRef.current?.getBoundingClientRect();
@@ -241,7 +255,8 @@ export const PageCanvas: FC<PageCanvasProps> = ({
       return;
     }
     if (draft.kind === 'pen') {
-      if (!draft.highlight || Math.abs((draft.points[1]?.x ?? draft.points[0].x) - draft.points[0].x) > CLICK_SLOP) onAdd(draft);
+      if (!draft.highlight || Math.abs((draft.points[1]?.x ?? draft.points[0].x) - draft.points[0].x) > CLICK_SLOP)
+        onAdd(draft);
       return;
     }
     if (draft.kind !== 'shape' && draft.kind !== 'redact') return;
@@ -262,91 +277,90 @@ export const PageCanvas: FC<PageCanvasProps> = ({
   const unit = size.width / 595;
 
   return (
-    <div className="max-h-[80vh] overflow-auto">
-      <div
-        className="@container relative mx-auto border border-line bg-white"
-        style={{
-          aspectRatio: `${size.width} / ${size.height}`,
-          width: `calc(min(100%, 75vh * ${size.width / size.height}) * ${zoom})`,
+    <ZoomPane
+      width={size.width}
+      height={size.height}
+      isStretched
+      className="@container border border-line bg-white"
+      controls={controls}
+      onZoom={(zoom) => setIsSharp(zoom > 1.8)}
+    >
+      <canvas ref={canvasRef} role="img" aria-label={t('Sayfa {0}', pageIndex + 1)} className="block h-full w-full" />
+      <svg
+        ref={svgRef}
+        viewBox={`0 0 ${size.width} ${size.height}`}
+        className={`absolute inset-0 h-full w-full ${
+          tool === 'select' ? '' : tool === 'text' ? 'cursor-text' : 'cursor-crosshair touch-none'
+        }`}
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={handlePointerUp}
+        onPointerCancel={() => {
+          drag.current = null;
+          setDraft(null);
+        }}
+        onDoubleClick={(e) => {
+          const id = Number((e.target as Element).closest('[data-id]')?.getAttribute('data-id') ?? NaN);
+          if (tool === 'select' && items.some((item) => item.id === id && item.kind === 'text')) onEdit(id);
         }}
       >
-        <canvas ref={canvasRef} role="img" aria-label={t('Sayfa {0}', pageIndex + 1)} className="block h-full w-full" />
-        <svg
-          ref={svgRef}
-          viewBox={`0 0 ${size.width} ${size.height}`}
-          className={`absolute inset-0 h-full w-full ${
-            tool === 'select' ? '' : tool === 'text' ? 'cursor-text' : 'cursor-crosshair touch-none'
-          }`}
-          onPointerDown={handlePointerDown}
-          onPointerMove={handlePointerMove}
-          onPointerUp={handlePointerUp}
-          onPointerCancel={() => {
-            drag.current = null;
-            setDraft(null);
-          }}
-          onDoubleClick={(e) => {
-            const id = Number((e.target as Element).closest('[data-id]')?.getAttribute('data-id') ?? NaN);
-            if (tool === 'select' && items.some((item) => item.id === id && item.kind === 'text')) onEdit(id);
-          }}
-        >
-          {shown.map((item) => (
-            <g
-              key={item.id}
-              data-id={item.id}
-              className={tool === 'select' ? 'cursor-move touch-none' : undefined}
-              visibility={item.id === editingId ? 'hidden' : undefined}
-            >
-              <ItemView item={item} />
-            </g>
-          ))}
-          {box && (
-            <rect
-              x={box.x - 3 * unit}
-              y={box.y - 3 * unit}
-              width={box.width + 6 * unit}
-              height={box.height + 6 * unit}
-              fill="none"
-              strokeWidth={1.2 * unit}
-              strokeDasharray={`${4 * unit}`}
-              className="pointer-events-none stroke-enamel"
-            />
-          )}
-          {handle && tool === 'select' && (
-            <circle
-              data-handle
-              cx={handle.x + 3 * unit}
-              cy={handle.y + 3 * unit}
-              r={6 * unit}
-              strokeWidth={2 * unit}
-              className="cursor-nwse-resize touch-none fill-enamel stroke-white"
-            />
-          )}
-        </svg>
-        {editing && (
-          <textarea
-            autoFocus
-            aria-label={t('Yazı')}
-            value={editing.text}
-            wrap="off"
-            rows={editing.text.split('\n').length}
-            onChange={(e) => onReplace({ ...editing, text: e.target.value })}
-            onKeyDown={(e) => {
-              if (e.key === 'Escape') onEdit(null);
-            }}
-            className="absolute resize-none overflow-hidden border-0 bg-transparent p-0 outline-1 outline-offset-4 outline-enamel outline-dashed"
-            style={{
-              left: `${(editing.x / size.width) * 100}%`,
-              top: `${(editing.y / size.height) * 100}%`,
-              width: `${(Math.max(bounds(editing).width + editing.size, editing.size * 6) / size.width) * 100}%`,
-              fontSize: `${(editing.size / size.width) * 100}cqw`,
-              lineHeight: LINE_HEIGHT,
-              fontFamily: fontStack(editing),
-              fontWeight: editing.bold ? 700 : 400,
-              color: editing.color,
-            }}
+        {shown.map((item) => (
+          <g
+            key={item.id}
+            data-id={item.id}
+            className={tool === 'select' ? 'cursor-move touch-none' : undefined}
+            visibility={item.id === editingId ? 'hidden' : undefined}
+          >
+            <ItemView item={item} />
+          </g>
+        ))}
+        {box && (
+          <rect
+            x={box.x - 3 * unit}
+            y={box.y - 3 * unit}
+            width={box.width + 6 * unit}
+            height={box.height + 6 * unit}
+            fill="none"
+            strokeWidth={1.2 * unit}
+            strokeDasharray={`${4 * unit}`}
+            className="pointer-events-none stroke-enamel"
           />
         )}
-      </div>
-    </div>
+        {handle && tool === 'select' && (
+          <circle
+            data-handle
+            cx={handle.x + 3 * unit}
+            cy={handle.y + 3 * unit}
+            r={6 * unit}
+            strokeWidth={2 * unit}
+            className="cursor-nwse-resize touch-none fill-enamel stroke-white"
+          />
+        )}
+      </svg>
+      {editing && (
+        <textarea
+          autoFocus
+          aria-label={t('Yazı')}
+          value={editing.text}
+          wrap="off"
+          rows={editing.text.split('\n').length}
+          onChange={(e) => onReplace({ ...editing, text: e.target.value })}
+          onKeyDown={(e) => {
+            if (e.key === 'Escape') onEdit(null);
+          }}
+          className="absolute resize-none overflow-hidden border-0 bg-transparent p-0 outline-1 outline-offset-4 outline-enamel outline-dashed"
+          style={{
+            left: `${(editing.x / size.width) * 100}%`,
+            top: `${(editing.y / size.height) * 100}%`,
+            width: `${(Math.max(bounds(editing).width + editing.size, editing.size * 6) / size.width) * 100}%`,
+            fontSize: `${(editing.size / size.width) * 100}cqw`,
+            lineHeight: LINE_HEIGHT,
+            fontFamily: fontStack(editing),
+            fontWeight: editing.bold ? 700 : 400,
+            color: editing.color,
+          }}
+        />
+      )}
+    </ZoomPane>
   );
 };

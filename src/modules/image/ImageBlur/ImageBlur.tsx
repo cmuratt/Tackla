@@ -6,6 +6,7 @@ import { Segmented } from '../../../components/common/Segmented';
 import { Slider } from '../../../components/common/Slider';
 import { ToolLayout } from '../../../components/layout/ToolLayout';
 import { getToolById } from '../../../config/tools';
+import { ZoomPane } from '../../../components/common/ZoomPane';
 import { t } from '../../../i18n';
 import type { HideMode, HideShape, LoadedImage, Region } from './types';
 import { createSample, downloadBlob, exportImage, loadImage, render } from './utils';
@@ -187,17 +188,19 @@ export default function ImageBlur() {
         {image && (
           <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_20rem]">
             <div className="surface p-3">
-              <canvas
-                ref={canvasRef}
-                tabIndex={0}
-                aria-label={t('Gizlenecek alanı sürükleyerek çizin')}
-                onPointerDown={handlePointerDown}
-                onPointerMove={handlePointerMove}
-                onPointerUp={handlePointerUp}
-                onPointerCancel={handlePointerUp}
-                onKeyDown={handleKeyDown}
-                className="mx-auto block max-h-[70vh] max-w-full cursor-crosshair touch-none rounded-lg"
-              />
+              <ZoomPane key={image.element.src} width={image.element.naturalWidth} height={image.element.naturalHeight}>
+                <canvas
+                  ref={canvasRef}
+                  tabIndex={0}
+                  aria-label={t('Gizlenecek alanı sürükleyerek çizin')}
+                  onPointerDown={handlePointerDown}
+                  onPointerMove={handlePointerMove}
+                  onPointerUp={handlePointerUp}
+                  onPointerCancel={handlePointerUp}
+                  onKeyDown={handleKeyDown}
+                  className="block size-full cursor-crosshair touch-none rounded-lg"
+                />
+              </ZoomPane>
               <p className="mt-2 text-center text-sm text-muted">
                 {t('Gizlemek istediğiniz yerin üstüne sürükleyerek alan çizin.')}
               </p>
@@ -234,7 +237,9 @@ export default function ImageBlur() {
                   onChange={(strength) => changeStyle({ strength })}
                 />
                 <p className="text-sm text-muted">
-                  {t('Kimlik veya kart numarası gibi bilgiler için en güvenlisi Siyah: bulanık yazılar bazen okunabilir.')}
+                  {t(
+                    'Kimlik veya kart numarası gibi bilgiler için en güvenlisi Siyah: bulanık yazılar bazen okunabilir.'
+                  )}
                 </p>
                 <div className="flex flex-wrap gap-2">
                   <button

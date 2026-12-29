@@ -6,6 +6,7 @@ import { Segmented } from '../../../components/common/Segmented';
 import { Slider } from '../../../components/common/Slider';
 import { ToolLayout } from '../../../components/layout/ToolLayout';
 import { getToolById } from '../../../config/tools';
+import { ZoomPane } from '../../../components/common/ZoomPane';
 import { t } from '../../../i18n';
 import {
   createMatteWorker,
@@ -154,21 +155,23 @@ export default function BackgroundRemover() {
         {cutout && (
           <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_20rem]">
             <div className="surface p-3">
-              <canvas
-                ref={canvasRef}
-                role="img"
-                aria-label={t('Arka planı silinmiş fotoğraf')}
-                onPointerDown={startStroke}
-                onPointerMove={stroke}
-                onPointerUp={() => (last.current = null)}
-                onPointerCancel={() => (last.current = null)}
-                className="mx-auto block max-h-[70vh] max-w-full cursor-crosshair touch-none rounded-lg"
-                style={
-                  color
-                    ? { background: color }
-                    : { background: 'repeating-conic-gradient(#d5dade 0 25%, #ffffff 0 50%) 0 0 / 24px 24px' }
-                }
-              />
+              <ZoomPane key={name} width={cutout.canvas.width} height={cutout.canvas.height}>
+                <canvas
+                  ref={canvasRef}
+                  role="img"
+                  aria-label={t('Arka planı silinmiş fotoğraf')}
+                  onPointerDown={startStroke}
+                  onPointerMove={stroke}
+                  onPointerUp={() => (last.current = null)}
+                  onPointerCancel={() => (last.current = null)}
+                  className="block size-full cursor-crosshair touch-none rounded-lg"
+                  style={
+                    color
+                      ? { background: color }
+                      : { background: 'repeating-conic-gradient(#d5dade 0 25%, #ffffff 0 50%) 0 0 / 24px 24px' }
+                  }
+                />
+              </ZoomPane>
             </div>
             <div className="flex flex-col gap-4">
               <div className="surface flex flex-col gap-4 p-4">

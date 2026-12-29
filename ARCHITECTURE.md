@@ -305,6 +305,7 @@ Kullanıcının gördüğü her metin `t()` ile yazılır (`src/i18n`). Anahtar 
 | 2026-12-29 | Taranmış PDF'i Aranabilir Yap aracı (PdfOcr): tesseract kelimeleri görünmez yazı katmanı olarak eklenir | Claude Code |
 | 2026-12-29 | CV Hazırla aracı (CvBuilder): önizleme ve PDF aynı çizim listesini kullanır, taslak localStorage'da | Claude Code |
 | 2026-12-29 | Uygulama olarak yükleme: public/manifest.webmanifest ve public/icons/ | Claude Code |
+| 2026-12-29 | Üzerinde çalışılan görsel ve sayfalar ZoomPane ile yakınlaşır (Ctrl + kaydırma, iki parmak, düğmeler) | Claude Code |
 
 ---
 
