@@ -160,7 +160,7 @@ Tüm dosya işlemleri aşağıdaki tarayıcı API'leri içinde kalmalıdır:
 Word, Excel ve PowerPoint'ten PDF araçları tarayıcıda çalışan LibreOffice'i (WebAssembly) ortak kullanır; modüller arası import yasağının dışında, `components/common` gibi paylaşılan koddur.
 
 - Motor paylaşımlı bellek ister. GitHub Pages özel başlık gönderemediği için `public/isolate.js` (service worker) bütün siteye COOP/COEP başlıklarını ekler. Bu yüzden başka siteden CORS'suz görsel, betik veya iframe **yüklenmez**; zaten eklenmemelidir.
-- Service worker yalnızca Office aracı açılınca kurulur ve sayfayı bir kez yeniler. Desteklemeyen tarayıcıda modülün `utils.ts`'indeki sade dönüştürücü çalışır.
+- Service worker yalnızca Office aracı açılınca kurulur ve sayfayı bir kez yeniler. Ctrl+F5 onu atlar; `isolation.ts` o zaman sayfayı yeniden yeniler. Desteklemeyen tarayıcıda modülün `utils.ts`'indeki sade dönüştürücü çalışır.
 - `soffice.js`'teki iş parçacığı havuzu ve başlangıç belleği elle değiştirildi (`public/office/README.md`). Dosyalar güncellenirse aynı değişiklikler tekrar yapılmalı ve `engine.ts`'teki `VERSION` artırılmalıdır.
 - PowerPoint dosyası motora verilmeden önce `slides.ts` onu düzeltir: LibreOffice'in kullanmadığı tablo boyu, yazı sığdırma oranı, eğri ok yolu, tablo başlığı ve resmi olmayan formüller dosyaya işlenir. Yeni bir kayma görülürse düzeltmenin yeri burasıdır.
 

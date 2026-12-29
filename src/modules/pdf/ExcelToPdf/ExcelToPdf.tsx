@@ -176,9 +176,9 @@ export default function ExcelToPdf() {
               />
             )}
             {resultUrl && isSimple && (
-              <p className="text-sm text-muted">
-                {t('Asıl dönüştürücü bu cihazda çalışmadığı için sade sürümü kullanıldı. Bilgisayarda daha iyi sonuç alırsınız.')}
-              </p>
+              <Notice tone="bad">
+                {t('Asıl dönüştürücü çalışmadı, sade sürümü kullanıldı: tablolar ve oklar kayabilir. Sayfayı yenileyip (F5) yeniden deneyin.')}
+              </Notice>
             )}
             {resultUrl ? (
               <a

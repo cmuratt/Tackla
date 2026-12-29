@@ -1428,7 +1428,8 @@ export const en = {
   'Bilgisayarımdaki yazı tiplerini kullan': 'Use the fonts on my computer',
   'Sonuç aslına en yakın olur. Tarayıcı izin ister, yazı tipleri cihazınızdan çıkmaz.': 'Gives the closest result to the original. The browser asks for permission, and fonts never leave your device.',
   'Bu tarayıcı yalnızca {0} dosyalarını çevirebiliyor. Bilgisayarda Chrome veya Edge deneyin.': 'This browser can only convert {0} files. Try Chrome or Edge on a computer.',
-  'Asıl dönüştürücü bu cihazda çalışmadığı için sade sürümü kullanıldı. Bilgisayarda daha iyi sonuç alırsınız.': 'The full converter does not run on this device, so the simple one was used. You will get a better result on a computer.',
+  'Asıl dönüştürücü çalışmadı, sade sürümü kullanıldı: tablolar ve oklar kayabilir. Sayfayı yenileyip (F5) yeniden deneyin.':
+    'The main converter did not run, so the simple one was used: tables and arrows may shift. Refresh the page (F5) and try again.',
   'Tablolar, şemalar, grafikler ve düzen korunur, yazılar seçilebilir kalır. İlk kullanımda yaklaşık 60 MB dönüştürücü iner.': 'Tables, diagrams, charts and layout are kept, and text stays selectable. About 60 MB is downloaded on first use.',
   'DOCX, DOC, ODT ve RTF desteklenir.': 'Supports DOCX, DOC, ODT and RTF.',
   'PPTX, PPT, PPSX ve ODP desteklenir.': 'Supports PPTX, PPT, PPSX and ODP.',
