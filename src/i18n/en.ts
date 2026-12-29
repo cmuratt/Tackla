@@ -1313,6 +1313,8 @@ export const en = {
   'Ses kalitesi': 'Audio quality',
   'İptal': 'Cancel',
   'Sesi çıkar': 'Extract audio',
+  'Hepsinin sesini çıkar': 'Extract audio from all',
+  'tackla_ses.zip': 'tackla_audio.zip',
 
   // ─── Videodan GIF ──────────────────────────────────────────────────────────
   '{0} sn seçili': '{0} s selected',
