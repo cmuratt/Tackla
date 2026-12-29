@@ -309,6 +309,16 @@ export const tools: Tool[] = [
     tags: ['vesikalık', 'biyometrik', 'pasaport', 'vize', 'passport', 'kimlik', 'baskı'],
     isNew: true,
   },
+  {
+    id: 'image-ocr',
+    title: 'Fotoğraftan Yazı',
+    description: 'Fotoğraftaki yazıyı kopyalanabilir metne çevirin.',
+    category: 'image',
+    path: '/tools/image-ocr',
+    icon: 'ScanText',
+    tags: ['ocr', 'yazı', 'metin', 'tarama', 'text', 'okuma', 'ekran görüntüsü'],
+    isNew: true,
+  },
 
   // ──────────────────────────────────────────────
   // MEDIA TOOLS (placeholder — module coming soon)
