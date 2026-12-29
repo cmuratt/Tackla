@@ -11,17 +11,16 @@ Tamamen tarayıcıda çalışan, GitHub Pages'te yayınlanan araç seti. Araç e
 
 ### Orta
 
-1. [ ] Excel'den PDF
-2. [ ] Fotoğraftan yazı okuma (OCR)
+1. [ ] Fotoğraftan yazı okuma (OCR)
 
 ### Zor (önce küçük deneme, sonuç temizse araç olur)
 
-3. [ ] Fotoğraf büyütme / netleştirme: ESRGAN modeli ~1-3 MB, tarayıcıda çalışır
-4. [ ] Arka plan silme: model boyutu ve lisansı kontrol edilecek
-5. [ ] Word'den PDF: `docx-preview` denenecek
-6. [ ] PDF'ten Excel ve Word: sayfa düzeni birebir korunmaz
-7. [ ] PowerPoint'ten PDF
-8. [ ] Fotoğraftan nesne / kişi silme: en son
+2. [ ] Fotoğraf büyütme / netleştirme: ESRGAN modeli ~1-3 MB, tarayıcıda çalışır
+3. [ ] Arka plan silme: model boyutu ve lisansı kontrol edilecek
+4. [ ] Word'den PDF: `docx-preview` denenecek
+5. [ ] PDF'ten Excel ve Word: sayfa düzeni birebir korunmaz
+6. [ ] PowerPoint'ten PDF
+7. [ ] Fotoğraftan nesne / kişi silme: en son
 
 Office dönüşümlerinde hafif yol yetmezse seçenek: tarayıcıda çalışan LibreOffice (WebAssembly), ama paketi çok büyük (npm'deki bir sürüm açılmış ~250 MB).
 
@@ -31,7 +30,7 @@ Medya bilgisi: ana sayfada kayıtlı ama sayfası "Yapım Aşamasında", düşü
 
 - **Metin:** kelime sayacı, Markdown düzenleyici, metin karşılaştırma, JSON biçimlendirici, tablo görüntüleyici
 - **Günlük:** yaş hesaplayıcı, not ortalaması (ayrı GPA sitesine yönlendirir), QR kod üretici & tarayıcı, birim çevirici, şifre üretici, vücut kitle indeksi, tarih hesaplayıcı, kronometre & geri sayım, çekiliş, çark çevirme
-- **PDF:** birleştir & böl, görselden PDF, PDF'ten görsel, sayfaları düzenle (sırala, döndür, sil), imza, sayfa numarası & filigran, sıkıştır
+- **PDF:** birleştir & böl, görselden PDF, PDF'ten görsel, sayfaları düzenle (sırala, döndür, sil), imza, sayfa numarası & filigran, sıkıştır, Excel'den PDF
 - **Görsel:** dönüştür & sıkıştır, düzenleyici (kırp, boyutlandır, döndür, çevir), yazı & filigran ekleme, bulanıklaştır & gizle, kolaj, vesikalık fotoğraf, HEIC'ten JPG (dönüştürücüde)
 - **Medya:** ekran & ses kaydı, ses kırp & birleştir, videodan ses (MP3), videodan GIF, video kırp & sıkıştır
 - **Altyapı:** GitHub Pages yayını, açık/koyu tema, Türkçe/İngilizce

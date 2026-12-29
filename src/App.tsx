@@ -48,6 +48,7 @@ const AudioEditor = lazy(() => import('./modules/media/AudioEditor/AudioEditor')
 const VideoToAudio = lazy(() => import('./modules/media/VideoToAudio/VideoToAudio'));
 const VideoToGif = lazy(() => import('./modules/media/VideoToGif/VideoToGif'));
 const VideoEditor = lazy(() => import('./modules/media/VideoEditor/VideoEditor'));
+const ExcelToPdf = lazy(() => import('./modules/pdf/ExcelToPdf/ExcelToPdf'));
 
 // ─── App ─────────────────────────────────────────────────────────────────────
 export default function App() {
@@ -113,6 +114,7 @@ export default function App() {
             <Route path="/tools/video-to-audio" element={<VideoToAudio />} />
             <Route path="/tools/video-to-gif" element={<VideoToGif />} />
             <Route path="/tools/video-editor" element={<VideoEditor />} />
+            <Route path="/tools/excel-to-pdf" element={<ExcelToPdf />} />
             {/* 404 catch-all */}
             <Route path="*" element={<NotFound />} />
           </Routes>

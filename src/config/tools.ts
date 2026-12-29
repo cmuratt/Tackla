@@ -235,6 +235,16 @@ export const tools: Tool[] = [
     tags: ['pdf', 'sıkıştır', 'küçült', 'boyut', 'compress', 'mb'],
     isNew: true,
   },
+  {
+    id: 'excel-to-pdf',
+    title: "Excel'den PDF",
+    description: "Excel ve CSV tablolarını PDF'e çevirin.",
+    category: 'pdf',
+    path: '/tools/excel-to-pdf',
+    icon: 'FileSpreadsheet',
+    tags: ['excel', 'xlsx', 'csv', 'pdf', 'tablo', 'dönüştür'],
+    isNew: true,
+  },
 
   // ──────────────────────────────────────────────
   // IMAGE TOOLS
