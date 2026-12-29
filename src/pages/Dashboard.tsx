@@ -100,6 +100,12 @@ const ICON_MAP: Record<string, LucideIcon> = {
 
 const CATEGORIES: ToolCategory[] = ['text', 'daily', 'pdf', 'image', 'media'];
 
+/** Geniş ekrandaki iki sütun; araç sayıları birbirine yakın olacak şekilde dağıtıldı. */
+const COLUMNS: ToolCategory[][] = [
+  ['text', 'daily', 'media'],
+  ['image', 'pdf'],
+];
+
 /** Türkçe büyük/küçük harf ve ı/i farkını yok sayar. */
 const normalize = (value: string) => value.toLocaleLowerCase('tr').replaceAll('ı', 'i');
 
@@ -143,6 +149,13 @@ export default function Dashboard() {
   const groups = CATEGORIES.filter((id) => !category || id === category)
     .map((id) => ({ id, tools: tools.filter((tool) => tool.category === id && matches(tool)) }))
     .filter((group) => group.tools.length > 0);
+
+  const byColumn = COLUMNS.map((ids) => ids.flatMap((id) => groups.filter((group) => group.id === id)));
+  // Aramada sütunlardan biri boş kalırsa kutular iki yana paylaştırılır
+  const columns = byColumn.every((column) => column.length > 0)
+    ? byColumn
+    : [groups.filter((_, i) => i % 2 === 0), groups.filter((_, i) => i % 2 === 1)];
+  const isFiltered = category !== null || words.length > 0;
 
   const reset = () => {
     setQuery('');
@@ -202,22 +215,29 @@ export default function Dashboard() {
             {t('Tüm araçları göster')}
           </button>
         )}
-        <div className={groups.length > 1 ? 'gap-5 md:columns-2' : ''}>
-          {groups.map((group) => (
-            <section
-              key={group.id}
-              aria-labelledby={`category-${group.id}`}
-              className="surface mb-5 break-inside-avoid p-3"
-            >
-              <h2 id={`category-${group.id}`} className="display px-3 pt-2 pb-1 text-lg">
-                {t(CATEGORY_META[group.id].label)}
-              </h2>
-              <ul className={groups.length === 1 ? 'grid sm:grid-cols-2' : ''}>
-                {group.tools.map((tool) => (
-                  <ToolRow key={tool.id} tool={tool} />
-                ))}
-              </ul>
-            </section>
+        {/* Dar ekranda sütunlar kalkar, kutular çakıdaki sırayla dizilir */}
+        <div className={groups.length > 1 ? 'flex flex-col gap-5 md:grid md:grid-cols-2' : ''}>
+          {columns.map((column, i) => (
+            <div key={i} className="contents md:flex md:flex-col md:gap-5">
+              {column.map((group) => (
+                <section
+                  key={group.id}
+                  aria-labelledby={`category-${group.id}`}
+                  className={`surface order-(--order) flex flex-col p-3 md:order-none ${isFiltered ? '' : 'md:grow-(--rows)'}`}
+                  style={{ '--order': CATEGORIES.indexOf(group.id), '--rows': group.tools.length } as React.CSSProperties}
+                >
+                  <h2 id={`category-${group.id}`} className="display px-3 pt-2 pb-1 text-lg">
+                    {t(CATEGORY_META[group.id].label)}
+                  </h2>
+                  {/* Sütunlar aynı hizada bitsin diye aradaki küçük fark satırlara dağılır */}
+                  <ul className={groups.length === 1 ? 'grid sm:grid-cols-2' : 'flex grow flex-col justify-between'}>
+                    {group.tools.map((tool) => (
+                      <ToolRow key={tool.id} tool={tool} />
+                    ))}
+                  </ul>
+                </section>
+              ))}
+            </div>
           ))}
         </div>
         {groups.length === 0 && (

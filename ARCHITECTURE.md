@@ -179,7 +179,7 @@ Site bir **çakı** gibi tasarlandı. Ana sayfadaki çakının parçaları (`Imp
 - Emaye kırmızısı sayfanın ana işi içindir (`btn-accent` veya `bg-enamel raised text-white`). Seçili sekme/seçenek `bg-ink text-paper`. Silme/temizleme butonları nötrdür, `hover:text-bad` alır.
 - Başlıklarda `display` sınıfı (geniş Archivo), sayfa genişliği için `page` sınıfı kullanılır. Yazı tipi pakete dahildir, dışarıdan yüklenmez.
 - Hareket yalnızca çakının açılışında ve kategori seçiminde vardır.
-- Yeni kategori eklenirse `Implement.tsx`'e bir parça, `Dashboard.tsx`'teki `ANGLES`'a bir açı eklenmelidir.
+- Yeni kategori eklenirse `Implement.tsx`'e bir parça, `Dashboard.tsx`'teki `ANGLES`'a bir açı, `COLUMNS`'a bir yer eklenmelidir.
 
 Renkler `src/index.css` içinde `light-dark()` ile tanımlıdır; varsayılan sistem tercihidir, ayarlar menüsünden seçilen tema `data-theme` ile zorlanır (`src/config/preferences.ts`). Tailwind'in hazır paletleri (`violet-500`, `zinc-300`...) yerine şu adlar kullanılır:
 
@@ -290,6 +290,7 @@ Kullanıcının gördüğü her metin `t()` ile yazılır (`src/i18n`). Anahtar 
 | 2026-12-29 | PDF sıkıştırma: maske, paletli görsel, yinelenen ve kullanılmayan veri | Claude Code |
 | 2026-12-29 | PowerPoint'ten PDF: tablo boyu, sığdırma oranı, eğri oklar, formüller ve yazı tipi eşleşmeleri | Claude Code |
 | 2026-12-29 | Videodan GIF: bütün karelere ortak palet, renk geçişlerinde karıştırma, sabit yerlerin yeniden çizilmemesi (palette.ts) | Claude Code |
+| 2026-12-29 | Ana sayfa: sabit iki sütun (Dashboard.tsx > COLUMNS), sayfa geçişinde en üste dönme (ScrollToTop.tsx) | Claude Code |
 
 ---
 
