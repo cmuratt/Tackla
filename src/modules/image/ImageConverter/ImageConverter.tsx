@@ -88,7 +88,10 @@ export default function ImageConverter(): ReturnType<FC> {
             })
           );
         } catch {
-          // Keep current state on error
+          // Eski sonuç kalır, yalnızca bekleme göstergesi kapanır
+          if (!isCancelled) {
+            setItems((prev) => prev.map((it) => (it.id === item.id ? { ...it, isConverting: false } : it)));
+          }
         }
       }
     }, 200);
@@ -101,6 +104,10 @@ export default function ImageConverter(): ReturnType<FC> {
 
   const handleUpdateSettings = (patch: Partial<ConverterSettings>) => {
     setSettings((prev) => ({ ...prev, ...patch }));
+    // Paneldeki biçim bütün listeye uygulanır; karttan yapılan tekil seçim sonradan yine değiştirilebilir
+    if (patch.targetFormat) {
+      setItems((prev) => prev.map((it) => ({ ...it, customFormat: undefined, isConverting: true })));
+    }
   };
 
   // Convert an individual item
