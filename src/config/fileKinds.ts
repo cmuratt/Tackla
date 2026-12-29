@@ -23,7 +23,7 @@ export function fileKind(file: { name: string; type?: string }): FileKind {
 
 /** Dosya türüne göre önerilen araçlar, en çok işe yarayandan başlayarak. Yeni dosya aracı buraya da yazılır. */
 const SUGGESTIONS: Record<FileKind, string[]> = {
-  pdf: ['pdf-compress', 'pdf-stamp', 'pdf-pages', 'pdf-to-office', 'pdf-merger', 'pdf-to-image', 'media-info'],
+  pdf: ['pdf-edit', 'pdf-compress', 'pdf-stamp', 'pdf-pages', 'pdf-to-office', 'pdf-merger', 'pdf-to-image', 'media-info'],
   image: [
     'image-converter',
     'image-resizer',

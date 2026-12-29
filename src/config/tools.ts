@@ -186,6 +186,16 @@ export const tools: Tool[] = [
     isNew: false,
   },
   {
+    id: 'pdf-edit',
+    title: 'PDF Düzenle',
+    description: 'Yazı, resim ve işaret ekleyin, bilgileri karalayın.',
+    category: 'pdf',
+    path: '/tools/pdf-edit',
+    icon: 'FilePen',
+    tags: ['pdf', 'düzenle', 'form doldur', 'yazı ekle', 'karala', 'sansür', 'fosforlu', 'redact', 'edit'],
+    isNew: true,
+  },
+  {
     id: 'image-to-pdf',
     title: 'Görselden PDF',
     description: 'Fotoğrafları sıralayıp tek PDF dosyası yapın.',

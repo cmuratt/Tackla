@@ -57,6 +57,7 @@ const WordToPdf = lazy(() => import('./modules/pdf/WordToPdf/WordToPdf'));
 const PdfToOffice = lazy(() => import('./modules/pdf/PdfToOffice/PdfToOffice'));
 const PowerPointToPdf = lazy(() => import('./modules/pdf/PowerPointToPdf/PowerPointToPdf'));
 const ObjectRemover = lazy(() => import('./modules/image/ObjectRemover/ObjectRemover'));
+const PdfEdit = lazy(() => import('./modules/pdf/PdfEdit/PdfEdit'));
 
 // ─── App ─────────────────────────────────────────────────────────────────────
 export default function App() {
@@ -131,6 +132,7 @@ export default function App() {
             <Route path="/tools/pdf-to-office" element={<PdfToOffice />} />
             <Route path="/tools/powerpoint-to-pdf" element={<PowerPointToPdf />} />
             <Route path="/tools/object-remover" element={<ObjectRemover />} />
+            <Route path="/tools/pdf-edit" element={<PdfEdit />} />
             {/* 404 catch-all */}
             <Route path="*" element={<NotFound />} />
           </Routes>
