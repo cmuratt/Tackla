@@ -5,4 +5,5 @@ LibreOffice compiled to WebAssembly. It converts Word, Excel and PowerPoint file
 - In `soffice.js` the thread pool size was raised from 4 to 16, because the engine freezes when it has to start a thread while loading a document.
 - The initial memory was lowered from 1 GB to 256 MB (it grows when needed), in both `soffice.js` and the memory import of `soffice.wasm`.
 - Bundled fonts: Carlito, Caladea, Liberation, Noto, DejaVu, OpenSymbol (SIL OFL or equivalent free licences)
+- `TacklaLight.ttf` inside the data file is Carlito with its letter widths adjusted to match Calibri Light (renamed, SIL OFL)
 - `convert.js` is part of Tackla

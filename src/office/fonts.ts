@@ -33,13 +33,33 @@ async function documentText(file: File): Promise<string> {
   return (await Promise.all(parts.map((part) => part.async('string')))).join('\n');
 }
 
+/** Doğu Asya yazı tipleri belgede kendi dilindeki adıyla geçer, tarayıcı İngilizce adını verir */
+const LOCAL_NAMES: Record<string, string> = {
+  'Malgun Gothic': '맑은 고딕',
+  Gulim: '굴림',
+  Dotum: '돋움',
+  Batang: '바탕',
+  'MS Gothic': 'ＭＳ ゴシック',
+  'MS PGothic': 'ＭＳ Ｐゴシック',
+  'MS Mincho': 'ＭＳ 明朝',
+  'Yu Gothic': '游ゴシック',
+  Meiryo: 'メイリオ',
+  SimSun: '宋体',
+  SimHei: '黑体',
+  'Microsoft YaHei': '微软雅黑',
+  'Microsoft JhengHei': '微軟正黑體',
+  PMingLiU: '新細明體',
+};
+
 const MAX_FILES = 60;
 
 export async function fontsUsedBy(file: File, fonts: LocalFont[]): Promise<Uint8Array[]> {
   const text = await documentText(file).catch(() => '');
   const isPackage = text.startsWith('<');
   const families = new Set(fonts.map((font) => font.family));
-  const used = new Set([...families].filter((family) => text.includes(isPackage ? `"${family}"` : family)));
+  const used = new Set([...families].filter((family) =>
+    [family, LOCAL_NAMES[family]].some((name) => name && text.includes(isPackage ? `"${name}"` : name))
+  ));
   const chosen = fonts.filter((font) => used.has(font.family)).slice(0, MAX_FILES);
   const loaded = await Promise.all(
     chosen.map(async (font) => new Uint8Array(await (await font.blob()).arrayBuffer())).map((item) => item.catch(() => null))

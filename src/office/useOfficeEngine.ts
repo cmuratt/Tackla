@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { t } from '../i18n';
 import { canUseEngine, closeEngine, convertOffice, UnreadableFileError, type EngineJob, type EngineStep } from './engine';
 import { canReadLocalFonts, fontsUsedBy, requestLocalFonts, type LocalFont } from './fonts';
+import { fixSlides } from './slides';
 import { ensureIsolation } from './isolation';
 
 /** Sayfalar arasında gezerken izin yeniden istenmesin */
@@ -46,10 +47,13 @@ export function useOfficeEngine() {
     async (file: File, onStatus: (text: string) => void, job: Partial<Pick<EngineJob, 'format' | 'options'>> = {}) => {
       if (!canUseEngine()) return null;
       try {
+        const extension = /\.([^.]+)$/.exec(file.name)?.[1].toLowerCase() ?? '';
+        // Bozuk dosyada hatayı motor bildirir
+        const source = /^pp[ts][xm]$/.test(extension) ? await fixSlides(file).catch(() => file) : file;
         return await convertOffice({
           ...job,
-          file: new Uint8Array(await file.arrayBuffer()),
-          extension: /\.([^.]+)$/.exec(file.name)?.[1].toLowerCase() ?? '',
+          file: new Uint8Array(await source.arrayBuffer()),
+          extension,
           fonts: localFonts ? await fontsUsedBy(file, localFonts) : [],
           onStep: (step, percent) => onStatus(stepText(step, percent)),
         });

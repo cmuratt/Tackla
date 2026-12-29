@@ -1,7 +1,7 @@
 import { locale } from '../i18n';
 import { isIsolated } from './isolation';
 
-const VERSION = '2.7.2';
+const VERSION = '2.7.2-2';
 const CACHE = `tackla-office-${VERSION}`;
 /** Sıkıştırılmış toplam indirme, yüzde hesabı için */
 const DOWNLOAD_BYTES = 66_000_000;

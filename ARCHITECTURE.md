@@ -162,6 +162,7 @@ Word, Excel ve PowerPoint'ten PDF araçları tarayıcıda çalışan LibreOffice
 - Motor paylaşımlı bellek ister. GitHub Pages özel başlık gönderemediği için `public/isolate.js` (service worker) bütün siteye COOP/COEP başlıklarını ekler. Bu yüzden başka siteden CORS'suz görsel, betik veya iframe **yüklenmez**; zaten eklenmemelidir.
 - Service worker yalnızca Office aracı açılınca kurulur ve sayfayı bir kez yeniler. Desteklemeyen tarayıcıda modülün `utils.ts`'indeki sade dönüştürücü çalışır.
 - `soffice.js`'teki iş parçacığı havuzu ve başlangıç belleği elle değiştirildi (`public/office/README.md`). Dosyalar güncellenirse aynı değişiklikler tekrar yapılmalı ve `engine.ts`'teki `VERSION` artırılmalıdır.
+- PowerPoint dosyası motora verilmeden önce `slides.ts` onu düzeltir: LibreOffice'in kullanmadığı tablo boyu, yazı sığdırma oranı, eğri ok yolu, tablo başlığı ve resmi olmayan formüller dosyaya işlenir. Yeni bir kayma görülürse düzeltmenin yeri burasıdır.
 
 ## Kural 6 — Stil (Styling)
 
@@ -287,6 +288,7 @@ Kullanıcının gördüğü her metin `t()` ile yazılır (`src/i18n`). Anahtar 
 | 2026-12-29 | Word, Excel, PowerPoint'ten PDF: LibreOffice WASM (src/office, public/office, public/isolate.js) | Claude Code |
 | 2026-12-29 | PDF'ten Word/Excel: resim, renk, çizgili tablo, sütun ve slayt desteği | Claude Code |
 | 2026-12-29 | PDF sıkıştırma: maske, paletli görsel, yinelenen ve kullanılmayan veri | Claude Code |
+| 2026-12-29 | PowerPoint'ten PDF: tablo boyu, sığdırma oranı, eğri oklar, formüller ve yazı tipi eşleşmeleri | Claude Code |
 
 ---
 
