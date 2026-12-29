@@ -1256,6 +1256,24 @@ export const en = {
   'Önizle': 'Preview',
   'Ödev, dilekçe ve CV gibi belgeler içindir. Yazı tipleri benzerleriyle değişir, sayfa sonları biraz kayabilir. Grafikler ve şekiller aktarılmaz.': 'Made for documents such as homework, letters and CVs. Fonts are replaced with similar ones and page breaks may shift slightly. Charts and shapes are not included.',
 
+  // ─── PDF'ten Word ve Excel ─────────────────────────────────────────────────
+  "PDF'ten Word ve Excel": 'PDF to Word and Excel',
+  "PDF'teki yazı ve tabloları düzenlenebilir dosyaya çevirin.": 'Turn the text and tables in a PDF into an editable file.',
+  'Bu PDF’te seçilebilir yazı yok, taranmış olabilir. Sayfayı görsele çevirip Fotoğraftan Yazı aracını deneyin.': 'This PDF has no selectable text and may be scanned. Convert the page to an image and try the Image to Text tool.',
+  'Bu PDF parola korumalı, açılamıyor.': 'This PDF is password protected and cannot be opened.',
+  'Bu dosya PDF olarak okunamadı.': 'This file could not be read as a PDF.',
+  'Dosya oluşturulamadı: {0}': 'Could not create the file: {0}',
+  'Yazısı seçilebilen PDF’lerde çalışır, taranmış sayfalarda çalışmaz.': 'Works with PDFs that have selectable text, not with scanned pages.',
+  'Çevrilecek biçim': 'Output format',
+  'PDF’teki sayı yazımı': 'Number style in the PDF',
+  'Her PDF sayfasını ayrı Excel sayfasına koy': 'Put each PDF page on its own Excel sheet',
+  'Word dosyasını indir': 'Download Word file',
+  'Excel dosyasını indir': 'Download Excel file',
+  "Word'e çevir": 'Convert to Word',
+  "Excel'e çevir": 'Convert to Excel',
+  'Yazılar, başlıklar ve tablolar düzenlenebilir olarak aktarılır. Resimler ve sayfanın birebir görünümü aktarılmaz.': 'Text, headings and tables stay editable. Images and the exact page look are not carried over.',
+  'Tablo': 'Table',
+
   // ─── İndirilen ve örnek dosya adları ──────────────────────────────────────
   'sayfa': 'page',
   'gorsel': 'images',

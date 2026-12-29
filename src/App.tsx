@@ -53,6 +53,7 @@ const ImageOcr = lazy(() => import('./modules/image/ImageOcr/ImageOcr'));
 const BackgroundRemover = lazy(() => import('./modules/image/BackgroundRemover/BackgroundRemover'));
 const ImageUpscaler = lazy(() => import('./modules/image/ImageUpscaler/ImageUpscaler'));
 const WordToPdf = lazy(() => import('./modules/pdf/WordToPdf/WordToPdf'));
+const PdfToOffice = lazy(() => import('./modules/pdf/PdfToOffice/PdfToOffice'));
 
 // ─── App ─────────────────────────────────────────────────────────────────────
 export default function App() {
@@ -123,6 +124,7 @@ export default function App() {
             <Route path="/tools/background-remover" element={<BackgroundRemover />} />
             <Route path="/tools/image-upscaler" element={<ImageUpscaler />} />
             <Route path="/tools/word-to-pdf" element={<WordToPdf />} />
+            <Route path="/tools/pdf-to-office" element={<PdfToOffice />} />
             {/* 404 catch-all */}
             <Route path="*" element={<NotFound />} />
           </Routes>

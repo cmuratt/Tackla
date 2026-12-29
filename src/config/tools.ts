@@ -255,6 +255,16 @@ export const tools: Tool[] = [
     tags: ['word', 'docx', 'doc', 'belge', 'çevir', 'convert'],
     isNew: true,
   },
+  {
+    id: 'pdf-to-office',
+    title: "PDF'ten Word ve Excel",
+    description: "PDF'teki yazı ve tabloları düzenlenebilir dosyaya çevirin.",
+    category: 'pdf',
+    path: '/tools/pdf-to-office',
+    icon: 'FileOutput',
+    tags: ['word', 'excel', 'docx', 'xlsx', 'çevir', 'düzenle', 'tablo', 'convert'],
+    isNew: true,
+  },
 
   // ──────────────────────────────────────────────
   // IMAGE TOOLS

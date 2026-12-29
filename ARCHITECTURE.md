@@ -267,6 +267,7 @@ Kullanıcının gördüğü her metin `t()` ile yazılır (`src/i18n`). Anahtar 
 | 2026-12-29 | Arka plan silme (BackgroundRemover), MODNet + onnxruntime-web; modeller public/models | Claude Code |
 | 2026-12-29 | Fotoğraf büyütme (ImageUpscaler), Real-ESRGAN; WebGPU, yoksa WASM | Claude Code |
 | 2026-12-29 | Word'den PDF (WordToPdf), docx-preview ile dizgi, pdf-lib ile seçilebilir yazı | Claude Code |
+| 2026-12-29 | PDF'ten Word ve Excel (PdfToOffice), pdf.js metin konumları + docx / xlsx | Claude Code |
 
 ---
 
