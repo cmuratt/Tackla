@@ -295,6 +295,16 @@ export const tools: Tool[] = [
     tags: ['pdf', 'parola', 'şifre', 'kilitle', 'kilit aç', 'şifre kaldır', 'password', 'unlock', 'encrypt'],
     isNew: true,
   },
+  {
+    id: 'document-scanner',
+    title: 'Belge Tara',
+    description: 'Kâğıdın fotoğrafını düzeltip tarama gibi PDF yapın.',
+    category: 'pdf',
+    path: '/tools/document-scanner',
+    icon: 'ScanLine',
+    tags: ['tara', 'tarayıcı', 'belge', 'fotoğraf', 'pdf', 'kâğıt', 'fiş', 'ödev', 'scan', 'scanner', 'camscanner'],
+    isNew: true,
+  },
 
   // ──────────────────────────────────────────────
   // IMAGE TOOLS

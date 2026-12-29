@@ -28,6 +28,7 @@ const SUGGESTIONS: Record<FileKind, string[]> = {
     'image-converter',
     'image-resizer',
     'background-remover',
+    'document-scanner',
     'image-to-pdf',
     'image-text',
     'image-ocr',
@@ -48,7 +49,7 @@ const SUGGESTIONS: Record<FileKind, string[]> = {
 };
 
 /** Birden çok dosyayla açılabilen araçlar, öneri sırasıyla */
-const MULTIPLE = ['pdf-merger', 'pdf-pages', 'image-converter', 'image-to-pdf', 'image-collage', 'audio-editor'];
+const MULTIPLE = ['pdf-merger', 'pdf-pages', 'image-converter', 'image-to-pdf', 'document-scanner', 'image-collage', 'audio-editor'];
 
 export function suggestTools(files: { name: string; type?: string }[]): Tool[] {
   const kinds = new Set(files.map(fileKind));

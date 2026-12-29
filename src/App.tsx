@@ -59,6 +59,7 @@ const PowerPointToPdf = lazy(() => import('./modules/pdf/PowerPointToPdf/PowerPo
 const ObjectRemover = lazy(() => import('./modules/image/ObjectRemover/ObjectRemover'));
 const PdfEdit = lazy(() => import('./modules/pdf/PdfEdit/PdfEdit'));
 const PdfPassword = lazy(() => import('./modules/pdf/PdfPassword/PdfPassword'));
+const DocScan = lazy(() => import('./modules/pdf/DocScan/DocScan'));
 
 // ─── App ─────────────────────────────────────────────────────────────────────
 export default function App() {
@@ -135,6 +136,7 @@ export default function App() {
             <Route path="/tools/object-remover" element={<ObjectRemover />} />
             <Route path="/tools/pdf-edit" element={<PdfEdit />} />
             <Route path="/tools/pdf-password" element={<PdfPassword />} />
+            <Route path="/tools/document-scanner" element={<DocScan />} />
             {/* 404 catch-all */}
             <Route path="*" element={<NotFound />} />
           </Routes>
