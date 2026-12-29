@@ -6,55 +6,40 @@ import { openWith } from '../../config/handoff';
 import { t } from '../../i18n';
 import { ToolIcon } from '../common/ToolIcon';
 
-/** Ana sayfaya bırakılan, yapıştırılan veya seçilen dosyaya uygun araçları gösterir. */
+const hasFiles = (event: { dataTransfer: DataTransfer | null }) => event.dataTransfer?.types.includes('Files') ?? false;
+
+/** Ana sayfadaki alana bırakılan, yapıştırılan veya seçilen dosyaya uygun araçları gösterir. */
 export const HomeDrop: FC = () => {
   const [files, setFiles] = useState<File[]>([]);
   const [isOver, setIsOver] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const navigate = useNavigate();
 
+  const receive = (list: FileList | undefined) => {
+    const next = Array.from(list ?? []);
+    if (next.length > 0) setFiles(next);
+    return next.length > 0;
+  };
+
   useEffect(() => {
-    let depth = 0; // iç öğelere girip çıkmak bırakma alanını söndürmesin
-    const hasFiles = (event: DragEvent) => event.dataTransfer?.types.includes('Files') ?? false;
-    const handleEnter = (event: DragEvent) => {
-      if (hasFiles(event) && ++depth === 1) setIsOver(true);
-    };
-    const handleLeave = (event: DragEvent) => {
-      if (hasFiles(event) && --depth <= 0) {
-        depth = 0;
-        setIsOver(false);
-      }
-    };
-    const handleOver = (event: DragEvent) => {
-      if (hasFiles(event)) event.preventDefault();
-    };
-    const receive = (list: FileList | undefined) => {
-      const next = Array.from(list ?? []);
-      if (next.length === 0) return false;
-      setFiles(next);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      return true;
-    };
-    const handleDrop = (event: DragEvent) => {
-      if (!hasFiles(event)) return;
+    // Alanın dışına bırakılan dosyayı tarayıcı açıp siteden çıkmasın
+    const refuse = (event: DragEvent) => {
+      if (event.defaultPrevented || !hasFiles(event)) return;
       event.preventDefault();
-      depth = 0;
       setIsOver(false);
-      receive(event.dataTransfer?.files);
+      if (event.dataTransfer) event.dataTransfer.dropEffect = 'none';
     };
     const handlePaste = (event: ClipboardEvent) => {
-      if (receive(event.clipboardData?.files)) event.preventDefault();
+      if (!receive(event.clipboardData?.files)) return;
+      event.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     };
-    window.addEventListener('dragenter', handleEnter);
-    window.addEventListener('dragleave', handleLeave);
-    window.addEventListener('dragover', handleOver);
-    window.addEventListener('drop', handleDrop);
+    window.addEventListener('dragover', refuse);
+    window.addEventListener('drop', refuse);
     window.addEventListener('paste', handlePaste);
     return () => {
-      window.removeEventListener('dragenter', handleEnter);
-      window.removeEventListener('dragleave', handleLeave);
-      window.removeEventListener('dragover', handleOver);
-      window.removeEventListener('drop', handleDrop);
+      window.removeEventListener('dragover', refuse);
+      window.removeEventListener('drop', refuse);
       window.removeEventListener('paste', handlePaste);
     };
   }, []);
@@ -62,7 +47,24 @@ export const HomeDrop: FC = () => {
   const options = suggestTools(files);
 
   return (
-    <>
+    <div
+      className="mb-5"
+      onDragOver={(event) => {
+        if (!hasFiles(event)) return;
+        event.preventDefault();
+        event.dataTransfer.dropEffect = 'copy';
+        setIsOver(true);
+      }}
+      onDragLeave={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setIsOver(false);
+      }}
+      onDrop={(event) => {
+        if (!hasFiles(event)) return;
+        event.preventDefault();
+        setIsOver(false);
+        receive(event.dataTransfer.files);
+      }}
+    >
       <input
         ref={inputRef}
         type="file"
@@ -78,16 +80,26 @@ export const HomeDrop: FC = () => {
         <button
           type="button"
           onClick={() => inputRef.current?.click()}
-          className="mb-5 flex w-full items-center justify-center gap-2.5 rounded-xl border border-dashed border-line-strong px-4 py-3 text-sm text-muted hover:border-ink hover:text-ink"
+          className={`flex w-full items-center justify-center gap-2.5 rounded-xl border border-dashed px-4 py-3 text-sm sm:py-6 ${
+            isOver ? 'border-brand bg-panel text-ink' : 'border-line-strong text-muted hover:border-ink hover:text-ink'
+          }`}
         >
-          <FileUp size={18} className="shrink-0" />
-          <span>
-            <span className="font-semibold">{t('Dosyanızı seçin')}</span>
-            <span className="hidden sm:inline">{t(' veya buraya sürükleyin, uygun araçları gösterelim')}</span>
-          </span>
+          <FileUp size={18} className="pointer-events-none shrink-0" />
+          {isOver ? (
+            <span className="pointer-events-none font-semibold">{t('Dosyayı bırakın')}</span>
+          ) : (
+            <span className="pointer-events-none">
+              <span className="font-semibold">{t('Dosyanızı seçin')}</span>
+              <span className="hidden sm:inline">{t(' veya buraya sürükleyin, uygun araçları gösterelim')}</span>
+            </span>
+          )}
         </button>
       ) : (
-        <section aria-label={t('Dosyanıza uygun araçlar')} className="surface mb-5 p-4" role="status">
+        <section
+          aria-label={t('Dosyanıza uygun araçlar')}
+          className={`surface p-4 ${isOver ? 'outline-2 outline-dashed outline-brand' : ''}`}
+          role="status"
+        >
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
               <h2 className="display text-lg">{t('Ne yapmak istersiniz?')}</h2>
@@ -125,13 +137,6 @@ export const HomeDrop: FC = () => {
           )}
         </section>
       )}
-      {isOver && (
-        <div className="pointer-events-none fixed inset-0 z-50 grid place-items-center bg-ink/70 p-6">
-          <p className="display rounded-2xl border-2 border-dashed border-white/80 px-10 py-8 text-center text-2xl text-white">
-            {t('Dosyayı bırakın')}
-          </p>
-        </div>
-      )}
-    </>
+    </div>
   );
 };
