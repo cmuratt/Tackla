@@ -16,10 +16,15 @@ const OFFICE_TOOLS = ['word-to-pdf', 'excel-to-pdf', 'powerpoint-to-pdf'];
 export async function openWith(tool: Tool, files: File[], navigate: (path: string) => void) {
   if (OFFICE_TOOLS.includes(tool.id) && !isIsolated() && 'serviceWorker' in navigator) {
     try {
+      await caches.delete(CACHE); // Yarım kalmış bir aktarımın dosyaları karışmasın
       const cache = await caches.open(CACHE);
-      await cache.put(
-        '/file',
-        new Response(files[0], { headers: { 'X-Name': encodeURIComponent(files[0].name), 'X-Time': String(Date.now()) } })
+      await Promise.all(
+        files.map((file, index) =>
+          cache.put(
+            `/file-${index}`,
+            new Response(file, { headers: { 'X-Name': encodeURIComponent(file.name), 'X-Time': String(Date.now()) } })
+          )
+        )
       );
       await prepareIsolation();
       window.location.assign(`${import.meta.env.BASE_URL.replace(/\/$/, '')}${tool.path}`);
@@ -40,11 +45,16 @@ export async function takeHandoff(): Promise<File[]> {
   }
   try {
     if (!(await caches.has(CACHE))) return [];
-    const response = await (await caches.open(CACHE)).match('/file');
+    const cache = await caches.open(CACHE);
+    const files: File[] = [];
+    for (let index = 0; ; index++) {
+      const response = await cache.match(`/file-${index}`);
+      if (!response || Date.now() - Number(response.headers.get('X-Time')) > MAX_AGE) break;
+      const blob = await response.blob();
+      files.push(new File([blob], decodeURIComponent(response.headers.get('X-Name') ?? ''), { type: blob.type }));
+    }
     await caches.delete(CACHE);
-    if (!response || Date.now() - Number(response.headers.get('X-Time')) > MAX_AGE) return [];
-    const blob = await response.blob();
-    return [new File([blob], decodeURIComponent(response.headers.get('X-Name') ?? ''), { type: blob.type })];
+    return files;
   } catch {
     return []; // önbellek kapalıysa aktarılacak dosya da yoktur
   }

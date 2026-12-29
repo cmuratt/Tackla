@@ -236,6 +236,7 @@ Kullanıcının gördüğü her metin `t()` ile yazılır (`src/i18n`). Anahtar 
 
 - Dosya `FileDrop` ile alınır; kendi girdisi olan araç `useIncomingFiles` çağırır. Ctrl+V ve başka sayfadan gelen dosya böyle çalışır.
 - Üretilen dosya `config/result.ts` ile duyurulur (`downloadBlob` içinde `announceResult` veya bağlantı için `useAnnouncedResult`). `ToolLayout` altta "Bu dosyayla devam edin" çubuğunu gösterir.
+- Her dosyaya aynı işi yapan araçlar birden çok dosyayı sırayla işler: `useBatch` (sıra, durdurma, hata) ve `BatchList` (liste, ZIP). Tek dosyada aracın kendi ekranı kalır. Böyle bir araç `config/fileKinds.ts`'teki `MULTIPLE` listesine de yazılır.
 - Araç `config/fileKinds.ts`'teki önerilere, ikonu `config/toolIcons.ts`'e eklenir.
 
 ## Katkıda Bulunanlar & Değişiklik Günlüğü
@@ -308,6 +309,7 @@ Kullanıcının gördüğü her metin `t()` ile yazılır (`src/i18n`). Anahtar 
 | 2026-12-29 | Üzerinde çalışılan görsel ve sayfalar ZoomPane ile yakınlaşır (Ctrl + kaydırma, iki parmak, düğmeler) | Claude Code |
 | 2026-12-29 | manifest.webmanifest'te theme_color bilerek yok: Android, alttaki gezinme çubuğunu ona boyar ve koyu temada açık renk kalır; üst çubuğu index.html'deki theme-color belirler | Claude Code |
 | 2026-12-29 | Ana sayfada dosya yalnızca işaretli alana bırakılır, tam ekran örtü kaldırıldı (HomeDrop.tsx) | Claude Code |
+| 2026-12-29 | Toplu dönüşüm (useBatch.ts, BatchList.tsx): Word, Excel, PowerPoint'ten PDF, PDF sıkıştır, PDF'ten Word/Excel, PDF parolası, videodan ses | Claude Code |
 
 ---
 

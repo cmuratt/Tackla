@@ -49,7 +49,22 @@ const SUGGESTIONS: Record<FileKind, string[]> = {
 };
 
 /** Birden çok dosyayla açılabilen araçlar, öneri sırasıyla */
-const MULTIPLE = ['pdf-merger', 'pdf-pages', 'image-converter', 'image-to-pdf', 'document-scanner', 'image-collage', 'audio-editor'];
+const MULTIPLE = [
+  'pdf-merger',
+  'pdf-pages',
+  'pdf-compress',
+  'pdf-to-office',
+  'pdf-password',
+  'image-converter',
+  'image-to-pdf',
+  'document-scanner',
+  'image-collage',
+  'word-to-pdf',
+  'excel-to-pdf',
+  'powerpoint-to-pdf',
+  'audio-editor',
+  'video-to-audio',
+];
 
 export function suggestTools(files: { name: string; type?: string }[]): Tool[] {
   const kinds = new Set(files.map(fileKind));
