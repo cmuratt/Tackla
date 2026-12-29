@@ -33,6 +33,8 @@ export default function PdfToOffice() {
     setStatus(t('Dosya okunuyor'));
     try {
       const pages = await readPdf(next, (percent) => setStatus(t('%{0}', percent)));
+      const guess = (await import('./excel')).guessMark(pages);
+      if (guess) setMark(guess);
       setFile({ name: next.name, pages });
     } catch (err) {
       setFile(null);
@@ -142,7 +144,7 @@ export default function PdfToOffice() {
           </div>
         )}
         <p className="text-sm text-muted">
-          {t('Yazılar, başlıklar ve tablolar düzenlenebilir olarak aktarılır. Resimler ve sayfanın birebir görünümü aktarılmaz.')}
+          {t('Yazılar ve tablolar düzenlenebilir olur, grafikler ve resimler Word’e görsel olarak eklenir. Karmaşık sayfalarda düzen biraz kayabilir.')}
         </p>
       </div>
     </ToolLayout>

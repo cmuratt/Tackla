@@ -1448,8 +1448,8 @@ export const en = {
   'Excel dosyasını indir': 'Download Excel file',
   "Word'e çevir": 'Convert to Word',
   "Excel'e çevir": 'Convert to Excel',
-  'Yazılar, başlıklar ve tablolar düzenlenebilir olarak aktarılır. Resimler ve sayfanın birebir görünümü aktarılmaz.': 'Text, headings and tables stay editable. Images and the exact page look are not carried over.',
   'Tablo': 'Table',
+  'Yazılar ve tablolar düzenlenebilir olur, grafikler ve resimler Word’e görsel olarak eklenir. Karmaşık sayfalarda düzen biraz kayabilir.': 'Text and tables become editable, and charts and images are added to Word as pictures. Complex pages may shift slightly.',
 
   // ─── PowerPoint'ten PDF ────────────────────────────────────────────────────
   "PowerPoint'ten PDF": 'PowerPoint to PDF',
