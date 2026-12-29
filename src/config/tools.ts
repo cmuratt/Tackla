@@ -285,6 +285,16 @@ export const tools: Tool[] = [
     tags: ['powerpoint', 'pptx', 'ppt', 'sunum', 'slayt', 'çevir', 'convert'],
     isNew: true,
   },
+  {
+    id: 'pdf-password',
+    title: 'PDF Parolası',
+    description: 'PDF dosyasına parola koyun veya parolasını kaldırın.',
+    category: 'pdf',
+    path: '/tools/pdf-password',
+    icon: 'LockKeyhole',
+    tags: ['pdf', 'parola', 'şifre', 'kilitle', 'kilit aç', 'şifre kaldır', 'password', 'unlock', 'encrypt'],
+    isNew: true,
+  },
 
   // ──────────────────────────────────────────────
   // IMAGE TOOLS

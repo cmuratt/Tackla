@@ -21,7 +21,7 @@ export async function openPdf(file: File): Promise<{ data: ArrayBuffer; view: Pd
   } catch (err) {
     const isEncrypted = (err as Error).message.includes('encrypted');
     throw new Error(
-      isEncrypted ? t('"{0}" parola korumalı, açılamadı.', file.name) : t('"{0}" açılamadı. Dosya bozuk olabilir.', file.name),
+      isEncrypted ? t('"{0}" parola korumalı. Önce PDF Parolası aracıyla parolasını kaldırın.', file.name) : t('"{0}" açılamadı. Dosya bozuk olabilir.', file.name),
       { cause: err }
     );
   }

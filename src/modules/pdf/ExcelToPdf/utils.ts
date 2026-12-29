@@ -49,7 +49,7 @@ export async function readWorkbook(file: File): Promise<Sheet[]> {
   } catch (err) {
     const isEncrypted = /password|encrypt/i.test((err as Error).message);
     throw new Error(
-      isEncrypted ? t('"{0}" parola korumalı, açılamadı.', file.name) : t('"{0}" açılamadı. Dosya bozuk olabilir.', file.name),
+      isEncrypted ? t('"{0}" parola korumalı. Önce PDF Parolası aracıyla parolasını kaldırın.', file.name) : t('"{0}" açılamadı. Dosya bozuk olabilir.', file.name),
       { cause: err }
     );
   }

@@ -172,7 +172,7 @@ export async function readPdf(file: File, onProgress: (percent: number) => void)
     return pages;
   } catch (err) {
     if (err instanceof Error && err.name === 'PasswordException') {
-      throw new Error(t('Bu PDF parola korumalı, açılamıyor.'), { cause: err });
+      throw new Error(t('Bu PDF parola korumalı. Önce PDF Parolası aracıyla parolasını kaldırın.'), { cause: err });
     }
     if (err instanceof Error && err.name === 'InvalidPDFException') {
       throw new Error(t('Bu dosya PDF olarak okunamadı.'), { cause: err });
