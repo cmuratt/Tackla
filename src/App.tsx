@@ -2,6 +2,7 @@ import { Suspense, lazy, useEffect } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { Header } from './components/layout/Header';
 import { Footer } from './components/layout/Footer';
+import { ScrollToTop } from './components/layout/ScrollToTop';
 import { PageLoader } from './components/common/Loaders';
 import { applyTheme, usePreferences } from './config/preferences';
 import { t } from './i18n';
@@ -70,6 +71,7 @@ export default function App() {
 
   return (
     <BrowserRouter basename={import.meta.env.BASE_URL}>
+      <ScrollToTop />
       <div className="flex flex-col min-h-screen">
         <Header />
 
