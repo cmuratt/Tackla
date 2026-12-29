@@ -155,6 +155,14 @@ Tüm dosya işlemleri aşağıdaki tarayıcı API'leri içinde kalmalıdır:
 
 ---
 
+### Office motoru (`src/office/`, `public/office/`)
+
+Word, Excel ve PowerPoint'ten PDF araçları tarayıcıda çalışan LibreOffice'i (WebAssembly) ortak kullanır; modüller arası import yasağının dışında, `components/common` gibi paylaşılan koddur.
+
+- Motor paylaşımlı bellek ister. GitHub Pages özel başlık gönderemediği için `public/isolate.js` (service worker) bütün siteye COOP/COEP başlıklarını ekler. Bu yüzden başka siteden CORS'suz görsel, betik veya iframe **yüklenmez**; zaten eklenmemelidir.
+- Service worker yalnızca Office aracı açılınca kurulur ve sayfayı bir kez yeniler. Desteklemeyen tarayıcıda modülün `utils.ts`'indeki sade dönüştürücü çalışır.
+- `soffice.js`'teki iş parçacığı havuzu ve başlangıç belleği elle değiştirildi (`public/office/README.md`). Dosyalar güncellenirse aynı değişiklikler tekrar yapılmalı ve `engine.ts`'teki `VERSION` artırılmalıdır.
+
 ## Kural 6 — Stil (Styling)
 
 - Tüm stiller **Tailwind CSS** utility sınıfları ile yazılmalıdır.
@@ -272,6 +280,13 @@ Kullanıcının gördüğü her metin `t()` ile yazılır (`src/i18n`). Anahtar 
 | 2026-12-29 | Nesne silme (ObjectRemover), MI-GAN + onnxruntime-web | Claude Code |
 | 2026-12-29 | Medya bilgisi (media-info) tamamlandı, mediabunny | Claude Code |
 | 2026-12-29 | Medya bilgisi Dosya Bilgisi oldu: görsel, PDF, Office, kod, arşiv, yazı tipi ve program okuyucuları (exifreader) | Claude Code |
+| 2026-12-29 | Kayıt aracı: birden çok kayıt, kırpma, ses düzeyi, silme | Claude Code |
+| 2026-12-29 | Kronometre: sayfaya yay ve tam ekran | Claude Code |
+| 2026-12-29 | Arka plan silme: ISNet + MODNet, fırçayla düzeltme | Claude Code |
+| 2026-12-29 | Fotoğraf büyütme: sürgülü önce/sonra önizlemesi | Claude Code |
+| 2026-12-29 | Word, Excel, PowerPoint'ten PDF: LibreOffice WASM (src/office, public/office, public/isolate.js) | Claude Code |
+| 2026-12-29 | PDF'ten Word/Excel: resim, renk, çizgili tablo, sütun ve slayt desteği | Claude Code |
+| 2026-12-29 | PDF sıkıştırma: maske, paletli görsel, yinelenen ve kullanılmayan veri | Claude Code |
 
 ---
 

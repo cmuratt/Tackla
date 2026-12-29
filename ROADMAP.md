@@ -8,7 +8,7 @@ Tamamen tarayıcıda çalışan, GitHub Pages'te yayınlanan araç seti. Araç e
 
 Listedeki bütün araçlar bitti. Yeni fikirler buraya eklenir.
 
-Word ve PowerPoint dönüşümünün kalitesi yetmezse seçenek: tarayıcıda çalışan LibreOffice (WebAssembly), ama paketi çok büyük (npm'deki bir sürüm açılmış ~250 MB).
+Word, Excel ve PowerPoint'ten PDF, tarayıcıda çalışan LibreOffice ile yapılır (ilk kullanımda ~60 MB iner).
 
 ## Bitenler
 
