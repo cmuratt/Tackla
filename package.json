@@ -16,6 +16,7 @@
     "diff": "^9.0.0",
     "docx": "^9.22.0",
     "docx-preview": "^0.4.1",
+    "exifreader": "^4.60.1",
     "gifenc": "^1.0.3",
     "heic-to": "^1.6.7",
     "jsqr": "^1.4.0",

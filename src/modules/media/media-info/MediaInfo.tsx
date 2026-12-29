@@ -4,22 +4,22 @@ import { Notice } from '../../../components/common/Notice';
 import { ToolLayout } from '../../../components/layout/ToolLayout';
 import { getToolById } from '../../../config/tools';
 import { t } from '../../../i18n';
-import { readInfo, type InfoGroup } from './utils';
+import { readInfo, type FileInfo } from './utils';
 
 const tool = getToolById('media-info')!;
 
 export default function MediaInfo() {
   const [name, setName] = useState('');
-  const [groups, setGroups] = useState<InfoGroup[] | null>(null);
+  const [info, setInfo] = useState<FileInfo | null>(null);
   const [isBusy, setIsBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const open = async ([file]: File[]) => {
     setError(null);
-    setGroups(null);
+    setInfo(null);
     setIsBusy(true);
     try {
-      setGroups(await readInfo(file));
+      setInfo(await readInfo(file));
       setName(file.name);
     } catch (err) {
       setError((err as Error).message);
@@ -37,22 +37,23 @@ export default function MediaInfo() {
           </Notice>
         )}
         <FileDrop
-          accept="video/*,audio/*,.mkv,.mov"
-          compact={groups !== null}
+          accept="*"
+          compact={info !== null}
           disabled={isBusy}
-          title={groups ? name : isBusy ? t('Dosya okunuyor') : t('Video veya ses dosyasını buraya sürükleyin')}
-          hint={t('MP4, MOV, MKV, WebM, MP3, WAV, OGG ve FLAC açılır.')}
-          buttonLabel={groups ? t('Başka dosya seç') : t('Dosya seç')}
+          title={info ? name : isBusy ? t('Dosya okunuyor') : t('Herhangi bir dosyayı buraya sürükleyin')}
+          hint={t('Fotoğraf, video, ses, PDF, Word, Excel, PowerPoint, kod, arşiv, yazı tipi ve daha fazlası.')}
+          buttonLabel={info ? t('Başka dosya seç') : t('Dosya seç')}
           onFiles={open}
         />
-        {groups?.map((group, index) => (
+        {info?.note && <p className="surface p-4 text-sm text-muted">{info.note}</p>}
+        {info?.groups.map((group, index) => (
           <section key={index} className="surface p-5">
             <h2 className="mb-3 font-semibold">{group.title}</h2>
             <dl className="divide-y divide-line">
-              {group.rows.map(([label, value]) => (
-                <div key={label} className="flex justify-between gap-4 py-2 text-sm">
-                  <dt className="text-muted">{label}</dt>
-                  <dd className="text-right font-medium">{value}</dd>
+              {group.rows.map(([label, value], row) => (
+                <div key={row} className="flex justify-between gap-4 py-2 text-sm">
+                  <dt className="shrink-0 text-muted">{label}</dt>
+                  <dd className="min-w-0 text-right font-medium [overflow-wrap:anywhere]">{value}</dd>
                 </div>
               ))}
             </dl>

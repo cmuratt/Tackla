@@ -271,6 +271,7 @@ Kullanıcının gördüğü her metin `t()` ile yazılır (`src/i18n`). Anahtar 
 | 2026-12-29 | PowerPoint'ten PDF (PowerPointToPdf), pptx-glimpse ile SVG, slayt başına bir görsel sayfa | Claude Code |
 | 2026-12-29 | Nesne silme (ObjectRemover), MI-GAN + onnxruntime-web | Claude Code |
 | 2026-12-29 | Medya bilgisi (media-info) tamamlandı, mediabunny | Claude Code |
+| 2026-12-29 | Medya bilgisi Dosya Bilgisi oldu: görsel, PDF, Office, kod, arşiv, yazı tipi ve program okuyucuları (exifreader) | Claude Code |
 
 ---
 

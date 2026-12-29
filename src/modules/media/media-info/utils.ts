@@ -1,88 +1,98 @@
-import { locale, t } from '../../../i18n';
+import { t } from '../../../i18n';
+import { formatDate, formatSize, group, type InfoGroup } from './format';
 
-export interface InfoGroup {
-  title: string;
-  rows: [label: string, value: string][];
-}
+type Kind = 'image' | 'svg' | 'media' | 'pdf' | 'zip' | 'ole' | 'font' | 'program' | 'email' | 'text' | 'other';
 
-const number = (value: number, digits = 0) => value.toLocaleString(locale(), { maximumFractionDigits: digits });
-
-function formatSize(bytes: number): string {
-  if (bytes < 1024 * 1024) return `${number(bytes / 1024, 1)} KB`;
-  return `${number(bytes / 1024 / 1024, 1)} MB`;
-}
-
-function formatDuration(seconds: number): string {
-  const total = Math.round(seconds);
-  const parts = [Math.floor(total / 3600), Math.floor(total / 60) % 60, total % 60];
-  return (parts[0] ? parts : parts.slice(1)).map((part) => String(part).padStart(2, '0')).join(':');
-}
-
-const formatBitrate = (bits: number) =>
-  bits >= 1_000_000 ? `${number(bits / 1_000_000, 1)} Mbps` : `${number(bits / 1000)} kbps`;
-
-function ratioName(width: number, height: number): string {
-  const known: [number, string][] = [[16 / 9, '16:9'], [9 / 16, '9:16'], [4 / 3, '4:3'], [3 / 4, '3:4'], [1, '1:1'], [21 / 9, '21:9']];
-  const match = known.find(([ratio]) => Math.abs(ratio - width / height) < 0.02);
-  return match ? ` (${match[1]})` : '';
-}
-
-const CODECS: Record<string, string> = {
-  avc: 'H.264 (AVC)', hevc: 'H.265 (HEVC)', vp8: 'VP8', vp9: 'VP9', av1: 'AV1',
-  aac: 'AAC', mp3: 'MP3', opus: 'Opus', vorbis: 'Vorbis', flac: 'FLAC', ac3: 'AC-3', eac3: 'E-AC-3',
+const EXTENSIONS: Partial<Record<Kind, string>> = {
+  image: 'jpg jpeg jpe jfif png apng gif webp avif bmp ico tif tiff heic heif psd dng cr2 cr3 nef arw orf rw2 raf pef srw jxl',
+  media: 'mp4 m4v mov mkv webm avi wmv flv 3gp mpg mpeg ts m2ts mp3 m4a m4b aac wav ogg oga opus flac wma aiff amr',
+  zip: 'zip docx docm dotx xlsx xlsm xltx pptx pptm ppsx odt ods odp odg epub jar apk',
+  ole: 'doc dot xls xlt ppt pps msi',
+  font: 'ttf otf ttc woff woff2',
+  program: 'exe dll sys scr ocx',
+  email: 'eml',
+  pdf: 'pdf',
+  svg: 'svg',
 };
 
-const codecName = (codec: string | null) =>
-  codec ? (CODECS[codec] ?? (codec.startsWith('pcm') ? `PCM (${codec.slice(4)})` : codec)) : t('Bilinmiyor');
+const kindByExtension = new Map(
+  Object.entries(EXTENSIONS).flatMap(([kind, list]) => list.split(' ').map((extension) => [extension, kind as Kind] as const))
+);
 
-export async function readInfo(file: File): Promise<InfoGroup[]> {
-  const media = await import('mediabunny');
-  const input = new media.Input({ formats: media.ALL_FORMATS, source: new media.BlobSource(file) });
+const FORMAT_NAMES: Record<string, string> = {
+  jpg: 'JPEG', jpeg: 'JPEG', jfif: 'JPEG', tif: 'TIFF', tiff: 'TIFF', heic: 'HEIC (iPhone)', psd: 'Photoshop',
+  docx: 'Microsoft Word', doc: 'Microsoft Word 97-2003', xlsx: 'Microsoft Excel', xls: 'Microsoft Excel 97-2003',
+  pptx: 'Microsoft PowerPoint', ppt: 'Microsoft PowerPoint 97-2003',
+  odt: 'OpenDocument Text', ods: 'OpenDocument Spreadsheet', odp: 'OpenDocument Presentation',
+  exe: 'Windows EXE', dll: 'Windows DLL', apk: 'Android APK', '7z': '7-Zip',
+};
+
+const starts = (bytes: Uint8Array, text: string, offset = 0) =>
+  [...text].every((char, i) => bytes[offset + i] === char.charCodeAt(0));
+
+/** Uzantı yanlış olabilir; tanınan imza varsa o belirler */
+function kindBySignature(bytes: Uint8Array): Kind | null {
+  if (starts(bytes, '%PDF')) return 'pdf';
+  if (starts(bytes, 'PK\x03\x04') || starts(bytes, 'PK\x05\x06')) return 'zip';
+  if (starts(bytes, '\xd0\xcf\x11\xe0')) return 'ole';
+  if (starts(bytes, '\xff\xd8\xff') || starts(bytes, '\x89PNG') || starts(bytes, 'GIF8') || starts(bytes, '8BPS')) return 'image';
+  if (starts(bytes, 'RIFF')) return starts(bytes, 'WEBP', 8) ? 'image' : 'media';
+  if (starts(bytes, 'ftyp', 4)) return /^(hei|hev|mif|msf|avi)/.test(String.fromCharCode(...bytes.slice(8, 11))) ? 'image' : 'media';
+  if (starts(bytes, 'OggS') || starts(bytes, 'fLaC') || starts(bytes, 'ID3') || starts(bytes, '\x1a\x45\xdf\xa3')) return 'media';
+  if (starts(bytes, 'MZ')) return 'program';
+  if (starts(bytes, 'wOF') || starts(bytes, 'OTTO') || starts(bytes, 'ttcf') || starts(bytes, '\0\x01\0\0\0')) return 'font';
+  return null;
+}
+
+async function detect(file: File, extension: string): Promise<Kind> {
+  const { isKnownText } = await import('./readers/text');
+  const bytes = new Uint8Array(await file.slice(0, 4096).arrayBuffer());
+  const isBinary = bytes.includes(0) && !(bytes[0] === 0xff && bytes[1] === 0xfe) && !(bytes[0] === 0xfe && bytes[1] === 0xff);
+  const known = kindByExtension.get(extension);
+  // .ts hem TypeScript hem video uzantısıdır
+  if (!isBinary && (isKnownText(extension) || known === undefined)) return kindBySignature(bytes) ?? 'text';
+  return kindBySignature(bytes) ?? known ?? 'other';
+}
+
+async function readDetails(file: File, kind: Kind, extension: string): Promise<InfoGroup[]> {
+  switch (kind) {
+    case 'image': return (await import('./readers/image')).readImage(file);
+    case 'svg': return (await import('./readers/image')).readSvg(file);
+    case 'media': return (await import('./readers/audioVideo')).readAudioVideo(file);
+    case 'pdf': return (await import('./readers/pdf')).readPdf(file);
+    case 'zip': return (await import('./readers/zip')).readZip(file);
+    case 'ole': return (await import('./readers/legacyOffice')).readLegacyOffice(file);
+    case 'font': return (await import('./readers/binary')).readFont(file);
+    case 'program': return (await import('./readers/binary')).readProgram(file);
+    case 'email': return (await import('./readers/text')).readEmail(file);
+    case 'text': return (await import('./readers/text')).readText(file, extension);
+    default: return [];
+  }
+}
+
+export interface FileInfo {
+  groups: InfoGroup[];
+  /** Türe özel bilgi okunamadıysa neden */
+  note: string | null;
+}
+
+export async function readInfo(file: File): Promise<FileInfo> {
+  const extension = /\.([^.]+)$/.exec(file.name)?.[1].toLowerCase() ?? '';
+  const kind = await detect(file, extension);
+  const common = group(t('Dosya'), [
+    [t('Ad'), file.name],
+    [t('Tür'), FORMAT_NAMES[extension] ?? (extension.toUpperCase() || t('Bilinmiyor'))],
+    [t('Dosya boyutu'), formatSize(file.size)],
+    [t('Bu cihazda son değişiklik'), formatDate(new Date(file.lastModified))],
+  ]);
   try {
-    const format = await input.getFormat();
-    const duration = await input.computeDuration();
-    const groups: InfoGroup[] = [
-      {
-        title: t('Dosya'),
-        rows: [
-          [t('Biçim'), format.name],
-          [t('Dosya boyutu'), formatSize(file.size)],
-          [t('Süre'), formatDuration(duration)],
-          ...(duration > 0 ? [[t('Toplam bit hızı'), formatBitrate((file.size * 8) / duration)] as [string, string]] : []),
-        ],
-      },
-    ];
-    for (const track of await input.getTracks()) {
-      // Bütün dosyayı taramamak için ilk paketlerden ölçülür
-      const stats = await track.computePacketStats(300);
-      const rows: [string, string][] = [[t('Kodek'), codecName(await track.getCodec())]];
-      if (track.isVideoTrack()) {
-        const [width, height, rotation] = await Promise.all([
-          track.getDisplayWidth(),
-          track.getDisplayHeight(),
-          track.getRotation(),
-        ]);
-        rows.push(
-          [t('Çözünürlük'), `${width} x ${height}${ratioName(width, height)}`],
-          [t('Kare hızı'), t('{0} kare/sn', number(stats.averagePacketRate, 2))],
-          [t('Bit hızı'), formatBitrate(stats.averageBitrate)]
-        );
-        if (rotation) rows.push([t('Döndürme'), `${rotation}°`]);
-        groups.push({ title: t('Görüntü'), rows });
-      } else if (track.isAudioTrack()) {
-        const channels = await track.getNumberOfChannels();
-        rows.push(
-          [t('Örnekleme hızı'), `${number((await track.getSampleRate()) / 1000, 1)} kHz`],
-          [t('Kanal'), channels === 1 ? t('Mono') : channels === 2 ? t('Stereo') : String(channels)],
-          [t('Bit hızı'), formatBitrate(stats.averageBitrate)]
-        );
-        groups.push({ title: t('Ses izi'), rows });
-      }
-    }
-    return groups;
+    const details = await readDetails(file, kind, extension);
+    return {
+      groups: [...common, ...details],
+      note: details.length === 0 ? t('Bu dosya türü için başka bilgi okunamıyor.') : null,
+    };
   } catch (err) {
-    throw new Error(t('"{0}" açılamadı. Dosya bozuk olabilir.', file.name), { cause: err });
-  } finally {
-    input.dispose();
+    console.warn('Dosya bilgisi okunamadı', err);
+    return { groups: common, note: t('Dosyanın içi okunamadı, bozuk olabilir.') };
   }
 }

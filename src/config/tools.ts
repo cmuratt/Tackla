@@ -385,12 +385,12 @@ export const tools: Tool[] = [
   // ──────────────────────────────────────────────
   {
     id: 'media-info',
-    title: 'Medya Bilgisi',
-    description: 'Video ve ses dosyalarının çözünürlük, kodek ve bit hızı bilgileri.',
+    title: 'Dosya Bilgisi',
+    description: 'Bir dosyanın boyutunu, sahibini, tarihlerini ve teknik bilgilerini görün.',
     category: 'media',
     path: '/tools/media-info',
     icon: 'Info',
-    tags: ['video', 'ses', 'audio', 'codec', 'bilgi', 'metadata'],
+    tags: ['medya', 'video', 'ses', 'foto', 'exif', 'yazar', 'kim', 'word', 'kod', 'codec', 'bilgi', 'metadata', 'file', 'info'],
   },
   {
     id: 'recorder',
