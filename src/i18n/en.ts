@@ -1276,6 +1276,10 @@ export const en = {
   '{0}_kucuk.pdf': '{0}_small.pdf',
   'Bu PDF zaten küçük, daha fazla sıkıştırılamadı.': 'This PDF is already small and could not be compressed further.',
   'Yalnızca görseller küçültülür. Yazılar net ve seçilebilir kalır.': 'Only images are reduced. Text stays sharp and selectable.',
+  'Hepsini sıkıştır': 'Compress all',
+  '{0} → {1} (%{2} küçüldü)': '{0} → {1} ({2}% smaller)',
+  'Zaten küçük, olduğu gibi bırakıldı': 'Already small, left as is',
+  'tackla_kucuk_pdf.zip': 'tackla_small_pdf.zip',
 
   // ─── Ses kırp ve birleştir ─────────────────────────────────────────────────
   'Ses Kırp ve Birleştir': 'Trim and Join Audio',

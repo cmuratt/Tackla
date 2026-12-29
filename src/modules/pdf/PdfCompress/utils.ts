@@ -258,6 +258,7 @@ export async function compressPdf(
   let doc: PDFDocument;
   try {
     doc = await PDFDocument.load(await file.arrayBuffer(), { updateMetadata: false });
+    doc.getPageCount(); // Kökü bozuk dosya ancak sayfalara bakınca hata verir
   } catch (err) {
     const isEncrypted = (err as Error).message.includes('encrypted');
     throw new Error(
