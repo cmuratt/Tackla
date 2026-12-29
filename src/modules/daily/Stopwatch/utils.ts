@@ -1,5 +1,8 @@
 const pad = (value: number) => String(value).padStart(2, '0');
 
+/** Büyük görünümde yazı, metin uzunluğuna göre ekranı doldurur */
+export const largeText = (text: string) => ({ fontSize: `min(${Math.floor(140 / text.length)}vw, 60vh)`, lineHeight: 1 });
+
 /** Kronometre: 1:02:03,45 */
 export function formatPrecise(ms: number, separator: string): string {
   const hundredths = Math.floor(ms / 10) % 100;

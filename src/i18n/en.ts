@@ -1053,6 +1053,11 @@ export const en = {
   'Mod': 'Mode',
   'Kronometre': 'Stopwatch',
   'Geri sayım': 'Timer',
+  'Sekmeler görünür kalır': 'Browser tabs stay visible',
+  'Küçült': 'Shrink',
+  'Sayfaya yay': 'Fill the page',
+  'Tam ekrandan çık': 'Exit full screen',
+  'Tam ekran': 'Full screen',
 
   // ─── Çekiliş ───────────────────────────────────────────────────────────────
   'Çekiliş': 'Raffle',

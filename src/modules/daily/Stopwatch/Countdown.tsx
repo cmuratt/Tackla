@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { Pause, Play, RotateCcw } from 'lucide-react';
 import { t } from '../../../i18n';
-import { formatClock, scheduleAlarm } from './utils';
+import { formatClock, largeText, scheduleAlarm } from './utils';
 
 const PRESETS = [1, 5, 10, 25, 45];
 type Status = 'idle' | 'running' | 'paused' | 'done';
 
-export function Countdown() {
+export function Countdown({ isLarge }: { isLarge: boolean }) {
   const [fields, setFields] = useState({ hours: '0', minutes: '5', seconds: '0' });
   const [status, setStatus] = useState<Status>('idle');
   const [left, setLeft] = useState(0);
@@ -111,10 +111,16 @@ export function Countdown() {
     );
   }
 
+  const clock = formatClock(Math.ceil(left / 1000));
+
   return (
     <>
-      <p className="display text-center text-6xl tabular-nums sm:text-8xl" role="timer">
-        {formatClock(Math.ceil(left / 1000))}
+      <p
+        className={`display text-center tabular-nums ${isLarge ? '' : 'text-6xl sm:text-8xl'}`}
+        style={isLarge ? largeText(clock) : undefined}
+        role="timer"
+      >
+        {clock}
       </p>
       <p className="h-6 font-semibold" role="status">
         {status === 'done' ? t('Süre doldu!') : status === 'paused' ? t('Duraklatıldı') : ''}

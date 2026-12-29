@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { Flag, Pause, Play, RotateCcw } from 'lucide-react';
 import { isEnglish, t } from '../../../i18n';
-import { formatPrecise } from './utils';
+import { formatPrecise, largeText } from './utils';
 
-export function Chronometer() {
+export function Chronometer({ isLarge }: { isLarge: boolean }) {
   const [isRunning, setIsRunning] = useState(false);
   const [ms, setMs] = useState(0);
   const [laps, setLaps] = useState<number[]>([]);
@@ -40,7 +40,11 @@ export function Chronometer() {
 
   return (
     <>
-      <p className="display text-center text-5xl tabular-nums sm:text-7xl" role="timer">
+      <p
+        className={`display text-center tabular-nums ${isLarge ? '' : 'text-5xl sm:text-7xl'}`}
+        style={isLarge ? largeText(format(ms)) : undefined}
+        role="timer"
+      >
         {format(ms)}
       </p>
       <div className="flex flex-wrap justify-center gap-3">
@@ -62,7 +66,7 @@ export function Chronometer() {
         )}
       </div>
       {laps.length > 0 && (
-        <ol className="max-h-80 w-full divide-y divide-line overflow-y-auto border-t border-line">
+        <ol className={`${isLarge ? 'max-h-[22vh] max-w-2xl' : 'max-h-80'} w-full divide-y divide-line overflow-y-auto border-t border-line`}>
           {laps.map((lap, index) => (
             <li key={lap} className="grid grid-cols-3 gap-2 py-2.5 tabular-nums">
               <span className="text-muted">{t('{0}. tur', String(laps.length - index))}</span>
