@@ -45,6 +45,25 @@ function askWorker(worker: Worker, request: FillRequest): Promise<Uint8Array> {
   });
 }
 
+/** Kare pencerede toplam; pencere kaydırıldığı için yarıçap süreyi etkilemez */
+function boxSum(source: Float32Array, width: number, height: number, radius: number): Float32Array {
+  const pass = (input: Float32Array, length: number, lines: number, step: number, lineStep: number) => {
+    const output = new Float32Array(input.length);
+    for (let line = 0; line < lines; line++) {
+      const base = line * lineStep;
+      let sum = 0;
+      for (let i = 0; i < Math.min(radius, length); i++) sum += input[base + i * step];
+      for (let i = 0; i < length; i++) {
+        if (i + radius < length) sum += input[base + (i + radius) * step];
+        if (i - radius - 1 >= 0) sum -= input[base + (i - radius - 1) * step];
+        output[base + i * step] = sum;
+      }
+    }
+    return output;
+  };
+  return pass(pass(source, width, height, 1, width), height, width, width, 1);
+}
+
 /** Boyanan yeri çevresine göre doldurur; hiçbir yer boyanmamışsa null döner. */
 export async function fillPainted(
   photo: HTMLCanvasElement,
@@ -77,18 +96,31 @@ export async function fillPainted(
   ctx.drawImage(photo, 0, 0);
   const area = ctx.getImageData(x0, y0, w, h);
   const count = w * h;
+  const inside = new Float32Array(count);
+  for (let i = 0; i < count; i++) {
+    const x = x0 + (i % w);
+    const y = y0 + Math.floor(i / w);
+    inside[i] = paint[(y * width + x) * 4 + 3] < 40 ? 0 : 1;
+  }
+  // Fırça nesnenin kenarını tam örtmez; pay bırakılmazsa ince bir hayalet çizgi kalır
+  const grow = Math.max(4, Math.round(Math.max(w, h) / 90));
+  const grown = boxSum(inside, w, h, grow).map((sum) => (sum > 0.5 ? 1 : 0));
+  const softness = Math.max(1, Math.floor(grow / 2));
+  const windowSize = (softness * 2 + 1) ** 2;
+  const blend = boxSum(grown, w, h, softness).map((sum, i) => (inside[i] ? 1 : Math.min(1, sum / windowSize)));
+
   const pixels = new Uint8Array(count * 3);
   const mask = new Uint8Array(count);
   for (let i = 0; i < count; i++) {
     for (let channel = 0; channel < 3; channel++) pixels[channel * count + i] = area.data[i * 4 + channel];
-    const x = x0 + (i % w);
-    const y = y0 + Math.floor(i / w);
-    mask[i] = paint[(y * width + x) * 4 + 3] < 40 ? 255 : 0;
+    mask[i] = grown[i] ? 0 : 255;
   }
   const modelUrl = new URL(`${import.meta.env.BASE_URL}models/migan-pipeline-v2.onnx`, window.location.origin).href;
   const output = await askWorker(worker, { modelUrl, pixels, mask, width: w, height: h });
   for (let i = 0; i < count; i++) {
-    for (let channel = 0; channel < 3; channel++) area.data[i * 4 + channel] = output[channel * count + i];
+    for (let channel = 0; channel < 3; channel++) {
+      area.data[i * 4 + channel] += (output[channel * count + i] - area.data[i * 4 + channel]) * blend[i];
+    }
   }
   ctx.putImageData(area, x0, y0);
   return canvas;
