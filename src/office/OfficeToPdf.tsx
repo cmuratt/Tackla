@@ -1,7 +1,9 @@
 import { useEffect, useState, type FC } from 'react';
 import { Download, type LucideIcon } from 'lucide-react';
+import { BatchList } from '../components/common/BatchList';
 import { FileDrop } from '../components/common/FileDrop';
 import { Notice } from '../components/common/Notice';
+import { useBatch, type BatchTask } from '../components/common/useBatch';
 import { ToolLayout } from '../components/layout/ToolLayout';
 import { useAnnouncedResult } from '../config/result';
 import { t } from '../i18n';
@@ -26,6 +28,8 @@ interface Result {
   isSimple: boolean;
 }
 
+const pdfName = (file: File) => `${file.name.replace(/\.[^.]+$/, '')}.pdf`;
+
 /** Word'den ve PowerPoint'ten PDF araçlarının ortak sayfası */
 export const OfficeToPdf: FC<OfficeToPdfProps> = ({
   tool,
@@ -37,11 +41,12 @@ export const OfficeToPdf: FC<OfficeToPdfProps> = ({
   fallbackExtension,
 }) => {
   const engine = useOfficeEngine();
+  const batch = useBatch(accept);
   const [file, setFile] = useState<File | null>(null);
   const [status, setStatus] = useState<string | null>(null);
   const [result, setResult] = useState<Result | null>(null);
   const [error, setError] = useState<string | null>(null);
-  useAnnouncedResult(result?.url, `${file?.name.replace(/\.[^.]+$/, '')}.pdf`);
+  useAnnouncedResult(result?.url, file ? pdfName(file) : '');
 
   useEffect(
     () => () => {
@@ -50,22 +55,28 @@ export const OfficeToPdf: FC<OfficeToPdfProps> = ({
     [result]
   );
 
+  const convert = async (source: File, onStatus: (text: string) => void) => {
+    const pdf = await engine.convert(source, onStatus);
+    if (pdf) return { blob: pdf, pages: await pageCount(pdf), isSimple: false };
+    if (!source.name.toLowerCase().endsWith(fallbackExtension)) {
+      throw new Error(t('Bu tarayıcı yalnızca {0} dosyalarını çevirebiliyor. Bilgisayarda Chrome veya Edge deneyin.', fallbackExtension));
+    }
+    return { ...(await fallback(source, (percent) => onStatus(t('%{0}', percent)))), isSimple: true };
+  };
+
+  const task: BatchTask = async (source, onStatus) => {
+    const { blob, pages, isSimple } = await convert(source, onStatus);
+    return { blob, name: pdfName(source), note: t('{0} sayfa', pages), isPoor: isSimple };
+  };
+
   const run = async ([next]: File[]) => {
     setFile(next);
     setError(null);
     setResult(null);
     setStatus(t('Hazırlanıyor'));
     try {
-      const pdf = await engine.convert(next, setStatus);
-      if (pdf) {
-        setResult({ url: URL.createObjectURL(pdf), pages: await pageCount(pdf), isSimple: false });
-        return;
-      }
-      if (!next.name.toLowerCase().endsWith(fallbackExtension)) {
-        throw new Error(t('Bu tarayıcı yalnızca {0} dosyalarını çevirebiliyor. Bilgisayarda Chrome veya Edge deneyin.', fallbackExtension));
-      }
-      const { blob, pages } = await fallback(next, (percent) => setStatus(t('%{0}', percent)));
-      setResult({ url: URL.createObjectURL(blob), pages, isSimple: true });
+      const { blob, pages, isSimple } = await convert(next, setStatus);
+      setResult({ url: URL.createObjectURL(blob), pages, isSimple });
     } catch (err) {
       setFile(null);
       setError(t('PDF oluşturulamadı: {0}', (err as Error).message));
@@ -74,7 +85,26 @@ export const OfficeToPdf: FC<OfficeToPdfProps> = ({
     }
   };
 
-  const isBusy = status !== null;
+  const open = (files: File[]) => {
+    if (files.length === 1 && !batch.isActive) {
+      run(files);
+      return;
+    }
+    setFile(null);
+    setResult(null);
+    setError(null);
+    batch.add(files);
+    batch.run(task);
+  };
+
+  const isBusy = status !== null || batch.isBusy;
+  const isSimple = result?.isSimple || batch.items.some((item) => item.output?.isPoor);
+  const simpleNotice = isSimple && (
+    <Notice tone="bad">
+      {t('Asıl dönüştürücü çalışmadı, sade sürümü kullanıldı: tablolar ve oklar kayabilir. Sayfayı yenileyip (F5) yeniden deneyin.')}{' '}
+      {t('Neden: {0}', engine.failure)}
+    </Notice>
+  );
 
   return (
     <ToolLayout tool={tool}>
@@ -86,20 +116,27 @@ export const OfficeToPdf: FC<OfficeToPdfProps> = ({
         )}
         <FileDrop
           accept={accept}
-          compact={file !== null}
+          multiple
+          compact={file !== null || batch.isActive}
           disabled={isBusy}
-          title={file ? file.name : dropTitle}
-          hint={hint}
-          buttonLabel={file ? t('Başka dosya seç') : t('Dosya seç')}
-          onFiles={run}
+          title={batch.isActive ? t('{0} dosya', batch.items.length) : file ? file.name : dropTitle}
+          hint={`${hint} ${t('Birden çok dosyayı birlikte seçebilirsiniz.')}`}
+          buttonLabel={batch.isActive ? t('Dosya ekle') : file ? t('Başka dosya seç') : t('Dosya seç')}
+          onFiles={open}
         />
+        {batch.isActive && (
+          <>
+            {simpleNotice}
+            <BatchList batch={batch} task={task} runLabel={t("Hepsini PDF'e çevir")} zipName={t('tackla_pdf.zip')} />
+          </>
+        )}
         {file && (
           <div className="surface flex flex-col items-center gap-4 p-6 text-center" role="status">
             <Icon size={32} className="text-enamel" />
             <p className="font-semibold">{result ? t('PDF hazır: {0} sayfa', result.pages) : status}</p>
             {result && (
               <div className="flex flex-wrap justify-center gap-3">
-                <a href={result.url} download={`${file.name.replace(/\.[^.]+$/, '')}.pdf`} className="btn-accent">
+                <a href={result.url} download={pdfName(file)} className="btn-accent">
                   <Download size={18} />
                   {t('PDF indir')}
                 </a>
@@ -108,12 +145,7 @@ export const OfficeToPdf: FC<OfficeToPdfProps> = ({
                 </a>
               </div>
             )}
-            {result?.isSimple && (
-              <Notice tone="bad">
-                {t('Asıl dönüştürücü çalışmadı, sade sürümü kullanıldı: tablolar ve oklar kayabilir. Sayfayı yenileyip (F5) yeniden deneyin.')}{' '}
-                {t('Neden: {0}', engine.failure)}
-              </Notice>
-            )}
+            {simpleNotice}
           </div>
         )}
         {engine.canAskFonts && (
@@ -124,6 +156,7 @@ export const OfficeToPdf: FC<OfficeToPdfProps> = ({
               onChange={async (isOn) => {
                 await engine.toggleFonts(isOn);
                 if (file && isOn) run([file]);
+                if (batch.isActive) batch.reset('all');
               }}
             />
           </div>
