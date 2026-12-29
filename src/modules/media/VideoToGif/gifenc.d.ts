@@ -1,13 +1,20 @@
 declare module 'gifenc' {
   export type Palette = number[][];
   export function quantize(data: Uint8ClampedArray, maxColors: number): Palette;
-  export function applyPalette(data: Uint8ClampedArray, palette: Palette): Uint8Array;
   export function GIFEncoder(): {
     writeFrame: (
       index: Uint8Array,
       width: number,
       height: number,
-      options: { palette: Palette; delay: number; repeat?: number }
+      options: {
+        /** Yalnızca ilk karede verilirse bütün GIF o paleti kullanır */
+        palette?: Palette;
+        delay: number;
+        repeat?: number;
+        transparent?: boolean;
+        transparentIndex?: number;
+        dispose?: number;
+      }
     ) => void;
     finish: () => void;
     bytes: () => Uint8Array<ArrayBuffer>;

@@ -289,6 +289,7 @@ Kullanıcının gördüğü her metin `t()` ile yazılır (`src/i18n`). Anahtar 
 | 2026-12-29 | PDF'ten Word/Excel: resim, renk, çizgili tablo, sütun ve slayt desteği | Claude Code |
 | 2026-12-29 | PDF sıkıştırma: maske, paletli görsel, yinelenen ve kullanılmayan veri | Claude Code |
 | 2026-12-29 | PowerPoint'ten PDF: tablo boyu, sığdırma oranı, eğri oklar, formüller ve yazı tipi eşleşmeleri | Claude Code |
+| 2026-12-29 | Videodan GIF: bütün karelere ortak palet, renk geçişlerinde karıştırma, sabit yerlerin yeniden çizilmemesi (palette.ts) | Claude Code |
 
 ---
 
