@@ -1488,6 +1488,11 @@ export const en = {
   "Excel'e çevir": 'Convert to Excel',
   'Tablo': 'Table',
   'Yazılar ve tablolar düzenlenebilir olur, grafikler ve resimler Word’e görsel olarak eklenir. Karmaşık sayfalarda düzen biraz kayabilir.': 'Text and tables become editable, and charts and images are added to Word as pictures. Complex pages may shift slightly.',
+  'Hepsini Word\'e çevir': 'Convert all to Word',
+  'Hepsini Excel\'e çevir': 'Convert all to Excel',
+  'Sayı yazımı her dosyada kendiliğinden bulunur.': 'The number format is detected for each file.',
+  'tackla_word.zip': 'tackla_word.zip',
+  'tackla_excel.zip': 'tackla_excel.zip',
 
   // ─── PowerPoint'ten PDF ────────────────────────────────────────────────────
   "PowerPoint'ten PDF": 'PowerPoint to PDF',
