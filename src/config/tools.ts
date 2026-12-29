@@ -369,6 +369,16 @@ export const tools: Tool[] = [
     tags: ['büyüt', 'netleştir', 'upscale', 'kalite', 'çözünürlük', 'enhance', 'hd'],
     isNew: true,
   },
+  {
+    id: 'object-remover',
+    title: 'Nesne Sil',
+    description: 'Fotoğraftaki istenmeyen nesne veya kişiyi boyayıp silin.',
+    category: 'image',
+    path: '/tools/object-remover',
+    icon: 'Eraser',
+    tags: ['nesne', 'kişi', 'sil', 'temizle', 'leke', 'yazı sil', 'object', 'remove', 'inpaint'],
+    isNew: true,
+  },
 
   // ──────────────────────────────────────────────
   // MEDIA TOOLS (placeholder — module coming soon)

@@ -1284,6 +1284,20 @@ export const en = {
   'Yalnızca .pptx desteklenir.': 'Only .pptx is supported.',
   'Her slayt bir sayfa olur ve yazılar resim olarak kaydedilir. Yazı tipleri benzerleriyle değişir, animasyonlar aktarılmaz.': 'Each slide becomes one page and text is saved as an image. Fonts are replaced with similar ones and animations are not included.',
 
+  // ─── Nesne silme ───────────────────────────────────────────────────────────
+  'Nesne Sil': 'Remove Object',
+  'Fotoğraftaki istenmeyen nesne veya kişiyi boyayıp silin.': 'Paint over an unwanted object or person in a photo to remove it.',
+  'Silme işlemi yapılamadı. İnternet bağlantınızı kontrol edip tekrar deneyin.': 'Could not remove it. Check your connection and try again.',
+  '{0}_temiz': '{0}_clean',
+  'Silinecek yeri boyayın': 'Paint the area to remove',
+  'Silinecek nesneyi veya kişiyi, gölgesiyle birlikte biraz taşırarak boyayın.': 'Paint over the object or person, including its shadow, going slightly past the edges.',
+  'Fırça boyutu': 'Brush size',
+  'Siliniyor': 'Removing',
+  'Boyanan yeri sil': 'Remove painted area',
+  'Boyayı temizle': 'Clear paint',
+  'Geri al': 'Undo',
+  'İlk kullanımda yaklaşık 30 MB model iner. Sade arka planlarda en iyi sonucu verir, iz kalırsa üstünden tekrar geçin.': 'About 30 MB is downloaded on first use. Works best on simple backgrounds. If a trace remains, go over it again.',
+
   // ─── İndirilen ve örnek dosya adları ──────────────────────────────────────
   'sayfa': 'page',
   'gorsel': 'images',
