@@ -1,17 +1,17 @@
 import { useEffect, useRef, useState } from 'react';
-import { Circle, Download, Pause, Play, Square } from 'lucide-react';
+import { Circle, Pause, Play, Square, Trash2 } from 'lucide-react';
 import { Notice } from '../../../components/common/Notice';
 import { Segmented } from '../../../components/common/Segmented';
 import { ToolLayout } from '../../../components/layout/ToolLayout';
 import { getToolById } from '../../../config/tools';
 import { t } from '../../../i18n';
+import { RecordingCard } from './RecordingCard';
 import type { Recording, RecordMode } from './types';
 import {
   canRecordAudio,
   canRecordScreen,
   captureError,
   fileNameFor,
-  formatBytes,
   formatDuration,
   openCapture,
   pickType,
@@ -27,12 +27,14 @@ export default function Recorder() {
   const [withMicrophone, setWithMicrophone] = useState(false);
   const [status, setStatus] = useState<Status>('idle');
   const [seconds, setSeconds] = useState(0);
-  const [recording, setRecording] = useState<Recording | null>(null);
+  const [recordings, setRecordings] = useState<Recording[]>([]);
   const [error, setError] = useState<string | null>(null);
 
   const recorderRef = useRef<MediaRecorder | null>(null);
   const captureRef = useRef<Capture | null>(null);
   const isMounted = useRef(true);
+  const isDiscarded = useRef(false);
+  const urls = useRef<string[]>([]);
   /** Duraklatmalar hariç geçen süre, milisaniye */
   const clock = useRef({ elapsed: 0, resumedAt: 0 });
 
@@ -50,16 +52,14 @@ export default function Recorder() {
   // Sayfadan çıkınca mikrofon ve ekran paylaşımı açık kalmasın
   useEffect(() => {
     isMounted.current = true;
+    const created = urls.current;
     return () => {
       isMounted.current = false;
       if (recorderRef.current?.state !== 'inactive') recorderRef.current?.stop();
       captureRef.current?.release();
+      created.forEach((url) => URL.revokeObjectURL(url));
     };
   }, []);
-
-  useEffect(() => () => {
-    if (recording) URL.revokeObjectURL(recording.url);
-  }, [recording]);
 
   const start = async () => {
     setError(null);
@@ -82,7 +82,6 @@ export default function Recorder() {
         if (e.data.size > 0) chunks.push(e.data);
       };
       recorder.onstop = () => {
-        const total = elapsed() / 1000;
         clock.current = { elapsed: 0, resumedAt: 0 };
         release();
         captureRef.current = null;
@@ -92,17 +91,15 @@ export default function Recorder() {
         const blob = new Blob(chunks, { type });
         setStatus('idle');
         setSeconds(0);
+        if (isDiscarded.current) return;
         if (blob.size === 0) {
           setError(t('Kayıt boş çıktı, tekrar deneyin.'));
           return;
         }
-        setRecording({
-          blob,
-          url: URL.createObjectURL(blob),
-          mode,
-          seconds: total,
-          fileName: fileNameFor(mode, type, new Date()),
-        });
+        const url = URL.createObjectURL(blob);
+        urls.current.push(url);
+        const hasSound = stream.getAudioTracks().length > 0;
+        setRecordings((all) => [{ blob, url, mode, hasSound, fileName: fileNameFor(mode, type, new Date()) }, ...all]);
       };
       screenTrack?.addEventListener('ended', () => {
         if (recorder.state !== 'inactive') recorder.stop();
@@ -111,7 +108,7 @@ export default function Recorder() {
       recorderRef.current = recorder;
       recorder.start(1000);
       clock.current = { elapsed: 0, resumedAt: performance.now() };
-      setRecording(null);
+      isDiscarded.current = false;
       setSeconds(0);
       setStatus('recording');
     } catch (err) {
@@ -160,6 +157,17 @@ export default function Recorder() {
                 <button type="button" onClick={togglePause} className="btn-ghost">
                   {status === 'recording' ? <Pause size={18} /> : <Play size={18} />}
                   {status === 'recording' ? t('Duraklat') : t('Devam et')}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    isDiscarded.current = true;
+                    recorderRef.current?.stop();
+                  }}
+                  className="btn-ghost"
+                >
+                  <Trash2 size={18} />
+                  {t('Kaydetmeden bırak')}
                 </button>
                 <button type="button" onClick={() => recorderRef.current?.stop()} className="btn-accent">
                   <Square size={18} />
@@ -220,24 +228,20 @@ export default function Recorder() {
           )}
         </div>
 
-        {recording && !isActive && (
-          <div className="surface flex flex-col gap-4 p-4">
-            {recording.mode === 'screen' ? (
-              <video src={recording.url} controls playsInline className="w-full rounded-lg bg-ink" />
-            ) : (
-              <audio src={recording.url} controls className="w-full" />
-            )}
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <p className="text-sm text-muted">
-                {formatDuration(recording.seconds)} · {formatBytes(recording.blob.size)}
-              </p>
-              <a href={recording.url} download={recording.fileName} className="btn-accent">
-                <Download size={18} />
-                {t('Kaydı indir')}
-              </a>
-            </div>
-            <p className="text-sm text-muted">{t('Kayıt saklanmaz. Sayfadan çıkmadan önce indirin.')}</p>
-          </div>
+        {!isActive && recordings.length > 0 && (
+          <>
+            {recordings.map((recording) => (
+              <RecordingCard
+                key={recording.url}
+                recording={recording}
+                onDelete={() => {
+                  URL.revokeObjectURL(recording.url);
+                  setRecordings((all) => all.filter((item) => item !== recording));
+                }}
+              />
+            ))}
+            <p className="text-sm text-muted">{t('Kayıtlar saklanmaz. Sayfadan çıkmadan önce indirin.')}</p>
+          </>
         )}
       </div>
     </ToolLayout>

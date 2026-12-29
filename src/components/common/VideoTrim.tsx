@@ -1,4 +1,4 @@
-import { useRef, type FC, type PointerEvent } from 'react';
+import { useEffect, useRef, type FC, type PointerEvent } from 'react';
 import { t } from '../../i18n';
 
 export interface VideoInfo {
@@ -13,6 +13,12 @@ interface VideoTrimProps {
   start: number;
   end: number;
   disabled?: boolean;
+  /** Yalnızca ses oynatıcısı gösterir */
+  audioOnly?: boolean;
+  /** Verilirse önizleme sesli olur ve bu kazançla çalınır (1 = özgün) */
+  gain?: number;
+  /** Oynatma seçili aralıkta kalır */
+  playSelection?: boolean;
   onRange: (start: number, end: number) => void;
   /** Süre ve boyut öğrenilince bir kez çağrılır */
   onInfo: (info: VideoInfo) => void;
@@ -47,11 +53,34 @@ const TimeField: FC<TimeFieldProps> = ({ label, value, max, disabled, onValue })
   </label>
 );
 
-/** Video önizlemesi ve altında başlangıç/bitiş seçici. */
-export const VideoTrim: FC<VideoTrimProps> = ({ src, duration, start, end, disabled = false, onRange, onInfo, onError }) => {
-  const videoRef = useRef<HTMLVideoElement>(null);
+/** Video veya ses önizlemesi ve altında başlangıç/bitiş seçici. */
+export const VideoTrim: FC<VideoTrimProps> = ({ src, duration, start, end, disabled = false, audioOnly = false, gain, playSelection = false, onRange, onInfo, onError }) => {
+  const videoRef = useRef<HTMLMediaElement | null>(null);
+  const amplifier = useRef<{ context: AudioContext; node: GainNode } | null>(null);
   const barRef = useRef<HTMLDivElement>(null);
   const active = useRef<'start' | 'end' | null>(null);
+
+  useEffect(() => {
+    if (amplifier.current && gain !== undefined) amplifier.current.node.gain.value = gain;
+  }, [gain]);
+  useEffect(() => () => {
+    amplifier.current?.context.close();
+    amplifier.current = null;
+  }, []);
+
+  /** Oynatıcının kendi sesi en çok 1 olabildiği için yükseltme ses grafiğinde yapılır */
+  const amplify = (element: HTMLMediaElement) => {
+    if (gain === undefined) return;
+    if (!amplifier.current) {
+      if (gain === 1) return;
+      const context = new AudioContext();
+      const node = context.createGain();
+      context.createMediaElementSource(element).connect(node).connect(context.destination);
+      amplifier.current = { context, node };
+    }
+    amplifier.current.node.gain.value = gain;
+    amplifier.current.context.resume();
+  };
 
   const seek = (time: number) => {
     if (videoRef.current) videoRef.current.currentTime = time;
@@ -79,26 +108,39 @@ export const VideoTrim: FC<VideoTrimProps> = ({ src, duration, start, end, disab
     if (active.current === 'end') setEnd(timeAt(e));
   };
 
+  const Player = audioOnly ? 'audio' : 'video';
+
   return (
     <div className="surface flex flex-col gap-4 p-3">
-      <video
-        ref={videoRef}
+      <Player
+        ref={(element: HTMLMediaElement | null) => {
+          videoRef.current = element;
+        }}
         src={src}
         controls
-        muted
+        muted={gain === undefined}
         playsInline
+        onPlay={(e) => {
+          const { currentTime } = e.currentTarget;
+          if (playSelection && (currentTime < start - 0.05 || currentTime >= end - 0.05)) seek(start);
+          amplify(e.currentTarget);
+        }}
+        onTimeUpdate={(e) => {
+          if (playSelection && !e.currentTarget.paused && e.currentTarget.currentTime >= end) e.currentTarget.pause();
+        }}
         onDurationChange={(e) => {
           const video = e.currentTarget;
           if (Number.isFinite(video.duration)) {
             if (video.currentTime > 0 && duration === 0) video.currentTime = 0;
-            onInfo({ duration: video.duration, width: video.videoWidth, height: video.videoHeight });
+            const { videoWidth: width = 0, videoHeight: height = 0 } = video as Partial<HTMLVideoElement>;
+            onInfo({ duration: video.duration, width, height });
           } else {
             // Kaydediciden çıkan WebM'de süre yazmaz; sona atlayınca tarayıcı hesaplar
             video.currentTime = 1e7;
           }
         }}
         onError={onError}
-        className="max-h-[60vh] w-full rounded-lg bg-black"
+        className={audioOnly ? 'w-full' : 'max-h-[60vh] w-full rounded-lg bg-black'}
       />
       {duration > 0 && (
         <>

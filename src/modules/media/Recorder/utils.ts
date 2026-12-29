@@ -64,7 +64,7 @@ export function captureError(err: unknown): string {
 
 export function fileNameFor(mode: RecordMode, type: string, date: Date): string {
   const pad = (value: number) => String(value).padStart(2, '0');
-  const stamp = `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}_${pad(date.getHours())}-${pad(date.getMinutes())}`;
+  const stamp = `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}_${pad(date.getHours())}-${pad(date.getMinutes())}-${pad(date.getSeconds())}`;
   const extension = type.includes('mp4') ? (mode === 'audio' ? 'm4a' : 'mp4') : type.includes('ogg') ? 'ogg' : 'webm';
   return `${mode === 'audio' ? t('ses_kaydi') : t('ekran_kaydi')}_${stamp}.${extension}`;
 }

@@ -4,6 +4,13 @@ export interface Recording {
   url: string;
   blob: Blob;
   mode: RecordMode;
-  seconds: number;
+  hasSound: boolean;
   fileName: string;
+}
+
+export interface Edit {
+  start: number;
+  end: number;
+  /** 1 = özgün ses */
+  gain: number;
 }

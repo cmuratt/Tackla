@@ -910,7 +910,17 @@ export const en = {
   'Bilgisayar sesini de almak için açılan pencerede ses paylaşımını işaretleyin.': 'To include computer sound, turn on audio sharing in the window that opens.',
   'Kaydı başlat': 'Start recording',
   'Kaydı indir': 'Download recording',
-  'Kayıt saklanmaz. Sayfadan çıkmadan önce indirin.': 'Recordings are not kept. Download before leaving the page.',
+  'Tarayıcı bu kaydı düzenleyemiyor.': 'This browser cannot edit this recording.',
+  'Kayıt oynatılamadı, yine de indirebilirsiniz.': 'The recording could not be played, but you can still download it.',
+  'Ses seviyesi': 'Volume',
+  'Sessiz': 'Muted',
+  'Kayıt silinsin mi?': 'Delete this recording?',
+  'Vazgeç': 'Cancel',
+  'Evet, sil': 'Yes, delete',
+  'Kaydı sil': 'Delete recording',
+  'Hazırlanıyor… %{0}': 'Preparing… {0}%',
+  'Kayıtlar saklanmaz. Sayfadan çıkmadan önce indirin.': 'Recordings are not kept. Download before leaving the page.',
+  'Kaydetmeden bırak': 'Discard',
 
   // ─── Birim çevirici ────────────────────────────────────────────────────────
   'Birim Çevirici': 'Unit Converter',
