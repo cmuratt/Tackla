@@ -171,6 +171,16 @@ export const tools: Tool[] = [
     tags: ['çark', 'çarkıfelek', 'karar', 'rastgele', 'wheel', 'spin', 'ne yesem'],
     isNew: true,
   },
+  {
+    id: 'cv-builder',
+    title: 'CV Hazırla',
+    description: "Bilgilerinizi yazın, CV'nizi PDF olarak indirin.",
+    category: 'daily',
+    path: '/tools/cv-builder',
+    icon: 'IdCardLanyard',
+    tags: ['cv', 'özgeçmiş', 'iş başvurusu', 'staj', 'resume', 'şablon', 'pdf'],
+    isNew: true,
+  },
 
   // ──────────────────────────────────────────────
   // PDF TOOLS (placeholder — module coming soon)
