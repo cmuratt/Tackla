@@ -264,6 +264,7 @@ Kullanıcının gördüğü her metin `t()` ile yazılır (`src/i18n`). Anahtar 
 | 2026-12-29 | Video kırp ve sıkıştır (VideoEditor) | Claude Code |
 | 2026-12-29 | Excel'den PDF (ExcelToPdf), gömülü Arimo yazı tipi | Claude Code |
 | 2026-12-29 | Fotoğraftan yazı (ImageOcr), tesseract.js; dil dosyaları public/ocr | Claude Code |
+| 2026-12-29 | Arka plan silme (BackgroundRemover), MODNet + onnxruntime-web; modeller public/models | Claude Code |
 
 ---
 

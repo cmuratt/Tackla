@@ -6,6 +6,9 @@ import tailwindcss from '@tailwindcss/vite'
 export default defineConfig({
   // GitHub Pages: https://cmuratt.github.io/Tackla/
   base: '/Tackla/',
+  // Yapay zekâ araçlarının worker'ları modül olarak yüklenir
+  worker: { format: 'es' },
+  optimizeDeps: { exclude: ['onnxruntime-web'] },
   plugins: [
     tailwindcss(),
     react(),

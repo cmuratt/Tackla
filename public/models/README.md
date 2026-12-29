@@ -1,0 +1,4 @@
+Models used by the image tools. They run entirely in the browser.
+
+- `realesr-general-x4v3.onnx`: Real-ESRGAN, https://github.com/xinntao/Real-ESRGAN, BSD-3-Clause, Copyright (c) 2021 Xintao Wang
+- `modnet-fp16.onnx`: MODNet, https://github.com/ZHKKKe/MODNet, Apache-2.0 (ONNX: https://huggingface.co/Xenova/modnet)

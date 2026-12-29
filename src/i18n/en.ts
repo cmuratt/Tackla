@@ -1212,6 +1212,20 @@ export const en = {
   'TXT indir': 'Download TXT',
   'Düz basılı yazıda iyi okur, el yazısında yanılır. Metni kontrol edin.': 'Works well on printed text but struggles with handwriting. Check the result.',
 
+  // ─── Arka plan silme ───────────────────────────────────────────────────────
+  'Arka Plan Sil': 'Remove Background',
+  'Fotoğrafın arka planını kaldırın veya rengini değiştirin.': 'Remove the background of a photo or change its color.',
+  'Arka plan silinemedi. İnternet bağlantınızı kontrol edip tekrar deneyin.': 'The background could not be removed. Check your connection and try again.',
+  '{0}_arkaplansiz': '{0}_no_background',
+  'En iyi sonucu insan fotoğraflarında verir, hayvan ve belirgin nesnelerde de deneyebilirsiniz.': 'Works best on photos of people. You can also try animals and clear objects.',
+  'Arka plan siliniyor': 'Removing background',
+  'İlk kullanımda yaklaşık 20 MB model iner, sonrakiler hızlıdır.': 'About 20 MB is downloaded on first use. After that it is fast.',
+  'Arka planı silinmiş fotoğraf': 'Photo without background',
+  'Yeni arka plan': 'New background',
+  'Saydam': 'Transparent',
+  'JPG indir': 'Download JPG',
+  'PNG indir': 'Download PNG',
+
   // ─── İndirilen ve örnek dosya adları ──────────────────────────────────────
   'sayfa': 'page',
   'gorsel': 'images',

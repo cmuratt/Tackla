@@ -319,6 +319,16 @@ export const tools: Tool[] = [
     tags: ['ocr', 'yazı', 'metin', 'tarama', 'text', 'okuma', 'ekran görüntüsü'],
     isNew: true,
   },
+  {
+    id: 'background-remover',
+    title: 'Arka Plan Sil',
+    description: 'Fotoğrafın arka planını kaldırın veya rengini değiştirin.',
+    category: 'image',
+    path: '/tools/background-remover',
+    icon: 'Eraser',
+    tags: ['arka plan', 'arkaplan', 'sil', 'dekupe', 'saydam', 'png', 'background', 'remove'],
+    isNew: true,
+  },
 
   // ──────────────────────────────────────────────
   // MEDIA TOOLS (placeholder — module coming soon)

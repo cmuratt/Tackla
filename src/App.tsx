@@ -50,6 +50,7 @@ const VideoToGif = lazy(() => import('./modules/media/VideoToGif/VideoToGif'));
 const VideoEditor = lazy(() => import('./modules/media/VideoEditor/VideoEditor'));
 const ExcelToPdf = lazy(() => import('./modules/pdf/ExcelToPdf/ExcelToPdf'));
 const ImageOcr = lazy(() => import('./modules/image/ImageOcr/ImageOcr'));
+const BackgroundRemover = lazy(() => import('./modules/image/BackgroundRemover/BackgroundRemover'));
 
 // ─── App ─────────────────────────────────────────────────────────────────────
 export default function App() {
@@ -117,6 +118,7 @@ export default function App() {
             <Route path="/tools/video-editor" element={<VideoEditor />} />
             <Route path="/tools/excel-to-pdf" element={<ExcelToPdf />} />
             <Route path="/tools/image-ocr" element={<ImageOcr />} />
+            <Route path="/tools/background-remover" element={<BackgroundRemover />} />
             {/* 404 catch-all */}
             <Route path="*" element={<NotFound />} />
           </Routes>
