@@ -14,11 +14,10 @@ Tamamen tarayıcıda çalışan, GitHub Pages'te yayınlanan araç seti. Araç e
 
 ### Zor (önce küçük deneme, sonuç temizse araç olur)
 
-1. [ ] Fotoğraf büyütme / netleştirme: ESRGAN modeli ~1-3 MB, tarayıcıda çalışır
-2. [ ] Word'den PDF: `docx-preview` denenecek
-3. [ ] PDF'ten Excel ve Word: sayfa düzeni birebir korunmaz
-4. [ ] PowerPoint'ten PDF
-5. [ ] Fotoğraftan nesne / kişi silme: en son
+1. [ ] Word'den PDF: `docx-preview` denenecek
+2. [ ] PDF'ten Excel ve Word: sayfa düzeni birebir korunmaz
+3. [ ] PowerPoint'ten PDF
+4. [ ] Fotoğraftan nesne / kişi silme: en son
 
 Office dönüşümlerinde hafif yol yetmezse seçenek: tarayıcıda çalışan LibreOffice (WebAssembly), ama paketi çok büyük (npm'deki bir sürüm açılmış ~250 MB).
 
@@ -29,7 +28,7 @@ Medya bilgisi: ana sayfada kayıtlı ama sayfası "Yapım Aşamasında", düşü
 - **Metin:** kelime sayacı, Markdown düzenleyici, metin karşılaştırma, JSON biçimlendirici, tablo görüntüleyici
 - **Günlük:** yaş hesaplayıcı, not ortalaması (ayrı GPA sitesine yönlendirir), QR kod üretici & tarayıcı, birim çevirici, şifre üretici, vücut kitle indeksi, tarih hesaplayıcı, kronometre & geri sayım, çekiliş, çark çevirme
 - **PDF:** birleştir & böl, görselden PDF, PDF'ten görsel, sayfaları düzenle (sırala, döndür, sil), imza, sayfa numarası & filigran, sıkıştır, Excel'den PDF
-- **Görsel:** dönüştür & sıkıştır, düzenleyici (kırp, boyutlandır, döndür, çevir), yazı & filigran ekleme, bulanıklaştır & gizle, kolaj, vesikalık fotoğraf, HEIC'ten JPG (dönüştürücüde), fotoğraftan yazı okuma (OCR), arka plan silme
+- **Görsel:** dönüştür & sıkıştır, düzenleyici (kırp, boyutlandır, döndür, çevir), yazı & filigran ekleme, bulanıklaştır & gizle, kolaj, vesikalık fotoğraf, HEIC'ten JPG (dönüştürücüde), fotoğraftan yazı okuma (OCR), arka plan silme, fotoğraf büyütme / netleştirme
 - **Medya:** ekran & ses kaydı, ses kırp & birleştir, videodan ses (MP3), videodan GIF, video kırp & sıkıştır
 - **Altyapı:** GitHub Pages yayını, açık/koyu tema, Türkçe/İngilizce
 

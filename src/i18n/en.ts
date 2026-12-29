@@ -1226,6 +1226,24 @@ export const en = {
   'JPG indir': 'Download JPG',
   'PNG indir': 'Download PNG',
 
+  // ─── Fotoğraf büyütme ──────────────────────────────────────────────────────
+  'Fotoğraf Büyütme': 'Upscale Image',
+  'Küçük fotoğrafları netleştirerek 2 veya 4 kat büyütün.': 'Enlarge small photos 2 or 4 times and sharpen them.',
+  'Fotoğraf büyütülemedi. İnternet bağlantınızı kontrol edip tekrar deneyin.': 'The photo could not be enlarged. Check your connection and try again.',
+  'Bu fotoğraf zaten büyük ({0} x {1}). En fazla 1,5 megapiksellik fotoğraflar büyütülür.': 'This photo is already large ({0} x {1}). Photos up to 1.5 megapixels can be enlarged.',
+  'Küçük veya bulanık fotoğrafı buraya sürükleyin': 'Drag a small or blurry photo here',
+  'En fazla 1,5 megapiksel, örneğin 1400 x 1000.': 'Up to 1.5 megapixels, for example 1400 x 1000.',
+  'Büyütülmüş fotoğraf': 'Enlarged photo',
+  'Önce': 'Before',
+  'Sonra': 'After',
+  'Önce ve sonra karşılaştırması': 'Before and after comparison',
+  'Büyütme': 'Enlarge',
+  '2 kat': '2x',
+  '4 kat': '4x',
+  'Büyütülüyor: %{0}': 'Enlarging: {0}%',
+  'Fotoğrafı büyüt': 'Enlarge photo',
+  'Kaybolan ayrıntıyı geri getirmez, tahmin eder. Ekran kartı kullanılamayan cihazlarda birkaç dakika sürebilir.': 'Lost detail is estimated, not recovered. It can take a few minutes on devices where the graphics card cannot be used.',
+
   // ─── İndirilen ve örnek dosya adları ──────────────────────────────────────
   'sayfa': 'page',
   'gorsel': 'images',

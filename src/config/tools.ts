@@ -329,6 +329,16 @@ export const tools: Tool[] = [
     tags: ['arka plan', 'arkaplan', 'sil', 'dekupe', 'saydam', 'png', 'background', 'remove'],
     isNew: true,
   },
+  {
+    id: 'image-upscaler',
+    title: 'Fotoğraf Büyütme',
+    description: 'Küçük fotoğrafları netleştirerek 2 veya 4 kat büyütün.',
+    category: 'image',
+    path: '/tools/image-upscaler',
+    icon: 'Maximize2',
+    tags: ['büyüt', 'netleştir', 'upscale', 'kalite', 'çözünürlük', 'enhance', 'hd'],
+    isNew: true,
+  },
 
   // ──────────────────────────────────────────────
   // MEDIA TOOLS (placeholder — module coming soon)
