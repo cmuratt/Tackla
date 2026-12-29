@@ -27,6 +27,7 @@ import {
   sampleJson,
 } from './utils';
 import { JsonTreeView } from './JsonTreeView';
+import { useIncomingFiles } from '../../../components/common/useIncomingFiles';
 import { t } from '../../../i18n';
 
 const tool = getToolById('json-formatter')!;
@@ -113,6 +114,8 @@ export default function JsonFormatter(): ReturnType<FC> {
   const handleDragLeave = () => {
     setIsDragging(false);
   };
+
+  useIncomingFiles({ accept: '.json,application/json', onFiles: ([file]) => handleFileUpload(file) });
 
   const handleDrop = (e: DragEvent<HTMLDivElement>) => {
     e.preventDefault();

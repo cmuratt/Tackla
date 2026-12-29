@@ -36,18 +36,6 @@ export default function ImageOcr() {
     setError(null);
   };
 
-  // Ekran görüntüsü Ctrl+V ile doğrudan yapıştırılabilir
-  useEffect(() => {
-    const handlePaste = (e: ClipboardEvent) => {
-      const file = Array.from(e.clipboardData?.files ?? []).find((item) => item.type.startsWith('image/'));
-      if (!file || stage) return;
-      e.preventDefault();
-      open([file]);
-    };
-    window.addEventListener('paste', handlePaste);
-    return () => window.removeEventListener('paste', handlePaste);
-  }, [stage]);
-
   const run = async () => {
     if (!image) return;
     setError(null);

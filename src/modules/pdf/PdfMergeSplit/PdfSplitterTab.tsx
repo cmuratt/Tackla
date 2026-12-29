@@ -19,6 +19,7 @@ import {
   createSamplePdf,
   downloadBlob,
 } from './utils';
+import { useIncomingFiles } from '../../../components/common/useIncomingFiles';
 import { t } from '../../../i18n';
 
 export const PdfSplitterTab: FC = () => {
@@ -70,6 +71,8 @@ export const PdfSplitterTab: FC = () => {
   const handleDragLeave = () => {
     setIsDragging(false);
   };
+
+  useIncomingFiles({ accept: '.pdf,application/pdf', disabled: isProcessing, onFiles: ([file]) => handleFile(file) });
 
   const handleDrop = (e: DragEvent<HTMLDivElement>) => {
     e.preventDefault();

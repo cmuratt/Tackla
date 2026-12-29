@@ -1,5 +1,6 @@
 import { useRef, useState, type FC, type ReactNode } from 'react';
 import { UploadCloud } from 'lucide-react';
+import { useIncomingFiles } from './useIncomingFiles';
 
 interface FileDropProps {
   accept: string;
@@ -29,6 +30,7 @@ export const FileDrop: FC<FileDropProps> = ({
 }) => {
   const inputRef = useRef<HTMLInputElement>(null);
   const [isOver, setIsOver] = useState(false);
+  useIncomingFiles({ accept, multiple, disabled, onFiles });
 
   const emit = (list: FileList | null) => {
     const files = Array.from(list ?? []);

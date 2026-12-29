@@ -11,6 +11,7 @@ import {
   Images,
   CheckSquare,
 } from 'lucide-react';
+import { useIncomingFiles } from '../../../components/common/useIncomingFiles';
 import { ToolLayout } from '../../../components/layout/ToolLayout';
 import { getToolById } from '../../../config/tools';
 import type { ExportSettings, PdfPageInfo, LoadedPdfInfo } from './types';
@@ -157,6 +158,12 @@ export default function PdfToImage(): ReturnType<FC> {
     e.preventDefault();
     setIsDragging(false);
   };
+
+  useIncomingFiles({
+    accept: '.pdf,application/pdf',
+    disabled: isProcessing,
+    onFiles: async ([file]) => processPdfBuffer(await file.arrayBuffer(), file.name),
+  });
 
   const handleDrop = async (e: DragEvent<HTMLDivElement>) => {
     e.preventDefault();

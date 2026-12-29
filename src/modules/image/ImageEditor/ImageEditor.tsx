@@ -21,6 +21,7 @@ import {
 } from './utils';
 import { EditorSidebar } from './EditorSidebar';
 import { EditorCanvasArea } from './EditorCanvasArea';
+import { useIncomingFiles } from '../../../components/common/useIncomingFiles';
 import { t } from '../../../i18n';
 
 // The tool registry entry in tools.ts
@@ -112,6 +113,8 @@ export default function ImageEditor(): ReturnType<FC> {
     e.preventDefault();
     setIsDragging(false);
   };
+
+  useIncomingFiles({ accept: 'image/*', disabled: isProcessing, onFiles: ([file]) => handleLoadFile(file) });
 
   const handleDrop = (e: DragEvent<HTMLDivElement>) => {
     e.preventDefault();

@@ -18,6 +18,7 @@ import {
   createSamplePdf,
   downloadBlob,
 } from './utils';
+import { useIncomingFiles } from '../../../components/common/useIncomingFiles';
 import { t } from '../../../i18n';
 
 export const PdfMergerTab: FC = () => {
@@ -70,6 +71,8 @@ export const PdfMergerTab: FC = () => {
   const handleDragLeave = () => {
     setIsDragging(false);
   };
+
+  useIncomingFiles({ accept: '.pdf,application/pdf', multiple: true, disabled: isProcessing, onFiles: handleFiles });
 
   const handleDrop = (e: DragEvent<HTMLDivElement>) => {
     e.preventDefault();

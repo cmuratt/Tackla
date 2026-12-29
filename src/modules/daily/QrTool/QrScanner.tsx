@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import type { ScanMethod } from './types';
 import { isUrl, parseWifi } from './utils';
+import { useIncomingFiles } from '../../../components/common/useIncomingFiles';
 import { t } from '../../../i18n';
 
 export const QrScanner: FC = () => {
@@ -100,6 +101,8 @@ export const QrScanner: FC = () => {
   const handleDragLeave = () => {
     setIsDragging(false);
   };
+
+  useIncomingFiles({ accept: 'image/*', onFiles: ([file]) => handleImageFile(file) });
 
   const handleDrop = (e: DragEvent<HTMLDivElement>) => {
     e.preventDefault();

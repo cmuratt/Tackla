@@ -25,6 +25,7 @@ import {
 } from './utils';
 import { ImageCard } from './ImageCard';
 import { ConverterSettingsPanel } from './ConverterSettingsPanel';
+import { useIncomingFiles } from '../../../components/common/useIncomingFiles';
 import { t } from '../../../i18n';
 
 const tool = getToolById('image-converter')!;
@@ -207,6 +208,8 @@ export default function ImageConverter(): ReturnType<FC> {
     e.preventDefault();
     setIsDragging(false);
   };
+
+  useIncomingFiles({ accept: 'image/*,.heic,.heif', multiple: true, disabled: isProcessing, onFiles: handleFiles });
 
   const handleDrop = (e: DragEvent<HTMLDivElement>) => {
     e.preventDefault();

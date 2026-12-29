@@ -291,6 +291,7 @@ Kullanıcının gördüğü her metin `t()` ile yazılır (`src/i18n`). Anahtar 
 | 2026-12-29 | PowerPoint'ten PDF: tablo boyu, sığdırma oranı, eğri oklar, formüller ve yazı tipi eşleşmeleri | Claude Code |
 | 2026-12-29 | Videodan GIF: bütün karelere ortak palet, renk geçişlerinde karıştırma, sabit yerlerin yeniden çizilmemesi (palette.ts) | Claude Code |
 | 2026-12-29 | Ana sayfa: sabit iki sütun (Dashboard.tsx > COLUMNS), sayfa geçişinde en üste dönme (ScrollToTop.tsx) | Claude Code |
+| 2026-12-29 | Favoriler ve son kullanılanlar (config/shortcuts.ts), Ctrl+V (useIncomingFiles.ts), ikon eşlemesi toolIcons.ts'e taşındı | Claude Code |
 
 ---
 

@@ -1,102 +1,15 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import {
-  Search,
-  Wrench,
-  FileText,
-  CalendarDays,
-  FilePlus2,
-  ImageDown,
-  Info,
-  FileImage,
-  FileStack,
-  QrCode,
-  Code2,
-  GitCompare,
-  Table,
-  Images,
-  RefreshCw,
-  Crop,
-  Braces,
-  GraduationCap,
-  Presentation,
-  FileOutput,
-  FileType,
-  Maximize2,
-  Eraser,
-  ScanText,
-  FileSpreadsheet,
-  Clapperboard,
-  Film,
-  Music,
-  Scissors,
-  Shrink,
-  LoaderPinwheel,
-  Gift,
-  Timer,
-  Scale,
-  KeyRound,
-  Ruler,
-  Video,
-  PenLine,
-  Files,
-  IdCard,
-  LayoutGrid,
-  EyeOff,
-  Type,
-} from 'lucide-react';
-import type { LucideIcon } from 'lucide-react';
+import { Search } from 'lucide-react';
 import { Badge } from '../components/common/Badge';
+import { FavoriteButton } from '../components/common/FavoriteButton';
+import { ToolIcon } from '../components/common/ToolIcon';
 import { Implement } from '../components/layout/Implement';
-import { tools } from '../config/tools';
+import { clearRecent, useShortcuts } from '../config/shortcuts';
+import { getToolById, tools } from '../config/tools';
 import { CATEGORY_META } from '../types/tool';
 import type { Tool, ToolCategory } from '../types/tool';
 import { t } from '../i18n';
-
-/** tools.ts'teki `icon` adları. Yeni bir ikon kullanan araç buraya da eklenmeli. */
-const ICON_MAP: Record<string, LucideIcon> = {
-  FileText,
-  CalendarDays,
-  FilePlus2,
-  ImageDown,
-  Info,
-  FileImage,
-  FileStack,
-  QrCode,
-  Code2,
-  GitCompare,
-  Table,
-  Images,
-  RefreshCw,
-  Crop,
-  Braces,
-  GraduationCap,
-  Presentation,
-  FileOutput,
-  FileType,
-  Maximize2,
-  Eraser,
-  ScanText,
-  FileSpreadsheet,
-  Clapperboard,
-  Film,
-  Music,
-  Scissors,
-  Shrink,
-  LoaderPinwheel,
-  Gift,
-  Timer,
-  Scale,
-  KeyRound,
-  Ruler,
-  Video,
-  PenLine,
-  Files,
-  IdCard,
-  LayoutGrid,
-  EyeOff,
-  Type,
-};
 
 const CATEGORIES: ToolCategory[] = ['text', 'daily', 'pdf', 'image', 'media'];
 
@@ -113,14 +26,14 @@ const normalize = (value: string) => value.toLocaleLowerCase('tr').replaceAll('�
 const ANGLES: Record<ToolCategory, number> = { text: -13, daily: -6, pdf: 0, image: 6, media: 13 };
 
 function ToolRow({ tool }: { tool: Tool }) {
-  const Icon = ICON_MAP[tool.icon] ?? Wrench;
+  const isFavorite = useShortcuts().favorites.includes(tool.id);
   return (
-    <li>
+    <li className="group relative">
       <Link
         to={tool.path}
-        className="group flex items-start gap-3.5 rounded-lg px-3 py-3 transition-colors hover:bg-sunken"
+        className="flex items-start gap-3.5 rounded-lg px-3 py-3 pr-12 transition-colors hover:bg-sunken"
       >
-        <Icon size={21} strokeWidth={1.75} className="mt-0.5 shrink-0 text-brand" />
+        <ToolIcon name={tool.icon} size={21} className="mt-0.5 shrink-0 text-brand" />
         <span className="min-w-0">
           <span className="flex flex-wrap items-center gap-x-2 font-semibold">
             {t(tool.title)}
@@ -130,7 +43,56 @@ function ToolRow({ tool }: { tool: Tool }) {
           <span className="block text-sm text-muted">{t(tool.description)}</span>
         </span>
       </Link>
+      {/* Fareyle gezerken belirir; dokunmatik ekranda hep görünür */}
+      <FavoriteButton
+        tool={tool}
+        className={`absolute top-2 right-1.5 ${
+          isFavorite
+            ? 'text-brand'
+            : 'text-muted hover:text-ink pointer-fine:opacity-0 pointer-fine:group-hover:opacity-100 pointer-fine:focus-visible:opacity-100'
+        }`}
+      />
     </li>
+  );
+}
+
+/** Favoriler ve son kullanılanlar; ikisi de boşsa hiç yer kaplamaz */
+function Shortcuts() {
+  const { favorites, recent } = useShortcuts();
+  const groups = [
+    { label: t('Favoriler'), ids: favorites, isRecent: false },
+    { label: t('Son kullanılanlar'), ids: recent.filter((id) => !favorites.includes(id)), isRecent: true },
+  ]
+    .map((group) => ({ ...group, tools: group.ids.map(getToolById).filter((tool) => tool !== undefined) }))
+    .filter((group) => group.tools.length > 0);
+  if (groups.length === 0) return null;
+  return (
+    <section aria-label={t('Kısayollar')} className="mb-5 flex flex-col gap-3">
+      {groups.map((group) => (
+        <div key={group.label} className="flex flex-wrap items-center gap-2">
+          <h2 className="mr-1 text-sm font-semibold text-muted">{group.label}</h2>
+          {group.tools.map((tool) => (
+            <Link
+              key={tool.id}
+              to={tool.path}
+              className="flex items-center gap-2 rounded-lg border border-line bg-panel px-3 py-1.5 text-sm font-medium hover:bg-sunken"
+            >
+              <ToolIcon name={tool.icon} size={16} className="text-brand" />
+              {t(tool.title)}
+            </Link>
+          ))}
+          {group.isRecent && (
+            <button
+              type="button"
+              onClick={clearRecent}
+              className="px-1 text-sm text-muted underline underline-offset-4 hover:text-ink"
+            >
+              {t('Temizle')}
+            </button>
+          )}
+        </div>
+      ))}
+    </section>
   );
 }
 
@@ -206,7 +168,8 @@ export default function Dashboard() {
       </div>
 
       <div className="mt-6" aria-live="polite">
-        {(category || query) && groups.length > 0 && (
+        {!isFiltered && <Shortcuts />}
+        {isFiltered && groups.length > 0 && (
           <button
             type="button"
             onClick={reset}

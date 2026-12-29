@@ -31,6 +31,7 @@ import {
   exportToTsv,
   sampleDataset,
 } from './utils';
+import { useIncomingFiles } from '../../../components/common/useIncomingFiles';
 import { t } from '../../../i18n';
 
 const tool = getToolById('table-viewer')!;
@@ -106,6 +107,8 @@ export default function TableViewer(): ReturnType<FC> {
   const handleDragLeave = () => {
     setIsDragging(false);
   };
+
+  useIncomingFiles({ accept: '.csv,.xlsx,.xls,.json', onFiles: ([file]) => handleFile(file) });
 
   const handleDrop = (e: DragEvent<HTMLDivElement>) => {
     e.preventDefault();

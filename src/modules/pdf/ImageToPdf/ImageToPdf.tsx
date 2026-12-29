@@ -22,6 +22,7 @@ import {
 } from './utils';
 import { ImageCard } from './ImageCard';
 import { PdfSettingsPanel } from './PdfSettingsPanel';
+import { useIncomingFiles } from '../../../components/common/useIncomingFiles';
 import { t } from '../../../i18n';
 
 const tool = getToolById('image-to-pdf')!;
@@ -108,6 +109,8 @@ export default function ImageToPdf(): ReturnType<FC> {
     e.preventDefault();
     setIsDragging(false);
   };
+
+  useIncomingFiles({ accept: 'image/*', multiple: true, disabled: isProcessing, onFiles: handleFiles });
 
   const handleDrop = (e: DragEvent<HTMLDivElement>) => {
     e.preventDefault();

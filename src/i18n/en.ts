@@ -34,6 +34,11 @@ export const en = {
   'Bu adreste bir araç yok. Taşınmış veya hiç eklenmemiş olabilir.':
     'There is no tool at this address. It may have moved or never existed.',
   'Tüm araçlara dön': 'Back to all tools',
+  'Favorilere ekle': 'Add to favorites',
+  'Favorilerden çıkar': 'Remove from favorites',
+  'Favoriler': 'Favorites',
+  'Son kullanılanlar': 'Recently used',
+  'Kısayollar': 'Shortcuts',
 
   // ─── Kategoriler ve araç kaydı ────────────────────────────────────────────
   'Tümü': 'All',
