@@ -129,7 +129,7 @@ export async function readPdf(file: File, onProgress: (percent: number) => void)
         // Kırpılmış yazının görünmeyen yarısı onu bulunduğu hücrenin dışına taşımasın
         const half = x + item.width / 2;
         const isCut = ink && !image.colors({ left: half, right: x + item.width, top: y - size * 0.8, bottom: y + size * 0.2 }).ink;
-        pieces.push({ text: item.str, x, right: isCut && item.str.length > 6 ? x + item.width / 4 : x + item.width, y, size, color, ...styleOf(item.fontName) });
+        pieces.push({ text: item.str, x, right: isCut && item.str.length > 6 ? x + size / 2 : x + item.width, y, size, color, ...styleOf(item.fontName) });
       }
       const frame: Box = { left: 0, top: 0, right: viewport.width, bottom: viewport.height };
       const shapes = readShapes(operators, viewport.transform, frame);
