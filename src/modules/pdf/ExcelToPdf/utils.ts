@@ -13,19 +13,36 @@ const BASE_SIZE = 10;
 const MIN_SIZE = 5;
 const LINE = 1.25;
 
+/** CSV'de kodlama yazmaz: UTF-8 geçerliyse o, değilse Türkçe Windows kabul edilir */
+function readCsv(data: ArrayBuffer): XLSX.WorkBook {
+  let text: string;
+  try {
+    text = new TextDecoder('utf-8', { fatal: true }).decode(data);
+  } catch {
+    text = new TextDecoder('windows-1254').decode(data);
+  }
+  return XLSX.read(text, { type: 'string', raw: true });
+}
+
+/** CSV'de sütun genişliği yoktur, en uzun yazıya göre verilir */
+export async function csvToWorkbook(file: File): Promise<Blob> {
+  const book = readCsv(await file.arrayBuffer());
+  for (const sheet of Object.values(book.Sheets)) {
+    const rows = XLSX.utils.sheet_to_json<unknown[]>(sheet, { header: 1 });
+    const count = rows.reduce((max, row) => Math.max(max, row.length), 0);
+    sheet['!cols'] = Array.from({ length: count }, (_, i) => ({
+      wch: Math.min(50, Math.max(8, ...rows.slice(0, 2000).map((row) => String(row[i] ?? '').length)) + 2),
+    }));
+  }
+  return new Blob([XLSX.write(book, { type: 'array', bookType: 'xlsx' }) as ArrayBuffer]);
+}
+
 export async function readWorkbook(file: File): Promise<Sheet[]> {
   let book: XLSX.WorkBook;
   try {
     const data = await file.arrayBuffer();
-    // CSV'de kodlama yazmaz: UTF-8 geçerliyse o, değilse Türkçe Windows kabul edilir
     if (/\.csv$/i.test(file.name)) {
-      let text: string;
-      try {
-        text = new TextDecoder('utf-8', { fatal: true }).decode(data);
-      } catch {
-        text = new TextDecoder('windows-1254').decode(data);
-      }
-      book = XLSX.read(text, { type: 'string', raw: true });
+      book = readCsv(data);
     } else {
       book = XLSX.read(data, { type: 'array', cellNF: true });
     }
@@ -36,7 +53,11 @@ export async function readWorkbook(file: File): Promise<Sheet[]> {
       { cause: err }
     );
   }
-  return book.SheetNames.map((name) => toSheet(name, book.Sheets[name])).filter((sheet) => sheet.rows.length > 0);
+  // Hücresi boş sayfa da listelenir, üzerinde yalnızca grafik olabilir
+  return book.SheetNames.map((name, index) => ({
+    ...toSheet(name, book.Sheets[name] ?? {}),
+    isHidden: Boolean(book.Workbook?.Sheets?.[index]?.Hidden),
+  }));
 }
 
 /** Hücrenin Excel'de görünen metni. Türkçede ondalık virgül, binlik nokta kullanılır. */
@@ -53,7 +74,7 @@ function displayText(cell: XLSX.CellObject): string {
   return text.replace(/[.,]/g, (mark) => (mark === '.' ? ',' : '.'));
 }
 
-function toSheet(name: string, source: XLSX.WorkSheet): Sheet {
+function toSheet(name: string, source: XLSX.WorkSheet): Omit<Sheet, 'isHidden'> {
   if (!source['!ref']) return { name, rows: [], widths: [] };
   const cells = Object.keys(source)
     .filter((key) => key[0] !== '!' && source[key].v !== undefined && source[key].v !== '')
@@ -137,10 +158,12 @@ function wrap(text: string, font: PDFFont, size: number, width: number): string[
 }
 
 export async function buildPdf(
-  sheets: Sheet[],
+  allSheets: Sheet[],
   options: PdfOptions,
   onProgress: (percent: number) => void
 ): Promise<Blob> {
+  const sheets = allSheets.filter((sheet) => sheet.rows.length > 0);
+  if (sheets.length === 0) throw new Error(t('Bu dosyada dolu sayfa yok.'));
   const [regularData, boldData] = await Promise.all(
     [regularUrl, boldUrl].map(async (url) => (await fetch(url)).arrayBuffer())
   );

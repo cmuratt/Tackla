@@ -248,7 +248,7 @@ export const tools: Tool[] = [
   {
     id: 'word-to-pdf',
     title: "Word'den PDF",
-    description: "Word belgelerini (.docx) PDF'e çevirin.",
+    description: "Word belgelerini düzenini bozmadan PDF'e çevirin.",
     category: 'pdf',
     path: '/tools/word-to-pdf',
     icon: 'FileType',
@@ -268,7 +268,7 @@ export const tools: Tool[] = [
   {
     id: 'powerpoint-to-pdf',
     title: "PowerPoint'ten PDF",
-    description: "Sunumları (.pptx) PDF'e çevirin.",
+    description: "Sunumları tablo ve şemalarıyla PDF'e çevirin.",
     category: 'pdf',
     path: '/tools/powerpoint-to-pdf',
     icon: 'Presentation',
