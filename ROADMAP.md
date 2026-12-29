@@ -6,18 +6,9 @@ Tamamen tarayıcıda çalışan, GitHub Pages'te yayınlanan araç seti. Araç e
 
 ## Yapılacaklar (kolaydan zora)
 
-### Kolay
+Listedeki bütün araçlar bitti. Yeni fikirler buraya eklenir.
 
-
-### Orta
-
-
-### Zor (önce küçük deneme, sonuç temizse araç olur)
-
-
-Office dönüşümlerinde hafif yol yetmezse seçenek: tarayıcıda çalışan LibreOffice (WebAssembly), ama paketi çok büyük (npm'deki bir sürüm açılmış ~250 MB).
-
-Medya bilgisi: ana sayfada kayıtlı ama sayfası "Yapım Aşamasında", düşük öncelik.
+Word ve PowerPoint dönüşümünün kalitesi yetmezse seçenek: tarayıcıda çalışan LibreOffice (WebAssembly), ama paketi çok büyük (npm'deki bir sürüm açılmış ~250 MB).
 
 ## Bitenler
 
@@ -25,7 +16,7 @@ Medya bilgisi: ana sayfada kayıtlı ama sayfası "Yapım Aşamasında", düşü
 - **Günlük:** yaş hesaplayıcı, not ortalaması (ayrı GPA sitesine yönlendirir), QR kod üretici & tarayıcı, birim çevirici, şifre üretici, vücut kitle indeksi, tarih hesaplayıcı, kronometre & geri sayım, çekiliş, çark çevirme
 - **PDF:** birleştir & böl, görselden PDF, PDF'ten görsel, sayfaları düzenle (sırala, döndür, sil), imza, sayfa numarası & filigran, sıkıştır, Excel'den PDF, Word'den PDF, PDF'ten Word ve Excel, PowerPoint'ten PDF
 - **Görsel:** dönüştür & sıkıştır, düzenleyici (kırp, boyutlandır, döndür, çevir), yazı & filigran ekleme, bulanıklaştır & gizle, kolaj, vesikalık fotoğraf, HEIC'ten JPG (dönüştürücüde), fotoğraftan yazı okuma (OCR), arka plan silme, fotoğraf büyütme / netleştirme, nesne / kişi silme
-- **Medya:** ekran & ses kaydı, ses kırp & birleştir, videodan ses (MP3), videodan GIF, video kırp & sıkıştır
+- **Medya:** ekran & ses kaydı, ses kırp & birleştir, videodan ses (MP3), videodan GIF, video kırp & sıkıştır, medya bilgisi
 - **Altyapı:** GitHub Pages yayını, açık/koyu tema, Türkçe/İngilizce
 
 ## Bilerek dışarıda bırakılanlar

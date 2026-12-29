@@ -386,7 +386,7 @@ export const tools: Tool[] = [
   {
     id: 'media-info',
     title: 'Medya Bilgisi',
-    description: 'Video ve ses dosyalarının teknik bilgileri. Yakında.',
+    description: 'Video ve ses dosyalarının çözünürlük, kodek ve bit hızı bilgileri.',
     category: 'media',
     path: '/tools/media-info',
     icon: 'Info',

@@ -69,7 +69,8 @@ export const en = {
   'Görsel Düzenleyici': 'Image Editor',
   'Kırpın, boyutlandırın, döndürün, renkleri ayarlayın.': 'Crop, resize, rotate and adjust colors.',
   'Medya Bilgisi': 'Media Info',
-  'Video ve ses dosyalarının teknik bilgileri. Yakında.': 'Technical details of video and audio files. Coming soon.',
+  'Video ve ses dosyalarının çözünürlük, kodek ve bit hızı bilgileri.':
+    'Resolution, codec and bit rate of video and audio files.',
 
   // ─── Birden çok araçta geçenler ───────────────────────────────────────────
   '{0} karakter': ['{0} character', '{0} characters'],
@@ -328,9 +329,24 @@ export const en = {
   'Orijinal Çözünürlük: 1600 × 1000 px (16:10)': 'Original Resolution: 1600 × 1000 px (16:10)',
 
   // ─── Medya bilgisi ────────────────────────────────────────────────────────
-  'Yapım aşamasında': 'Under construction',
-  'Medya bilgi görüntüleyici modülü yakında WebAssembly destekli olarak gelecek.':
-    'The media info viewer is coming soon, powered by WebAssembly.',
+  'Video veya ses dosyasını buraya sürükleyin': 'Drag a video or audio file here',
+  'MP4, MOV, MKV, WebM, MP3, WAV, OGG ve FLAC açılır.': 'Opens MP4, MOV, MKV, WebM, MP3, WAV, OGG and FLAC.',
+  'Bilinmiyor': 'Unknown',
+  'Dosya': 'File',
+  'Biçim': 'Format',
+  'Dosya boyutu': 'File size',
+  'Toplam bit hızı': 'Total bit rate',
+  'Kodek': 'Codec',
+  'Kare hızı': 'Frame rate',
+  '{0} kare/sn': '{0} fps',
+  'Bit hızı': 'Bit rate',
+  'Döndürme': 'Rotation',
+  'Görüntü': 'Video track',
+  'Ses izi': 'Audio track',
+  'Örnekleme hızı': 'Sample rate',
+  'Kanal': 'Channels',
+  'Mono': 'Mono',
+  'Stereo': 'Stereo',
 
   // ─── Görselden PDF ────────────────────────────────────────────────────────
   'Büyütmek için tıkla': 'Click to enlarge',
