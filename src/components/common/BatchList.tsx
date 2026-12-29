@@ -59,7 +59,12 @@ export const BatchList: FC<BatchListProps> = ({ batch, task, runLabel, zipName, 
           {failed + rejected > 0 && <span className="text-bad"> · {t('{0} hatalı', failed + rejected)}</span>}
         </p>
         {isBusy ? (
-          <button type="button" onClick={batch.stop} disabled={isStopping} className="btn-ghost text-sm disabled:opacity-50">
+          <button
+            type="button"
+            onClick={batch.stop}
+            disabled={isStopping}
+            className="btn-ghost text-sm disabled:opacity-50"
+          >
             {isStopping ? t('Durduruluyor') : t('Durdur')}
           </button>
         ) : (

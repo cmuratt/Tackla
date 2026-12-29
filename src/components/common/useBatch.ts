@@ -60,9 +60,7 @@ export function useBatch(accept: string) {
     const isListed = (file: File) =>
       latest.current.some(
         (item) =>
-          item.file.name === file.name &&
-          item.file.size === file.size &&
-          item.file.lastModified === file.lastModified
+          item.file.name === file.name && item.file.size === file.size && item.file.lastModified === file.lastModified
       );
     const added = files
       .filter((file) => !isListed(file))

@@ -59,7 +59,12 @@ export const OfficeToPdf: FC<OfficeToPdfProps> = ({
     const pdf = await engine.convert(source, onStatus);
     if (pdf) return { blob: pdf, pages: await pageCount(pdf), isSimple: false };
     if (!source.name.toLowerCase().endsWith(fallbackExtension)) {
-      throw new Error(t('Bu tarayıcı yalnızca {0} dosyalarını çevirebiliyor. Bilgisayarda Chrome veya Edge deneyin.', fallbackExtension));
+      throw new Error(
+        t(
+          'Bu tarayıcı yalnızca {0} dosyalarını çevirebiliyor. Bilgisayarda Chrome veya Edge deneyin.',
+          fallbackExtension
+        )
+      );
     }
     return { ...(await fallback(source, (percent) => onStatus(t('%{0}', percent)))), isSimple: true };
   };
@@ -101,7 +106,9 @@ export const OfficeToPdf: FC<OfficeToPdfProps> = ({
   const isSimple = result?.isSimple || batch.items.some((item) => item.output?.isPoor);
   const simpleNotice = isSimple && (
     <Notice tone="bad">
-      {t('Asıl dönüştürücü çalışmadı, sade sürümü kullanıldı: tablolar ve oklar kayabilir. Sayfayı yenileyip (F5) yeniden deneyin.')}{' '}
+      {t(
+        'Asıl dönüştürücü çalışmadı, sade sürümü kullanıldı: tablolar ve oklar kayabilir. Sayfayı yenileyip (F5) yeniden deneyin.'
+      )}{' '}
       {t('Neden: {0}', engine.failure)}
     </Notice>
   );
@@ -162,7 +169,9 @@ export const OfficeToPdf: FC<OfficeToPdfProps> = ({
           </div>
         )}
         <p className="text-sm text-muted">
-          {t('Tablolar, şemalar, grafikler ve düzen korunur, yazılar seçilebilir kalır. İlk kullanımda yaklaşık 60 MB dönüştürücü iner.')}
+          {t(
+            'Tablolar, şemalar, grafikler ve düzen korunur, yazılar seçilebilir kalır. İlk kullanımda yaklaşık 60 MB dönüştürücü iner.'
+          )}
         </p>
       </div>
     </ToolLayout>

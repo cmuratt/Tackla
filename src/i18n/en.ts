@@ -1372,6 +1372,7 @@ export const en = {
   'Bütün sütunları sayfa genişliğine sığdır': 'Fit all columns to the page width',
   'Renkler, biçimler, grafikler ve resimler korunur. İlk kullanımda yaklaşık 60 MB dönüştürücü iner.': 'Colours, formatting, charts and images are kept. About 60 MB is downloaded on first use.',
   'Yalnızca grafik veya boş': 'Charts only or empty',
+  'Birden çok dosyada bütün görünür sayfalar çevrilir.': 'With several files, all visible sheets are converted.',
 
   // ─── Fotoğraftan yazı ──────────────────────────────────────────────────────
   'Fotoğraftan Yazı': 'Image to Text',

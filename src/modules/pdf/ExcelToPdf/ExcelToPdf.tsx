@@ -1,38 +1,58 @@
 import { useEffect, useState } from 'react';
 import { Download, FileSpreadsheet } from 'lucide-react';
+import { BatchList } from '../../../components/common/BatchList';
 import { FileDrop } from '../../../components/common/FileDrop';
 import { Notice } from '../../../components/common/Notice';
 import { Segmented } from '../../../components/common/Segmented';
+import { useBatch, type BatchTask } from '../../../components/common/useBatch';
 import { ToolLayout } from '../../../components/layout/ToolLayout';
 import { getToolById } from '../../../config/tools';
 import { useAnnouncedResult } from '../../../config/result';
 import { t } from '../../../i18n';
 import { FontOption } from '../../../office/FontOption';
-import { useOfficeEngine } from '../../../office/useOfficeEngine';
+import { pageCount, useOfficeEngine } from '../../../office/useOfficeEngine';
 import { applyLayout } from './layout';
 import type { PdfOptions, Sheet } from './types';
 import { buildPdf, createSample, csvToWorkbook, readWorkbook } from './utils';
+
+const ACCEPT = '.xlsx,.xls,.xlsm,.ods,.csv';
+const pdfName = (name: string) => `${name.replace(/\.[^.]+$/, '')}.pdf`;
 
 const tool = getToolById('excel-to-pdf')!;
 
 export default function ExcelToPdf() {
   const engine = useOfficeEngine();
+  const batch = useBatch(ACCEPT);
   const [file, setFile] = useState<{ source: File; name: string; sheets: Sheet[] } | null>(null);
   const [skipped, setSkipped] = useState<number[]>([]);
-  const [options, setOptions] = useState<PdfOptions>({ orientation: 'auto', fitWidth: true, headerRow: false, gridLines: false });
+  const [options, setOptions] = useState<PdfOptions>({
+    orientation: 'auto',
+    fitWidth: true,
+    headerRow: false,
+    gridLines: false,
+  });
   const [status, setStatus] = useState<string | null>(null);
   const [resultUrl, setResultUrl] = useState<string | null>(null);
   const [isSimple, setIsSimple] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  useAnnouncedResult(resultUrl, `${file?.name.replace(/\.[^.]+$/, '')}.pdf`);
+  useAnnouncedResult(resultUrl, file ? pdfName(file.name) : '');
 
-  useEffect(() => () => {
-    if (resultUrl) URL.revokeObjectURL(resultUrl);
-  }, [resultUrl]);
+  useEffect(
+    () => () => {
+      if (resultUrl) URL.revokeObjectURL(resultUrl);
+    },
+    [resultUrl]
+  );
 
-  const open = async ([next]: File[]) => {
+  const open = async (files: File[]) => {
     setError(null);
     setResultUrl(null);
+    if (files.length > 1 || batch.isActive) {
+      setFile(null);
+      batch.add(files);
+      return;
+    }
+    const [next] = files;
     setStatus(t('Dosya okunuyor'));
     try {
       const sheets = await readWorkbook(next);
@@ -49,18 +69,34 @@ export default function ExcelToPdf() {
   const change = (patch: Partial<PdfOptions>) => {
     setOptions({ ...options, ...patch });
     setResultUrl(null);
+    batch.reset('all');
   };
 
   const chosen = file?.sheets.filter((_, index) => !skipped.includes(index)) ?? [];
 
-  const convert = async (source: File): Promise<Blob | null> => {
+  const convert = async (source: File, sheets: Sheet[], onStatus: (text: string) => void): Promise<Blob | null> => {
     let workbook: Blob | null = source;
     if (/\.csv$/i.test(source.name)) workbook = await csvToWorkbook(source);
-    else if (!/\.xls[xm]$/i.test(source.name)) workbook = await engine.convert(source, setStatus, { format: 'xlsx' });
+    else if (!/\.xls[xm]$/i.test(source.name)) workbook = await engine.convert(source, onStatus, { format: 'xlsx' });
     if (!workbook) return null;
-    const names = chosen.map((sheet) => sheet.name);
+    const names = sheets.map((sheet) => sheet.name);
     // Yazı tipleri asıl belgeden aranır, düzeni ayarlanmış kopyada da aynı adlar durur
-    return engine.convert(await applyLayout(workbook, names, options), setStatus);
+    return engine.convert(await applyLayout(workbook, names, options), onStatus);
+  };
+
+  const task: BatchTask = async (source, onStatus) => {
+    const all = await readWorkbook(source);
+    const visible = all.filter((sheet) => !sheet.isHidden);
+    const sheets = visible.length > 0 ? visible : all;
+    if (sheets.length === 0) throw new Error(t('Bu dosyada dolu sayfa yok.'));
+    const converted = await convert(source, sheets, onStatus);
+    const blob = converted ?? (await buildPdf(sheets, options, (percent) => onStatus(t('%{0}', percent))));
+    return {
+      blob,
+      name: pdfName(source.name),
+      note: t('{0} sayfa', await pageCount(blob)),
+      isPoor: converted === null,
+    };
   };
 
   const run = async () => {
@@ -68,7 +104,7 @@ export default function ExcelToPdf() {
     setError(null);
     setStatus(t('Hazırlanıyor'));
     try {
-      const converted = await convert(file.source);
+      const converted = await convert(file.source, chosen, setStatus);
       setIsSimple(converted === null);
       const blob = converted ?? (await buildPdf(chosen, options, (percent) => setStatus(t('%{0}', percent))));
       setResultUrl(URL.createObjectURL(blob));
@@ -79,7 +115,8 @@ export default function ExcelToPdf() {
     }
   };
 
-  const isBusy = status !== null;
+  const isBusy = status !== null || batch.isBusy;
+  const hasPoorResult = (resultUrl !== null && isSimple) || batch.items.some((item) => item.output?.isPoor);
 
   return (
     <ToolLayout tool={tool}>
@@ -90,24 +127,34 @@ export default function ExcelToPdf() {
           </Notice>
         )}
         <FileDrop
-          accept=".xlsx,.xls,.xlsm,.ods,.csv"
-          compact={file !== null}
+          accept={ACCEPT}
+          multiple
+          compact={file !== null || batch.isActive}
           disabled={isBusy}
-          title={file ? file.name : t('Excel dosyasını buraya sürükleyin')}
-          hint={t('XLSX, XLS, ODS ve CSV desteklenir.')}
-          buttonLabel={file ? t('Başka dosya seç') : t('Dosya seç')}
+          title={
+            batch.isActive
+              ? t('{0} dosya', batch.items.length)
+              : file
+                ? file.name
+                : t('Excel dosyasını buraya sürükleyin')
+          }
+          hint={`${t('XLSX, XLS, ODS ve CSV desteklenir.')} ${t('Birden çok dosyayı birlikte seçebilirsiniz.')}`}
+          buttonLabel={batch.isActive ? t('Dosya ekle') : file ? t('Başka dosya seç') : t('Dosya seç')}
           onFiles={open}
         >
-          {!file && (
+          {!file && !batch.isActive && (
             <button type="button" className="btn-ghost text-sm" onClick={() => open([createSample()])}>
               {t('Örnek tablo ile dene')}
             </button>
           )}
         </FileDrop>
 
-        {file && (
-          <div className="surface flex flex-col gap-4 p-5">
-            {file.sheets.length > 1 && (
+        {(file || batch.isActive) && (
+          <fieldset disabled={batch.isBusy} className="surface flex min-w-0 flex-col gap-4 p-5">
+            {batch.isActive && (
+              <p className="text-sm text-muted">{t('Birden çok dosyada bütün görünür sayfalar çevrilir.')}</p>
+            )}
+            {file && file.sheets.length > 1 && (
               <fieldset>
                 <legend className="mb-2 text-sm font-semibold">{t('Sayfalar')}</legend>
                 <div className="flex max-h-48 flex-col gap-2 overflow-y-auto">
@@ -123,7 +170,9 @@ export default function ExcelToPdf() {
                         className="size-4 accent-ink"
                       />
                       <span className="min-w-0 truncate">{sheet.name}</span>
-                      <span className="ml-auto shrink-0 text-muted">{sheet.rows.length > 0 ? t('{0} satır', sheet.rows.length) : t('Yalnızca grafik veya boş')}</span>
+                      <span className="ml-auto shrink-0 text-muted">
+                        {sheet.rows.length > 0 ? t('{0} satır', sheet.rows.length) : t('Yalnızca grafik veya boş')}
+                      </span>
                     </label>
                   ))}
                 </div>
@@ -174,21 +223,20 @@ export default function ExcelToPdf() {
                 onChange={async (isOn) => {
                   await engine.toggleFonts(isOn);
                   setResultUrl(null);
+                  batch.reset('all');
                 }}
               />
             )}
-            {resultUrl && isSimple && (
+            {hasPoorResult && (
               <Notice tone="bad">
-                {t('Asıl dönüştürücü çalışmadı, sade sürümü kullanıldı: tablolar ve oklar kayabilir. Sayfayı yenileyip (F5) yeniden deneyin.')}{' '}
+                {t(
+                  'Asıl dönüştürücü çalışmadı, sade sürümü kullanıldı: tablolar ve oklar kayabilir. Sayfayı yenileyip (F5) yeniden deneyin.'
+                )}{' '}
                 {t('Neden: {0}', engine.failure)}
               </Notice>
             )}
-            {resultUrl ? (
-              <a
-                href={resultUrl}
-                download={`${file.name.replace(/\.[^.]+$/, '')}.pdf`}
-                className="btn-accent justify-center py-3"
-              >
+            {!file ? null : resultUrl ? (
+              <a href={resultUrl} download={pdfName(file.name)} className="btn-accent justify-center py-3">
                 <Download size={18} />
                 {t('PDF indir')}
               </a>
@@ -203,7 +251,10 @@ export default function ExcelToPdf() {
                 {status ?? t("PDF'e çevir")}
               </button>
             )}
-          </div>
+          </fieldset>
+        )}
+        {batch.isActive && (
+          <BatchList batch={batch} task={task} runLabel={t("Hepsini PDF'e çevir")} zipName={t('tackla_pdf.zip')} />
         )}
         <p className="text-sm text-muted">
           {t('Renkler, biçimler, grafikler ve resimler korunur. İlk kullanımda yaklaşık 60 MB dönüştürücü iner.')}
