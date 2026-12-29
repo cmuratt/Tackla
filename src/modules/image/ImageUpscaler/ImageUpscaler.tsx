@@ -5,6 +5,7 @@ import { Notice } from '../../../components/common/Notice';
 import { Segmented } from '../../../components/common/Segmented';
 import { ToolLayout } from '../../../components/layout/ToolLayout';
 import { getToolById } from '../../../config/tools';
+import { useAnnouncedResult } from '../../../config/result';
 import { t } from '../../../i18n';
 import { CompareView } from './CompareView';
 import {
@@ -45,6 +46,7 @@ export default function ImageUpscaler() {
   const [preview, setPreview] = useState<Preview | null>(null);
   const [isPreviewing, setIsPreviewing] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  useAnnouncedResult(result?.url, `${source?.name.replace(/\.[^.]+$/, '')}_${result?.factor}x.jpg`);
 
   const worker = useRef<Worker | null>(null);
   /** İptal edilen işin geç gelen sonucu yok sayılır */

@@ -5,6 +5,7 @@ import { Notice } from '../../../components/common/Notice';
 import { Segmented } from '../../../components/common/Segmented';
 import { ToolLayout } from '../../../components/layout/ToolLayout';
 import { getToolById } from '../../../config/tools';
+import { useAnnouncedResult } from '../../../config/result';
 import { t } from '../../../i18n';
 import type { CompressLevel, CompressResult } from './types';
 import { compressPdf, formatBytes } from './utils';
@@ -17,6 +18,7 @@ export default function PdfCompress() {
   const [progress, setProgress] = useState<string | null>(null);
   const [result, setResult] = useState<(CompressResult & { url: string }) | null>(null);
   const [error, setError] = useState<string | null>(null);
+  useAnnouncedResult(result?.url, t('{0}_kucuk.pdf', file?.name.replace(/\.pdf$/i, '') ?? ''));
   const isMounted = useRef(true);
 
   useEffect(() => {

@@ -5,6 +5,7 @@ import { Notice } from '../../../components/common/Notice';
 import { Segmented } from '../../../components/common/Segmented';
 import { ToolLayout } from '../../../components/layout/ToolLayout';
 import { getToolById } from '../../../config/tools';
+import { useAnnouncedResult } from '../../../config/result';
 import { t } from '../../../i18n';
 import { ClipCard } from './ClipCard';
 import type { AudioFormat, Clip } from './types';
@@ -20,6 +21,7 @@ export default function AudioEditor() {
   const [playingId, setPlayingId] = useState<number | null>(null);
   const [result, setResult] = useState<{ url: string; size: number; format: AudioFormat } | null>(null);
   const [error, setError] = useState<string | null>(null);
+  useAnnouncedResult(result?.url, `${t('duzenlenmis_ses')}.${result?.format}`);
 
   const nextId = useRef(1);
   const player = useRef<AudioContext | null>(null);

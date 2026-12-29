@@ -4,6 +4,7 @@ import { Search } from 'lucide-react';
 import { Badge } from '../components/common/Badge';
 import { FavoriteButton } from '../components/common/FavoriteButton';
 import { ToolIcon } from '../components/common/ToolIcon';
+import { HomeDrop } from '../components/layout/HomeDrop';
 import { Implement } from '../components/layout/Implement';
 import { clearRecent, useShortcuts } from '../config/shortcuts';
 import { getToolById, tools } from '../config/tools';
@@ -168,7 +169,12 @@ export default function Dashboard() {
       </div>
 
       <div className="mt-6" aria-live="polite">
-        {!isFiltered && <Shortcuts />}
+        {!isFiltered && (
+          <>
+            <HomeDrop />
+            <Shortcuts />
+          </>
+        )}
         {isFiltered && groups.length > 0 && (
           <button
             type="button"

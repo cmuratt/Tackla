@@ -11,7 +11,15 @@ let hasFailed = false;
 
 export const isIsolated = () => typeof SharedArrayBuffer !== 'undefined' && window.crossOriginIsolated;
 
-/** Araç sayfası açılırken çağrılır, kullanıcı henüz dosya seçmemiştir. */
+/** Service worker'ı kurar; bundan sonra yüklenen ilk sayfa yalıtılmış olur */
+export async function prepareIsolation(): Promise<void> {
+  const base = import.meta.env.BASE_URL;
+  await navigator.serviceWorker.register(`${base}isolate.js`, { scope: base });
+  await navigator.serviceWorker.ready;
+  sessionStorage.setItem(RELOADED, String(Date.now()));
+}
+
+/** Araç sayfası çağrılır, kullanıcı henüz dosya seçmemiştir. */
 export async function ensureIsolation(): Promise<void> {
   const wasReloaded = performance.timeOrigin - Number(sessionStorage.getItem(RELOADED)) < RELOAD_GAP;
   if (isIsolated() || hasFailed || !('serviceWorker' in navigator)) return;
@@ -20,10 +28,7 @@ export async function ensureIsolation(): Promise<void> {
     return;
   }
   try {
-    const base = import.meta.env.BASE_URL;
-    await navigator.serviceWorker.register(`${base}isolate.js`, { scope: base });
-    await navigator.serviceWorker.ready;
-    sessionStorage.setItem(RELOADED, String(Date.now()));
+    await prepareIsolation();
     window.location.reload();
   } catch (err) {
     console.warn('Service worker kurulamadı', err);

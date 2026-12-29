@@ -1,3 +1,4 @@
+import { announceResult } from '../../../config/result';
 import { t } from '../../../i18n';
 import type { FontId, LoadedImage, TextLayer } from './types';
 
@@ -140,6 +141,7 @@ export async function exportImage(image: LoadedImage, layers: TextLayer[]): Prom
 }
 
 export function downloadBlob(blob: Blob, name: string) {
+  announceResult(blob, name);
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.href = url;

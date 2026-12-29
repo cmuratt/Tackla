@@ -1,3 +1,4 @@
+import { announceResult } from '../../../config/result';
 import { t } from '../../../i18n';
 import type { LoadedImage, Region } from './types';
 
@@ -112,6 +113,7 @@ export async function exportImage(image: LoadedImage, regions: Region[]): Promis
 }
 
 export function downloadBlob(blob: Blob, name: string) {
+  announceResult(blob, name);
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.href = url;

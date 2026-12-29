@@ -1,3 +1,4 @@
+import { announceResult } from '../../../config/result';
 import type { AudioSample } from 'mediabunny';
 import { t } from '../../../i18n';
 import type { Edit, Recording } from './types';
@@ -51,6 +52,7 @@ export async function applyEdit(
 }
 
 export function download(blob: Blob, fileName: string) {
+  announceResult(blob, fileName);
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.href = url;

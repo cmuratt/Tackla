@@ -39,6 +39,16 @@ export const en = {
   'Favoriler': 'Favorites',
   'Son kullanılanlar': 'Recently used',
   'Kısayollar': 'Shortcuts',
+  'Sonuçla devam et': 'Continue with the result',
+  'Bu dosyayla devam edin': 'Continue with this file',
+  'Diğerleri': 'More',
+  'Dosyanızı seçin': 'Choose your file',
+  ' veya buraya sürükleyin, uygun araçları gösterelim': ' or drag it here and we will show the right tools',
+  'Dosyanıza uygun araçlar': 'Tools for your file',
+  'Ne yapmak istersiniz?': 'What would you like to do?',
+  '{0} dosya': ['{0} file', '{0} files'],
+  'Bu dosyaları birlikte açan bir araç yok. Aynı türden dosyaları veya tek bir dosyayı deneyin.': 'No tool opens these files together. Try files of the same type, or a single file.',
+  'Dosyayı bırakın': 'Drop the file',
 
   // ─── Kategoriler ve araç kaydı ────────────────────────────────────────────
   'Tümü': 'All',

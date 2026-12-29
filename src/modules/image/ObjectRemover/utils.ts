@@ -1,3 +1,4 @@
+import { announceResult } from '../../../config/result';
 import { t } from '../../../i18n';
 import type { FillRequest, FillResponse } from './worker';
 
@@ -129,6 +130,7 @@ export async function fillPainted(
 export async function downloadPhoto(photo: HTMLCanvasElement, name: string) {
   const blob = await new Promise<Blob | null>((resolve) => photo.toBlob(resolve, 'image/jpeg', 0.94));
   if (!blob) throw new Error(t('Görsel dışa aktarılamadı.'));
+  announceResult(blob, name);
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.href = url;

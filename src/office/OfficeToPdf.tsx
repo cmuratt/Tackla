@@ -3,6 +3,7 @@ import { Download, type LucideIcon } from 'lucide-react';
 import { FileDrop } from '../components/common/FileDrop';
 import { Notice } from '../components/common/Notice';
 import { ToolLayout } from '../components/layout/ToolLayout';
+import { useAnnouncedResult } from '../config/result';
 import { t } from '../i18n';
 import type { Tool } from '../types/tool';
 import { FontOption } from './FontOption';
@@ -40,6 +41,7 @@ export const OfficeToPdf: FC<OfficeToPdfProps> = ({
   const [status, setStatus] = useState<string | null>(null);
   const [result, setResult] = useState<Result | null>(null);
   const [error, setError] = useState<string | null>(null);
+  useAnnouncedResult(result?.url, `${file?.name.replace(/\.[^.]+$/, '')}.pdf`);
 
   useEffect(
     () => () => {

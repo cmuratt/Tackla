@@ -1,3 +1,4 @@
+import { announceResult } from '../../../config/result';
 import { PDFDocument, type PDFImage } from 'pdf-lib';
 import type { ImageFileItem, PdfSettings, PageMargin } from './types';
 import { t } from '../../../i18n';
@@ -327,6 +328,7 @@ export async function createSampleImages(): Promise<ImageFileItem[]> {
  * Triggers a client-side file download for a given Blob.
  */
 export function downloadBlob(blob: Blob, filename: string): void {
+  announceResult(blob, filename);
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;

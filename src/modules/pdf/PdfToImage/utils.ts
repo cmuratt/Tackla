@@ -1,3 +1,4 @@
+import { announceResult } from '../../../config/result';
 import * as pdfjsLib from 'pdfjs-dist';
 import pdfjsWorker from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
 import JSZip from 'jszip';
@@ -338,6 +339,7 @@ export async function createSamplePdf(): Promise<ArrayBuffer> {
  * Triggers a browser download for a Blob.
  */
 export function downloadBlob(blob: Blob, filename: string): void {
+  announceResult(blob, filename);
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;

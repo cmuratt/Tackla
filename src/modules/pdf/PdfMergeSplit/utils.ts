@@ -1,3 +1,4 @@
+import { announceResult } from '../../../config/result';
 import { PDFDocument, rgb, StandardFonts } from 'pdf-lib';
 import JSZip from 'jszip';
 import { t } from '../../../i18n';
@@ -141,6 +142,7 @@ export async function createSamplePdf(title: string, pages: number): Promise<Arr
 }
 
 export function downloadBlob(blob: Blob, fileName: string): void {
+  announceResult(blob, fileName);
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.href = url;

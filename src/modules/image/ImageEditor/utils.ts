@@ -1,3 +1,4 @@
+import { announceResult } from '../../../config/result';
 import type { PixelCrop } from 'react-image-crop';
 import type { Adjustments, EditorSettings, AspectRatioOption, OriginalImageInfo } from './types';
 import { t } from '../../../i18n';
@@ -290,6 +291,7 @@ export async function createSampleImage(): Promise<{ file: File; info: OriginalI
  * Triggers a browser download for a given Blob.
  */
 export function downloadBlob(blob: Blob, filename: string): void {
+  announceResult(blob, filename);
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;

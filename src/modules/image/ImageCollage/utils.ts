@@ -1,3 +1,4 @@
+import { announceResult } from '../../../config/result';
 import { t } from '../../../i18n';
 import type { Cell, CollageSettings, Photo } from './types';
 
@@ -128,6 +129,7 @@ export async function exportCollage(photos: Photo[], settings: CollageSettings):
 }
 
 export function downloadBlob(blob: Blob, name: string) {
+  announceResult(blob, name);
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.href = url;

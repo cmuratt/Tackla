@@ -1,3 +1,4 @@
+import { announceResult } from '../../../config/result';
 import { t } from '../../../i18n';
 import { applyMatte, combine, fillHoles, normalize } from './matte';
 import type { MatteRequest, MatteResponse, ModelName } from './worker';
@@ -165,6 +166,7 @@ export async function exportCutout(cutout: HTMLCanvasElement, color: string | nu
 }
 
 export function downloadBlob(blob: Blob, name: string) {
+  announceResult(blob, name);
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.href = url;

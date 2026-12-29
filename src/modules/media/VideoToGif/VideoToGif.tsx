@@ -6,6 +6,7 @@ import { Segmented } from '../../../components/common/Segmented';
 import { VideoTrim, type VideoInfo } from '../../../components/common/VideoTrim';
 import { ToolLayout } from '../../../components/layout/ToolLayout';
 import { getToolById } from '../../../config/tools';
+import { useAnnouncedResult } from '../../../config/result';
 import { t } from '../../../i18n';
 import { formatBytes, makeGif, MAX_SECONDS } from './utils';
 
@@ -20,6 +21,7 @@ export default function VideoToGif() {
   const [percent, setPercent] = useState<number | null>(null);
   const [result, setResult] = useState<{ url: string; size: number } | null>(null);
   const [error, setError] = useState<string | null>(null);
+  useAnnouncedResult(result?.url, `${video?.file.name.replace(/\.[^.]+$/, '')}.gif`);
   const abort = useRef<AbortController | null>(null);
 
   useEffect(() => () => abort.current?.abort(), []);

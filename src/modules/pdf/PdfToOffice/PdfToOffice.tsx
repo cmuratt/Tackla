@@ -5,6 +5,7 @@ import { Notice } from '../../../components/common/Notice';
 import { Segmented } from '../../../components/common/Segmented';
 import { ToolLayout } from '../../../components/layout/ToolLayout';
 import { getToolById } from '../../../config/tools';
+import { useAnnouncedResult } from '../../../config/result';
 import { isEnglish, t } from '../../../i18n';
 import { readPdf } from './extract';
 import type { DecimalMark, OfficeFormat, PageText } from './types';
@@ -19,6 +20,7 @@ export default function PdfToOffice() {
   const [status, setStatus] = useState<string | null>(null);
   const [resultUrl, setResultUrl] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  useAnnouncedResult(resultUrl, `${file?.name.replace(/\.[^.]+$/, '')}.${format === 'word' ? 'docx' : 'xlsx'}`);
 
   useEffect(
     () => () => {

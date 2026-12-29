@@ -1,3 +1,4 @@
+import { announceResult } from '../../../config/result';
 import * as pdfjsLib from 'pdfjs-dist';
 import pdfjsWorker from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
 import { degrees, PDFDocument, rgb, StandardFonts, type PDFPage } from 'pdf-lib';
@@ -212,6 +213,7 @@ export async function buildPdf(
 }
 
 export function downloadBlob(blob: Blob, name: string) {
+  announceResult(blob, name);
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.href = url;

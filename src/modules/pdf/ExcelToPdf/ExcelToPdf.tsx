@@ -5,6 +5,7 @@ import { Notice } from '../../../components/common/Notice';
 import { Segmented } from '../../../components/common/Segmented';
 import { ToolLayout } from '../../../components/layout/ToolLayout';
 import { getToolById } from '../../../config/tools';
+import { useAnnouncedResult } from '../../../config/result';
 import { t } from '../../../i18n';
 import { FontOption } from '../../../office/FontOption';
 import { useOfficeEngine } from '../../../office/useOfficeEngine';
@@ -23,6 +24,7 @@ export default function ExcelToPdf() {
   const [resultUrl, setResultUrl] = useState<string | null>(null);
   const [isSimple, setIsSimple] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  useAnnouncedResult(resultUrl, `${file?.name.replace(/\.[^.]+$/, '')}.pdf`);
 
   useEffect(() => () => {
     if (resultUrl) URL.revokeObjectURL(resultUrl);

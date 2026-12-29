@@ -1,3 +1,4 @@
+import { announceResult } from '../../../config/result';
 import { t } from '../../../i18n';
 import type { Framing, PhotoSize, SheetId } from './types';
 
@@ -124,6 +125,7 @@ export function loadImage(file: File): Promise<HTMLImageElement> {
 }
 
 export function downloadBlob(blob: Blob, name: string) {
+  announceResult(blob, name);
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.href = url;

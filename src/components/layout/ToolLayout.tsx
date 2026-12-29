@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import { FavoriteButton } from '../common/FavoriteButton';
 import { rememberTool } from '../../config/shortcuts';
+import { ContinueBar } from './ContinueBar';
 import { Implement } from './Implement';
 import type { Tool } from '../../types/tool';
 import { t } from '../../i18n';
@@ -42,6 +43,7 @@ export const ToolLayout: FC<ToolLayoutProps> = ({ tool, children }) => {
     <main className="mt-6" id="tool-content">
       {children}
     </main>
+    <ContinueBar toolId={tool.id} />
   </div>
   );
 };

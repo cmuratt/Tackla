@@ -6,6 +6,7 @@ import { Segmented } from '../../../components/common/Segmented';
 import { VideoTrim, type VideoInfo } from '../../../components/common/VideoTrim';
 import { ToolLayout } from '../../../components/layout/ToolLayout';
 import { getToolById } from '../../../config/tools';
+import { useAnnouncedResult } from '../../../config/result';
 import { t } from '../../../i18n';
 import { convertVideo, formatBytes, type MaxHeight, type Quality, type VideoJob } from './utils';
 
@@ -21,6 +22,7 @@ export default function VideoEditor() {
   const [percent, setPercent] = useState<number | null>(null);
   const [result, setResult] = useState<{ url: string; size: number } | null>(null);
   const [error, setError] = useState<string | null>(null);
+  useAnnouncedResult(result?.url, t('{0}_duzenlenmis.mp4', video?.file.name.replace(/\.[^.]+$/, '') ?? ''));
   const job = useRef<VideoJob | null>(null);
 
   useEffect(() => () => job.current?.cancel(), []);

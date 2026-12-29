@@ -5,6 +5,7 @@ import { Notice } from '../../../components/common/Notice';
 import { Segmented } from '../../../components/common/Segmented';
 import { ToolLayout } from '../../../components/layout/ToolLayout';
 import { getToolById } from '../../../config/tools';
+import { useAnnouncedResult } from '../../../config/result';
 import { t } from '../../../i18n';
 import { extractAudio, formatBytes, type AudioFormat, type AudioJob } from './utils';
 
@@ -17,6 +18,7 @@ export default function VideoToAudio() {
   const [percent, setPercent] = useState<number | null>(null);
   const [result, setResult] = useState<{ url: string; size: number; name: string } | null>(null);
   const [error, setError] = useState<string | null>(null);
+  useAnnouncedResult(result?.url, result?.name ?? '');
   const job = useRef<AudioJob | null>(null);
 
   useEffect(() => () => job.current?.cancel(), []);
