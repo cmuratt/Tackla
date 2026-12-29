@@ -1338,7 +1338,9 @@ export const en = {
   'İlk satır başlık, her sayfada tekrarla': 'First row is a header, repeat on every page',
   'Hücre çizgilerini göster': 'Show cell borders',
   "PDF'e çevir": 'Convert to PDF',
-  'Tablo ve yazılar aktarılır. Hücre renkleri, grafikler ve resimler aktarılmaz.': 'Tables and text are converted. Cell colors, charts and images are not.',
+  'Bütün sütunları sayfa genişliğine sığdır': 'Fit all columns to the page width',
+  'Renkler, biçimler, grafikler ve resimler korunur. İlk kullanımda yaklaşık 60 MB dönüştürücü iner.': 'Colours, formatting, charts and images are kept. About 60 MB is downloaded on first use.',
+  'Yalnızca grafik veya boş': 'Charts only or empty',
 
   // ─── Fotoğraftan yazı ──────────────────────────────────────────────────────
   'Fotoğraftan Yazı': 'Image to Text',
@@ -1411,15 +1413,25 @@ export const en = {
 
   // ─── Word'den PDF ──────────────────────────────────────────────────────────
   "Word'den PDF": 'Word to PDF',
-  "Word belgelerini (.docx) PDF'e çevirin.": 'Convert Word documents (.docx) to PDF.',
+  "Word belgelerini düzenini bozmadan PDF'e çevirin.": 'Convert Word documents to PDF with their layout intact.',
   'Eski .doc veya parolalı dosyalar açılamıyor. Word’de parolasız .docx olarak kaydedip tekrar deneyin.': 'Old .doc files and password-protected files cannot be opened. Save as .docx without a password in Word and try again.',
   'Bu dosya bir Word belgesi (.docx) olarak okunamadı.': 'This file could not be read as a Word document (.docx).',
   'Yazı tipleri yüklenemedi. İnternet bağlantınızı kontrol edin.': 'Fonts could not be loaded. Check your internet connection.',
   'Word dosyasını buraya sürükleyin': 'Drag a Word file here',
-  'Yalnızca .docx desteklenir.': 'Only .docx is supported.',
   'PDF hazır: {0} sayfa': ['PDF ready: {0} page', 'PDF ready: {0} pages'],
   'Önizle': 'Preview',
-  'Ödev, dilekçe ve CV gibi belgeler içindir. Yazı tipleri benzerleriyle değişir, sayfa sonları biraz kayabilir. Grafikler ve şekiller aktarılmaz.': 'Made for documents such as homework, letters and CVs. Fonts are replaced with similar ones and page breaks may shift slightly. Charts and shapes are not included.',
+  'Dönüştürücü indiriliyor: %{0}': 'Downloading converter: {0}%',
+  'Dönüştürücü başlatılıyor': 'Starting converter',
+  'Belge açılıyor': 'Opening document',
+  'PDF hazırlanıyor': 'Creating PDF',
+  'Dosya açılamadı. Bozuk veya parolalı olabilir.': 'The file could not be opened. It may be damaged or password protected.',
+  'Bilgisayarımdaki yazı tiplerini kullan': 'Use the fonts on my computer',
+  'Sonuç aslına en yakın olur. Tarayıcı izin ister, yazı tipleri cihazınızdan çıkmaz.': 'Gives the closest result to the original. The browser asks for permission, and fonts never leave your device.',
+  'Bu tarayıcı yalnızca {0} dosyalarını çevirebiliyor. Bilgisayarda Chrome veya Edge deneyin.': 'This browser can only convert {0} files. Try Chrome or Edge on a computer.',
+  'Asıl dönüştürücü bu cihazda çalışmadığı için sade sürümü kullanıldı. Bilgisayarda daha iyi sonuç alırsınız.': 'The full converter does not run on this device, so the simple one was used. You will get a better result on a computer.',
+  'Tablolar, şemalar, grafikler ve düzen korunur, yazılar seçilebilir kalır. İlk kullanımda yaklaşık 60 MB dönüştürücü iner.': 'Tables, diagrams, charts and layout are kept, and text stays selectable. About 60 MB is downloaded on first use.',
+  'DOCX, DOC, ODT ve RTF desteklenir.': 'Supports DOCX, DOC, ODT and RTF.',
+  'PPTX, PPT, PPSX ve ODP desteklenir.': 'Supports PPTX, PPT, PPSX and ODP.',
 
   // ─── PDF'ten Word ve Excel ─────────────────────────────────────────────────
   "PDF'ten Word ve Excel": 'PDF to Word and Excel',
@@ -1441,13 +1453,11 @@ export const en = {
 
   // ─── PowerPoint'ten PDF ────────────────────────────────────────────────────
   "PowerPoint'ten PDF": 'PowerPoint to PDF',
-  "Sunumları (.pptx) PDF'e çevirin.": 'Convert presentations (.pptx) to PDF.',
+  "Sunumları tablo ve şemalarıyla PDF'e çevirin.": 'Convert presentations to PDF with their tables and diagrams.',
   'Eski .ppt veya parolalı dosyalar açılamıyor. PowerPoint’te parolasız .pptx olarak kaydedip tekrar deneyin.': 'Old .ppt files and password-protected files cannot be opened. Save as .pptx without a password in PowerPoint and try again.',
   'Bu dosya bir sunum (.pptx) olarak okunamadı.': 'This file could not be read as a presentation (.pptx).',
   'Bu sunumda slayt yok.': 'This presentation has no slides.',
   'PowerPoint dosyasını buraya sürükleyin': 'Drag a PowerPoint file here',
-  'Yalnızca .pptx desteklenir.': 'Only .pptx is supported.',
-  'Her slayt bir sayfa olur ve yazılar resim olarak kaydedilir. Yazı tipleri benzerleriyle değişir, animasyonlar aktarılmaz.': 'Each slide becomes one page and text is saved as an image. Fonts are replaced with similar ones and animations are not included.',
 
   // ─── Nesne silme ───────────────────────────────────────────────────────────
   'Nesne Sil': 'Remove Object',
