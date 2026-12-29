@@ -39,7 +39,7 @@ src/
 │   ├── image/[araç-id]/
 │   └── media/[araç-id]/
 ├── pages/
-│   ├── Dashboard.tsx         # Ana sayfa (arama + filtre + kartlar)
+│   ├── Dashboard.tsx         # Ana sayfa (arama, filtre, dosya bırakma, kısayollar)
 │   └── NotFound.tsx          # 404 sayfası
 ├── types/
 │   └── tool.ts               # Tool, ToolCategory, CategoryMeta tipleri
@@ -231,6 +231,12 @@ Kullanıcının gördüğü her metin `t()` ile yazılır (`src/i18n`). Anahtar 
 ```
 
 ---
+
+### Dosya alan ve üreten araçlar
+
+- Dosya `FileDrop` ile alınır; kendi girdisi olan araç `useIncomingFiles` çağırır. Ctrl+V ve başka sayfadan gelen dosya böyle çalışır.
+- Üretilen dosya `config/result.ts` ile duyurulur (`downloadBlob` içinde `announceResult` veya bağlantı için `useAnnouncedResult`). `ToolLayout` altta "Bu dosyayla devam edin" çubuğunu gösterir.
+- Araç `config/fileKinds.ts`'teki önerilere, ikonu `config/toolIcons.ts`'e eklenir.
 
 ## Katkıda Bulunanlar & Değişiklik Günlüğü
 

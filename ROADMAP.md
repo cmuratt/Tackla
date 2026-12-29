@@ -6,6 +6,7 @@ Tamamen tarayıcıda çalışan, GitHub Pages'te yayınlanan araç seti. Araç e
 
 ## Yapılacaklar (kolaydan zora)
 
+Listedeki bütün araçlar bitti.
 
 Word, Excel ve PowerPoint'ten PDF, tarayıcıda çalışan LibreOffice ile yapılır (ilk kullanımda ~60 MB iner).
 
