@@ -1274,6 +1274,16 @@ export const en = {
   'Yazılar, başlıklar ve tablolar düzenlenebilir olarak aktarılır. Resimler ve sayfanın birebir görünümü aktarılmaz.': 'Text, headings and tables stay editable. Images and the exact page look are not carried over.',
   'Tablo': 'Table',
 
+  // ─── PowerPoint'ten PDF ────────────────────────────────────────────────────
+  "PowerPoint'ten PDF": 'PowerPoint to PDF',
+  "Sunumları (.pptx) PDF'e çevirin.": 'Convert presentations (.pptx) to PDF.',
+  'Eski .ppt veya parolalı dosyalar açılamıyor. PowerPoint’te parolasız .pptx olarak kaydedip tekrar deneyin.': 'Old .ppt files and password-protected files cannot be opened. Save as .pptx without a password in PowerPoint and try again.',
+  'Bu dosya bir sunum (.pptx) olarak okunamadı.': 'This file could not be read as a presentation (.pptx).',
+  'Bu sunumda slayt yok.': 'This presentation has no slides.',
+  'PowerPoint dosyasını buraya sürükleyin': 'Drag a PowerPoint file here',
+  'Yalnızca .pptx desteklenir.': 'Only .pptx is supported.',
+  'Her slayt bir sayfa olur ve yazılar resim olarak kaydedilir. Yazı tipleri benzerleriyle değişir, animasyonlar aktarılmaz.': 'Each slide becomes one page and text is saved as an image. Fonts are replaced with similar ones and animations are not included.',
+
   // ─── İndirilen ve örnek dosya adları ──────────────────────────────────────
   'sayfa': 'page',
   'gorsel': 'images',

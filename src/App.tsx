@@ -54,6 +54,7 @@ const BackgroundRemover = lazy(() => import('./modules/image/BackgroundRemover/B
 const ImageUpscaler = lazy(() => import('./modules/image/ImageUpscaler/ImageUpscaler'));
 const WordToPdf = lazy(() => import('./modules/pdf/WordToPdf/WordToPdf'));
 const PdfToOffice = lazy(() => import('./modules/pdf/PdfToOffice/PdfToOffice'));
+const PowerPointToPdf = lazy(() => import('./modules/pdf/PowerPointToPdf/PowerPointToPdf'));
 
 // ─── App ─────────────────────────────────────────────────────────────────────
 export default function App() {
@@ -125,6 +126,7 @@ export default function App() {
             <Route path="/tools/image-upscaler" element={<ImageUpscaler />} />
             <Route path="/tools/word-to-pdf" element={<WordToPdf />} />
             <Route path="/tools/pdf-to-office" element={<PdfToOffice />} />
+            <Route path="/tools/powerpoint-to-pdf" element={<PowerPointToPdf />} />
             {/* 404 catch-all */}
             <Route path="*" element={<NotFound />} />
           </Routes>

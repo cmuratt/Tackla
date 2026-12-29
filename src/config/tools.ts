@@ -265,6 +265,16 @@ export const tools: Tool[] = [
     tags: ['word', 'excel', 'docx', 'xlsx', 'çevir', 'düzenle', 'tablo', 'convert'],
     isNew: true,
   },
+  {
+    id: 'powerpoint-to-pdf',
+    title: "PowerPoint'ten PDF",
+    description: "Sunumları (.pptx) PDF'e çevirin.",
+    category: 'pdf',
+    path: '/tools/powerpoint-to-pdf',
+    icon: 'Presentation',
+    tags: ['powerpoint', 'pptx', 'ppt', 'sunum', 'slayt', 'çevir', 'convert'],
+    isNew: true,
+  },
 
   // ──────────────────────────────────────────────
   // IMAGE TOOLS
