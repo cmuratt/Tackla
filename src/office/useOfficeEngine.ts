@@ -23,6 +23,8 @@ export async function pageCount(pdf: Blob): Promise<number> {
 /** Belgeyi LibreOffice ile çevirir; motor bu cihazda çalışmıyorsa null döner */
 export function useOfficeEngine() {
   const [hasFonts, setHasFonts] = useState(localFonts !== null);
+  /** Motorun neden çalışmadığı; sade dönüştürücü uyarısında gösterilir */
+  const [failure, setFailure] = useState('');
 
   useEffect(() => {
     ensureIsolation();
@@ -45,7 +47,10 @@ export function useOfficeEngine() {
 
   const convert = useCallback(
     async (file: File, onStatus: (text: string) => void, job: Partial<Pick<EngineJob, 'format' | 'options'>> = {}) => {
-      if (!canUseEngine()) return null;
+      if (!canUseEngine()) {
+        setFailure(navigator.serviceWorker?.controller ? 'isolation' : 'service worker');
+        return null;
+      }
       try {
         const extension = /\.([^.]+)$/.exec(file.name)?.[1].toLowerCase() ?? '';
         // Bozuk dosyada hatayı motor bildirir
@@ -62,11 +67,12 @@ export function useOfficeEngine() {
           throw new Error(t('Dosya açılamadı. Bozuk veya parolalı olabilir.'), { cause: err });
         }
         console.warn('Office dönüştürücüsü çalışmadı', err);
+        setFailure((err as Error).message || String(err));
         return null;
       }
     },
     []
   );
 
-  return { convert, hasFonts, toggleFonts, canAskFonts: canReadLocalFonts() && canUseEngine() };
+  return { convert, failure, hasFonts, toggleFonts, canAskFonts: canReadLocalFonts() && canUseEngine() };
 }

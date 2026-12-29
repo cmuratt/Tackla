@@ -108,7 +108,8 @@ export const OfficeToPdf: FC<OfficeToPdfProps> = ({
             )}
             {result?.isSimple && (
               <Notice tone="bad">
-                {t('Asıl dönüştürücü çalışmadı, sade sürümü kullanıldı: tablolar ve oklar kayabilir. Sayfayı yenileyip (F5) yeniden deneyin.')}
+                {t('Asıl dönüştürücü çalışmadı, sade sürümü kullanıldı: tablolar ve oklar kayabilir. Sayfayı yenileyip (F5) yeniden deneyin.')}{' '}
+                {t('Neden: {0}', engine.failure)}
               </Notice>
             )}
           </div>

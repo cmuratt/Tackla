@@ -39,12 +39,33 @@ async function loadFonts() {
 const A = 'http://schemas.openxmlformats.org/drawingml/2006/main';
 const P = 'http://schemas.openxmlformats.org/presentationml/2006/main';
 
+/** Adıyla yazılmış renk (`black`, `dkBlue`) → RRGGBB; CSS renk adlarıyla aynıdır, yalnızca kısaltmaları farklıdır */
+function presetToHex(name: string): string {
+  const ctx = document.createElement('canvas').getContext('2d');
+  if (!ctx) return '000000';
+  ctx.fillStyle = '#000000';
+  ctx.fillStyle = name.replace(/^dk/, 'dark').replace(/^lt/, 'light').replace(/^med(?!ium)/, 'medium');
+  return ctx.fillStyle.slice(1);
+}
+
+/** pptx-glimpse adıyla yazılmış renkleri tanımaz, yazı kutunun rengine döner (beyaz üstüne beyaz). */
+function replacePresetColors(doc: Document): boolean {
+  const presets = Array.from(doc.getElementsByTagNameNS(A, 'prstClr'));
+  for (const preset of presets) {
+    const color = doc.createElementNS(A, 'a:srgbClr');
+    color.setAttribute('val', presetToHex(preset.getAttribute('val') ?? 'black'));
+    color.append(...Array.from(preset.children));
+    preset.replaceWith(color);
+  }
+  return presets.length > 0;
+}
+
 /** pptx-glimpse şeklin stilinden gelen yazı rengini (koyu kutuda beyaz) atlıyor; renk yazılara açıkça eklenir. */
 async function writeShapeTextColors(data: Uint8Array): Promise<Uint8Array> {
   const zip = await JSZip.loadAsync(data);
   for (const part of zip.file(/^ppt\/slides\/slide\d+\.xml$/)) {
     const doc = new DOMParser().parseFromString(await part.async('string'), 'application/xml');
-    let isChanged = false;
+    let isChanged = replacePresetColors(doc);
     for (const shape of Array.from(doc.getElementsByTagNameNS(P, 'sp'))) {
       const color = shape.getElementsByTagNameNS(A, 'fontRef')[0]?.firstElementChild;
       if (!color) continue;

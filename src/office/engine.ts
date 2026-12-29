@@ -22,6 +22,9 @@ export interface EngineJob {
   onStep: (step: EngineStep, percent: number) => void;
 }
 
+/** Yeniden denemek aynı süreyi bir daha bekletir */
+class TimeLimitError extends Error {}
+
 /** Dosya açılamadıysa motorun değil belgenin sorunudur, yedek yol denenmez */
 export class UnreadableFileError extends Error {}
 
@@ -67,6 +70,8 @@ function loadFiles(onPercent: (percent: number) => void) {
   };
   files ??= Promise.all([unpack('soffice.wasm.bin', count).then((bytes) => WebAssembly.compile(bytes)), unpack('soffice.data.bin', count)]).catch((err) => {
     files = undefined;
+    // Yarım inmiş dosya önbellekte kaldıysa her denemede aynı hatayı verir
+    caches.delete(CACHE).catch(() => undefined);
     throw err;
   });
   return files;
@@ -89,7 +94,7 @@ export function closeEngine() {
 function ask(worker: Worker, message: object, onStep: EngineJob['onStep']): Promise<Reply> {
   return new Promise((resolve, reject) => {
     let isOpening = false;
-    const timer = window.setTimeout(() => reject(new Error('timeout')), TIME_LIMIT);
+    const timer = window.setTimeout(() => reject(new TimeLimitError('timeout')), TIME_LIMIT);
     const stop = () => clearTimeout(timer);
     worker.onerror = (event) => {
       stop();
@@ -123,7 +128,18 @@ async function openEngine(fonts: Uint8Array[], onStep: EngineJob['onStep']): Pro
   return worker;
 }
 
-export async function convertOffice({
+/** Motor geçici bir nedenle (bellek, yarım inen dosya) takılabilir; temiz bir motorla bir kez daha denenir */
+export async function convertOffice(job: EngineJob): Promise<Blob> {
+  try {
+    return await convertOnce(job);
+  } catch (err) {
+    if (err instanceof UnreadableFileError || err instanceof TimeLimitError) throw err;
+    console.warn('Office dönüştürücüsü yeniden başlatılıyor', err);
+    return convertOnce(job);
+  }
+}
+
+async function convertOnce({
   file,
   extension,
   format = 'pdf',
