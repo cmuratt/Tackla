@@ -6,7 +6,17 @@ import { Segmented } from '../../../components/common/Segmented';
 import { ToolLayout } from '../../../components/layout/ToolLayout';
 import { getToolById } from '../../../config/tools';
 import { t } from '../../../i18n';
-import { createUpscaleWorker, loadImage, MAX_PIXELS, upscale, type Factor } from './utils';
+import { CompareView } from './CompareView';
+import {
+  createUpscaleWorker,
+  cropImage,
+  loadImage,
+  MAX_PIXELS,
+  previewCrop,
+  upscale,
+  type Crop,
+  type Factor,
+} from './utils';
 
 const tool = getToolById('image-upscaler')!;
 
@@ -21,12 +31,19 @@ interface Result {
   factor: Factor;
 }
 
+interface Preview {
+  beforeUrl: string;
+  afterUrl: string;
+  crop: Crop;
+}
+
 export default function ImageUpscaler() {
   const [source, setSource] = useState<Source | null>(null);
   const [factor, setFactor] = useState<Factor>('2');
   const [result, setResult] = useState<Result | null>(null);
   const [progress, setProgress] = useState<number | null>(null);
-  const [split, setSplit] = useState(50);
+  const [preview, setPreview] = useState<Preview | null>(null);
+  const [isPreviewing, setIsPreviewing] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const worker = useRef<Worker | null>(null);
@@ -58,6 +75,40 @@ export default function ImageUpscaler() {
     [result]
   );
 
+  useEffect(
+    () => () => {
+      if (preview) {
+        URL.revokeObjectURL(preview.beforeUrl);
+        URL.revokeObjectURL(preview.afterUrl);
+      }
+    },
+    [preview]
+  );
+
+  /** Bütün fotoğrafı beklemeden küçük bir parçada kalite farkını gösterir */
+  const previewOf = async (image: ImageBitmap, centerX: number, centerY: number) => {
+    setError(null);
+    setIsPreviewing(true);
+    const id = ++job.current;
+    try {
+      const crop = previewCrop(image, centerX, centerY);
+      const { bitmap, blob } = await cropImage(image, crop);
+      worker.current ??= createUpscaleWorker();
+      const after = await upscale(bitmap, '4', worker.current, () => undefined);
+      bitmap.close();
+      if (job.current !== id) return;
+      setPreview({ beforeUrl: URL.createObjectURL(blob), afterUrl: URL.createObjectURL(after), crop });
+    } catch (err) {
+      if (job.current === id) setError((err as Error).message);
+    } finally {
+      if (job.current === id) setIsPreviewing(false);
+    }
+  };
+
+  const showPreview = (centerX: number, centerY: number) => {
+    if (source) previewOf(source.image, centerX, centerY);
+  };
+
   const open = async ([file]: File[]) => {
     setError(null);
     try {
@@ -70,7 +121,9 @@ export default function ImageUpscaler() {
         return;
       }
       setResult(null);
+      setPreview(null);
       setSource({ name: file.name, url: URL.createObjectURL(file), image });
+      previewOf(image, 0.5, 0.5);
     } catch (err) {
       setError((err as Error).message);
     }
@@ -88,7 +141,6 @@ export default function ImageUpscaler() {
         if (job.current === id) setProgress(percent);
       });
       if (job.current !== id) return;
-      setSplit(50);
       setResult({ url: URL.createObjectURL(blob), factor });
     } catch (err) {
       if (job.current === id) setError((err as Error).message);
@@ -102,7 +154,7 @@ export default function ImageUpscaler() {
     setProgress(null);
   };
 
-  const isBusy = progress !== null;
+  const isBusy = progress !== null || isPreviewing;
 
   return (
     <ToolLayout tool={tool}>
@@ -125,39 +177,63 @@ export default function ImageUpscaler() {
         {source && (
           <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_20rem]">
             <div className="surface flex flex-col gap-3 p-3">
-              <div className="relative mx-auto w-fit overflow-hidden rounded-lg">
-                <img
-                  src={result?.url ?? source.url}
-                  alt={result ? t('Büyütülmüş fotoğraf') : source.name}
-                  className="block max-h-[70vh] max-w-full"
-                  style={{ width: source.image.width * Number(factor) }}
+              {result ? (
+                <CompareView
+                  key={result.url}
+                  beforeUrl={source.url}
+                  afterUrl={result.url}
+                  width={source.image.width * Number(result.factor)}
+                  height={source.image.height * Number(result.factor)}
                 />
-                {result && (
-                  <>
+              ) : (
+                <>
+                  {preview && (
+                    <CompareView
+                      key={preview.afterUrl}
+                      beforeUrl={preview.beforeUrl}
+                      afterUrl={preview.afterUrl}
+                      width={preview.crop.width * 4}
+                      height={preview.crop.height * 4}
+                    />
+                  )}
+                  <button
+                    type="button"
+                    disabled={isBusy}
+                    onClick={(e) => {
+                      const rect = e.currentTarget.getBoundingClientRect();
+                      // Klavyeyle basılınca konum gelmez, orta kullanılır
+                      const isPointer = e.detail > 0;
+                      showPreview(
+                        isPointer ? (e.clientX - rect.left) / rect.width : 0.5,
+                        isPointer ? (e.clientY - rect.top) / rect.height : 0.5
+                      );
+                    }}
+                    title={t('Önizlemek için bir yere tıklayın')}
+                    className="relative mx-auto block w-fit overflow-hidden rounded-lg enabled:cursor-zoom-in"
+                  >
                     <img
                       src={source.url}
-                      alt=""
-                      className="absolute inset-0 size-full"
-                      style={{ clipPath: `inset(0 ${100 - split}% 0 0)` }}
+                      alt={source.name}
+                      className={`block max-w-full ${preview ? 'max-h-48' : 'max-h-[70vh]'}`}
                     />
-                    <div className="absolute inset-y-0 w-0.5 -translate-x-1/2 bg-paper" style={{ left: `${split}%` }} />
-                  </>
-                )}
-              </div>
-              {result && (
-                <label className="flex items-center gap-3 text-sm text-muted">
-                  {t('Önce')}
-                  <input
-                    type="range"
-                    min={0}
-                    max={100}
-                    value={split}
-                    aria-label={t('Önce ve sonra karşılaştırması')}
-                    onChange={(e) => setSplit(Number(e.target.value))}
-                    className="min-w-0 flex-1 accent-enamel"
-                  />
-                  {t('Sonra')}
-                </label>
+                    {preview && (
+                      <span
+                        className="absolute border-2 border-white outline outline-black/60"
+                        style={{
+                          left: `${(preview.crop.x / source.image.width) * 100}%`,
+                          top: `${(preview.crop.y / source.image.height) * 100}%`,
+                          width: `${(preview.crop.width / source.image.width) * 100}%`,
+                          height: `${(preview.crop.height / source.image.height) * 100}%`,
+                        }}
+                      />
+                    )}
+                  </button>
+                  <p className="text-center text-sm text-muted" role="status">
+                    {isPreviewing
+                      ? t('Önizleme hazırlanıyor…')
+                      : t('Kalite farkını görmek için fotoğrafta bir yere tıklayın, çubuğu kaydırın.')}
+                  </p>
+                </>
               )}
             </div>
             <div className="flex flex-col gap-4">
@@ -188,9 +264,9 @@ export default function ImageUpscaler() {
                   className={`${result ? 'btn-ghost' : 'btn-accent'} justify-center py-3 disabled:opacity-50`}
                 >
                   <Maximize2 size={18} />
-                  {isBusy ? t('Büyütülüyor: %{0}', String(progress)) : t('Fotoğrafı büyüt')}
+                  {progress !== null ? t('Büyütülüyor: %{0}', String(progress)) : t('Fotoğrafı büyüt')}
                 </button>
-                {isBusy && (
+                {progress !== null && (
                   <button type="button" onClick={cancel} className="btn-ghost justify-center">
                     <X size={18} />
                     {t('İptal')}

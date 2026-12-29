@@ -14,6 +14,37 @@ export function createUpscaleWorker(): Worker {
   return new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' });
 }
 
+/** Önizlemede büyütülen parçanın kenarı; en çok dört model adımı sürer */
+const PREVIEW_EDGE = 320;
+
+export interface Crop {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}
+
+/** Tıklanan noktanın (0-1) çevresindeki önizleme parçası, görselin içinde kalır */
+export function previewCrop(image: ImageBitmap, centerX: number, centerY: number): Crop {
+  const width = Math.min(PREVIEW_EDGE, image.width);
+  const height = Math.min(Math.round(PREVIEW_EDGE * 0.75), image.height);
+  const place = (center: number, total: number, size: number) =>
+    Math.round(Math.max(0, Math.min(total - size, center * total - size / 2)));
+  return { x: place(centerX, image.width, width), y: place(centerY, image.height, height), width, height };
+}
+
+/** Özgün parçanın kendisi; büyütülmüş haliyle yan yana gösterilir */
+export async function cropImage(image: ImageBitmap, crop: Crop): Promise<{ bitmap: ImageBitmap; blob: Blob }> {
+  const bitmap = await createImageBitmap(image, crop.x, crop.y, crop.width, crop.height);
+  const ctx = context(crop.width, crop.height);
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, crop.width, crop.height);
+  ctx.drawImage(bitmap, 0, 0);
+  const blob = await new Promise<Blob | null>((resolve) => ctx.canvas.toBlob(resolve, 'image/png'));
+  if (!blob) throw new Error(t('Görsel dışa aktarılamadı.'));
+  return { bitmap, blob };
+}
+
 export async function loadImage(file: File): Promise<ImageBitmap> {
   try {
     return await createImageBitmap(file);

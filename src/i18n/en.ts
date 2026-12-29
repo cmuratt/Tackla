@@ -1270,8 +1270,6 @@ export const en = {
   'Küçük veya bulanık fotoğrafı buraya sürükleyin': 'Drag a small or blurry photo here',
   'En fazla 1,5 megapiksel, örneğin 1400 x 1000.': 'Up to 1.5 megapixels, for example 1400 x 1000.',
   'Büyütülmüş fotoğraf': 'Enlarged photo',
-  'Önce': 'Before',
-  'Sonra': 'After',
   'Önce ve sonra karşılaştırması': 'Before and after comparison',
   'Büyütme': 'Enlarge',
   '2 kat': '2x',
@@ -1279,6 +1277,12 @@ export const en = {
   'Büyütülüyor: %{0}': 'Enlarging: {0}%',
   'Fotoğrafı büyüt': 'Enlarge photo',
   'Kaybolan ayrıntıyı geri getirmez, tahmin eder. Ekran kartı kullanılamayan cihazlarda birkaç dakika sürebilir.': 'Lost detail is estimated, not recovered. It can take a few minutes on devices where the graphics card cannot be used.',
+  'Özgün fotoğraf': 'Original photo',
+  'Özgün': 'Original',
+  'Büyütülmüş': 'Enlarged',
+  'Önizlemek için bir yere tıklayın': 'Click anywhere to preview',
+  'Önizleme hazırlanıyor…': 'Preparing preview…',
+  'Kalite farkını görmek için fotoğrafta bir yere tıklayın, çubuğu kaydırın.': 'Click anywhere on the photo and drag the bar to see the difference in quality.',
 
   // ─── Word'den PDF ──────────────────────────────────────────────────────────
   "Word'den PDF": 'Word to PDF',
