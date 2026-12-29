@@ -1581,6 +1581,16 @@ export const en = {
   '{0}_parolali.pdf': '{0}_locked.pdf',
   '{0}_parolasiz.pdf': '{0}_unlocked.pdf',
   'Parolayı unutursanız dosya bir daha açılamaz, biz de kurtaramayız. Parola kaldırmak için parolayı bilmeniz gerekir.': 'If you forget the password, the file can never be opened again and we cannot recover it. To remove a password you need to know it.',
+  'Yapılacak işlem': 'Action',
+  'Hepsine aynı parola konur.': 'The same password is set on every file.',
+  'Yazdığınız parola her dosyada denenir. Açılmayanlar için başka parola yazıp yeniden deneyebilirsiniz.': 'The password you type is tried on every file. For the ones that stay locked, type another password and try again.',
+  'Bu PDF zaten parolalı.': 'This PDF already has a password.',
+  'Bu PDF zaten parolasız.': 'This PDF has no password.',
+  'Dosyaların parolası': 'Password of the files',
+  'Hepsine parola koy': 'Set password on all',
+  'Hepsinin parolasını kaldır': 'Remove password from all',
+  'Parola kondu': 'Password set',
+  'tackla_parola.zip': 'tackla_password.zip',
 
   // ─── Belge tarama ──────────────────────────────────────────────────────────
   'Belge Tara': 'Scan Document',
