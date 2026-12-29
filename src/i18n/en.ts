@@ -1244,6 +1244,18 @@ export const en = {
   'Fotoğrafı büyüt': 'Enlarge photo',
   'Kaybolan ayrıntıyı geri getirmez, tahmin eder. Ekran kartı kullanılamayan cihazlarda birkaç dakika sürebilir.': 'Lost detail is estimated, not recovered. It can take a few minutes on devices where the graphics card cannot be used.',
 
+  // ─── Word'den PDF ──────────────────────────────────────────────────────────
+  "Word'den PDF": 'Word to PDF',
+  "Word belgelerini (.docx) PDF'e çevirin.": 'Convert Word documents (.docx) to PDF.',
+  'Eski .doc veya parolalı dosyalar açılamıyor. Word’de parolasız .docx olarak kaydedip tekrar deneyin.': 'Old .doc files and password-protected files cannot be opened. Save as .docx without a password in Word and try again.',
+  'Bu dosya bir Word belgesi (.docx) olarak okunamadı.': 'This file could not be read as a Word document (.docx).',
+  'Yazı tipleri yüklenemedi. İnternet bağlantınızı kontrol edin.': 'Fonts could not be loaded. Check your internet connection.',
+  'Word dosyasını buraya sürükleyin': 'Drag a Word file here',
+  'Yalnızca .docx desteklenir.': 'Only .docx is supported.',
+  'PDF hazır: {0} sayfa': ['PDF ready: {0} page', 'PDF ready: {0} pages'],
+  'Önizle': 'Preview',
+  'Ödev, dilekçe ve CV gibi belgeler içindir. Yazı tipleri benzerleriyle değişir, sayfa sonları biraz kayabilir. Grafikler ve şekiller aktarılmaz.': 'Made for documents such as homework, letters and CVs. Fonts are replaced with similar ones and page breaks may shift slightly. Charts and shapes are not included.',
+
   // ─── İndirilen ve örnek dosya adları ──────────────────────────────────────
   'sayfa': 'page',
   'gorsel': 'images',

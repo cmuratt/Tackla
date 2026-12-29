@@ -245,6 +245,16 @@ export const tools: Tool[] = [
     tags: ['excel', 'xlsx', 'csv', 'pdf', 'tablo', 'dönüştür'],
     isNew: true,
   },
+  {
+    id: 'word-to-pdf',
+    title: "Word'den PDF",
+    description: "Word belgelerini (.docx) PDF'e çevirin.",
+    category: 'pdf',
+    path: '/tools/word-to-pdf',
+    icon: 'FileType',
+    tags: ['word', 'docx', 'doc', 'belge', 'çevir', 'convert'],
+    isNew: true,
+  },
 
   // ──────────────────────────────────────────────
   // IMAGE TOOLS
