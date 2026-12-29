@@ -28,11 +28,14 @@ export async function generateQrSvg(text: string, options: QrOptions): Promise<s
   });
 }
 
+/** Biçimin ayraç saydığı karakterler kaçışsız yazılırsa telefon ağa bağlanamaz */
+const escapeWifi = (text: string) => text.replace(/[\\;,:"]/g, '\\$&');
+
 export function buildWifiString(wifi: WifiData): string {
   const enc = wifi.encryption;
   const pass = enc === 'nopass' ? '' : wifi.password;
   const h = wifi.hidden ? 'true' : 'false';
-  return `WIFI:T:${enc};S:${wifi.ssid};P:${pass};H:${h};;`;
+  return `WIFI:T:${enc};S:${escapeWifi(wifi.ssid)};P:${escapeWifi(pass)};H:${h};;`;
 }
 
 export function buildEmailString(data: EmailData): string {
@@ -59,13 +62,11 @@ export function isUrl(text: string): boolean {
 
 export function parseWifi(text: string): { ssid: string; password?: string; type?: string } | null {
   if (!text.startsWith('WIFI:')) return null;
-  const ssidMatch = text.match(/S:([^;]*);/);
-  const passMatch = text.match(/P:([^;]*);/);
-  const typeMatch = text.match(/T:([^;]*);/);
-  if (!ssidMatch) return null;
-  return {
-    ssid: ssidMatch[1] || '',
-    password: passMatch ? passMatch[1] : undefined,
-    type: typeMatch ? typeMatch[1] : undefined,
-  };
+  const fields = new Map<string, string>();
+  for (const [, key, value] of text.slice(5).matchAll(/([A-Z]+):((?:\\.|[^\\;])*);/g)) {
+    fields.set(key, value.replace(/\\(.)/g, '$1'));
+  }
+  const ssid = fields.get('S');
+  if (ssid === undefined) return null;
+  return { ssid, password: fields.get('P'), type: fields.get('T') };
 }
