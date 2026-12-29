@@ -296,6 +296,7 @@ Kullanıcının gördüğü her metin `t()` ile yazılır (`src/i18n`). Anahtar 
 | 2026-12-29 | PDF Düzenle aracı (PdfEdit): karalanan sayfalar resme çevrilip belge baştan kurulur, bilgi dosyada kalmaz | Claude Code |
 | 2026-12-29 | PDF Parolası aracı (PdfPassword): AES-256, qpdf WASM | Claude Code |
 | 2026-12-29 | Belge Tara aracı (DocScan): kenar bulma, düzleştirme ve gölge temizleme kütüphanesiz | Claude Code |
+| 2026-12-29 | Taranmış PDF'i Aranabilir Yap aracı (PdfOcr): tesseract kelimeleri görünmez yazı katmanı olarak eklenir | Claude Code |
 
 ---
 

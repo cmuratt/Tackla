@@ -6,8 +6,7 @@ Tamamen tarayıcıda çalışan, GitHub Pages'te yayınlanan araç seti. Araç e
 
 ## Yapılacaklar (kolaydan zora)
 
-1. [ ] Taranmış PDF'i aranabilir yapma
-2. [ ] CV hazırlayıcı
+1. [ ] CV hazırlayıcı
 
 Word, Excel ve PowerPoint'ten PDF, tarayıcıda çalışan LibreOffice ile yapılır (ilk kullanımda ~60 MB iner).
 
@@ -15,7 +14,7 @@ Word, Excel ve PowerPoint'ten PDF, tarayıcıda çalışan LibreOffice ile yapı
 
 - **Metin:** kelime sayacı, Markdown düzenleyici, metin karşılaştırma, JSON biçimlendirici, tablo görüntüleyici
 - **Günlük:** yaş hesaplayıcı, not ortalaması (ayrı GPA sitesine yönlendirir), QR kod üretici & tarayıcı, birim çevirici, şifre üretici, vücut kitle indeksi, tarih hesaplayıcı, kronometre & geri sayım, çekiliş, çark çevirme
-- **PDF:** birleştir & böl, görselden PDF, PDF'ten görsel, sayfaları düzenle (sırala, döndür, sil), imza, sayfa numarası & filigran, sıkıştır, Excel'den PDF, Word'den PDF, PDF'ten Word ve Excel, PowerPoint'ten PDF, düzenle ve karala, parola koy ve kaldır, belge tara
+- **PDF:** birleştir & böl, görselden PDF, PDF'ten görsel, sayfaları düzenle (sırala, döndür, sil), imza, sayfa numarası & filigran, sıkıştır, Excel'den PDF, Word'den PDF, PDF'ten Word ve Excel, PowerPoint'ten PDF, düzenle ve karala, parola koy ve kaldır, belge tara, taranmış PDF'i aranabilir yap
 - **Görsel:** dönüştür & sıkıştır, düzenleyici (kırp, boyutlandır, döndür, çevir), yazı & filigran ekleme, bulanıklaştır & gizle, kolaj, vesikalık fotoğraf, HEIC'ten JPG (dönüştürücüde), fotoğraftan yazı okuma (OCR), arka plan silme, fotoğraf büyütme / netleştirme, nesne / kişi silme
 - **Medya:** ekran & ses kaydı, ses kırp & birleştir, videodan ses (MP3), videodan GIF, video kırp & sıkıştır, medya bilgisi
 - **Altyapı:** GitHub Pages yayını, açık/koyu tema, Türkçe/İngilizce, favoriler ve son kullanılanlar, dosya araçlarında Ctrl+V, ana sayfaya bırakılan dosyaya araç önerme, sonuçla başka araçta devam etme

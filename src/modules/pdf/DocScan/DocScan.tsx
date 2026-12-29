@@ -169,7 +169,7 @@ export default function DocScan() {
               </section>
               <section className="surface min-w-0 p-4">
                 <h2 className="mb-1 font-semibold">{t('Tarama')}</h2>
-                <p className="mb-3 text-sm text-muted">{t('PDF’te böyle görünecek.')}</p>
+                <p className="mb-3 text-sm text-muted">{t('PDF\'te böyle görünecek.')}</p>
                 <Scanned
                   page={page}
                   maxEdge={PREVIEW_EDGE}

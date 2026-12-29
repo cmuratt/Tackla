@@ -78,7 +78,7 @@ export default function PdfToOffice() {
           compact={file !== null}
           disabled={isBusy}
           title={file ? file.name : (status ?? t('PDF dosyasını buraya sürükleyin'))}
-          hint={t('Yazısı seçilebilen PDF’lerde çalışır, taranmış sayfalarda çalışmaz.')}
+          hint={t('Yazısı seçilebilen PDF\'lerde çalışır, taranmış sayfalarda çalışmaz.')}
           buttonLabel={file ? t('Başka dosya seç') : t('Dosya seç')}
           onFiles={open}
         />
@@ -101,7 +101,7 @@ export default function PdfToOffice() {
               <>
                 <Segmented
                   name="office-decimal"
-                  legend={t('PDF’teki sayı yazımı')}
+                  legend={t('PDF\'teki sayı yazımı')}
                   value={mark}
                   onChange={(value) => {
                     setMark(value);

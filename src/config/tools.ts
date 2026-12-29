@@ -305,6 +305,16 @@ export const tools: Tool[] = [
     tags: ['tara', 'tarayıcı', 'belge', 'fotoğraf', 'pdf', 'kâğıt', 'fiş', 'ödev', 'scan', 'scanner', 'camscanner'],
     isNew: true,
   },
+  {
+    id: 'pdf-ocr',
+    title: 'Taranmış PDF\'i Aranabilir Yap',
+    description: 'Taranmış sayfalardaki yazılar seçilsin, aransın.',
+    category: 'pdf',
+    path: '/tools/pdf-ocr',
+    icon: 'ScanSearch',
+    tags: ['pdf', 'ocr', 'taranmış', 'metin tanıma', 'yazı seç', 'kopyala', 'aranabilir', 'searchable'],
+    isNew: true,
+  },
 
   // ──────────────────────────────────────────────
   // IMAGE TOOLS

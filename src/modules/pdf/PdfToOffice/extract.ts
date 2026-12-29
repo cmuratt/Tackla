@@ -167,7 +167,7 @@ export async function readPdf(file: File, onProgress: (percent: number) => void)
       onProgress(Math.round((number / doc.numPages) * 100));
     }
     if (pages.every((page) => page.lines.length === 0 && page.objects.every((item) => item.kind === 'figure'))) {
-      throw new Error(t('Bu PDF’te seçilebilir yazı yok, taranmış olabilir. Sayfayı görsele çevirip Fotoğraftan Yazı aracını deneyin.'));
+      throw new Error(t('Bu PDF\'te seçilebilir yazı yok, taranmış olabilir. Sayfayı görsele çevirip Fotoğraftan Yazı aracını deneyin.'));
     }
     return pages;
   } catch (err) {
