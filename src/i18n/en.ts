@@ -1123,6 +1123,36 @@ export const en = {
   'İptal': 'Cancel',
   'Sesi çıkar': 'Extract audio',
 
+  // ─── Videodan GIF ──────────────────────────────────────────────────────────
+  '{0} sn seçili': '{0} s selected',
+  'Videodan GIF': 'Video to GIF',
+  'Videonun bir bölümünü GIF yapın.': 'Turn part of a video into a GIF.',
+  'Tarayıcı bu videoyu açamıyor.': 'The browser cannot open this video.',
+  'En fazla {0} saniyelik bölüm GIF yapılabilir.': 'A GIF can be at most {0} seconds long.',
+  'Genişlik (piksel)': 'Width (pixels)',
+  'Akıcılık': 'Smoothness',
+  'Az': 'Low',
+  'Normal': 'Normal',
+  'Çok': 'High',
+  'GIF dosyaları büyüktür. Kısa bölüm ve küçük genişlik boyutu düşürür.': 'GIF files are large. A shorter part and smaller width reduce the size.',
+  'GIF yap': 'Make GIF',
+  'GIF önizlemesi': 'GIF preview',
+  'GIF indir': 'Download GIF',
+
+  // ─── Video kırp ve sıkıştır ────────────────────────────────────────────────
+  'Video Kırp ve Sıkıştır': 'Trim and Compress Video',
+  'Videoyu kısaltın, dosya boyutunu küçültün.': 'Shorten a video and reduce its file size.',
+  'Tarayıcı bu videoyu dönüştüremiyor.': 'The browser cannot convert this video.',
+  'Bu tarayıcı video dönüştürmeyi desteklemiyor. Chrome, Edge veya güncel Safari deneyin.': 'This browser does not support video conversion. Try Chrome, Edge or a recent Safari.',
+  'Yok': 'None',
+  'Çözünürlük': 'Resolution',
+  'Aynı': 'Same',
+  'Sesi kaldır': 'Remove sound',
+  'Uzun videolar birkaç dakika sürebilir, sekmeyi açık tutun.': 'Long videos can take a few minutes. Keep this tab open.',
+  'Videoyu hazırla': 'Convert video',
+  '{0}_duzenlenmis.mp4': '{0}_edited.mp4',
+  'Videoyu indir': 'Download video',
+
   // ─── İndirilen ve örnek dosya adları ──────────────────────────────────────
   'sayfa': 'page',
   'gorsel': 'images',

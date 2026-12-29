@@ -342,6 +342,26 @@ export const tools: Tool[] = [
     tags: ['mp3', 'video', 'ses', 'mp4', 'dönüştür', 'müzik', 'audio'],
     isNew: true,
   },
+  {
+    id: 'video-to-gif',
+    title: 'Videodan GIF',
+    description: 'Videonun bir bölümünü GIF yapın.',
+    category: 'media',
+    path: '/tools/video-to-gif',
+    icon: 'Film',
+    tags: ['gif', 'video', 'mp4', 'animasyon'],
+    isNew: true,
+  },
+  {
+    id: 'video-editor',
+    title: 'Video Kırp ve Sıkıştır',
+    description: 'Videoyu kısaltın, dosya boyutunu küçültün.',
+    category: 'media',
+    path: '/tools/video-editor',
+    icon: 'Clapperboard',
+    tags: ['video', 'kırp', 'kes', 'sıkıştır', 'küçült', 'whatsapp', 'mp4', '720p'],
+    isNew: true,
+  },
 ];
 
 /** Helper: find a tool by its id */
