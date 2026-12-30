@@ -84,6 +84,8 @@ export default function ImageText() {
 
   const addCaps = () => {
     const caps = { font: 'impact', bold: false, outline: true, size: 12, color: '#ffffff' } as const;
+    // Açılışta gelen ve dokunulmamış "Yazınız" fotoğrafta kalmasın
+    setLayers((prev) => prev.filter((layer) => layer.text !== t('Yazınız')));
     addLayer({ ...caps, text: t('ÜST YAZI'), y: 0.1 });
     addLayer({ ...caps, text: t('ALT YAZI'), y: 0.9 });
   };

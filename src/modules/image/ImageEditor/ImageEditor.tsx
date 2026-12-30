@@ -13,6 +13,7 @@ import { ToolLayout } from '../../../components/layout/ToolLayout';
 import { getToolById } from '../../../config/tools';
 import type { EditorSettings, OriginalImageInfo } from './types';
 import {
+  getNumericAspectRatio,
   loadOriginalImage,
   exportEditedImage,
   createSampleImage,
@@ -65,7 +66,16 @@ export default function ImageEditor(): ReturnType<FC> {
     // Kırpma sekmesi özgün görseli gösterir; dönüşün sonucu önizlemede görünür
     const shownInPreview = ['rotation', 'flipH', 'flipV', ...Object.keys(NO_ADJUSTMENTS)];
     if (shownInPreview.some((key) => key in patch)) setView('preview');
-    if ('aspectRatio' in patch) setView('crop');
+    if ('aspectRatio' in patch) {
+      setView('crop');
+      // Oran seçilince o orandaki en büyük alan ortada seçili gelir; yoksa düğme hiçbir şey yapmamış görünür
+      const aspect = getNumericAspectRatio(patch.aspectRatio ?? 'free');
+      if (aspect && imageInfo) {
+        const width = Math.min(100, (aspect / imageInfo.aspectRatio) * 100);
+        const height = Math.min(100, (imageInfo.aspectRatio / aspect) * 100);
+        handleCropChange({ unit: '%', x: (100 - width) / 2, y: (100 - height) / 2, width, height });
+      }
+    }
   };
 
   // Load image file into editor
