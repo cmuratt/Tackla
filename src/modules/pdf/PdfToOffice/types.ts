@@ -9,10 +9,30 @@ export interface Style {
   color?: string;
   font?: string;
   isRaised?: boolean;
+  isUnderlined?: boolean;
+  link?: string;
 }
 
 export interface Run extends Style {
   text: string;
+  /** İkon: yazı yerine küçük resim */
+  image?: Figure;
+  /** Satırın geri kalanından farklıysa, punto */
+  height?: number;
+}
+
+/** Sayfadaki yeriyle birlikte yazı parçası; `y` satır çizgisidir */
+export interface Piece extends Run {
+  x: number;
+  right: number;
+  y: number;
+  size: number;
+}
+
+/** Yatay çizgi veya ince renkli çubuk */
+export interface Rule {
+  box: Box;
+  color: string;
 }
 
 /** Punto, y aşağı doğru */
@@ -28,6 +48,8 @@ export interface Cell {
   x: number;
   right: number;
   runs: Run[];
+  /** Madde işareti varsa ardındaki yazının başlangıcı */
+  textX?: number;
 }
 
 export interface Line {
@@ -54,6 +76,7 @@ export interface Grid {
   /** Sütun ve satır sınırları */
   xs: number[];
   ys: number[];
+  borders: { isVertical: boolean; isHorizontal: boolean; color: string };
   cells: GridCell[];
 }
 
@@ -71,6 +94,11 @@ export interface PageText {
   /** Tablo ve şekillerin dışında kalan yazılar */
   lines: Line[];
   objects: (Grid | Figure)[];
+  /** `lines` ile aynı yazılar, satırlara dizilmemiş */
+  pieces: Piece[];
+  rules: Rule[];
+  /** Yazının arkasındaki renkli kutular */
+  panels: Rule[];
   /** Slayt gibi zemini çizimli sayfalarda yazısız görüntü; yazılar üstüne kendi yerlerinde konur */
   backdrop?: { image: Figure; lines: Line[] };
 }

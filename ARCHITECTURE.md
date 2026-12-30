@@ -310,6 +310,7 @@ Kullanıcının gördüğü her metin `t()` ile yazılır (`src/i18n`). Anahtar 
 | 2026-12-29 | manifest.webmanifest'te theme_color bilerek yok: Android, alttaki gezinme çubuğunu ona boyar ve koyu temada açık renk kalır; üst çubuğu index.html'deki theme-color belirler | Claude Code |
 | 2026-12-29 | Ana sayfada dosya yalnızca işaretli alana bırakılır, tam ekran örtü kaldırıldı (HomeDrop.tsx) | Claude Code |
 | 2026-12-29 | Toplu dönüşüm (useBatch.ts, BatchList.tsx): Word, Excel, PowerPoint'ten PDF, PDF sıkıştır, PDF'ten Word/Excel, PDF parolası, videodan ses | Claude Code |
+| 2026-12-30 | PDF'ten Word baştan yazıldı: yan yana sütunlar (`layout.ts`), kaynaktaki dikey konum, harf aralığı (`fonts.ts`), ikon, link, çizgi ve renkli zemin. Excel'de para birimli tutarlar sayı olur | Claude Code |
 
 ---
 

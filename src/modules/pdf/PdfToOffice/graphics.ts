@@ -1,5 +1,5 @@
 import * as pdfjsLib from 'pdfjs-dist';
-import type { Box } from './types';
+import type { Box, Rule } from './types';
 
 export interface Shape {
   box: Box;
@@ -7,6 +7,10 @@ export interface Shape {
   /** Eğri veya çapraz çizgi içeriyor: tablo parçası olamaz */
   isFreeform: boolean;
   isFilled: boolean;
+  /** RRGGBB */
+  color?: string;
+  /** Beyaz dolgu: ancak renkli zeminin üstünde görünür */
+  isWhite?: boolean;
 }
 
 /** Tablo kenarı; dikeyde `at` x, yatayda y */
@@ -21,6 +25,8 @@ export interface GridArea {
   box: Box;
   xs: number[];
   ys: number[];
+  /** Çizilmiş kenarlar; yalnızca renkli zeminden oluşan tabloda yoktur */
+  borders: { isVertical: boolean; isHorizontal: boolean; color: string };
   cells: { row: number; column: number; rowSpan: number; colSpan: number; box: Box }[];
 }
 
@@ -67,9 +73,10 @@ export function readShapes(list: Operators, base: number[], page: Box): Shape[] 
   ]);
   const fills = new Set<number>([OPS.fill, OPS.eoFill, OPS.fillStroke, OPS.eoFillStroke, OPS.closeFillStroke, OPS.closeEOFillStroke]);
   const shapes: Shape[] = [];
-  const stack: { matrix: number[]; color: string }[] = [];
+  const stack: { matrix: number[]; color: string; stroke: string }[] = [];
   let matrix = base;
   let color = '#000000';
+  let stroke = '#000000';
 
   const add = (corners: number[], shape: Omit<Shape, 'box'>) => {
     const [x1, y1, x2, y2] = corners;
@@ -90,27 +97,87 @@ export function readShapes(list: Operators, base: number[], page: Box): Shape[] 
 
   list.fnArray.forEach((fn, index) => {
     const args = list.argsArray[index] as unknown[];
-    if (fn === OPS.save) stack.push({ matrix, color });
-    else if (fn === OPS.restore) ({ matrix, color } = stack.pop() ?? { matrix, color });
+    if (fn === OPS.save) stack.push({ matrix, color, stroke });
+    else if (fn === OPS.restore) ({ matrix, color, stroke } = stack.pop() ?? { matrix, color, stroke });
     else if (fn === OPS.transform) matrix = Util.transform(matrix, args as number[]) as number[];
     else if (fn === OPS.paintFormXObjectBegin) {
-      stack.push({ matrix, color });
+      stack.push({ matrix, color, stroke });
       if (args[0]) matrix = Util.transform(matrix, args[0] as number[]) as number[];
-    } else if (fn === OPS.paintFormXObjectEnd) ({ matrix, color } = stack.pop() ?? { matrix, color });
+    } else if (fn === OPS.paintFormXObjectEnd) ({ matrix, color, stroke } = stack.pop() ?? { matrix, color, stroke });
     else if (fn === OPS.setFillRGBColor) color = String(args[0]);
+    else if (fn === OPS.setStrokeRGBColor) stroke = String(args[0]);
     else if (images.has(fn)) {
       if (fn !== OPS.shadingFill) add([0, 0, 1, 1], { isImage: true, isFreeform: false, isFilled: true });
     } else if (fn === OPS.constructPath) {
       const [paint, data, bounds] = args as [number, [ArrayLike<number> | null], ArrayLike<number> | null];
       if (paint === OPS.endPath || !bounds || bounds.length < 4) return;
       const isFilled = fills.has(paint);
-      if (isFilled && paint !== OPS.fillStroke && /^#fff(fff)?$/i.test(color)) return;
       const path = data?.[0];
       const isPlain = path && typeof path.length === 'number' ? isAxisAligned(path) : true;
-      add([bounds[0], bounds[1], bounds[2], bounds[3]], { isImage: false, isFreeform: !isPlain, isFilled });
+      add([bounds[0], bounds[1], bounds[2], bounds[3]], { isImage: false, isFreeform: !isPlain, isFilled, color: (isFilled ? color : stroke).replace('#', ''),
+        isWhite: isFilled && paint !== OPS.fillStroke && /^#fff(fff)?$/i.test(color),
+      });
     }
   });
   return shapes;
+}
+
+/** Sayfadaki yazılarda kullanılan renkler */
+export function textColors(list: Operators): string[] {
+  const { OPS } = pdfjsLib;
+  const colors = new Set<string>();
+  const stack: string[] = [];
+  let color = '000000';
+  list.fnArray.forEach((fn, index) => {
+    if (fn === OPS.save || fn === OPS.paintFormXObjectBegin) stack.push(color);
+    else if (fn === OPS.restore || fn === OPS.paintFormXObjectEnd) color = stack.pop() ?? color;
+    else if (fn === OPS.setFillRGBColor) color = String((list.argsArray[index] as unknown[])[0]).replace('#', '');
+    else if (fn === OPS.showText && /^[\da-f]{6}$/i.test(color)) colors.add(color.toLowerCase());
+  });
+  return [...colors];
+}
+
+/** Tarayıcıdan yazdırılan sayfalarda madde işareti harf değil, küçük bir şekildir. `textAt` sağındaki yazıyı bulur. */
+export function findBullets<T extends { x: number; y: number; size: number }>(
+  shapes: Shape[],
+  texts: T[]
+): { shape: Shape; text: T; mark: string }[] {
+  return shapes.flatMap((shape) => {
+    const { box, isImage, isFreeform, isFilled } = shape;
+    const [width, height] = [box.right - box.left, box.bottom - box.top];
+    if (isImage || width < 2 || width > 8 || Math.abs(width - height) > 0.8) return [];
+    const middle = (box.top + box.bottom) / 2;
+    const text = texts.find(({ x, y, size }) => x > box.right && x - box.right < size * 1.8 && middle < y && middle > y - size * 0.7);
+    return text ? [{ shape, text, mark: !isFreeform ? '▪' : isFilled ? '•' : '○' }] : [];
+  });
+}
+
+/** Yatay çizgiler ve ince çubuklar */
+export function findRules(shapes: Shape[], page: Box): Rule[] {
+  const rules: Rule[] = [];
+  for (const { box, isImage, isFreeform, color } of shapes) {
+    const [width, height] = [box.right - box.left, box.bottom - box.top];
+    if (isImage || isFreeform || height > 9 || width < 12 || width < height * 4 || width > (page.right - page.left) * 0.98) continue;
+    // Aynı çizgi birkaç parça veya üst üste çizilmiş olabilir
+    const same = rules.find((rule) => Math.abs(rule.box.top - box.top) < 1 && box.left <= rule.box.right + 1.5 && box.right >= rule.box.left - 1.5);
+    if (same) same.box = join(same.box, box);
+    else rules.push({ box, color: color ?? '000000' });
+  }
+  return rules;
+}
+
+/** Arkasına renk konmuş yazı kutuları; resim sayılırlarsa içlerindeki yazı düzenlenemez. */
+export function findPanels(shapes: Shape[], grids: GridArea[], page: Box, countText: (box: Box) => number): { panels: Rule[]; rest: Shape[] } {
+  // Sayfa kenarına dayalı uzun şerit, bu sayfada üstünde yazı kalmasa da zemindir
+  const isStrip = (box: Box) =>
+    box.bottom - box.top > (page.bottom - page.top) * 0.6 && (box.left < 2 || box.right > page.right - 2) && area(box) < area(page) * 0.7;
+  const isPanel = ({ box, isImage, isFreeform, isFilled, color }: Shape) =>
+    !isImage && !isFreeform && isFilled && color !== undefined && box.bottom - box.top > 9 && (countText(box) > 0 || isStrip(box)) &&
+    !grids.some((grid) => contains(grid.box, (box.left + box.right) / 2, (box.top + box.bottom) / 2, 2));
+  const candidates = shapes.filter(isPanel);
+  // Çok sayıda küçük dolu kutu şemadır, kenar sütunu gibi büyük kutu ise her zaman zemindir
+  const panels = candidates.filter(({ box }) => candidates.length < 3 || countText(box) > 5 || isStrip(box));
+  return { panels: panels.map(({ box, color }) => ({ box, color: color ?? 'ffffff' })), rest: shapes.filter((shape) => !panels.includes(shape)) };
 }
 
 /** Birbirine yakın değerleri tek değere indirir */
@@ -174,6 +241,17 @@ function dropSlivers(bounds: number[], edges: Edge[], isEmpty: (from: number, to
   return result;
 }
 
+/** Tablo çizgilerinde en çok kullanılan renk */
+function lineColor(items: Shape[]): string {
+  const counts = new Map<string, number>();
+  for (const { box, isFilled, color, isWhite } of items) {
+    const isThin = Math.min(box.right - box.left, box.bottom - box.top) < THIN;
+    if (color && !isWhite && (isThin || !isFilled)) counts.set(color, (counts.get(color) ?? 0) + 1);
+  }
+  const [color] = [...counts].sort((a, b) => b[1] - a[1])[0] ?? ['a6a6a6'];
+  return /^[\da-f]{6}$/i.test(color) ? color : 'a6a6a6';
+}
+
 export function findGrids(shapes: Shape[], hasText: (box: Box) => boolean): GridArea[] {
   const plain = shapes.filter((shape) => !shape.isImage && !shape.isFreeform);
   const grids: GridArea[] = [];
@@ -189,7 +267,7 @@ export function findGrids(shapes: Shape[], hasText: (box: Box) => boolean): Grid
       const height = item.bottom - item.top;
       if (width < THIN && height < THIN) continue;
       if (width < THIN) vertical.push({ at: (item.left + item.right) / 2, from: item.top, to: item.bottom, isLine: true });
-      else if (height < THIN) horizontal.push({ at: (item.top + item.bottom) / 2, from: item.left, to: item.right });
+      else if (height < THIN) horizontal.push({ at: (item.top + item.bottom) / 2, from: item.left, to: item.right, isLine: true });
       else {
         vertical.push({ at: item.left, from: item.top, to: item.bottom }, { at: item.right, from: item.top, to: item.bottom });
         horizontal.push({ at: item.top, from: item.left, to: item.right }, { at: item.bottom, from: item.left, to: item.right });
@@ -225,7 +303,10 @@ export function findGrids(shapes: Shape[], hasText: (box: Box) => boolean): Grid
     }
     const filled = cells.filter((cell) => hasText(cell.box)).length;
     if (cells.length < 2 || (blank.length >= 3 && filled < cells.length * 0.4) || filled < cells.length * 0.15) continue;
-    grids.push({ box, xs, ys, cells });
+    // Çerçevesi çizilen (doldurulmayan) kutu iki yönde de çizgi sayılır
+    const isFramed = items.some((item) => !item.isFilled && item.box.bottom - item.box.top > THIN && item.box.right - item.box.left > THIN);
+    const borders = { isVertical: isFramed || vertical.some((edge) => edge.isLine), isHorizontal: isFramed || horizontal.some((edge) => edge.isLine), color: lineColor(items) };
+    grids.push({ box, xs, ys, cells, borders });
   }
   return grids;
 }

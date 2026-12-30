@@ -8,6 +8,18 @@ const PATTERNS: Record<DecimalMark, RegExp> = {
   dot: /^-?(\d{1,3}(,\d{3})+|\d+)(\.\d+)?$/,
 };
 
+const CURRENCY = /^(₺|\$|€|£)?\s*(-?[\d.,]+)\s*(₺|\$|€|£|TL|TRY|USD|EUR)?$/;
+
+/** "1.400,00 TL" toplanabilsin: değer sayı olur, para birimi hücre biçiminde kalır */
+function toMoney(text: string, mark: DecimalMark): XLSX.CellObject | undefined {
+  const match = CURRENCY.exec(text);
+  if (!match || Boolean(match[1]) === Boolean(match[3])) return undefined;
+  const value = toValue(match[2], mark);
+  if (typeof value !== 'number') return undefined;
+  const digits = /[.,]\d{1,2}$/.test(match[2]) ? '#,##0.00' : '#,##0';
+  return { t: 'n', v: value, z: match[1] ? `"${match[1]}"${digits}` : `${digits} "${match[3]}"` };
+}
+
 function toValue(text: string, mark: DecimalMark): string | number {
   const digits = text.replace(/\D/g, '');
   // Telefon, T.C. kimlik ve sıfırla başlayan numaralar metin kalır
@@ -84,7 +96,7 @@ export function buildExcel(pages: PageText[], mark: DecimalMark, isSplit: boolea
       rows.push(...part.rows);
       merges.push(...part.merges.map(({ s, e }) => ({ s: { r: s.r + start, c: s.c }, e: { r: e.r + start, c: e.c } })));
     }
-    const sheet = XLSX.utils.aoa_to_sheet(rows.map((row) => row.map((text) => (text ? toValue(text, mark) : null))));
+    const sheet = XLSX.utils.aoa_to_sheet(rows.map((row) => row.map((text) => (text ? toMoney(text, mark) ?? toValue(text, mark) : null))));
     const count = rows.reduce((max, row) => Math.max(max, row.length), 1);
     sheet['!merges'] = merges;
     sheet['!cols'] = Array.from({ length: count }, (_, column) => ({
