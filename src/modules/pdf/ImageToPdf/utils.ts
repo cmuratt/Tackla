@@ -1,5 +1,5 @@
 import { announceResult } from '../../../config/result';
-import { PDFDocument, type PDFImage } from 'pdf-lib';
+import { clip, endPath, PDFDocument, popGraphicsState, pushGraphicsState, rectangle, type PDFImage } from 'pdf-lib';
 import type { ImageFileItem, PdfSettings, PageMargin } from './types';
 import { t } from '../../../i18n';
 
@@ -52,6 +52,28 @@ export function loadImageInfo(
 }
 
 /**
+ * Telefon fotoğrafı yan kaydedilir, doğru yön EXIF'e yazılır; PDF bu bilgiyi okumaz.
+ * Yönü düz olmayan fotoğraf PDF'e doğrudan konmaz, tuvalde çevrilir.
+ */
+function isUpright(jpeg: Uint8Array): boolean {
+  const view = new DataView(jpeg.buffer, jpeg.byteOffset, jpeg.byteLength);
+  for (let at = 2; at + 10 < view.byteLength && view.getUint8(at) === 0xff; at += 2 + view.getUint16(at + 2)) {
+    if (view.getUint8(at + 1) !== 0xe1 || view.getUint32(at + 4) !== 0x45786966) continue;
+    const tiff = at + 10;
+    const isLittle = view.getUint16(tiff) === 0x4949;
+    const directory = tiff + view.getUint32(tiff + 4, isLittle);
+    if (directory + 2 > view.byteLength) return true;
+    const count = view.getUint16(directory, isLittle);
+    for (let index = 0; index < count; index++) {
+      const entry = directory + 2 + index * 12;
+      if (entry + 12 > view.byteLength) return true;
+      if (view.getUint16(entry, isLittle) === 0x0112) return view.getUint16(entry + 8, isLittle) <= 1;
+    }
+  }
+  return true;
+}
+
+/**
  * Embeds an image into a PDFDocument.
  * Uses native embedJpg/embedPng where possible, and seamlessly falls back
  * to an offscreen HTML Canvas for WebP or non-standard image formats.
@@ -65,8 +87,8 @@ async function embedImageInPdf(
   // Try direct embedding for standard JPEGs and PNGs first
   if (fileType === 'image/jpeg' || fileType === 'image/jpg') {
     try {
-      const buffer = await item.file.arrayBuffer();
-      return await pdfDoc.embedJpg(new Uint8Array(buffer));
+      const bytes = new Uint8Array(await item.file.arrayBuffer());
+      if (isUpright(bytes)) return await pdfDoc.embedJpg(bytes);
     } catch {
       // Fallback to canvas rasterizer
     }
@@ -143,11 +165,13 @@ export async function generatePdfFromImages(
     // Determine target page width and height
     let targetPageWidth: number;
     let targetPageHeight: number;
+    let fitScale = 1;
 
     if (settings.pageSize === 'fit') {
-      // Fit page to image resolution + margins
-      targetPageWidth = item.width + 2 * marginPt;
-      targetPageHeight = item.height + 2 * marginPt;
+      // Sayfa görselin oranını alır ama A4'ten uzun olmaz; pikselle aynı alınsaydı fotoğraf 1,5 metrelik sayfa olurdu
+      fitScale = Math.min(1, PAGE_SIZES.a4.height / Math.max(item.width, item.height));
+      targetPageWidth = item.width * fitScale + 2 * marginPt;
+      targetPageHeight = item.height * fitScale + 2 * marginPt;
     } else {
       const base = PAGE_SIZES[settings.pageSize] ?? PAGE_SIZES.a4;
       const isLandscape =
@@ -180,26 +204,29 @@ export async function generatePdfFromImages(
       drawX = marginPt + (availWidth - drawWidth) / 2;
       drawY = marginPt + (availHeight - drawHeight) / 2;
     } else if (settings.pageSize === 'fit') {
-      drawWidth = item.width;
-      drawHeight = item.height;
+      drawWidth = item.width * fitScale;
+      drawHeight = item.height * fitScale;
       drawX = marginPt;
       drawY = marginPt;
     } else {
-      // Fill page (stretch)
-      drawWidth = availWidth;
-      drawHeight = availHeight;
-      drawX = marginPt;
-      drawY = marginPt;
+      // Alan tamamen dolar, oran bozulmaz; taşan kenarlar aşağıda kesilir
+      const scale = Math.max(availWidth / item.width, availHeight / item.height);
+      drawWidth = item.width * scale;
+      drawHeight = item.height * scale;
+      drawX = marginPt + (availWidth - drawWidth) / 2;
+      drawY = marginPt + (availHeight - drawHeight) / 2;
     }
 
     // Create page and draw image
     const page = pdfDoc.addPage([targetPageWidth, targetPageHeight]);
+    page.pushOperators(pushGraphicsState(), rectangle(marginPt, marginPt, availWidth, availHeight), clip(), endPath());
     page.drawImage(embeddedImage, {
       x: drawX,
       y: drawY,
       width: drawWidth,
       height: drawHeight,
     });
+    page.pushOperators(popGraphicsState());
 
     onProgress?.(Math.round(((i + 1) / total) * 85), t('Sayfa {0}/{1} tamamlandı.', i + 1, total));
   }

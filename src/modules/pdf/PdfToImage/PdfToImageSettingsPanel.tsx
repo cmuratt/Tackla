@@ -241,7 +241,9 @@ export const PdfToImageSettingsPanel: FC<PdfToImageSettingsPanelProps> = ({
             <Archive size={18} />
             <span>
               {selectedCount > 0
-                ? t('{0} Sayfayı İndir (ZIP)', selectedCount)
+                ? selectedCount === 1
+                  ? t('Sayfayı İndir')
+                  : t('{0} Sayfayı İndir (ZIP)', selectedCount)
                 : t('Sayfa Seçiniz')}
             </span>
           </>

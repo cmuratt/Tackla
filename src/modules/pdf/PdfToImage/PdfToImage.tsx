@@ -275,6 +275,12 @@ export default function PdfToImage(): ReturnType<FC> {
       return;
     }
 
+    // Tek sayfa için ZIP açtırmanın anlamı yok
+    if (selectedNumbers.length === 1) {
+      await handleDownloadSingle(selectedNumbers[0]);
+      return;
+    }
+
     setIsProcessing(true);
     setErrorMessage(null);
     setSuccessMessage(null);
