@@ -56,6 +56,8 @@ const MULTIPLE = [
   'pdf-to-office',
   'pdf-password',
   'image-converter',
+  'image-resizer',
+  'image-text',
   'image-to-pdf',
   'document-scanner',
   'image-collage',

@@ -27,10 +27,11 @@ interface EditorSidebarProps {
   settings: EditorSettings;
   onUpdateSettings: (patch: Partial<EditorSettings>) => void;
   onReset: () => void;
-  onApplyCrop: () => void;
+  /** Çoklu düzenlemede yok: kırpma her fotoğrafa indirirken uygulanır */
+  onApplyCrop?: () => void;
   onClearCrop: () => void;
   hasActiveCrop: boolean;
-  onDownload: () => void;
+  onDownload?: () => void;
   isProcessing: boolean;
 }
 
@@ -53,11 +54,12 @@ export const EditorSidebar: FC<EditorSidebarProps> = ({
     if (settings.aspectLocked && settings.targetWidth > 0) {
       const ratio = settings.targetHeight / settings.targetWidth;
       onUpdateSettings({
+        scalePercent: null,
         targetWidth: val,
         targetHeight: Math.max(1, Math.round(val * ratio)),
       });
     } else {
-      onUpdateSettings({ targetWidth: val });
+      onUpdateSettings({ scalePercent: null, targetWidth: val });
     }
   };
 
@@ -67,11 +69,12 @@ export const EditorSidebar: FC<EditorSidebarProps> = ({
     if (settings.aspectLocked && settings.targetHeight > 0) {
       const ratio = settings.targetWidth / settings.targetHeight;
       onUpdateSettings({
+        scalePercent: null,
         targetHeight: val,
         targetWidth: Math.max(1, Math.round(val * ratio)),
       });
     } else {
-      onUpdateSettings({ targetHeight: val });
+      onUpdateSettings({ scalePercent: null, targetHeight: val });
     }
   };
 
@@ -80,6 +83,7 @@ export const EditorSidebar: FC<EditorSidebarProps> = ({
     const baseW = sourceWidth;
     const baseH = sourceHeight;
     onUpdateSettings({
+      scalePercent: percent,
       targetWidth: Math.round((baseW * percent) / 100),
       targetHeight: Math.round((baseH * percent) / 100),
     });
@@ -168,7 +172,7 @@ export const EditorSidebar: FC<EditorSidebarProps> = ({
           ))}
         </div>
 
-        {hasActiveCrop && (
+        {hasActiveCrop && onApplyCrop && (
           <button
             type="button"
             onClick={onApplyCrop}
@@ -423,15 +427,17 @@ export const EditorSidebar: FC<EditorSidebarProps> = ({
       </div>
 
       {/* ─── 5. Download Button ─── */}
-      <button
-        type="button"
-        disabled={isProcessing}
-        onClick={onDownload}
-        className="w-full flex items-center justify-center gap-2.5 py-3.5 px-5 rounded-lg font-semibold text-sm transition-colors bg-enamel raised hover:bg-enamel-hover text-white"
-      >
-        <Download size={18} />
-        <span>{t('Görseli İndir')}</span>
-      </button>
+      {onDownload && (
+        <button
+          type="button"
+          disabled={isProcessing}
+          onClick={onDownload}
+          className="w-full flex items-center justify-center gap-2.5 py-3.5 px-5 rounded-lg font-semibold text-sm transition-colors bg-enamel raised hover:bg-enamel-hover text-white"
+        >
+          <Download size={18} />
+          <span>{t('Görseli İndir')}</span>
+        </button>
+      )}
 
       <div className="flex items-center justify-between text-xs text-muted px-1">
         <span>{t('Orijinal: {0}', formatBytes(imageInfo.size))}</span>

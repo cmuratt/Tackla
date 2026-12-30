@@ -1,9 +1,13 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
 import { Download, Plus } from 'lucide-react';
+import { BatchList } from '../../../components/common/BatchList';
 import { FileDrop } from '../../../components/common/FileDrop';
 import { Notice } from '../../../components/common/Notice';
+import { PhotoPager } from '../../../components/common/PhotoPager';
+import { useBatch } from '../../../components/common/useBatch';
 import { ToolLayout } from '../../../components/layout/ToolLayout';
 import { getToolById } from '../../../config/tools';
+import { matchesAccept } from '../../../components/common/useIncomingFiles';
 import { ZoomPane } from '../../../components/common/ZoomPane';
 import { t } from '../../../i18n';
 import { LayerPanel } from './LayerPanel';
@@ -11,6 +15,7 @@ import type { LoadedImage, TextLayer } from './types';
 import { createSample, downloadBlob, exportImage, hitTest, loadImage, render } from './utils';
 
 const tool = getToolById('image-text')!;
+const ACCEPT = 'image/*';
 
 const BASE: Omit<TextLayer, 'id' | 'text'> = {
   x: 0.5,
@@ -33,6 +38,9 @@ export default function ImageText() {
   const [selectedId, setSelectedId] = useState<number | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [isBusy, setIsBusy] = useState(false);
+  /** Önizlenen dosya; birden çok fotoğrafta yazılar hepsine ortaktır */
+  const [shown, setShown] = useState<File | null>(null);
+  const batch = useBatch(ACCEPT);
 
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const nextId = useRef(1);
@@ -57,17 +65,22 @@ export default function ImageText() {
     };
   }, [image, layers, selectedId]);
 
+  const changeLayers = (change: (prev: TextLayer[]) => TextLayer[]) => {
+    setLayers(change);
+    batch.reset('all');
+  };
+
   const addLayer = (patch: Partial<TextLayer> & { text: string }) => {
     const id = nextId.current++;
-    setLayers((prev) => [...prev, { ...BASE, ...patch, id }]);
+    changeLayers((prev) => [...prev, { ...BASE, ...patch, id }]);
     setSelectedId(id);
   };
 
   const update = (id: number, patch: Partial<TextLayer>) =>
-    setLayers((prev) => prev.map((layer) => (layer.id === id ? { ...layer, ...patch } : layer)));
+    changeLayers((prev) => prev.map((layer) => (layer.id === id ? { ...layer, ...patch } : layer)));
 
   const remove = (id: number) => {
-    setLayers((prev) => prev.filter((layer) => layer.id !== id));
+    changeLayers((prev) => prev.filter((layer) => layer.id !== id));
     setSelectedId(null);
   };
 
@@ -76,16 +89,27 @@ export default function ImageText() {
     try {
       const loaded = await loadImage(file);
       setImage(loaded);
+      setShown(file);
       if (layers.length === 0) addLayer({ text: t('Yazınız') });
     } catch (err) {
       setError((err as Error).message);
     }
   };
 
+  const openAll = (files: File[]) => {
+    if (files.length === 1 && !batch.isActive) {
+      open(files[0]);
+      return;
+    }
+    batch.add(files);
+    const photo = files.find((file) => matchesAccept(file, ACCEPT));
+    if (photo && !batch.isActive) open(photo);
+  };
+
   const addCaps = () => {
     const caps = { font: 'impact', bold: false, outline: true, size: 12, color: '#ffffff' } as const;
     // Açılışta gelen ve dokunulmamış "Yazınız" fotoğrafta kalmasın
-    setLayers((prev) => prev.filter((layer) => layer.text !== t('Yazınız')));
+    changeLayers((prev) => prev.filter((layer) => layer.text !== t('Yazınız')));
     addLayer({ ...caps, text: t('ÜST YAZI'), y: 0.1 });
     addLayer({ ...caps, text: t('ALT YAZI'), y: 0.9 });
   };
@@ -154,23 +178,40 @@ export default function ImageText() {
         )}
 
         <FileDrop
-          accept="image/*"
-          compact={image !== null}
-          title={image ? image.name : t('Fotoğrafı buraya sürükleyin')}
-          hint={t('PNG, JPG ve WebP açılır. Fotoğraf cihazınızdan çıkmaz.')}
-          buttonLabel={image ? t('Farklı Görsel Seç') : t('Görsel Seç')}
-          onFiles={([file]) => open(file)}
+          accept={ACCEPT}
+          multiple
+          compact={image !== null || batch.isActive}
+          disabled={batch.isBusy}
+          title={
+            batch.isActive
+              ? t('{0} dosya', batch.items.length)
+              : image
+                ? image.name
+                : t('Fotoğrafı buraya sürükleyin')
+          }
+          hint={`${t('PNG, JPG ve WebP açılır. Fotoğraf cihazınızdan çıkmaz.')} ${t('Birden çok fotoğraf seçerseniz aynı yazı hepsine eklenir.')}`}
+          buttonLabel={batch.isActive ? t('Dosya ekle') : image ? t('Farklı Görsel Seç') : t('Görsel Seç')}
+          onFiles={openAll}
         >
-          {!image && (
+          {!image && !batch.isActive && (
             <button type="button" className="btn-ghost text-sm" onClick={async () => open(await createSample())}>
               {t('Örnek Görsel ile Dene')}
             </button>
           )}
         </FileDrop>
 
+        {batch.isActive && (
+          <PhotoPager
+            files={batch.items.filter(({ state }) => state !== 'rejected').map(({ file }) => file)}
+            current={shown}
+            disabled={batch.isBusy}
+            onPick={open}
+          />
+        )}
+
         {image && (
           <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_20rem]">
-            <div className="surface p-3">
+            <div className="surface p-3" inert={batch.isBusy}>
               <ZoomPane key={image.element.src} width={image.element.naturalWidth} height={image.element.naturalHeight}>
                 <canvas
                   ref={canvasRef}
@@ -187,8 +228,8 @@ export default function ImageText() {
               <p className="mt-2 text-center text-sm text-muted">{t('Yazıyı sürükleyerek yerleştirin.')}</p>
             </div>
 
-            <div className="flex flex-col gap-4">
-              <div className="surface flex flex-col gap-4 p-4">
+            <div className="flex min-w-0 flex-col gap-4">
+              <div className={`surface flex flex-col gap-4 p-4 ${batch.isBusy ? 'opacity-60' : ''}`} inert={batch.isBusy}>
                 <div className="flex flex-wrap gap-2">
                   <button type="button" className="btn-ghost text-sm" onClick={() => addLayer({ text: t('Yazınız') })}>
                     <Plus size={16} />
@@ -235,7 +276,7 @@ export default function ImageText() {
                 )}
               </div>
 
-              <button
+              {!batch.isActive && <button
                 type="button"
                 disabled={isBusy || layers.length === 0}
                 onClick={handleDownload}
@@ -243,7 +284,16 @@ export default function ImageText() {
               >
                 <Download size={18} />
                 {t('Görseli İndir')}
-              </button>
+              </button>}
+              {batch.isActive && (
+                <BatchList
+                  batch={batch}
+                  task={async (file) => exportImage(await loadImage(file), layers)}
+                  runLabel={t('Hepsine uygula')}
+                  isReady={layers.length > 0}
+                  zipName={`${t('yazili')}.zip`}
+                />
+              )}
             </div>
           </div>
         )}

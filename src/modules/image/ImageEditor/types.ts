@@ -28,6 +28,8 @@ export interface EditorSettings extends Adjustments {
   flipV: boolean;
   targetWidth: number;
   targetHeight: number;
+  /** Ölçü yüzde düğmesiyle seçildiyse o yüzde; elle yazılınca null */
+  scalePercent: number | null;
   aspectLocked: boolean;
   aspectRatio: AspectRatioOption;
   outputFormat: OutputFormat;

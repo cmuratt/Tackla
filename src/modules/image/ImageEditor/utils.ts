@@ -201,6 +201,12 @@ export async function exportEditedImage(
   });
 }
 
+/** Tarayıcının yazamadığı tür PNG çıkar; uzantı dosyanın gerçek türünü söyler */
+export function outputName(name: string, blob: Blob): string {
+  const base = name.replace(/\.[^.]+$/, '');
+  return `${base}_edited.${blob.type === 'image/jpeg' ? 'jpg' : blob.type.split('/')[1] || 'png'}`;
+}
+
 /**
  * Creates an attractive sample demo image on an HTML canvas for instant testing.
  */

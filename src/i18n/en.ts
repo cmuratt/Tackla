@@ -1728,4 +1728,11 @@ export const en = {
   '"{0}" parola veya kısıtlamayla korunuyor. Önce PDF Parolası aracıyla korumasını kaldırın.': '"{0}" is protected by a password or restriction. Remove the protection with the PDF Password tool first.',
   'Sayfayı İndir': 'Download Page',
   'Arama sonuçları': 'Search results',
+  'Önceki fotoğraf': 'Previous photo',
+  'Sonraki fotoğraf': 'Next photo',
+  'Önizleme: {0} / {1}': 'Preview: {0} / {1}',
+  'Hepsine uygula': 'Apply to all',
+  'Birden çok fotoğraf seçerseniz aynı yazı hepsine eklenir.': 'If you choose several photos, the same text is added to all of them.',
+  'Birden çok fotoğraf seçerseniz aynı düzenleme hepsine uygulanır.': 'If you choose several photos, the same edits are applied to all of them.',
+  'duzenlenmis': 'edited',
 } satisfies Record<string, string | readonly [one: string, other: string]>;
