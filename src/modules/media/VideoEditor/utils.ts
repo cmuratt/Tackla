@@ -1,16 +1,17 @@
-import type { Conversion } from 'mediabunny';
+import type { Conversion, Output } from 'mediabunny';
 import type { VideoInfo } from '../../../components/common/VideoTrim';
 import { t } from '../../../i18n';
+import { composeVideo } from './compose';
+import type { Clip } from './types';
 
 export type Quality = 'keep' | 'balanced' | 'small';
 export type MaxHeight = '0' | '1080' | '720' | '480';
 
 export interface VideoOptions {
-  start: number;
-  end: number;
   quality: Quality;
   maxHeight: number;
   mute: boolean;
+  speed: number;
 }
 
 export interface VideoJob {
@@ -28,40 +29,90 @@ export function outputSize(info: VideoInfo, maxHeight: number) {
   return { width: even(info.width * scale), height: even(info.height * scale), isResized: scale < 1 };
 }
 
-export function convertVideo(
-  file: File,
-  info: VideoInfo,
-  options: VideoOptions,
-  onProgress: (percent: number) => void
-): VideoJob {
+/** Döndürülmüş klibin görünen boyutu */
+export const turnedInfo = ({ info, rotation }: Clip): VideoInfo =>
+  rotation % 180 === 0 ? info : { ...info, width: info.height, height: info.width };
+
+/** Süre ve boyutu tarayıcının oynatıcısından okur */
+export function readInfo(url: string): Promise<VideoInfo> {
+  return new Promise((resolve, reject) => {
+    const video = document.createElement('video');
+    video.preload = 'metadata';
+    video.muted = true;
+    video.ondurationchange = () => {
+      if (Number.isFinite(video.duration)) {
+        resolve({ duration: video.duration, width: video.videoWidth, height: video.videoHeight });
+        video.removeAttribute('src');
+      } else {
+        // Kaydediciden çıkan WebM'de süre yazmaz; sona atlayınca tarayıcı hesaplar
+        video.currentTime = 1e7;
+      }
+    };
+    video.onerror = () => reject(new Error(t('Tarayıcı bu videoyu açamıyor.')));
+    video.src = url;
+  });
+}
+
+export function convertVideo(clips: Clip[], options: VideoOptions, onProgress: (percent: number) => void): VideoJob {
   let conversion: Conversion | undefined;
+  let output: Output | undefined;
   let isCancelled = false;
 
-  const work = async (): Promise<Blob | null> => {
+  // Bütün klipler ilk klibin çerçevesine sığdırılır
+  const [first] = clips;
+  const { width, height, isResized } = outputSize(turnedInfo(first), options.maxHeight);
+  // Kaynağın ortalamasından yüksek bit hızı dosyayı boşuna büyütür
+  const sourceRate = Math.max(...clips.map(({ file, info }) => (file.size * 8) / info.duration)) * options.speed;
+  const pixelRate = width * height * 30;
+  const bitrate = Math.max(
+    150_000,
+    Math.round(
+      options.quality === 'keep'
+        ? Math.min(sourceRate * 1.1, pixelRate * 0.16)
+        : Math.min(sourceRate * 0.8, pixelRate * (options.quality === 'balanced' ? 0.075 : 0.035))
+    )
+  );
+
+  const compose = async (): Promise<Blob | null> => {
+    try {
+      return await composeVideo(clips, {
+        width,
+        height,
+        bitrate,
+        audioBitrate: options.quality === 'small' ? 96_000 : 160_000,
+        speed: options.speed,
+        mute: options.mute,
+        isCancelled: () => isCancelled,
+        onOutput: (next) => (output = next),
+        onProgress,
+      });
+    } catch (err) {
+      if (isCancelled) return null;
+      throw err;
+    }
+  };
+
+  /** Tek klip hızı değişmeden: gerekmiyorsa görüntü ve ses yeniden kodlanmaz */
+  const convert = async (): Promise<Blob | null> => {
+    const { file, start, end, rotation } = first;
     const media = await import('mediabunny');
     const input = new media.Input({ formats: media.ALL_FORMATS, source: new media.BlobSource(file) });
     try {
-      const { width, height, isResized } = outputSize(info, options.maxHeight);
-      // Kaynağın ortalamasından yüksek bit hızı dosyayı boşuna büyütür
-      const sourceRate = (file.size * 8) / info.duration;
-      const pixelRate = width * height * 30;
-      const bitrate =
-        options.quality === 'keep'
-          ? Math.min(sourceRate * 1.1, pixelRate * 0.16)
-          : Math.min(sourceRate * 0.8, pixelRate * (options.quality === 'balanced' ? 0.075 : 0.035));
       // Kopyalanan paketler kesim noktasından önce başlar; baştan kırpılınca yeniden kodlanır
-      const isCutAtStart = options.start > 0.01;
+      const isCutAtStart = start > 0.01;
       const mustEncode = isResized || options.quality !== 'keep' || isCutAtStart;
 
       const target = new media.BufferTarget();
-      const output = new media.Output({ format: new media.Mp4OutputFormat({ fastStart: 'in-memory' }), target });
+      const result = new media.Output({ format: new media.Mp4OutputFormat({ fastStart: 'in-memory' }), target });
       conversion = await media.Conversion.init({
         input,
-        output,
+        output: result,
         tracks: 'primary',
-        trim: { start: options.start, end: options.end },
+        trim: { start, end },
         video: {
-          bitrate: Math.max(150_000, Math.round(bitrate)),
+          bitrate,
+          rotate: rotation,
+          allowTransformationMetadata: !mustEncode,
           ...(isResized ? { width, height, fit: 'fill' as const } : {}),
           forceTranscode: mustEncode,
         },
@@ -88,10 +139,11 @@ export function convertVideo(
   };
 
   return {
-    result: work(),
+    result: clips.length === 1 && options.speed === 1 ? convert() : compose(),
     cancel: () => {
       isCancelled = true;
       conversion?.cancel().catch(() => undefined);
+      output?.cancel().catch(() => undefined);
     },
   };
 }

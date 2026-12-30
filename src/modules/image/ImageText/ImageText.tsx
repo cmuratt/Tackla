@@ -183,11 +183,7 @@ export default function ImageText() {
           compact={image !== null || batch.isActive}
           disabled={batch.isBusy}
           title={
-            batch.isActive
-              ? t('{0} dosya', batch.items.length)
-              : image
-                ? image.name
-                : t('Fotoğrafı buraya sürükleyin')
+            batch.isActive ? t('{0} dosya', batch.items.length) : image ? image.name : t('Fotoğrafı buraya sürükleyin')
           }
           hint={`${t('PNG, JPG ve WebP açılır. Fotoğraf cihazınızdan çıkmaz.')} ${t('Birden çok fotoğraf seçerseniz aynı yazı hepsine eklenir.')}`}
           buttonLabel={batch.isActive ? t('Dosya ekle') : image ? t('Farklı Görsel Seç') : t('Görsel Seç')}
@@ -229,7 +225,10 @@ export default function ImageText() {
             </div>
 
             <div className="flex min-w-0 flex-col gap-4">
-              <div className={`surface flex flex-col gap-4 p-4 ${batch.isBusy ? 'opacity-60' : ''}`} inert={batch.isBusy}>
+              <div
+                className={`surface flex flex-col gap-4 p-4 ${batch.isBusy ? 'opacity-60' : ''}`}
+                inert={batch.isBusy}
+              >
                 <div className="flex flex-wrap gap-2">
                   <button type="button" className="btn-ghost text-sm" onClick={() => addLayer({ text: t('Yazınız') })}>
                     <Plus size={16} />
@@ -276,15 +275,17 @@ export default function ImageText() {
                 )}
               </div>
 
-              {!batch.isActive && <button
-                type="button"
-                disabled={isBusy || layers.length === 0}
-                onClick={handleDownload}
-                className="btn-accent justify-center py-3 disabled:opacity-50"
-              >
-                <Download size={18} />
-                {t('Görseli İndir')}
-              </button>}
+              {!batch.isActive && (
+                <button
+                  type="button"
+                  disabled={isBusy || layers.length === 0}
+                  onClick={handleDownload}
+                  className="btn-accent justify-center py-3 disabled:opacity-50"
+                >
+                  <Download size={18} />
+                  {t('Görseli İndir')}
+                </button>
+              )}
               {batch.isActive && (
                 <BatchList
                   batch={batch}

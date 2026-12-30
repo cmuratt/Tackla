@@ -65,6 +65,7 @@ const MULTIPLE = [
   'excel-to-pdf',
   'powerpoint-to-pdf',
   'audio-editor',
+  'video-editor',
   'video-to-audio',
 ];
 

@@ -450,12 +450,12 @@ export const tools: Tool[] = [
   },
   {
     id: 'video-editor',
-    title: 'Video Kırp ve Sıkıştır',
-    description: 'Videoyu kısaltın, dosya boyutunu küçültün.',
+    title: 'Video Düzenleyici',
+    description: 'Videoları kırpın, birleştirin, döndürün, hızlandırın, sıkıştırın.',
     category: 'media',
     path: '/tools/video-editor',
     icon: 'Clapperboard',
-    tags: ['video', 'kırp', 'kes', 'sıkıştır', 'küçült', 'whatsapp', 'mp4', '720p'],
+    tags: ['video', 'kırp', 'kes', 'birleştir', 'döndür', 'çevir', 'hızlandır', 'yavaşlat', 'merge', 'speed', 'sıkıştır', 'küçült', 'whatsapp', 'mp4', '720p'],
   },
 ];
 

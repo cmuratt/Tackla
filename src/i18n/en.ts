@@ -1332,8 +1332,8 @@ export const en = {
   'GIF indir': 'Download GIF',
 
   // ─── Video kırp ve sıkıştır ────────────────────────────────────────────────
-  'Video Kırp ve Sıkıştır': 'Trim and Compress Video',
-  'Videoyu kısaltın, dosya boyutunu küçültün.': 'Shorten a video and reduce its file size.',
+  'Video Düzenleyici': 'Video Editor',
+  'Videoları kırpın, birleştirin, döndürün, hızlandırın, sıkıştırın.': 'Trim, join, rotate, speed up and compress videos.',
   'Tarayıcı bu videoyu dönüştüremiyor.': 'The browser cannot convert this video.',
   'Bu tarayıcı video dönüştürmeyi desteklemiyor. Chrome, Edge veya güncel Safari deneyin.': 'This browser does not support video conversion. Try Chrome, Edge or a recent Safari.',
   'Yok': 'None',
@@ -1753,4 +1753,12 @@ export const en = {
   'Sağ (mm)': 'Right (mm)',
   'Yeni sayfa: {0} × {1} mm': 'New page: {0} × {1} mm',
   'Kırpılan yer gizlenir ama dosyadan silinmez. Gizli bilgi için PDF Düzenle aracındaki Karala seçeneğini kullanın.': 'The cropped part is hidden but not removed from the file. For private information, use Redact in the Edit PDF tool.',
+  'Oynatmak veya durdurmak için videoya tıklayın.': 'Click the video to play or pause.',
+  '{0} video': '{0} videos',
+  'Birleştirmek için birden çok video seçin.': 'Choose several videos to join them.',
+  'Video ekle': 'Add video',
+  'Birleştirilecek videolar': 'Videos to join',
+  'Bu videoyu döndür': 'Rotate this video',
+  'Farklı boyuttaki videolar ilk videonun çerçevesine sığdırılır.': 'Videos of a different size are fitted into the frame of the first one.',
+  'Birleştir ve hazırla': 'Join and prepare',
 } satisfies Record<string, string | readonly [one: string, other: string]>;
