@@ -42,7 +42,7 @@ export const PdfMergerTab: FC = () => {
 
       try {
         const buffer = await file.arrayBuffer();
-        const pageCount = await getPdfPageCount(buffer);
+        const pageCount = await getPdfPageCount(buffer, file.name);
         newItems.push({
           id: `${file.name}-${Date.now()}-${Math.random()}`,
           file,
@@ -53,7 +53,7 @@ export const PdfMergerTab: FC = () => {
         });
       } catch (err) {
         const error = err as Error;
-        setErrorMessage(t('"{0}" dosyası okunamadı: {1}', file.name, error.message));
+        setErrorMessage((prev) => (prev ? `${prev} ${error.message}` : error.message));
       }
     }
 

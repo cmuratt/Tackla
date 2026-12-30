@@ -1,8 +1,9 @@
+import { openPdfDocument } from '../../../config/pdf';
 import { toReadable } from '../../../config/heic';
 import fontkit from '@pdf-lib/fontkit';
 import * as pdfjsLib from 'pdfjs-dist';
 import pdfjsWorker from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
-import { BlendMode, degrees, LineCapStyle, PDFDocument, PDFName, rgb, type PDFFont, type PDFPage } from 'pdf-lib';
+import { BlendMode, degrees, LineCapStyle, PDFDict, PDFDocument, PDFName, rgb, type PDFFont, type PDFPage } from 'pdf-lib';
 import sansBold from '../../../assets/fonts/Arimo-Bold.ttf?url';
 import sans from '../../../assets/fonts/Arimo-Regular.ttf?url';
 import serifBold from '../../../assets/fonts/Tinos-Bold.ttf?url';
@@ -52,15 +53,7 @@ const openView = (bytes: Uint8Array): Promise<PdfView> =>
 
 export async function openPdf(file: File): Promise<{ data: ArrayBuffer; view: PdfView }> {
   const data = await file.arrayBuffer();
-  try {
-    await PDFDocument.load(data);
-  } catch (err) {
-    const isEncrypted = (err as Error).message.includes('encrypted');
-    throw new Error(
-      isEncrypted ? t('"{0}" parola korumalı. Önce PDF Parolası aracıyla parolasını kaldırın.', file.name) : t('"{0}" açılamadı. Dosya bozuk olabilir.', file.name),
-      { cause: err }
-    );
-  }
+  await openPdfDocument(data, file.name);
   return { data, view: await openView(new Uint8Array(data)) };
 }
 
@@ -208,6 +201,12 @@ async function withoutRedacted(source: PDFDocument, view: PdfView, redactions: M
   // Başka sayfadaki bir bağlantı karalanan sayfayı gösterebilir; kopyalanırken içeriği de gelmesin
   for (const index of redactions.keys()) {
     const { node } = pages[index];
+    // Form alanının değeri, aynı gruptaki başka sayfanın alanı üzerinden de kopyalanabilir
+    const annotations = node.Annots();
+    for (let order = 0; order < (annotations?.size() ?? 0); order++) {
+      const annotation = annotations?.lookup(order);
+      if (annotation instanceof PDFDict) for (const [key] of annotation.entries()) annotation.delete(key);
+    }
     for (const [key] of node.entries()) {
       if (!['Type', 'Parent', 'MediaBox'].includes(key.decodeText())) node.delete(key);
     }

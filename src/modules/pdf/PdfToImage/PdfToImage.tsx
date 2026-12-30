@@ -1,3 +1,4 @@
+import { pdfOpenError } from '../../../config/pdf';
 import { useState, useRef, useMemo, type FC, type ChangeEvent, type DragEvent } from 'react';
 import type * as pdfjsLib from 'pdfjs-dist';
 import {
@@ -127,8 +128,7 @@ export default function PdfToImage(): ReturnType<FC> {
         t('"{0}" ({1} sayfa) başarıyla yüklendi. Görselleri dışa aktarabilirsiniz.', fileName, totalPages)
       );
     } catch (err) {
-      const error = err as Error;
-      setErrorMessage(t('PDF dosyası açılamadı: {0}', error.message));
+      setErrorMessage(pdfOpenError(err, fileName).message);
       setDoc(null);
       setDocInfo(null);
       setPages([]);

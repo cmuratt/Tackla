@@ -1726,4 +1726,5 @@ export const en = {
   'Sonraki doğum gününüze {0} gün var ({1}).': ['{0} day until your next birthday ({1}).', '{0} days until your next birthday ({1}).'],
   '170 veya 1,70': '170 or 1.70',
   'iPhone fotoğrafı açılıyor...': 'Opening iPhone photo...',
+  '"{0}" parola veya kısıtlamayla korunuyor. Önce PDF Parolası aracıyla korumasını kaldırın.': '"{0}" is protected by a password or restriction. Remove the protection with the PDF Password tool first.',
 } satisfies Record<string, string | readonly [one: string, other: string]>;

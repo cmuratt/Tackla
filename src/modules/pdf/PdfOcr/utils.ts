@@ -1,3 +1,4 @@
+import { pdfOpenError } from '../../../config/pdf';
 import fontkit from '@pdf-lib/fontkit';
 import * as pdfjsLib from 'pdfjs-dist';
 import pdfjsWorker from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
@@ -50,13 +51,7 @@ async function openDocument(file: File) {
     }).promise;
     return { doc, view };
   } catch (err) {
-    const isEncrypted = (err as Error).message.includes('encrypted');
-    throw new Error(
-      isEncrypted
-        ? t('"{0}" parola korumalı. Önce PDF Parolası aracıyla parolasını kaldırın.', file.name)
-        : t('"{0}" açılamadı. Dosya bozuk olabilir.', file.name),
-      { cause: err }
-    );
+    throw pdfOpenError(err, file.name);
   }
 }
 

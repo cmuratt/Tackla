@@ -1,4 +1,5 @@
 import { announceResult } from '../../../config/result';
+import { attachForms, openPdfDocument } from '../../../config/pdf';
 import { PDFDocument, rgb, StandardFonts } from 'pdf-lib';
 import JSZip from 'jszip';
 import { t } from '../../../i18n';
@@ -9,21 +10,23 @@ export function formatBytes(bytes: number): string {
   return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
 }
 
-export async function getPdfPageCount(buffer: ArrayBuffer): Promise<number> {
-  const doc = await PDFDocument.load(buffer, { ignoreEncryption: true });
-  return doc.getPageCount();
+export async function getPdfPageCount(buffer: ArrayBuffer, name: string): Promise<number> {
+  return (await openPdfDocument(buffer, name)).getPageCount();
 }
 
 export async function mergePdfs(buffers: ArrayBuffer[]): Promise<Blob> {
   const mergedPdf = await PDFDocument.create();
 
+  const copied = [];
   for (const buffer of buffers) {
-    const doc = await PDFDocument.load(buffer, { ignoreEncryption: true });
+    const doc = await PDFDocument.load(buffer);
     const pages = await mergedPdf.copyPages(doc, doc.getPageIndices());
     for (const page of pages) {
       mergedPdf.addPage(page);
     }
+    copied.push({ source: doc, pages });
   }
+  attachForms(mergedPdf, copied);
 
   const bytes = await mergedPdf.save();
   return new Blob([bytes as unknown as BlobPart], { type: 'application/pdf' });
@@ -33,7 +36,7 @@ export async function extractPdfPages(
   buffer: ArrayBuffer,
   pageNumbers: number[]
 ): Promise<Blob> {
-  const srcDoc = await PDFDocument.load(buffer, { ignoreEncryption: true });
+  const srcDoc = await PDFDocument.load(buffer);
   const newDoc = await PDFDocument.create();
   const total = srcDoc.getPageCount();
 
@@ -49,6 +52,7 @@ export async function extractPdfPages(
   for (const page of pages) {
     newDoc.addPage(page);
   }
+  attachForms(newDoc, [{ source: srcDoc, pages }]);
 
   const bytes = await newDoc.save();
   return new Blob([bytes as unknown as BlobPart], { type: 'application/pdf' });
@@ -58,7 +62,7 @@ export async function splitAllPagesToZip(
   buffer: ArrayBuffer,
   baseName: string
 ): Promise<Blob> {
-  const srcDoc = await PDFDocument.load(buffer, { ignoreEncryption: true });
+  const srcDoc = await PDFDocument.load(buffer);
   const total = srcDoc.getPageCount();
   const zip = new JSZip();
 
@@ -69,6 +73,7 @@ export async function splitAllPagesToZip(
     const singleDoc = await PDFDocument.create();
     const [page] = await singleDoc.copyPages(srcDoc, [i]);
     singleDoc.addPage(page);
+    attachForms(singleDoc, [{ source: srcDoc, pages: [page] }]);
     const pdfBytes = await singleDoc.save();
     const pageNumStr = String(i + 1).padStart(padLength, '0');
     zip.file(`${cleanBase}_${t('sayfa')}_${pageNumStr}.pdf`, pdfBytes);

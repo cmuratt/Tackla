@@ -1,3 +1,4 @@
+import { openPdfDocument } from '../../../config/pdf';
 import { toReadable } from '../../../config/heic';
 import { announceResult } from '../../../config/result';
 import * as pdfjsLib from 'pdfjs-dist';
@@ -17,15 +18,7 @@ export const NUMBER_MARGIN = 28;
 
 export async function openPdf(file: File): Promise<{ data: ArrayBuffer; view: PdfView }> {
   const data = await file.arrayBuffer();
-  try {
-    await PDFDocument.load(data);
-  } catch (err) {
-    const isEncrypted = (err as Error).message.includes('encrypted');
-    throw new Error(
-      isEncrypted ? t('"{0}" parola korumalı. Önce PDF Parolası aracıyla parolasını kaldırın.', file.name) : t('"{0}" açılamadı. Dosya bozuk olabilir.', file.name),
-      { cause: err }
-    );
-  }
+  await openPdfDocument(data, file.name);
   const view = await pdfjsLib.getDocument({
     data: new Uint8Array(data.slice(0)),
     cMapUrl: 'https://unpkg.com/pdfjs-dist@6.4.299/cmaps/',

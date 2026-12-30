@@ -1,7 +1,8 @@
+import { attachForms, openPdfDocument } from '../../../config/pdf';
 import { announceResult } from '../../../config/result';
 import * as pdfjsLib from 'pdfjs-dist';
 import pdfjsWorker from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
-import { degrees, PDFDocument, rgb, StandardFonts } from 'pdf-lib';
+import { degrees, PDFDocument, rgb, StandardFonts, type PDFPage } from 'pdf-lib';
 import { t } from '../../../i18n';
 import type { PageItem, SourcePdf } from './types';
 
@@ -13,16 +14,7 @@ const THUMB_WIDTH = 240;
 
 export async function readPdf(file: File, id: number): Promise<{ source: SourcePdf; pageCount: number }> {
   const data = await file.arrayBuffer();
-  let doc: PDFDocument;
-  try {
-    doc = await PDFDocument.load(data);
-  } catch (err) {
-    const isEncrypted = (err as Error).message.includes('encrypted');
-    throw new Error(
-      isEncrypted ? t('"{0}" parola korumalı. Önce PDF Parolası aracıyla parolasını kaldırın.', file.name) : t('"{0}" açılamadı. Dosya bozuk olabilir.', file.name),
-      { cause: err }
-    );
-  }
+  const doc = await openPdfDocument(data, file.name);
   return { source: { id, name: file.name, data }, pageCount: doc.getPageCount() };
 }
 
@@ -66,13 +58,30 @@ export async function buildPdf(pages: PageItem[], sources: SourcePdf[]): Promise
   for (const source of sources) {
     if (pages.some((page) => page.sourceId === source.id)) loaded.set(source.id, await PDFDocument.load(source.data));
   }
+  // Aynı belgenin sayfaları tek seferde kopyalanır; ayrı kopyalansa ortak yazı tipi ve resimler her sayfada tekrarlanırdı
+  const copied = [];
+  const ready = new Map<string, PDFPage>();
+  for (const [id, source] of loaded) {
+    const indices = [...new Set(pages.filter((page) => page.sourceId === id).map((page) => page.index))];
+    const copies = await output.copyPages(source, indices);
+    indices.forEach((index, order) => ready.set(`${id}:${index}`, copies[order]));
+    copied.push({ source, pages: copies });
+  }
   for (const item of pages) {
-    const doc = loaded.get(item.sourceId);
-    if (!doc) continue;
-    const [page] = await output.copyPages(doc, [item.index]);
+    const source = loaded.get(item.sourceId);
+    if (!source) continue;
+    const key = `${item.sourceId}:${item.index}`;
+    let page = ready.get(key);
+    ready.delete(key);
+    if (!page) {
+      // Aynı sayfa ikinci kez kullanılmış
+      [page] = await output.copyPages(source, [item.index]);
+      copied.push({ source, pages: [page] });
+    }
     page.setRotation(degrees((page.getRotation().angle + item.rotation) % 360));
     output.addPage(page);
   }
+  attachForms(output, copied);
   const bytes = await output.save();
   return new Blob([new Uint8Array(bytes)], { type: 'application/pdf' });
 }

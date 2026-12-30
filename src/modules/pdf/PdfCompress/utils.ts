@@ -1,8 +1,8 @@
+import { pdfOpenError } from '../../../config/pdf';
 import {
   decodePDFRawStream, PDFArray, PDFDict, PDFDocument, PDFHexString, PDFName, PDFNumber, PDFObject, PDFRawStream, PDFRef,
   PDFStream, PDFString,
 } from 'pdf-lib';
-import { t } from '../../../i18n';
 import type { CompressLevel, CompressResult } from './types';
 
 const LEVELS: Record<CompressLevel, { longEdge: number; quality: number }> = {
@@ -260,11 +260,7 @@ export async function compressPdf(
     doc = await PDFDocument.load(await file.arrayBuffer(), { updateMetadata: false });
     doc.getPageCount(); // Kökü bozuk dosya ancak sayfalara bakınca hata verir
   } catch (err) {
-    const isEncrypted = (err as Error).message.includes('encrypted');
-    throw new Error(
-      isEncrypted ? t('"{0}" parola korumalı. Önce PDF Parolası aracıyla parolasını kaldırın.', file.name) : t('"{0}" açılamadı. Dosya bozuk olabilir.', file.name),
-      { cause: err }
-    );
+    throw pdfOpenError(err, file.name);
   }
 
   dropUnused(doc);

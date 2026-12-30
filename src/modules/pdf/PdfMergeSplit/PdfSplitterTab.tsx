@@ -42,7 +42,7 @@ export const PdfSplitterTab: FC = () => {
 
     try {
       const buffer = await file.arrayBuffer();
-      const pageCount = await getPdfPageCount(buffer);
+      const pageCount = await getPdfPageCount(buffer, file.name);
       setCurrentFile({
         name: file.name,
         size: file.size,
@@ -58,7 +58,7 @@ export const PdfSplitterTab: FC = () => {
       }
     } catch (err) {
       const error = err as Error;
-      setErrorMessage(t('PDF okunamadı: {0}', error.message));
+      setErrorMessage(error.message);
     }
   };
 
