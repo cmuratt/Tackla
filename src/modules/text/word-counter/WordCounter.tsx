@@ -21,21 +21,41 @@ interface Stats {
   readingTime: string;
 }
 
+const ABBREVIATION = /(?:^|[\s("'])(?:\p{Lu}|\d+|Dr|Prof|Doç|Av|Sn|Uzm|Öğr|Gör|Yrd|vb|vs|vd|bkz|örn|yy|Mr|Mrs|Ms|St|No|Tel|Cad|Sok|Mah)\.$/iu;
+
+/** Kısaltma ("Dr."), sıra sayısı ("3.") ve ondalık ("3.5") cümle bitirmez */
+function countSentences(text: string): number {
+  return text.split(/\n+/).reduce((sum, line) => {
+    let count = 0;
+    let start = 0;
+    for (const match of line.matchAll(/[.!?…]+["'”’)\]]*(?=\s|$)/g)) {
+      const end = match.index + match[0].length;
+      if (match[0] === '.' && end < line.length && ABBREVIATION.test(line.slice(start, end))) continue;
+      count++;
+      start = end;
+    }
+    return sum + count + (/[\p{L}\p{N}]/u.test(line.slice(start)) ? 1 : 0);
+  }, 0);
+}
+
 function computeStats(text: string): Stats {
-  const chars = text.length;
-  const charsNoSpace = text.replace(/\s/g, '').length;
+  // Emoji tek karakter sayılır
+  const chars = [...text].length;
+  const charsNoSpace = [...text.replace(/\s/g, '')].length;
   const words = text.trim() === '' ? 0 : text.trim().split(/\s+/).length;
   const sentences =
     text.trim() === ''
       ? 0
-      : (text.match(/[^.!?]*[.!?]+/g) ?? []).length || (text.trim() ? 1 : 0);
+      : countSentences(text);
   const paragraphs =
     text.trim() === ''
       ? 0
-      : text.split(/\n{2,}/).filter((p) => p.trim().length > 0).length || (text.trim() ? 1 : 0);
+      : text.split(/\n+/).filter((p) => p.trim().length > 0).length || (text.trim() ? 1 : 0);
   const minutes = words / 200; // avg 200 wpm
   const readingTime =
-    minutes < 1
+    words === 0
+      ? '-'
+      : minutes < 1
       ? t('{0} saniye', Math.max(1, Math.ceil(minutes * 60)))
       : t('{0} dakika', Math.ceil(minutes));
 

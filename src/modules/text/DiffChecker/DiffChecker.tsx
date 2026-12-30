@@ -55,8 +55,8 @@ function RenderWordTokens({
 }
 
 export default function DiffChecker(): ReturnType<FC> {
-  const [originalText, setOriginalText] = useState<string>(sampleOriginal);
-  const [modifiedText, setModifiedText] = useState<string>(sampleModified);
+  const [originalText, setOriginalText] = useState<string>('');
+  const [modifiedText, setModifiedText] = useState<string>('');
   const [viewMode, setViewMode] = useState<ViewMode>('split');
   const [copiedReport, setCopiedReport] = useState<boolean>(false);
 

@@ -27,17 +27,23 @@ import {
   parseExcel,
   parseJsonTable,
   exportToCsv,
+  exportToExcel,
   exportToJson,
   exportToTsv,
+  foldText,
   sampleDataset,
+  sortValue,
 } from './utils';
 import { useIncomingFiles } from '../../../components/common/useIncomingFiles';
+import { readText } from '../../../config/readText';
 import { t } from '../../../i18n';
 
 const tool = getToolById('table-viewer')!;
 
 export default function TableViewer(): ReturnType<FC> {
-  const [dataset, setDataset] = useState<TableDataset | null>(sampleDataset);
+  const [dataset, setDataset] = useState<TableDataset | null>(null);
+  // Başka sayfaya geçilebilsin diye Excel dosyası elde tutulur
+  const [workbook, setWorkbook] = useState<ArrayBuffer | null>(null);
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [sortConfig, setSortConfig] = useState<SortConfig | null>(null);
   const [currentPage, setCurrentPage] = useState<number>(1);
@@ -58,7 +64,7 @@ export default function TableViewer(): ReturnType<FC> {
 
     try {
       if (ext === 'csv') {
-        const text = await file.text();
+        const text = await readText(file);
         const data = parseCsv(text, fileName);
         setDataset(data);
         setCurrentPage(1);
@@ -67,12 +73,13 @@ export default function TableViewer(): ReturnType<FC> {
       } else if (ext === 'xlsx' || ext === 'xls') {
         const buffer = await file.arrayBuffer();
         const data = parseExcel(buffer, fileName);
+        setWorkbook(buffer);
         setDataset(data);
         setCurrentPage(1);
         setSortConfig(null);
         setSearchQuery('');
       } else if (ext === 'json') {
-        const text = await file.text();
+        const text = await readText(file);
         const data = parseJsonTable(text, fileName);
         setDataset(data);
         setCurrentPage(1);
@@ -80,7 +87,7 @@ export default function TableViewer(): ReturnType<FC> {
         setSearchQuery('');
       } else {
         // Attempt text-based detection (try JSON first, then CSV)
-        const text = await file.text();
+        const text = await readText(file);
         try {
           const data = parseJsonTable(text, fileName);
           setDataset(data);
@@ -164,13 +171,13 @@ export default function TableViewer(): ReturnType<FC> {
     let rows = [...dataset.rows];
 
     // Live search across all cells
-    const query = searchQuery.trim().toLowerCase();
+    const query = foldText(searchQuery.trim());
     if (query) {
       rows = rows.filter((row) =>
         dataset.columns.some((col) => {
           const val = row[col];
           if (val === null || val === undefined) return false;
-          return String(val).toLowerCase().includes(query);
+          return foldText(val).includes(query);
         })
       );
     }
@@ -187,8 +194,9 @@ export default function TableViewer(): ReturnType<FC> {
         if (valB === null || valB === undefined || valB === '') return -1;
 
         // Numeric comparison
-        if (typeof valA === 'number' && typeof valB === 'number') {
-          return direction === 'asc' ? valA - valB : valB - valA;
+        const [numA, numB] = [sortValue(valA), sortValue(valB)];
+        if (numA !== undefined && numB !== undefined) {
+          return direction === 'asc' ? numA - numB : numB - numA;
         }
 
         // String comparison
@@ -210,34 +218,41 @@ export default function TableViewer(): ReturnType<FC> {
     return processedRows.slice(startIdx, startIdx + pageSize);
   }, [processedRows, currentPage, pageSize]);
 
-  // Download CSV
-  const handleDownloadCsv = () => {
-    if (!dataset) return;
-    const csvStr = exportToCsv(dataset.columns, processedRows);
-    const blob = new Blob([csvStr], { type: 'text/csv;charset=utf-8' });
+  const openSheet = (name: string) => {
+    if (!workbook) return;
+    try {
+      setDataset(parseExcel(workbook, dataset?.fileName, name));
+      setErrorMessage(null);
+      setCurrentPage(1);
+      setSortConfig(null);
+      setSearchQuery('');
+    } catch (err) {
+      setErrorMessage((err as Error).message);
+    }
+  };
+
+  // İndirilen dosya kaynağın adını taşır
+  const baseName = (dataset?.fileName ?? t('Tablo')).replace(/\.[^.]+$/, '');
+
+  const save = (blob: Blob, extension: string) => {
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = 'tablo_verisi.csv';
+    link.download = `${baseName}.${extension}`;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
     URL.revokeObjectURL(url);
   };
 
-  // Download JSON
+  const handleDownloadExcel = () => {
+    if (dataset) save(exportToExcel(dataset.columns, processedRows), 'xlsx');
+  };
+  const handleDownloadCsv = () => {
+    if (dataset) save(new Blob([exportToCsv(dataset.columns, processedRows)], { type: 'text/csv;charset=utf-8' }), 'csv');
+  };
   const handleDownloadJson = () => {
-    if (!dataset) return;
-    const jsonStr = exportToJson(processedRows);
-    const blob = new Blob([jsonStr], { type: 'application/json;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = 'tablo_verisi.json';
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    URL.revokeObjectURL(url);
+    if (dataset) save(new Blob([exportToJson(processedRows)], { type: 'application/json;charset=utf-8' }), 'json');
   };
 
   // Copy to Clipboard (TSV)
@@ -431,6 +446,10 @@ export default function TableViewer(): ReturnType<FC> {
                 <div className="h-4 w-px bg-sunken hidden sm:block mx-1" />
 
                 {/* Export Buttons */}
+                <button onClick={handleDownloadExcel} className="btn-ghost text-xs px-2.5 py-1.5" title={t('Görüntülenen veriyi Excel olarak indir')}>
+                  <FileSpreadsheet size={13} className="text-good" />
+                  <span>{t('Excel İndir')}</span>
+                </button>
                 <button
                   onClick={handleDownloadCsv}
                   className="btn-ghost text-xs px-2.5 py-1.5"
@@ -468,6 +487,17 @@ export default function TableViewer(): ReturnType<FC> {
                 </button>
               </div>
             </div>
+
+            {dataset.sheets && dataset.sheets.length > 1 && (
+              <label className="flex items-center gap-2 text-sm text-muted">
+                {t('Excel sayfası')}
+                <select value={dataset.sheet} onChange={(e) => openSheet(e.target.value)} className="input-base w-auto max-w-60 rounded-md py-1.5 text-sm">
+                  {dataset.sheets.map((name) => (
+                    <option key={name} value={name}>{name}</option>
+                  ))}
+                </select>
+              </label>
+            )}
 
             {/* ── Dynamic Table Container ── */}
             <div className="surface overflow-hidden">

@@ -28,12 +28,13 @@ import {
 } from './utils';
 import { JsonTreeView } from './JsonTreeView';
 import { useIncomingFiles } from '../../../components/common/useIncomingFiles';
+import { readText } from '../../../config/readText';
 import { t } from '../../../i18n';
 
 const tool = getToolById('json-formatter')!;
 
 export default function JsonFormatter(): ReturnType<FC> {
-  const [inputText, setInputText] = useState<string>(sampleJson);
+  const [inputText, setInputText] = useState<string>('');
   const [indentOption, setIndentOption] = useState<IndentOption>('2');
   const [viewMode, setViewMode] = useState<OutputViewMode>('code');
   const [isCopied, setIsCopied] = useState<boolean>(false);
@@ -49,11 +50,11 @@ export default function JsonFormatter(): ReturnType<FC> {
 
   // Formatted JSON string
   const formattedOutput = useMemo(() => {
-    if (!parseResult.valid || parseResult.data === null) {
+    if (!parseResult.valid) {
       return '';
     }
-    return formatJson(parseResult.data, indentOption);
-  }, [parseResult, indentOption]);
+    return formatJson(inputText, indentOption);
+  }, [parseResult, inputText, indentOption]);
 
   // Syntax highlighted HTML
   const highlightedHtml = useMemo(() => {
@@ -95,14 +96,7 @@ export default function JsonFormatter(): ReturnType<FC> {
   // Handle File Upload
   const handleFileUpload = (file: File) => {
     if (!file) return;
-    const reader = new FileReader();
-    reader.onload = (e) => {
-      const content = e.target?.result;
-      if (typeof content === 'string') {
-        setInputText(content);
-      }
-    };
-    reader.readAsText(file);
+    void readText(file).then(setInputText);
   };
 
   // Handle Drag & Drop

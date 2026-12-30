@@ -25,6 +25,7 @@ import {
   Minus,
 } from 'lucide-react';
 import { marked } from 'marked';
+import { sanitizeHtml } from './sanitize';
 import { ToolLayout } from '../../../components/layout/ToolLayout';
 import { getToolById } from '../../../config/tools';
 import { t, isEnglish } from '../../../i18n';
@@ -34,7 +35,7 @@ const tool = getToolById('markdown-editor')!;
 
 
 export default function MarkdownEditor(): ReturnType<FC> {
-  const [markdown, setMarkdown] = useState<string>(sampleMarkdown);
+  const [markdown, setMarkdown] = useState<string>('');
   const [activeTab, setActiveTab] = useState<'edit' | 'preview'>('edit');
   const [copiedType, setCopiedType] = useState<'md' | 'html' | null>(null);
 
@@ -45,7 +46,7 @@ export default function MarkdownEditor(): ReturnType<FC> {
   const parsedHtml = useMemo<string>(() => {
     try {
       const result = marked.parse(markdown, { gfm: true, breaks: true });
-      return typeof result === 'string' ? result : '';
+      return typeof result === 'string' ? sanitizeHtml(result) : '';
     } catch {
       return `<p class="text-bad">${t('Markdown işlenirken bir hata oluştu.')}</p>`;
     }

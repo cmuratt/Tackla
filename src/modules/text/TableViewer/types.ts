@@ -6,6 +6,9 @@ export interface TableDataset {
   columns: string[];
   rows: TableRow[];
   fileName?: string;
+  /** Excel dosyasındaki sayfalar ve açık olan */
+  sheets?: string[];
+  sheet?: string;
   sourceType: 'csv' | 'excel' | 'json' | 'paste' | 'sample';
 }
 

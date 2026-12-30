@@ -1,5 +1,6 @@
 import type { IndentOption, JsonError, JsonStats } from './types';
 
+import { findJsonError, indentJson } from './scan';
 import { t } from '../../../i18n';
 
 export const sampleJson = () => `{
@@ -54,6 +55,15 @@ export function parseJson(input: string): {
     return { valid: true, data, error: null };
   } catch (err) {
     const error = err as Error;
+    const found = findJsonError(input);
+    if (found) {
+      const lines = input.slice(0, found.index).split('\n');
+      return {
+        valid: false,
+        data: null,
+        error: { message: found.message, line: lines.length, column: lines[lines.length - 1].length + 1 },
+      };
+    }
     const msg = error.message;
 
     // Check for "line X column Y"
@@ -99,15 +109,8 @@ export function parseJson(input: string): {
   }
 }
 
-export function formatJson(data: unknown, indent: IndentOption): string {
-  if (data === null || data === undefined) return '';
-
-  if (indent === 'minify') {
-    return JSON.stringify(data);
-  }
-
-  const space = indent === '2' ? 2 : indent === '4' ? 4 : '\t';
-  return JSON.stringify(data, null, space);
+export function formatJson(text: string, indent: IndentOption): string {
+  return indentJson(text, { minify: '', 2: '  ', 4: '    ', tab: '\t' }[indent]);
 }
 
 export function computeJsonStats(rawText: string, data: unknown): JsonStats {
@@ -138,8 +141,8 @@ export function computeJsonStats(rawText: string, data: unknown): JsonStats {
   if (data !== null && data !== undefined) {
     traverse(data, 1);
     try {
-      formattedBytes = new Blob([JSON.stringify(data, null, 2)]).size;
-      minifiedBytes = new Blob([JSON.stringify(data)]).size;
+      formattedBytes = new Blob([indentJson(rawText, '  ')]).size;
+      minifiedBytes = new Blob([indentJson(rawText, '')]).size;
     } catch {
       // ignore
     }
