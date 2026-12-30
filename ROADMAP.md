@@ -19,6 +19,10 @@ Word, Excel ve PowerPoint'ten PDF, tarayıcıda çalışan LibreOffice ile yapı
 - **Medya:** ekran & ses kaydı, ses kırp & birleştir, videodan ses (MP3), videodan GIF, video düzenleyici (kırp, birleştir, döndür, hızlandır, sıkıştır), sesi yazıya çevirme, medya bilgisi
 - **Altyapı:** GitHub Pages yayını, açık/koyu tema, Türkçe/İngilizce, favoriler ve son kullanılanlar, dosya araçlarında Ctrl+V, ana sayfaya bırakılan dosyaya araç önerme, sonuçla başka araçta devam etme, toplu dönüşüm, çok fotoğrafa aynı düzenleme, son ayarları hatırlama
 
+## Yer gerekirse
+
+- GitHub Pages sınırı 1 GB, yayınlanan site şu an yaklaşık 450 MB. İleride alan gerekirse ilk çıkarılacak araç **Sesi Yazıya Çevir**: modeli (`public/models/whisper-small`) tek başına yaklaşık 250 MB.
+
 ## Bilerek dışarıda bırakılanlar
 
 - Döviz, altın, kredi: güncel veri için dış servis gerekiyor.
