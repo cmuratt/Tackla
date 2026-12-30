@@ -5,6 +5,7 @@ import { Notice } from '../../../components/common/Notice';
 import { Segmented } from '../../../components/common/Segmented';
 import { Slider } from '../../../components/common/Slider';
 import { ToolLayout } from '../../../components/layout/ToolLayout';
+import { useRemembered } from '../../../config/remembered';
 import { getToolById } from '../../../config/tools';
 import { useZoomGesture } from '../../../components/common/useZoomGesture';
 import { t, type MessageKey } from '../../../i18n';
@@ -37,9 +38,9 @@ const CENTERED: Framing = { zoom: 1, panX: 0.5, panY: 0.5 };
 export default function PassportPhoto() {
   const [image, setImage] = useState<HTMLImageElement | null>(null);
   const [fileName, setFileName] = useState('');
-  const [sizeId, setSizeId] = useState(SIZES[0].id);
+  const [sizeId, setSizeId] = useRemembered('passport-size', SIZES[0].id);
   const [framing, setFraming] = useState<Framing>(CENTERED);
-  const [sheet, setSheet] = useState<SheetId>('10x15');
+  const [sheet, setSheet] = useRemembered<SheetId>('passport-sheet', '10x15');
   const [error, setError] = useState<string | null>(null);
 
   const photoRef = useRef<HTMLCanvasElement>(null);

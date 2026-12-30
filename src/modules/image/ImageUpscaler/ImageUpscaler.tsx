@@ -4,6 +4,7 @@ import { FileDrop } from '../../../components/common/FileDrop';
 import { Notice } from '../../../components/common/Notice';
 import { Segmented } from '../../../components/common/Segmented';
 import { ToolLayout } from '../../../components/layout/ToolLayout';
+import { useRemembered } from '../../../config/remembered';
 import { getToolById } from '../../../config/tools';
 import { useAnnouncedResult } from '../../../config/result';
 import { t } from '../../../i18n';
@@ -40,7 +41,7 @@ interface Preview {
 
 export default function ImageUpscaler() {
   const [source, setSource] = useState<Source | null>(null);
-  const [factor, setFactor] = useState<Factor>('2');
+  const [factor, setFactor] = useRemembered<Factor>('upscale', '2');
   const [result, setResult] = useState<Result | null>(null);
   const [progress, setProgress] = useState<number | null>(null);
   const [preview, setPreview] = useState<Preview | null>(null);

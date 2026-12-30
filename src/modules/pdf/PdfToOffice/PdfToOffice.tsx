@@ -6,6 +6,7 @@ import { Notice } from '../../../components/common/Notice';
 import { Segmented } from '../../../components/common/Segmented';
 import { useBatch, type BatchTask } from '../../../components/common/useBatch';
 import { ToolLayout } from '../../../components/layout/ToolLayout';
+import { useRemembered } from '../../../config/remembered';
 import { getToolById } from '../../../config/tools';
 import { useAnnouncedResult } from '../../../config/result';
 import { isEnglish, t } from '../../../i18n';
@@ -19,7 +20,7 @@ const tool = getToolById('pdf-to-office')!;
 export default function PdfToOffice() {
   const batch = useBatch(ACCEPT);
   const [file, setFile] = useState<{ name: string; pages: PageText[] } | null>(null);
-  const [format, setFormat] = useState<OfficeFormat>('word');
+  const [format, setFormat] = useRemembered<OfficeFormat>('pdf-office', 'word');
   const [mark, setMark] = useState<DecimalMark>(() => (isEnglish() ? 'dot' : 'comma'));
   const [isSplit, setIsSplit] = useState(false);
   const [status, setStatus] = useState<string | null>(null);

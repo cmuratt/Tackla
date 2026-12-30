@@ -5,6 +5,7 @@ import { Notice } from '../../../components/common/Notice';
 import { Segmented } from '../../../components/common/Segmented';
 import { Slider } from '../../../components/common/Slider';
 import { ToolLayout } from '../../../components/layout/ToolLayout';
+import { useRemembered } from '../../../config/remembered';
 import { getToolById } from '../../../config/tools';
 import { ZoomPane } from '../../../components/common/ZoomPane';
 import { t } from '../../../i18n';
@@ -25,7 +26,7 @@ export default function ImageBlur() {
   const [image, setImage] = useState<LoadedImage | null>(null);
   const [regions, setRegions] = useState<Region[]>([]);
   const [selectedId, setSelectedId] = useState<number | null>(null);
-  const [style, setStyle] = useState<{ mode: HideMode; shape: HideShape; strength: number }>({
+  const [style, setStyle] = useRemembered<{ mode: HideMode; shape: HideShape; strength: number }>('blur', {
     mode: 'blur',
     shape: 'rect',
     strength: 7,

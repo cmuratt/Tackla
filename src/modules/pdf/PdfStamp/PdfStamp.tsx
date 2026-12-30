@@ -5,6 +5,7 @@ import { Notice } from '../../../components/common/Notice';
 import { Segmented } from '../../../components/common/Segmented';
 import { Slider } from '../../../components/common/Slider';
 import { ToolLayout } from '../../../components/layout/ToolLayout';
+import { useRemembered } from '../../../config/remembered';
 import { getToolById } from '../../../config/tools';
 import { ZoomPane } from '../../../components/common/ZoomPane';
 import { t } from '../../../i18n';
@@ -36,13 +37,13 @@ export default function PdfStamp() {
   const [tab, setTab] = useState<Tab>('sign');
   const [signature, setSignature] = useState<Stamp | null>(null);
   const [placements, setPlacements] = useState<Record<number, Placement>>({});
-  const [numbers, setNumbers] = useState<NumberSettings>({
+  const [numbers, setNumbers] = useRemembered<NumberSettings>('pdf-numbers', {
     enabled: false,
     position: 'center',
     start: 1,
     size: 11,
     withTotal: false,
-  });
+  }, ['enabled', 'start']);
   const [watermark, setWatermark] = useState<WatermarkSettings>({ text: '', opacity: 20, diagonal: true });
   const [isBusy, setIsBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);

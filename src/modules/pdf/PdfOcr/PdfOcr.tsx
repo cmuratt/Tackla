@@ -5,6 +5,7 @@ import { Notice } from '../../../components/common/Notice';
 import { Segmented } from '../../../components/common/Segmented';
 import { ToolLayout } from '../../../components/layout/ToolLayout';
 import { useAnnouncedResult } from '../../../config/result';
+import { useRemembered } from '../../../config/remembered';
 import { getToolById } from '../../../config/tools';
 import { isEnglish, t } from '../../../i18n';
 import type { OcrLanguage, OcrResult, OcrStage } from './types';
@@ -14,7 +15,7 @@ const tool = getToolById('pdf-ocr')!;
 
 export default function PdfOcr() {
   const [file, setFile] = useState<File | null>(null);
-  const [language, setLanguage] = useState<OcrLanguage>(() => (isEnglish() ? 'eng' : 'tur'));
+  const [language, setLanguage] = useRemembered<OcrLanguage>('ocr-lang', isEnglish() ? 'eng' : 'tur');
   const [stage, setStage] = useState<OcrStage | null>(null);
   const [result, setResult] = useState<(OcrResult & { url: string }) | null>(null);
   const [isCopied, setIsCopied] = useState(false);

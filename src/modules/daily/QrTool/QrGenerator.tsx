@@ -20,6 +20,7 @@ import {
   buildEmailString,
   buildPhoneString,
 } from './utils';
+import { useRemembered } from '../../../config/remembered';
 import { t, type MessageKey } from '../../../i18n';
 
 const COLOR_PRESETS: { name: MessageKey; fg: string; bg: string }[] = [
@@ -54,9 +55,9 @@ export const QrGenerator: FC = () => {
   const [showWifiPassword, setShowWifiPassword] = useState<boolean>(false);
 
   // Customization states
-  const [size, setSize] = useState<number>(512);
-  const [fgColor, setFgColor] = useState<string>('#000000');
-  const [bgColor, setBgColor] = useState<string>('#ffffff');
+  const [size, setSize] = useRemembered<number>('qr-size', 512);
+  const [fgColor, setFgColor] = useRemembered<string>('qr-dark', '#000000');
+  const [bgColor, setBgColor] = useRemembered<string>('qr-light', '#ffffff');
   const [errorCorrectionLevel, setErrorCorrectionLevel] = useState<ErrorCorrectionLevel>('M');
 
   // Output states

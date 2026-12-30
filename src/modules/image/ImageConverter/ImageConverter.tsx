@@ -11,6 +11,7 @@ import {
   Download,
 } from 'lucide-react';
 import { ToolLayout } from '../../../components/layout/ToolLayout';
+import { useRemembered } from '../../../config/remembered';
 import { getToolById } from '../../../config/tools';
 import type { ConverterSettings, ImageItem, TargetFormat } from './types';
 import {
@@ -34,7 +35,7 @@ const tool = getToolById('image-converter')!;
 
 export default function ImageConverter(): ReturnType<FC> {
   const [items, setItems] = useState<ImageItem[]>([]);
-  const [settings, setSettings] = useState<ConverterSettings>({
+  const [settings, setSettings] = useRemembered<ConverterSettings>('image-convert', {
     targetFormat: 'webp',
     quality: 80,
     maxDimension: 0,

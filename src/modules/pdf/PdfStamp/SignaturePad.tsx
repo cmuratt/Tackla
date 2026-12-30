@@ -1,4 +1,5 @@
 import { useRef, useState, type FC, type PointerEvent } from 'react';
+import { useRemembered } from '../../../config/remembered';
 import { t } from '../../../i18n';
 import type { Stamp } from './types';
 import { signatureFromFile, toSignature } from './utils';
@@ -14,7 +15,7 @@ export const SignaturePad: FC<SignaturePadProps> = ({ onSignature, onError }) =>
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const fileRef = useRef<HTMLInputElement>(null);
   const last = useRef<{ x: number; y: number } | null>(null);
-  const [ink, setInk] = useState(INKS[0]);
+  const [ink, setInk] = useRemembered('pdf-ink', INKS[0]);
   const [isEmpty, setIsEmpty] = useState(true);
 
   const point = (e: PointerEvent<HTMLCanvasElement>) => {

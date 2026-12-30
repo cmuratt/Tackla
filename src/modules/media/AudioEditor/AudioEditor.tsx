@@ -4,6 +4,7 @@ import { FileDrop } from '../../../components/common/FileDrop';
 import { Notice } from '../../../components/common/Notice';
 import { Segmented } from '../../../components/common/Segmented';
 import { ToolLayout } from '../../../components/layout/ToolLayout';
+import { useRemembered } from '../../../config/remembered';
 import { getToolById } from '../../../config/tools';
 import { useAnnouncedResult } from '../../../config/result';
 import { t } from '../../../i18n';
@@ -15,7 +16,7 @@ const tool = getToolById('audio-editor')!;
 
 export default function AudioEditor() {
   const [clips, setClips] = useState<Clip[]>([]);
-  const [format, setFormat] = useState<AudioFormat>('mp3');
+  const [format, setFormat] = useRemembered<AudioFormat>('audio-format', 'mp3');
   const [fade, setFade] = useState(false);
   const [busy, setBusy] = useState<'open' | 'export' | null>(null);
   const [playingId, setPlayingId] = useState<number | null>(null);

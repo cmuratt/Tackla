@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Check, Copy, RefreshCw } from 'lucide-react';
 import { Slider } from '../../../components/common/Slider';
 import { ToolLayout } from '../../../components/layout/ToolLayout';
+import { useRemembered } from '../../../config/remembered';
 import { getToolById } from '../../../config/tools';
 import { t, type MessageKey } from '../../../i18n';
 import { entropyBits, generatePassword, SET_NAMES, type PasswordOptions, type SetName } from './utils';
@@ -25,8 +26,8 @@ const INITIAL: PasswordOptions = {
 };
 
 export default function PasswordGenerator() {
-  const [options, setOptions] = useState(INITIAL);
-  const [password, setPassword] = useState(() => generatePassword(INITIAL));
+  const [options, setOptions] = useRemembered('password', INITIAL);
+  const [password, setPassword] = useState(() => generatePassword(options));
   const [copyState, setCopyState] = useState<'idle' | 'done' | 'failed'>('idle');
 
   const renew = (next: PasswordOptions) => {

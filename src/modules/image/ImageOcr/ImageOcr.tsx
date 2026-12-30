@@ -4,6 +4,7 @@ import { FileDrop } from '../../../components/common/FileDrop';
 import { Notice } from '../../../components/common/Notice';
 import { Segmented } from '../../../components/common/Segmented';
 import { ToolLayout } from '../../../components/layout/ToolLayout';
+import { useRemembered } from '../../../config/remembered';
 import { getToolById } from '../../../config/tools';
 import { isEnglish, t } from '../../../i18n';
 import { createSample, downloadText, readText, type OcrLanguage, type OcrStage } from './utils';
@@ -12,7 +13,7 @@ const tool = getToolById('image-ocr')!;
 
 export default function ImageOcr() {
   const [image, setImage] = useState<{ file: File; url: string } | null>(null);
-  const [language, setLanguage] = useState<OcrLanguage>(() => (isEnglish() ? 'eng' : 'tur'));
+  const [language, setLanguage] = useRemembered<OcrLanguage>('ocr-lang', isEnglish() ? 'eng' : 'tur');
   const [stage, setStage] = useState<OcrStage | null>(null);
   const [text, setText] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);

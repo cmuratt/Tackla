@@ -13,6 +13,7 @@ import { BatchList } from '../../../components/common/BatchList';
 import { PhotoPager } from '../../../components/common/PhotoPager';
 import { useBatch, type BatchTask } from '../../../components/common/useBatch';
 import { ToolLayout } from '../../../components/layout/ToolLayout';
+import { useRemembered } from '../../../config/remembered';
 import { getToolById } from '../../../config/tools';
 import type { EditorSettings, OriginalImageInfo } from './types';
 import {
@@ -63,6 +64,11 @@ export default function ImageEditor(): ReturnType<FC> {
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
   const [isDragging, setIsDragging] = useState<boolean>(false);
 
+  const [output, setOutput] = useRemembered<Pick<EditorSettings, 'outputFormat' | 'quality'>>('image-edit', {
+    outputFormat: 'original',
+    quality: 90,
+  });
+
   /** Önizlenen dosya; birden çok fotoğrafta ayarlar hepsine ortaktır */
   const [shown, setShown] = useState<File | null>(null);
   const batch = useBatch('image/*');
@@ -75,6 +81,10 @@ export default function ImageEditor(): ReturnType<FC> {
   const handleUpdateSettings = (patch: Partial<EditorSettings>) => {
     setSettings((prev) => ({ ...prev, ...patch }));
     batch.reset('all');
+    setOutput((prev) => ({
+      outputFormat: patch.outputFormat ?? prev.outputFormat,
+      quality: patch.quality ?? prev.quality,
+    }));
     // Kırpma sekmesi özgün görseli gösterir; dönüşün sonucu önizlemede görünür
     const shownInPreview = ['rotation', 'flipH', 'flipV', ...Object.keys(NO_ADJUSTMENTS)];
     if (shownInPreview.some((key) => key in patch)) setView('preview');
@@ -108,7 +118,7 @@ export default function ImageEditor(): ReturnType<FC> {
       // Reset editor parameters to fresh image state
       setCrop(undefined);
       setCompletedCrop(undefined);
-      setSettings(freshSettings(info.width, info.height));
+      setSettings({ ...freshSettings(info.width, info.height), ...output });
 
       setSuccessMessage(t('"{0}" yüklendi ({1} × {2} px).', file.name, info.width, info.height));
     } catch (err) {
@@ -130,7 +140,7 @@ export default function ImageEditor(): ReturnType<FC> {
         setCompletedCrop(next.crop);
         setCrop(next.percentCrop);
       } else {
-        setSettings(freshSettings(info.width, info.height));
+        setSettings({ ...freshSettings(info.width, info.height), ...output });
       }
       setImageInfo(info);
       setShown(file);
@@ -210,7 +220,7 @@ export default function ImageEditor(): ReturnType<FC> {
 
       setCrop(undefined);
       setCompletedCrop(undefined);
-      setSettings(freshSettings(sample.info.width, sample.info.height));
+      setSettings({ ...freshSettings(sample.info.width, sample.info.height), ...output });
 
       setSuccessMessage(t('Örnek görsel başarıyla yüklendi. Düzenleme yapabilirsiniz.'));
     } catch (err) {
@@ -323,7 +333,9 @@ export default function ImageEditor(): ReturnType<FC> {
     batch.reset('all');
     setCrop(undefined);
     setCompletedCrop(undefined);
-    setSettings(freshSettings(imageInfo.width, imageInfo.height));
+    const fresh = freshSettings(imageInfo.width, imageInfo.height);
+    setSettings(fresh);
+    setOutput({ outputFormat: fresh.outputFormat, quality: fresh.quality });
     setSuccessMessage(t('Tüm düzenlemeler orijinal haline sıfırlandı.'));
   };
 

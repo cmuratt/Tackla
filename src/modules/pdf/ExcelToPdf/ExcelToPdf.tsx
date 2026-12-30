@@ -6,6 +6,7 @@ import { Notice } from '../../../components/common/Notice';
 import { Segmented } from '../../../components/common/Segmented';
 import { useBatch, type BatchTask } from '../../../components/common/useBatch';
 import { ToolLayout } from '../../../components/layout/ToolLayout';
+import { useRemembered } from '../../../config/remembered';
 import { getToolById } from '../../../config/tools';
 import { useAnnouncedResult } from '../../../config/result';
 import { t } from '../../../i18n';
@@ -25,7 +26,7 @@ export default function ExcelToPdf() {
   const batch = useBatch(ACCEPT);
   const [file, setFile] = useState<{ source: File; name: string; sheets: Sheet[] } | null>(null);
   const [skipped, setSkipped] = useState<number[]>([]);
-  const [options, setOptions] = useState<PdfOptions>({
+  const [options, setOptions] = useRemembered<PdfOptions>('excel-pdf', {
     orientation: 'auto',
     fitWidth: true,
     headerRow: false,

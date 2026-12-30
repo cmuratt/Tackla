@@ -6,6 +6,7 @@ import { Notice } from '../../../components/common/Notice';
 import { Segmented } from '../../../components/common/Segmented';
 import { useBatch, type BatchTask } from '../../../components/common/useBatch';
 import { ToolLayout } from '../../../components/layout/ToolLayout';
+import { useRemembered } from '../../../config/remembered';
 import { getToolById } from '../../../config/tools';
 import { useAnnouncedResult } from '../../../config/result';
 import { t } from '../../../i18n';
@@ -20,7 +21,7 @@ const tool = getToolById('pdf-compress')!;
 export default function PdfCompress() {
   const batch = useBatch(ACCEPT);
   const [file, setFile] = useState<File | null>(null);
-  const [level, setLevel] = useState<CompressLevel>('balanced');
+  const [level, setLevel] = useRemembered<CompressLevel>('pdf-compress', 'balanced');
   const [progress, setProgress] = useState<string | null>(null);
   const [result, setResult] = useState<(CompressResult & { url: string }) | null>(null);
   const [error, setError] = useState<string | null>(null);

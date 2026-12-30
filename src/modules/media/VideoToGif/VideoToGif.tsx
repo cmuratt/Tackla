@@ -5,6 +5,7 @@ import { Notice } from '../../../components/common/Notice';
 import { Segmented } from '../../../components/common/Segmented';
 import { VideoTrim, type VideoInfo } from '../../../components/common/VideoTrim';
 import { ToolLayout } from '../../../components/layout/ToolLayout';
+import { useRemembered } from '../../../config/remembered';
 import { getToolById } from '../../../config/tools';
 import { useAnnouncedResult } from '../../../config/result';
 import { t } from '../../../i18n';
@@ -16,8 +17,8 @@ export default function VideoToGif() {
   const [video, setVideo] = useState<{ file: File; url: string } | null>(null);
   const [info, setInfo] = useState<VideoInfo | null>(null);
   const [range, setRange] = useState({ start: 0, end: 0 });
-  const [width, setWidth] = useState<'240' | '360' | '480' | '640'>('360');
-  const [fps, setFps] = useState<'8' | '12' | '20'>('12');
+  const [width, setWidth] = useRemembered<'240' | '360' | '480' | '640'>('gif-width', '360');
+  const [fps, setFps] = useRemembered<'8' | '12' | '20'>('gif-fps', '12');
   const [percent, setPercent] = useState<number | null>(null);
   const [result, setResult] = useState<{ url: string; size: number } | null>(null);
   const [error, setError] = useState<string | null>(null);

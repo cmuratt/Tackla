@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { useIncomingFiles } from '../../../components/common/useIncomingFiles';
 import { ToolLayout } from '../../../components/layout/ToolLayout';
+import { useRemembered } from '../../../config/remembered';
 import { getToolById } from '../../../config/tools';
 import type { ExportSettings, PdfPageInfo, LoadedPdfInfo } from './types';
 import {
@@ -36,7 +37,7 @@ export default function PdfToImage(): ReturnType<FC> {
   const [docInfo, setDocInfo] = useState<LoadedPdfInfo | null>(null);
   const [pages, setPages] = useState<PdfPageInfo[]>([]);
 
-  const [settings, setSettings] = useState<ExportSettings>({
+  const [settings, setSettings] = useRemembered<ExportSettings>('pdf-image', {
     format: 'png',
     scale: 1.5,
     quality: 90,

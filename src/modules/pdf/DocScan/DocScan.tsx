@@ -4,6 +4,7 @@ import { FileDrop } from '../../../components/common/FileDrop';
 import { Notice } from '../../../components/common/Notice';
 import { Segmented } from '../../../components/common/Segmented';
 import { ToolLayout } from '../../../components/layout/ToolLayout';
+import { useRemembered } from '../../../config/remembered';
 import { getToolById } from '../../../config/tools';
 import { t } from '../../../i18n';
 import { CornerEditor } from './CornerEditor';
@@ -37,7 +38,7 @@ function Scanned({ page, maxEdge, className }: { page: ScanPage; maxEdge: number
 export default function DocScan() {
   const [pages, setPages] = useState<ScanPage[]>([]);
   const [selectedId, setSelectedId] = useState<number | null>(null);
-  const [paper, setPaper] = useState<PaperSize>('a4');
+  const [paper, setPaper] = useRemembered<PaperSize>('scan-paper', 'a4');
   const [status, setStatus] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const cameraRef = useRef<HTMLInputElement>(null);

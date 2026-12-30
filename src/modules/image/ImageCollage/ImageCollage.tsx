@@ -5,6 +5,7 @@ import { Notice } from '../../../components/common/Notice';
 import { Segmented } from '../../../components/common/Segmented';
 import { Slider } from '../../../components/common/Slider';
 import { ToolLayout } from '../../../components/layout/ToolLayout';
+import { useRemembered } from '../../../config/remembered';
 import { getToolById } from '../../../config/tools';
 import { t } from '../../../i18n';
 import type { CollageSettings, Photo } from './types';
@@ -29,13 +30,13 @@ const BACKGROUNDS = ['#ffffff', '#000000', '#f3ead9', '#8f1419'];
 
 export default function ImageCollage() {
   const [photos, setPhotos] = useState<Photo[]>([]);
-  const [settings, setSettings] = useState<CollageSettings>({
+  const [settings, setSettings] = useRemembered<CollageSettings>('collage', {
     layout: 'r1',
     ratio: '1:1',
     gap: 2,
     radius: 0,
     background: '#ffffff',
-  });
+  }, ['layout']);
   const [error, setError] = useState<string | null>(null);
 
   const canvasRef = useRef<HTMLCanvasElement>(null);

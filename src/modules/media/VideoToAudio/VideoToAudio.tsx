@@ -6,6 +6,7 @@ import { Notice } from '../../../components/common/Notice';
 import { Segmented } from '../../../components/common/Segmented';
 import { useBatch, type BatchTask } from '../../../components/common/useBatch';
 import { ToolLayout } from '../../../components/layout/ToolLayout';
+import { useRemembered } from '../../../config/remembered';
 import { getToolById } from '../../../config/tools';
 import { useAnnouncedResult } from '../../../config/result';
 import { t } from '../../../i18n';
@@ -18,8 +19,8 @@ const tool = getToolById('video-to-audio')!;
 export default function VideoToAudio() {
   const batch = useBatch(ACCEPT);
   const [file, setFile] = useState<File | null>(null);
-  const [format, setFormat] = useState<AudioFormat>('mp3');
-  const [kbps, setKbps] = useState<'128' | '192' | '320'>('192');
+  const [format, setFormat] = useRemembered<AudioFormat>('video-audio-format', 'mp3');
+  const [kbps, setKbps] = useRemembered<'128' | '192' | '320'>('video-audio-kbps', '192');
   const [percent, setPercent] = useState<number | null>(null);
   const [result, setResult] = useState<{ url: string; size: number; name: string } | null>(null);
   const [error, setError] = useState<string | null>(null);

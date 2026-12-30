@@ -5,6 +5,7 @@ import { Notice } from '../../../components/common/Notice';
 import { Segmented } from '../../../components/common/Segmented';
 import { VideoTrim, type VideoInfo } from '../../../components/common/VideoTrim';
 import { ToolLayout } from '../../../components/layout/ToolLayout';
+import { useRemembered } from '../../../config/remembered';
 import { getToolById } from '../../../config/tools';
 import { useAnnouncedResult } from '../../../config/result';
 import { t } from '../../../i18n';
@@ -16,8 +17,8 @@ export default function VideoEditor() {
   const [video, setVideo] = useState<{ file: File; url: string } | null>(null);
   const [info, setInfo] = useState<VideoInfo | null>(null);
   const [range, setRange] = useState({ start: 0, end: 0 });
-  const [quality, setQuality] = useState<Quality>('balanced');
-  const [maxHeight, setMaxHeight] = useState<MaxHeight>('0');
+  const [quality, setQuality] = useRemembered<Quality>('video-quality', 'balanced');
+  const [maxHeight, setMaxHeight] = useRemembered<MaxHeight>('video-height', '0');
   const [mute, setMute] = useState(false);
   const [percent, setPercent] = useState<number | null>(null);
   const [result, setResult] = useState<{ url: string; size: number } | null>(null);

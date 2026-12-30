@@ -16,6 +16,7 @@ import {
   FileJson,
 } from 'lucide-react';
 import { ToolLayout } from '../../../components/layout/ToolLayout';
+import { useRemembered } from '../../../config/remembered';
 import { getToolById } from '../../../config/tools';
 import type { IndentOption, OutputViewMode } from './types';
 import {
@@ -35,7 +36,7 @@ const tool = getToolById('json-formatter')!;
 
 export default function JsonFormatter(): ReturnType<FC> {
   const [inputText, setInputText] = useState<string>('');
-  const [indentOption, setIndentOption] = useState<IndentOption>('2');
+  const [indentOption, setIndentOption] = useRemembered<IndentOption>('json-indent', '2');
   const [viewMode, setViewMode] = useState<OutputViewMode>('code');
   const [isCopied, setIsCopied] = useState<boolean>(false);
   const [isDragging, setIsDragging] = useState<boolean>(false);

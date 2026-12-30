@@ -12,6 +12,7 @@ import {
   CheckCircle2,
 } from 'lucide-react';
 import { ToolLayout } from '../../../components/layout/ToolLayout';
+import { useRemembered } from '../../../config/remembered';
 import { getToolById } from '../../../config/tools';
 import type { ViewMode, WordToken } from './types';
 import { computeDiff, generatePatchReport, sampleOriginal, sampleModified } from './utils';
@@ -57,7 +58,7 @@ function RenderWordTokens({
 export default function DiffChecker(): ReturnType<FC> {
   const [originalText, setOriginalText] = useState<string>('');
   const [modifiedText, setModifiedText] = useState<string>('');
-  const [viewMode, setViewMode] = useState<ViewMode>('split');
+  const [viewMode, setViewMode] = useRemembered<ViewMode>('diff-view', 'split');
   const [copiedReport, setCopiedReport] = useState<boolean>(false);
 
   // Compute diffs

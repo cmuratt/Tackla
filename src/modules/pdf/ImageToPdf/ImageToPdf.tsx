@@ -12,6 +12,7 @@ import {
   ArrowUpDown,
 } from 'lucide-react';
 import { ToolLayout } from '../../../components/layout/ToolLayout';
+import { useRemembered } from '../../../config/remembered';
 import { getToolById } from '../../../config/tools';
 import type { ImageFileItem, PdfSettings } from './types';
 import {
@@ -30,13 +31,13 @@ const tool = getToolById('image-to-pdf')!;
 
 export default function ImageToPdf(): ReturnType<FC> {
   const [images, setImages] = useState<ImageFileItem[]>([]);
-  const [settings, setSettings] = useState<PdfSettings>({
+  const [settings, setSettings] = useRemembered<PdfSettings>('image-pdf', {
     pageSize: 'a4',
     orientation: 'portrait',
     margin: 'none',
     imageFit: 'contain',
     fileName: 'tackla-converted',
-  });
+  }, ['fileName']);
 
   const [isProcessing, setIsProcessing] = useState<boolean>(false);
   const [progressPercent, setProgressPercent] = useState<number>(0);
