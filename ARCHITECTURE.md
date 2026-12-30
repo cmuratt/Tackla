@@ -87,7 +87,6 @@ Her yeni araç için `src/config/tools.ts` dosyasındaki `tools` array'ine bir g
   path: '/tools/case-converter',   // id ile tutarlı olmalı
   icon: 'Type',                    // Lucide ikon adı (PascalCase)
   tags: ['harf', 'büyük', 'küçük', 'dönüştür'],
-  isNew: true,                     // opsiyonel
 }
 ```
 

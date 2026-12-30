@@ -36,7 +36,6 @@ function ToolRow({ tool }: { tool: Tool }) {
         <span className="min-w-0">
           <span className="flex flex-wrap items-center gap-x-2 font-semibold">
             {t(tool.title)}
-            {tool.isNew && <Badge>{t('Yeni')}</Badge>}
             {tool.isBeta && <Badge tone="warn">{t('Beta')}</Badge>}
           </span>
           <span className="block text-sm text-muted">{t(tool.description)}</span>

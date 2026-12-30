@@ -30,8 +30,6 @@ export interface Tool {
   icon: string;
   /** Optional tags for search indexing beyond title/description */
   tags?: string[];
-  /** Whether this tool is new (shows a "New" badge) */
-  isNew?: boolean;
   /** Whether this tool is in beta */
   isBeta?: boolean;
 }

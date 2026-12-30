@@ -22,7 +22,6 @@ export const en = {
   'Tüm araçlar': 'All tools',
   'Araç yükleniyor…': 'Loading tool…',
   'Kapat': 'Close',
-  'Yeni': 'New',
   'Beta': 'Beta',
   'Kategori filtresi': 'Category filter',
   'Tarayıcınızda açılan çakı': 'A pocketknife in your browser',

@@ -26,7 +26,6 @@ export const tools: Tool[] = [
     path: '/tools/word-counter',
     icon: 'FileText',
     tags: ['kelime', 'karakter', 'paragraf', 'sayaç', 'metin', 'analiz'],
-    isNew: false,
   },
   {
     id: 'markdown-editor',
@@ -36,7 +35,6 @@ export const tools: Tool[] = [
     path: '/tools/markdown-editor',
     icon: 'Code2',
     tags: ['markdown', 'editor', 'önizleme', 'html', 'metin', 'dönüştürücü'],
-    isNew: false,
   },
   {
     id: 'diff-checker',
@@ -46,7 +44,6 @@ export const tools: Tool[] = [
     path: '/tools/diff-checker',
     icon: 'GitCompare',
     tags: ['diff', 'fark', 'karşılaştır', 'compare', 'metin', 'kod'],
-    isNew: false,
   },
   {
     id: 'json-formatter',
@@ -56,7 +53,6 @@ export const tools: Tool[] = [
     path: '/tools/json-formatter',
     icon: 'Braces',
     tags: ['json', 'format', 'beautify', 'minify', 'validator', 'doğrula', 'ağaç'],
-    isNew: false,
   },
   {
     id: 'table-viewer',
@@ -66,7 +62,6 @@ export const tools: Tool[] = [
     path: '/tools/table-viewer',
     icon: 'Table',
     tags: ['tablo', 'csv', 'excel', 'xlsx', 'json', 'viewer', 'filtrele', 'sırala'],
-    isNew: false,
   },
 
   // ──────────────────────────────────────────────
@@ -89,7 +84,6 @@ export const tools: Tool[] = [
     path: '/tools/gpa-calculator',
     icon: 'GraduationCap',
     tags: ['gpa', 'cgpa', 'agno', 'gano', 'not', 'ortalama', 'ders', 'kredi', 'üniversite'],
-    isNew: true,
   },
   {
     id: 'qr-tool',
@@ -99,7 +93,6 @@ export const tools: Tool[] = [
     path: '/tools/qr-tool',
     icon: 'QrCode',
     tags: ['qr', 'karekod', 'üretici', 'tara', 'scanner', 'generator', 'wifi'],
-    isNew: true,
   },
   {
     id: 'unit-converter',
@@ -109,7 +102,6 @@ export const tools: Tool[] = [
     path: '/tools/unit-converter',
     icon: 'Ruler',
     tags: ['birim', 'çevirici', 'cm', 'inç', 'kg', 'libre', 'derece', 'fahrenheit', 'dönüm', 'unit'],
-    isNew: true,
   },
   {
     id: 'password-generator',
@@ -119,7 +111,6 @@ export const tools: Tool[] = [
     path: '/tools/password-generator',
     icon: 'KeyRound',
     tags: ['şifre', 'parola', 'password', 'rastgele', 'güvenlik'],
-    isNew: true,
   },
   {
     id: 'bmi-calculator',
@@ -129,7 +120,6 @@ export const tools: Tool[] = [
     path: '/tools/bmi-calculator',
     icon: 'Scale',
     tags: ['vki', 'bmi', 'kilo', 'boy', 'ideal kilo', 'sağlık'],
-    isNew: true,
   },
   {
     id: 'date-calculator',
@@ -139,7 +129,6 @@ export const tools: Tool[] = [
     path: '/tools/date-calculator',
     icon: 'CalendarDays',
     tags: ['tarih', 'gün', 'kaç gün kaldı', 'sayaç', 'date', 'fark'],
-    isNew: true,
   },
   {
     id: 'stopwatch',
@@ -149,7 +138,6 @@ export const tools: Tool[] = [
     path: '/tools/stopwatch',
     icon: 'Timer',
     tags: ['kronometre', 'geri sayım', 'zamanlayıcı', 'timer', 'stopwatch', 'pomodoro', 'süre'],
-    isNew: true,
   },
   {
     id: 'raffle',
@@ -159,7 +147,6 @@ export const tools: Tool[] = [
     path: '/tools/raffle',
     icon: 'Gift',
     tags: ['çekiliş', 'kura', 'rastgele', 'kazanan', 'instagram', 'raffle', 'random'],
-    isNew: true,
   },
   {
     id: 'spin-wheel',
@@ -169,7 +156,6 @@ export const tools: Tool[] = [
     path: '/tools/spin-wheel',
     icon: 'LoaderPinwheel',
     tags: ['çark', 'çarkıfelek', 'karar', 'rastgele', 'wheel', 'spin', 'ne yesem'],
-    isNew: true,
   },
   {
     id: 'cv-builder',
@@ -179,7 +165,6 @@ export const tools: Tool[] = [
     path: '/tools/cv-builder',
     icon: 'IdCardLanyard',
     tags: ['cv', 'özgeçmiş', 'iş başvurusu', 'staj', 'resume', 'şablon', 'pdf'],
-    isNew: true,
   },
 
   // ──────────────────────────────────────────────
@@ -193,7 +178,6 @@ export const tools: Tool[] = [
     path: '/tools/pdf-merger',
     icon: 'FileStack',
     tags: ['pdf', 'birleştir', 'ayır', 'merge', 'böl', 'split', 'sayfa', 'belge', 'zip'],
-    isNew: false,
   },
   {
     id: 'pdf-edit',
@@ -203,7 +187,6 @@ export const tools: Tool[] = [
     path: '/tools/pdf-edit',
     icon: 'FilePen',
     tags: ['pdf', 'düzenle', 'form doldur', 'yazı ekle', 'karala', 'sansür', 'fosforlu', 'redact', 'edit'],
-    isNew: true,
   },
   {
     id: 'image-to-pdf',
@@ -213,7 +196,6 @@ export const tools: Tool[] = [
     path: '/tools/image-to-pdf',
     icon: 'FileImage',
     tags: ['görsel', 'resim', 'resmi', 'fotoğraf', 'heic', 'pdf', 'image to pdf', 'dönüştür', 'jpg', 'png', 'webp', 'a4'],
-    isNew: false,
   },
   {
     id: 'pdf-to-image',
@@ -223,7 +205,6 @@ export const tools: Tool[] = [
     path: '/tools/pdf-to-image',
     icon: 'Images',
     tags: ['pdf', 'görsel', 'resim', 'png', 'jpg', 'jpeg', 'ayıkla', 'dönüştür', 'extract', 'zip'],
-    isNew: true,
   },
   {
     id: 'pdf-pages',
@@ -233,7 +214,6 @@ export const tools: Tool[] = [
     path: '/tools/pdf-pages',
     icon: 'Files',
     tags: ['pdf', 'sayfa', 'sırala', 'döndür', 'sil', 'rotate', 'organize'],
-    isNew: true,
   },
   {
     id: 'pdf-stamp',
@@ -243,7 +223,6 @@ export const tools: Tool[] = [
     path: '/tools/pdf-stamp',
     icon: 'PenLine',
     tags: ['pdf', 'imza', 'imzala', 'sign', 'sayfa numarası', 'filigran', 'watermark'],
-    isNew: true,
   },
   {
     id: 'pdf-compress',
@@ -253,7 +232,6 @@ export const tools: Tool[] = [
     path: '/tools/pdf-compress',
     icon: 'Shrink',
     tags: ['pdf', 'sıkıştır', 'küçült', 'boyut', 'compress', 'mb'],
-    isNew: true,
   },
   {
     id: 'excel-to-pdf',
@@ -263,7 +241,6 @@ export const tools: Tool[] = [
     path: '/tools/excel-to-pdf',
     icon: 'FileSpreadsheet',
     tags: ['excel', 'xlsx', 'csv', 'pdf', 'tablo', 'dönüştür'],
-    isNew: true,
   },
   {
     id: 'word-to-pdf',
@@ -273,7 +250,6 @@ export const tools: Tool[] = [
     path: '/tools/word-to-pdf',
     icon: 'FileType',
     tags: ['word', 'docx', 'doc', 'belge', 'çevir', 'convert'],
-    isNew: true,
   },
   {
     id: 'pdf-to-office',
@@ -283,7 +259,6 @@ export const tools: Tool[] = [
     path: '/tools/pdf-to-office',
     icon: 'FileOutput',
     tags: ['word', 'excel', 'docx', 'xlsx', 'çevir', 'düzenle', 'tablo', 'convert'],
-    isNew: true,
   },
   {
     id: 'powerpoint-to-pdf',
@@ -293,7 +268,6 @@ export const tools: Tool[] = [
     path: '/tools/powerpoint-to-pdf',
     icon: 'Presentation',
     tags: ['powerpoint', 'pptx', 'ppt', 'sunum', 'slayt', 'çevir', 'convert'],
-    isNew: true,
   },
   {
     id: 'pdf-password',
@@ -303,7 +277,6 @@ export const tools: Tool[] = [
     path: '/tools/pdf-password',
     icon: 'LockKeyhole',
     tags: ['pdf', 'parola', 'şifre', 'kilitle', 'kilit aç', 'şifre kaldır', 'password', 'unlock', 'encrypt'],
-    isNew: true,
   },
   {
     id: 'document-scanner',
@@ -313,7 +286,6 @@ export const tools: Tool[] = [
     path: '/tools/document-scanner',
     icon: 'ScanLine',
     tags: ['tara', 'tarayıcı', 'belge', 'fotoğraf', 'pdf', 'kâğıt', 'fiş', 'ödev', 'scan', 'scanner', 'camscanner'],
-    isNew: true,
   },
   {
     id: 'pdf-ocr',
@@ -323,7 +295,6 @@ export const tools: Tool[] = [
     path: '/tools/pdf-ocr',
     icon: 'ScanSearch',
     tags: ['pdf', 'ocr', 'taranmış', 'metin tanıma', 'yazı seç', 'kopyala', 'aranabilir', 'searchable'],
-    isNew: true,
   },
 
   // ──────────────────────────────────────────────
@@ -337,7 +308,6 @@ export const tools: Tool[] = [
     path: '/tools/image-converter',
     icon: 'RefreshCw',
     tags: ['kb', 'fotoğraf', 'resmi', 'küçült', 'boyut düşürme', 'heic', 'iphone', 'görsel', 'resim', 'dönüştürücü', 'sıkıştır', 'compress', 'webp', 'png', 'jpg', 'jpeg', 'avif', 'convert'],
-    isNew: true,
   },
   {
     id: 'image-resizer',
@@ -347,7 +317,6 @@ export const tools: Tool[] = [
     path: '/tools/image-resizer',
     icon: 'Crop',
     tags: ['fotoğraf', 'foto', 'düzelt', 'düzenle', 'boyut', 'ölçü', 'piksel', 'parlaklık', 'siyah beyaz', 'filtre', 'görsel', 'resim', 'kırp', 'crop', 'boyutlandır', 'resize', 'döndür', 'rotate', 'flip'],
-    isNew: true,
   },
   {
     id: 'image-text',
@@ -357,7 +326,6 @@ export const tools: Tool[] = [
     path: '/tools/image-text',
     icon: 'Type',
     tags: ['yazı', 'filigran', 'watermark', 'caps', 'meme', 'metin', 'text', 'fotoğraf'],
-    isNew: true,
   },
   {
     id: 'image-blur',
@@ -367,7 +335,6 @@ export const tools: Tool[] = [
     path: '/tools/image-blur',
     icon: 'EyeOff',
     tags: ['bulanık', 'blur', 'sansür', 'mozaik', 'piksel', 'gizle', 'yüz', 'plaka', 'fotoğraf'],
-    isNew: true,
   },
   {
     id: 'image-collage',
@@ -377,7 +344,6 @@ export const tools: Tool[] = [
     path: '/tools/image-collage',
     icon: 'LayoutGrid',
     tags: ['kolaj', 'collage', 'birleştir', 'fotoğraf', 'ızgara', 'instagram', 'story'],
-    isNew: true,
   },
   {
     id: 'passport-photo',
@@ -387,7 +353,6 @@ export const tools: Tool[] = [
     path: '/tools/passport-photo',
     icon: 'IdCard',
     tags: ['vesikalık', 'biyometrik', 'foto', 'pasaport', 'vize', 'passport', 'kimlik', 'baskı'],
-    isNew: true,
   },
   {
     id: 'image-ocr',
@@ -397,7 +362,6 @@ export const tools: Tool[] = [
     path: '/tools/image-ocr',
     icon: 'ScanText',
     tags: ['ocr', 'yazı', 'metin', 'kopyala', 'resim', 'tarama', 'text', 'okuma', 'ekran görüntüsü'],
-    isNew: true,
   },
   {
     id: 'background-remover',
@@ -407,7 +371,6 @@ export const tools: Tool[] = [
     path: '/tools/background-remover',
     icon: 'Eraser',
     tags: ['arka plan', 'arkaplan', 'sil', 'dekupe', 'saydam', 'png', 'background', 'remove'],
-    isNew: true,
   },
   {
     id: 'image-upscaler',
@@ -417,7 +380,6 @@ export const tools: Tool[] = [
     path: '/tools/image-upscaler',
     icon: 'Maximize2',
     tags: ['büyüt', 'netleştir', 'resim', 'düzelt', 'upscale', 'kalite', 'çözünürlük', 'enhance', 'hd'],
-    isNew: true,
   },
   {
     id: 'object-remover',
@@ -427,7 +389,6 @@ export const tools: Tool[] = [
     path: '/tools/object-remover',
     icon: 'Eraser',
     tags: ['nesne', 'kişi', 'sil', 'temizle', 'leke', 'yazı sil', 'object', 'remove', 'inpaint'],
-    isNew: true,
   },
 
   // ──────────────────────────────────────────────
@@ -450,7 +411,6 @@ export const tools: Tool[] = [
     path: '/tools/recorder',
     icon: 'Video',
     tags: ['ekran kaydı', 'ses kaydı', 'mikrofon', 'screen', 'recorder', 'video'],
-    isNew: true,
   },
   {
     id: 'audio-editor',
@@ -460,7 +420,6 @@ export const tools: Tool[] = [
     path: '/tools/audio-editor',
     icon: 'Scissors',
     tags: ['ses', 'kırp', 'kes', 'birleştir', 'mp3', 'zil sesi', 'audio', 'müzik'],
-    isNew: true,
   },
   {
     id: 'video-to-audio',
@@ -470,7 +429,6 @@ export const tools: Tool[] = [
     path: '/tools/video-to-audio',
     icon: 'Music',
     tags: ['mp3', 'video', 'ses', 'mp4', 'dönüştür', 'müzik', 'audio'],
-    isNew: true,
   },
   {
     id: 'video-to-gif',
@@ -480,7 +438,6 @@ export const tools: Tool[] = [
     path: '/tools/video-to-gif',
     icon: 'Film',
     tags: ['gif', 'video', 'mp4', 'animasyon'],
-    isNew: true,
   },
   {
     id: 'video-editor',
@@ -490,7 +447,6 @@ export const tools: Tool[] = [
     path: '/tools/video-editor',
     icon: 'Clapperboard',
     tags: ['video', 'kırp', 'kes', 'sıkıştır', 'küçült', 'whatsapp', 'mp4', '720p'],
-    isNew: true,
   },
 ];
 
