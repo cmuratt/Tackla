@@ -216,6 +216,15 @@ export const tools: Tool[] = [
     tags: ['pdf', 'sayfa', 'sırala', 'döndür', 'sil', 'rotate', 'organize'],
   },
   {
+    id: 'pdf-crop',
+    title: 'PDF Kırp',
+    description: 'Kenar boşluklarını kesin, sayfayı küçültün.',
+    category: 'pdf',
+    path: '/tools/pdf-crop',
+    icon: 'SquareDashed',
+    tags: ['pdf', 'kırp', 'kenar', 'boşluk', 'kes', 'crop', 'margin', 'trim'],
+  },
+  {
     id: 'pdf-stamp',
     title: 'PDF İmzala ve Numaralandır',
     description: 'İmza, sayfa numarası veya filigran ekleyin.',
