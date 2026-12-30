@@ -10,7 +10,9 @@ export default function BmiCalculator() {
   const [height, setHeight] = useState('');
   const [weight, setWeight] = useState('');
 
-  const heightCm = parseWithin(height, 100, 250);
+  // Boyunu metre olarak (1,75) yazanlar da olur
+  const meters = parseWithin(height, 1, 2.5);
+  const heightCm = meters ? meters * 100 : parseWithin(height, 100, 250);
   const weightKg = parseWithin(weight, 20, 400);
   const bmi = heightCm && weightKg ? bmiOf(heightCm, weightKg) : null;
   const range = heightCm ? healthyRange(heightCm) : null;
@@ -28,7 +30,7 @@ export default function BmiCalculator() {
             <input
               type="text"
               inputMode="decimal"
-              placeholder="170"
+              placeholder={t('170 veya 1,70')}
               value={height}
               onChange={(e) => setHeight(e.target.value)}
               className="input-base text-2xl tabular-nums"

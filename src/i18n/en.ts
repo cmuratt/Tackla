@@ -1721,4 +1721,8 @@ export const en = {
   'Görüntülenen veriyi Excel olarak indir': 'Download the displayed data as Excel',
   'Excel İndir': 'Download Excel',
   'Excel sayfası': 'Excel sheet',
+  'Bu tarih henüz gelmedi. Geçmiş bir tarih seçin.': 'This date is in the future. Pick a past date.',
+  'Bugün doğum gününüz, kutlu olsun!': 'It is your birthday today, congratulations!',
+  'Sonraki doğum gününüze {0} gün var ({1}).': ['{0} day until your next birthday ({1}).', '{0} days until your next birthday ({1}).'],
+  '170 veya 1,70': '170 or 1.70',
 } satisfies Record<string, string | readonly [one: string, other: string]>;

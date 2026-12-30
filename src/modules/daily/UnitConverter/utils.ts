@@ -1,4 +1,4 @@
-import { locale, type MessageKey } from '../../../i18n';
+import { isEnglish, locale, type MessageKey } from '../../../i18n';
 
 export interface Unit {
   id: string;
@@ -122,9 +122,24 @@ export function convert(value: number, from: Unit, to: Unit, groupId: string): n
   return (value * from.factor) / to.factor;
 }
 
+/**
+ * Binlik ayraçlı yazımı da çözer: "1.500,5", "1,500.5", "1 500".
+ * Tek noktalı "1.500" Türkçede bin beş yüzdür; sonuçlar da böyle yazılır.
+ */
+function plainNumber(text: string): string {
+  const compact = text.trim().replace(/\s/g, '');
+  if (/^-?[1-9]\d{0,2}(\.\d{3})+,\d*$/.test(compact) || (!isEnglish() && /^-?[1-9]\d{0,2}(\.\d{3})+$/.test(compact))) {
+    return compact.replaceAll('.', '').replace(',', '.');
+  }
+  if (/^-?[1-9]\d{0,2}(,\d{3})+\.\d*$/.test(compact) || (isEnglish() && /^-?[1-9]\d{0,2}(,\d{3})+$/.test(compact))) {
+    return compact.replaceAll(',', '');
+  }
+  return compact.replace(',', '.');
+}
+
 /** "1,5" ve "1.5" kabul edilir; sayı değilse null */
 export function parseNumber(text: string): number | null {
-  const normalized = text.trim().replace(',', '.');
+  const normalized = plainNumber(text);
   if (!normalized) return null;
   const value = Number(normalized);
   return Number.isFinite(value) ? value : null;
