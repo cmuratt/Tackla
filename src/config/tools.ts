@@ -431,6 +431,15 @@ export const tools: Tool[] = [
     tags: ['ses', 'kırp', 'kes', 'birleştir', 'mp3', 'zil sesi', 'audio', 'müzik'],
   },
   {
+    id: 'audio-to-text',
+    title: 'Sesi Yazıya Çevir',
+    description: 'Ders, toplantı ve sesli mesajları metne veya altyazıya dönüştürün.',
+    category: 'media',
+    path: '/tools/audio-to-text',
+    icon: 'Captions',
+    tags: ['ses', 'yazı', 'metin', 'deşifre', 'transkript', 'altyazı', 'srt', 'ders', 'toplantı', 'whatsapp', 'transcribe', 'speech to text'],
+  },
+  {
     id: 'video-to-audio',
     title: 'Videodan Ses',
     description: 'Videonun sesini MP3 veya WAV olarak alın.',

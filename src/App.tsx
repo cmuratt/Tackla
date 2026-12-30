@@ -49,6 +49,7 @@ const PdfCompress = lazy(() => import('./modules/pdf/PdfCompress/PdfCompress'));
 const AudioEditor = lazy(() => import('./modules/media/AudioEditor/AudioEditor'));
 const VideoToAudio = lazy(() => import('./modules/media/VideoToAudio/VideoToAudio'));
 const VideoToGif = lazy(() => import('./modules/media/VideoToGif/VideoToGif'));
+const AudioToText = lazy(() => import('./modules/media/AudioToText/AudioToText'));
 const VideoEditor = lazy(() => import('./modules/media/VideoEditor/VideoEditor'));
 const ExcelToPdf = lazy(() => import('./modules/pdf/ExcelToPdf/ExcelToPdf'));
 const ImageOcr = lazy(() => import('./modules/image/ImageOcr/ImageOcr'));
@@ -129,6 +130,7 @@ export default function App() {
             <Route path="/tools/audio-editor" element={<AudioEditor />} />
             <Route path="/tools/video-to-audio" element={<VideoToAudio />} />
             <Route path="/tools/video-to-gif" element={<VideoToGif />} />
+            <Route path="/tools/audio-to-text" element={<AudioToText />} />
             <Route path="/tools/video-editor" element={<VideoEditor />} />
             <Route path="/tools/excel-to-pdf" element={<ExcelToPdf />} />
             <Route path="/tools/image-ocr" element={<ImageOcr />} />
