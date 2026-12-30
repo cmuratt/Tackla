@@ -60,8 +60,16 @@ export async function readWorkbook(file: File): Promise<Sheet[]> {
   }));
 }
 
+/** Biçimleyici ay ve gün adlarını İngilizce yazar */
+const NAMES = new Map(
+  (['long', 'short'] as const).flatMap((width) => [
+    ...Array.from({ length: 12 }, (_, i) => [new Date(2024, i, 1), { month: width }] as const),
+    ...Array.from({ length: 7 }, (_, i) => [new Date(2024, 0, i + 1), { weekday: width }] as const),
+  ]).map(([date, options]) => [date.toLocaleDateString('en-US', options), date.toLocaleDateString('tr-TR', options)])
+);
+
 /** Hücrenin Excel'de görünen metni. Türkçede ondalık virgül, binlik nokta kullanılır. */
-function displayText(cell: XLSX.CellObject): string {
+export function displayText(cell: XLSX.CellObject): string {
   const text = String(cell.w ?? cell.v ?? '').trim();
   if (cell.t !== 'n' || isEnglish()) return text;
   const format = String(cell.z ?? '');
@@ -70,7 +78,9 @@ function displayText(cell: XLSX.CellObject): string {
     // Biçimleyici noktalı kalıbı tanımadığı için ayırıcı sonradan değişir
     return String(XLSX.SSF.format(format.replace('m/d/yy', 'dd/mm/yyyy'), cell.v)).replaceAll('/', '.');
   }
-  if (format && XLSX.SSF.is_date(format)) return text;
+  if (format && XLSX.SSF.is_date(format)) {
+    return text.replace(/[A-Za-z]{3,}/g, (word) => NAMES.get(word) ?? word);
+  }
   return text.replace(/[.,]/g, (mark) => (mark === '.' ? ',' : '.'));
 }
 

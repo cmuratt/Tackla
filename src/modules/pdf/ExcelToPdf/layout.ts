@@ -1,4 +1,8 @@
+import type JSZipFiles from 'jszip';
+import * as XLSX from 'xlsx';
+import { isEnglish } from '../../../i18n';
 import type { PdfOptions } from './types';
+import { displayText } from './utils';
 
 const MAIN = 'http://schemas.openxmlformats.org/spreadsheetml/2006/main';
 const REL = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships';
@@ -41,13 +45,110 @@ function contentWidth(sheet: Element): number {
   return widths.reduce((sum, width) => sum + width * 7, 0);
 }
 
+/** Çok büyük tabloda her sayıya ayrı biçim yazmak motoru yavaşlatır; kalanı İngilizce biçimle çıkar */
+const MAX_FORMATS = 20_000;
+
+/**
+ * Motor yalnızca İngilizce sayı ve ay adı bilir. 12,000.00 yerine Excel'de görünen 12.000,00
+ * çıksın diye görünen metin hücrenin biçimine yazılır; değer sayı kaldığı için hizalama ve
+ * grafikler değişmez.
+ */
+function turkishNumbers(styles: Document) {
+  const root = styles.documentElement;
+  const formats = ensure(root, 'numFmts', ['fonts', 'fills', 'borders', 'cellStyleXfs', 'cellXfs', 'cellStyles', 'dxfs', 'tableStyles', 'colors', 'extLst']);
+  const cellFormats = child(root, 'cellXfs');
+  const originals = [...(cellFormats?.children ?? [])];
+  let formatId = Math.max(200, ...[...formats.children].map((item) => Number(item.getAttribute('numFmtId')) + 1));
+  let styleCount = originals.length;
+  const known = new Map<string, string>();
+
+  const apply = (sheet: Element, source: XLSX.WorkSheet) => {
+    for (const cell of sheet.getElementsByTagNameNS(MAIN, 'c')) {
+      if ((cell.getAttribute('t') ?? 'n') !== 'n') continue;
+      const value = source[cell.getAttribute('r') ?? ''] as XLSX.CellObject | undefined;
+      if (value?.t !== 'n' || typeof value.v !== 'number') continue;
+      const text = displayText(value);
+      if (!text || text === String(value.w ?? value.v).trim() || /["\\]/.test(text)) continue;
+      // "[Red]-#,##0" gibi eksi sayıyı renklendiren bölümün rengi korunur
+      const sections = String(value.z ?? '').split(';');
+      const color = /\[(?:Black|Blue|Cyan|Green|Magenta|Red|White|Yellow|Color ?\d+)\]/i.exec((value.v < 0 && sections[1]) || sections[0])?.[0] ?? '';
+      const style = cell.getAttribute('s') ?? '0';
+      const code = `${color}"${text}"`;
+      const key = `${style}|${code}`;
+      let id = known.get(key);
+      if (!id) {
+        const original = originals[Number(style)];
+        if (!original || known.size >= MAX_FORMATS) continue;
+        // İki bölümlü biçim: eksi sayıya motorun kendi eksisi eklenmesin
+        const format = styles.createElementNS(MAIN, 'numFmt');
+        format.setAttribute('numFmtId', String(formatId));
+        format.setAttribute('formatCode', `${code};${code};${code}`);
+        formats.append(format);
+        const copy = original.cloneNode(true) as Element;
+        copy.setAttribute('numFmtId', String(formatId++));
+        copy.setAttribute('applyNumberFormat', '1');
+        cellFormats?.append(copy);
+        id = String(styleCount++);
+        known.set(key, id);
+      }
+      cell.setAttribute('s', id);
+    }
+  };
+  const finish = () => {
+    formats.setAttribute('count', String(formats.children.length));
+    cellFormats?.setAttribute('count', String(styleCount));
+  };
+  return { apply, finish };
+}
+
+const AFTER_FORMAT = ['spPr', 'txPr', 'dLblPos', 'showLegendKey', 'majorTickMark', 'minorTickMark', 'tickLblPos', 'crossAx'];
+
+/** Grafik ekseni ve etiketleri hücrenin tek değere özel biçimini alırsa hepsinde aynı sayı yazar; asıl biçim elle verilir */
+function unlinkFormats(chart: Document, book: XLSX.WorkBook) {
+  const formatOf = (tags: string[]) => {
+    for (const tag of tags) {
+      for (const data of chart.getElementsByTagNameNS('*', tag)) {
+        const reference = data.getElementsByTagNameNS('*', 'f')[0]?.textContent ?? '';
+        const [, name, cell] = /^'?(.+?)'?!\$?([A-Z]+\$?\d+)/.exec(reference) ?? [];
+        const source = book.Sheets[name?.replaceAll("''", "'") ?? '']?.[cell?.replace('$', '') ?? ''] as XLSX.CellObject | undefined;
+        if (source?.t === 'n') return String(source.z ?? 'General');
+      }
+    }
+    return undefined;
+  };
+  const values = formatOf(['val', 'yVal']);
+  const categories = formatOf(['cat', 'xVal']);
+  for (const [tag, format] of [['valAx', values], ['dLbls', values], ['catAx', categories], ['dateAx', categories]] as const) {
+    if (!format) continue;
+    for (const parent of chart.getElementsByTagNameNS('*', tag)) {
+      let item = child(parent, 'numFmt');
+      if (item?.getAttribute('sourceLinked') === '0' || (tag === 'dLbls' && child(parent, 'delete'))) continue;
+      if (!item) {
+        item = chart.createElementNS(parent.namespaceURI, 'c:numFmt');
+        parent.insertBefore(item, [...parent.children].find((next) => AFTER_FORMAT.includes(next.localName)) ?? null);
+      }
+      item.setAttribute('formatCode', format);
+      item.setAttribute('sourceLinked', '0');
+    }
+  }
+}
+
+/** Excel'in kaydetmediği dosyada formüllerin sonucu yoktur; bir kısmı Türkçe bir kısmı İngilizce yazılmasın */
+async function hasAllResults(zip: JSZipFiles): Promise<boolean> {
+  for (const part of zip.file(/^xl\/worksheets\/[^/]+\.xml$/)) {
+    if (/<\/f>\s*(?:<v\s*\/>|<v>\s*<\/v>|<\/c>)/.test(await part.async('string'))) return false;
+  }
+  return true;
+}
+
 /**
  * Sayfa ayarlarını dosyanın kendisine yazar, gerisine dokunmaz: grafik, renk ve biçimler
  * olduğu gibi kalır. `chosen` PDF'e girecek sayfaların adlarıdır.
  */
 export async function applyLayout(file: Blob, chosen: string[], options: PdfOptions): Promise<File> {
   const { default: JSZip } = await import('jszip');
-  const zip = await JSZip.loadAsync(await file.arrayBuffer());
+  const data = await file.arrayBuffer();
+  const zip = await JSZip.loadAsync(data);
   const parse = async (path: string) => {
     const part = zip.file(path);
     if (!part) throw new Error(path);
@@ -61,6 +162,11 @@ export async function applyLayout(file: Blob, chosen: string[], options: PdfOpti
   const targets = new Map([...relations.documentElement.children].map((item) => [item.getAttribute('Id'), item.getAttribute('Target') ?? '']));
   const root = workbook.documentElement;
   const sheets = [...(child(root, 'sheets')?.children ?? [])];
+
+  const stylesPath = 'xl/styles.xml';
+  const book = !isEnglish() && zip.file(stylesPath) ? XLSX.read(data, { type: 'array', cellNF: true }) : undefined;
+  const styles = book && (await hasAllResults(zip)) ? await parse(stylesPath) : undefined;
+  const numbers = styles && turkishNumbers(styles);
 
   for (const [index, entry] of sheets.entries()) {
     const name = entry.getAttribute('name') ?? '';
@@ -92,6 +198,7 @@ export async function applyLayout(file: Blob, chosen: string[], options: PdfOpti
       print.setAttribute('gridLines', '1');
       print.setAttribute('gridLinesSet', '1');
     }
+    if (book?.Sheets[name]) numbers?.apply(sheet, book.Sheets[name]);
     save(path, xml);
 
     if (options.headerRow) {
@@ -106,6 +213,16 @@ export async function applyLayout(file: Blob, chosen: string[], options: PdfOpti
         title.textContent = `'${name.replaceAll("'", "''")}'!$1:$1`;
         names.append(title);
       }
+    }
+  }
+
+  if (styles && book) {
+    numbers?.finish();
+    save(stylesPath, styles);
+    for (const path of Object.keys(zip.files).filter((item) => /^xl\/charts\/chart[^/]*\.xml$/.test(item))) {
+      const chart = await parse(path);
+      unlinkFormats(chart, book);
+      save(path, chart);
     }
   }
 
