@@ -14,18 +14,20 @@ import { ToolLayout } from '../../../components/layout/ToolLayout';
 import { getToolById } from '../../../config/tools';
 import type { ConverterSettings, ImageItem, TargetFormat } from './types';
 import {
-  isHeic,
   loadHeicInfo,
   loadImageInfo,
   convertSingleImage,
   createSampleImages,
+  currentBlob,
   exportAllToZip,
+  recipeOf,
   downloadBlob,
   formatBytes,
 } from './utils';
 import { ImageCard } from './ImageCard';
 import { ConverterSettingsPanel } from './ConverterSettingsPanel';
 import { useIncomingFiles } from '../../../components/common/useIncomingFiles';
+import { isHeic } from '../../../config/heic';
 import { t } from '../../../i18n';
 
 const tool = getToolById('image-converter')!;
@@ -77,6 +79,7 @@ export default function ImageConverter(): ReturnType<FC> {
                 }
                 return {
                   ...it,
+                  convertedRecipe: recipeOf(item, settings),
                   convertedBlob: res.blob,
                   convertedSize: res.blob.size,
                   convertedWidth: res.width,
@@ -127,6 +130,7 @@ export default function ImageConverter(): ReturnType<FC> {
             }
             return {
               ...it,
+              convertedRecipe: recipeOf(item, currentSettings),
               convertedBlob: res.blob,
               convertedSize: res.blob.size,
               convertedWidth: res.width,
@@ -280,11 +284,7 @@ export default function ImageConverter(): ReturnType<FC> {
   const handleDownloadSingle = async (item: ImageItem) => {
     setErrorMessage(null);
     try {
-      let blobToDownload = item.convertedBlob;
-      if (!blobToDownload) {
-        const res = await convertSingleImage(item, settings);
-        blobToDownload = res.blob;
-      }
+      const blobToDownload = await currentBlob(item, settings);
 
       const format = item.customFormat || settings.targetFormat;
       const ext = format === 'jpeg' ? 'jpg' : format;

@@ -126,7 +126,7 @@ export const ImageCard: FC<ImageCardProps> = ({
               </div>
 
               {/* Savings Badge */}
-              {savingsPercent !== null && (
+              {savingsPercent !== null && savingsPercent !== 0 && (
                 <span
                   className={`px-2 py-0.5 rounded-full text-xs font-semibold font-mono whitespace-nowrap ${
                     savingsPercent > 0
@@ -136,7 +136,7 @@ export const ImageCard: FC<ImageCardProps> = ({
                       : 'bg-warn-soft border border-warn/40 text-warn'
                   }`}
                 >
-                  {savingsPercent > 0 ? `-${savingsPercent}%` : `${savingsPercent}%`}
+                  {savingsPercent > 0 ? `-${savingsPercent}%` : `+${-savingsPercent}%`}
                 </span>
               )}
             </div>

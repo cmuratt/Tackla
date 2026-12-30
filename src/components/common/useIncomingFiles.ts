@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { takeHandoff } from '../../config/handoff';
+import { isHeic, toReadableAll } from '../../config/heic';
 
 interface IncomingFiles {
   /** Dosya girdisindeki `accept` ile aynı biçim */
@@ -9,11 +10,15 @@ interface IncomingFiles {
   onFiles: (files: File[]) => void;
 }
 
+/** Genel olarak görsel alan araçlara iPhone fotoğrafı çevrilip verilir; `.heic` yazan araç onu kendi açar */
+export const convertsHeic = (accept: string) => accept.includes('image/*') && !accept.includes('.heic');
+
 export function matchesAccept(file: File, accept: string): boolean {
   return accept.split(',').some((item) => {
     const rule = item.trim().toLowerCase();
     if (!rule || rule === '*' || rule === '*/*') return true;
     if (rule.startsWith('.')) return file.name.toLowerCase().endsWith(rule);
+    if (rule === 'image/*' && isHeic(file)) return true;
     return rule.endsWith('/*') ? file.type.startsWith(rule.slice(0, -1)) : file.type === rule;
   });
 }
@@ -33,7 +38,9 @@ export function useIncomingFiles(options: IncomingFiles) {
       const { accept, multiple, disabled, onFiles } = latest.current;
       const usable = files.filter((file) => matchesAccept(file, accept));
       if (usable.length === 0 || disabled) return false;
-      onFiles(multiple ? usable : usable.slice(0, 1));
+      const chosen = multiple ? usable : usable.slice(0, 1);
+      if (convertsHeic(accept) && chosen.some(isHeic)) void toReadableAll(chosen).then(onFiles);
+      else onFiles(chosen);
       return true;
     };
     const handlePaste = (event: ClipboardEvent) => {

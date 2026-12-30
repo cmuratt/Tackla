@@ -1725,4 +1725,5 @@ export const en = {
   'Bugün doğum gününüz, kutlu olsun!': 'It is your birthday today, congratulations!',
   'Sonraki doğum gününüze {0} gün var ({1}).': ['{0} day until your next birthday ({1}).', '{0} days until your next birthday ({1}).'],
   '170 veya 1,70': '170 or 1.70',
+  'iPhone fotoğrafı açılıyor...': 'Opening iPhone photo...',
 } satisfies Record<string, string | readonly [one: string, other: string]>;

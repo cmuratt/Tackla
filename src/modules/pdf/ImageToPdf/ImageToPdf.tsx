@@ -1,3 +1,4 @@
+import { toReadable } from '../../../config/heic';
 import { useState, useRef, useMemo, type FC, type ChangeEvent, type DragEvent } from 'react';
 import {
   UploadCloud,
@@ -60,7 +61,7 @@ export default function ImageToPdf(): ReturnType<FC> {
     const newItems: ImageFileItem[] = [];
 
     for (let i = 0; i < fileList.length; i++) {
-      const file = fileList[i];
+      const file = await toReadable(fileList[i]);
       const lower = file.name.toLowerCase();
       const isValid =
         file.type.startsWith('image/') ||
@@ -234,7 +235,7 @@ export default function ImageToPdf(): ReturnType<FC> {
           ref={fileInputRef}
           type="file"
           multiple
-          accept="image/png,image/jpeg,image/jpg,image/webp"
+          accept="image/png,image/jpeg,image/jpg,image/webp,image/avif,image/bmp,image/gif,.heic,.heif"
           onChange={handleFileInputChange}
           className="hidden"
         />

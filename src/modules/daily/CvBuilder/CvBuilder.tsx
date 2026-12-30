@@ -182,7 +182,7 @@ export default function CvBuilder() {
                 <input
                   ref={photoRef}
                   type="file"
-                  accept="image/*"
+                  accept="image/*,.heic,.heif"
                   className="hidden"
                   aria-label={t('Fotoğraf seç')}
                   onChange={async (e) => {

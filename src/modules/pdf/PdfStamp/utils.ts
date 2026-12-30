@@ -1,3 +1,4 @@
+import { toReadable } from '../../../config/heic';
 import { announceResult } from '../../../config/result';
 import * as pdfjsLib from 'pdfjs-dist';
 import pdfjsWorker from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
@@ -129,7 +130,7 @@ export function toSignature(source: HTMLCanvasElement, clearPaper: boolean): Sta
 }
 
 export async function signatureFromFile(file: File): Promise<Stamp> {
-  const url = URL.createObjectURL(file);
+  const url = URL.createObjectURL(await toReadable(file));
   try {
     const image = new Image();
     image.src = url;

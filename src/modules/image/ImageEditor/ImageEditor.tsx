@@ -1,3 +1,4 @@
+import { isHeic, toReadable } from '../../../config/heic';
 import { useState, useRef, type FC, type ChangeEvent, type DragEvent } from 'react';
 import type { Crop, PercentCrop, PixelCrop } from 'react-image-crop';
 import {
@@ -78,7 +79,7 @@ export default function ImageEditor(): ReturnType<FC> {
         URL.revokeObjectURL(imageInfo.url);
       }
 
-      const info = await loadOriginalImage(file);
+      const info = await loadOriginalImage(await toReadable(file));
       setImageInfo(info);
       setView('crop');
 
@@ -121,7 +122,7 @@ export default function ImageEditor(): ReturnType<FC> {
     setIsDragging(false);
     if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
       const file = e.dataTransfer.files[0];
-      if (file.type.startsWith('image/')) {
+      if (file.type.startsWith('image/') || isHeic(file)) {
         handleLoadFile(file);
       } else {
         setErrorMessage(t('Lütfen geçerli bir görsel dosyası yükleyin (PNG, JPG, WebP).'));
@@ -312,7 +313,7 @@ export default function ImageEditor(): ReturnType<FC> {
         <input
           ref={fileInputRef}
           type="file"
-          accept="image/png,image/jpeg,image/jpg,image/webp"
+          accept="image/png,image/jpeg,image/jpg,image/webp,image/avif,image/bmp,image/gif,.heic,.heif"
           onChange={handleFileInputChange}
           className="hidden"
         />

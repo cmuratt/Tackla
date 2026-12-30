@@ -1,6 +1,8 @@
 import { useRef, useState, type FC, type ReactNode } from 'react';
 import { UploadCloud } from 'lucide-react';
-import { useIncomingFiles } from './useIncomingFiles';
+import { isHeic, toReadableAll } from '../../config/heic';
+import { t } from '../../i18n';
+import { convertsHeic, useIncomingFiles } from './useIncomingFiles';
 
 interface FileDropProps {
   accept: string;
@@ -30,11 +32,21 @@ export const FileDrop: FC<FileDropProps> = ({
 }) => {
   const inputRef = useRef<HTMLInputElement>(null);
   const [isOver, setIsOver] = useState(false);
+  const [isOpening, setIsOpening] = useState(false);
+  const isLocked = disabled || isOpening;
   useIncomingFiles({ accept, multiple, disabled, onFiles });
 
-  const emit = (list: FileList | null) => {
-    const files = Array.from(list ?? []);
-    if (files.length > 0 && !disabled) onFiles(multiple ? files : files.slice(0, 1));
+  const emit = async (list: FileList | null) => {
+    const files = Array.from(list ?? []).slice(0, multiple ? undefined : 1);
+    if (files.length === 0 || isLocked) return;
+    if (!convertsHeic(accept) || !files.some(isHeic)) {
+      onFiles(files);
+      return;
+    }
+    setIsOpening(true);
+    const readable = await toReadableAll(files);
+    setIsOpening(false);
+    onFiles(readable);
   };
 
   return (
@@ -56,7 +68,7 @@ export const FileDrop: FC<FileDropProps> = ({
       <input
         ref={inputRef}
         type="file"
-        accept={accept}
+        accept={convertsHeic(accept) ? `${accept},.heic,.heif` : accept}
         multiple={multiple}
         className="hidden"
         onChange={(e) => {
@@ -65,12 +77,14 @@ export const FileDrop: FC<FileDropProps> = ({
         }}
       />
       {!compact && <UploadCloud size={36} strokeWidth={1.5} className="mx-auto mb-3 text-muted" />}
-      <p className={compact ? 'text-sm text-muted' : 'text-lg font-semibold'}>{title}</p>
+      <p className={compact ? 'text-sm text-muted' : 'text-lg font-semibold'} role={isOpening ? 'status' : undefined}>
+        {isOpening ? t('iPhone fotoğrafı açılıyor...') : title}
+      </p>
       {hint && !compact && <p className="mx-auto mt-1 max-w-md text-sm text-muted">{hint}</p>}
       <div className={`flex flex-wrap justify-center gap-3 ${compact ? '' : 'mt-5'}`}>
         <button
           type="button"
-          disabled={disabled}
+          disabled={isLocked}
           onClick={() => inputRef.current?.click()}
           className={`${compact ? 'btn-ghost' : 'btn-accent'} text-sm disabled:opacity-50`}
         >

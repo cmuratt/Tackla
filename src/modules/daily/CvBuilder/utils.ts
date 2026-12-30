@@ -1,3 +1,4 @@
+import { toReadable } from '../../../config/heic';
 import fontkit from '@pdf-lib/fontkit';
 import {
   clip,
@@ -74,7 +75,7 @@ export function clearDraft() {
 export async function readPhoto(file: File): Promise<string> {
   let image: ImageBitmap;
   try {
-    image = await createImageBitmap(file);
+    image = await createImageBitmap(await toReadable(file));
   } catch (err) {
     throw new Error(t('"{0}" görseli yüklenemedi.', file.name), { cause: err });
   }

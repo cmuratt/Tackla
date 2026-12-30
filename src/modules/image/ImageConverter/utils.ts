@@ -1,3 +1,4 @@
+import { toReadable } from '../../../config/heic';
 import { announceResult } from '../../../config/result';
 import JSZip from 'jszip';
 import type { ConverterSettings, ImageItem, TargetFormat } from './types';
@@ -105,25 +106,25 @@ async function fitToSize(source: HTMLCanvasElement, type: string, maxBytes: numb
   }
 }
 
-export const isHeic = (file: File) => /\.(heic|heif)$/i.test(file.name) || /^image\/hei[cf]/.test(file.type);
-
-/**
- * iPhone fotoğrafını açar. Safari HEIC'i kendisi okur; diğer tarayıcılarda
- * ~3 MB'lık çözücü yalnızca bu anda yüklenir.
- */
+/** iPhone fotoğrafını açar; listede asıl adı ve boyutu görünsün diye dosyanın kendisi değiştirilmez */
 export async function loadHeicInfo(file: File) {
   try {
-    return await loadImageInfo(file);
-  } catch {
-    // Tarayıcı HEIC bilmiyor, çözücüye geçilir
-  }
-  try {
-    const { heicTo } = await import('heic-to');
-    const decoded = await heicTo({ blob: file, type: 'image/jpeg', quality: 0.95 });
-    return await loadImageInfo(new File([decoded], file.name, { type: 'image/jpeg' }));
+    return await loadImageInfo(await toReadable(file));
   } catch (err) {
     throw new Error(t('Dosya bozuk olabilir.'), { cause: err });
   }
+}
+
+/** Biçim veya ayar değiştiyse eldeki sonuç eskidir ve indirilmez; yoksa .jpg adlı dosyanın içinden WebP çıkar */
+export const recipeOf = (item: ImageItem, settings: ConverterSettings) =>
+  [item.customFormat || settings.targetFormat, settings.quality, settings.maxDimension, settings.targetKB].join('|');
+
+/** İndirilecek dosya: hazır sonuç güncelse o, değilse yeniden çevrilir */
+export async function currentBlob(item: ImageItem, settings: ConverterSettings): Promise<Blob> {
+  if (item.convertedBlob && item.convertedRecipe === recipeOf(item, settings)) return item.convertedBlob;
+  const result = await convertSingleImage(item, settings);
+  URL.revokeObjectURL(result.url);
+  return result.blob;
 }
 
 /**
@@ -202,9 +203,12 @@ export async function convertSingleImage(
               reject(new Error(t('"{0}" dönüştürme işlemi başarısız oldu.', item.name)));
               return;
             }
-            const url = URL.createObjectURL(blob);
+            // Yeniden kaydetmek zaten küçük bir dosyayı büyütebilir; o zaman asıl dosya verilir
+            const isSame = item.file.type === mimeType && targetWidth === item.width && item.file.size <= blob.size;
+            const output = isSame ? item.file : blob;
+            const url = URL.createObjectURL(output);
             resolve({
-              blob,
+              blob: output,
               width: targetWidth,
               height: targetHeight,
               url,
@@ -243,17 +247,13 @@ export async function exportAllToZip(
     const format = item.customFormat || settings.targetFormat;
     const ext = format === 'jpeg' ? 'jpg' : format;
     const baseName = item.name.substring(0, item.name.lastIndexOf('.')) || item.name;
-    const fileName = `${baseName}_converted.${ext}`;
+    // foto.png ile foto.jpg aynı ada dönüşür; biri ötekinin üstüne yazılmasın
+    let fileName = `${baseName}_converted.${ext}`;
+    for (let copy = 2; zip.file(fileName); copy++) fileName = `${baseName}_converted_${copy}.${ext}`;
 
     onProgress?.(i + 1, total, t('İşleniyor ({0}/{1}): {2}', i + 1, total, fileName));
 
-    let blobToZip = item.convertedBlob;
-    if (!blobToZip) {
-      const res = await convertSingleImage(item, settings);
-      blobToZip = res.blob;
-    }
-
-    zip.file(fileName, blobToZip);
+    zip.file(fileName, await currentBlob(item, settings));
   }
 
   onProgress?.(total, total, t('ZIP arşivi sıkıştırılıyor...'));

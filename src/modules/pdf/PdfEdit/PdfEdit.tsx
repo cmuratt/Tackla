@@ -351,7 +351,7 @@ export default function PdfEdit() {
               <input
                 ref={imageInputRef}
                 type="file"
-                accept="image/*"
+                accept="image/*,.heic,.heif"
                 className="hidden"
                 aria-label={t('Resim seç')}
                 onChange={(e) => {

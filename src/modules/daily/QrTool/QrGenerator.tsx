@@ -35,7 +35,7 @@ export const QrGenerator: FC = () => {
 
   // Input states
   const [textContent, setTextContent] = useState<string>(t('Tackla ile tamamen istemci taraflı web araçları.'));
-  const [urlContent, setUrlContent] = useState<string>('https://tackla.app');
+  const [urlContent, setUrlContent] = useState<string>('https://cmuratt.github.io/Tackla/');
   const [wifiData, setWifiData] = useState<WifiData>({
     ssid: t('Ofis_Misafir_5G'),
     password: t('super-gizli-sifre'),
@@ -43,7 +43,7 @@ export const QrGenerator: FC = () => {
     hidden: false,
   });
   const [emailData, setEmailData] = useState<EmailData>({
-    email: 'destek@tackla.app',
+    email: 'ad@ornek.com',
     subject: t('Merhaba Tackla'),
     body: t('Uygulamanız harika çalışıyor!'),
   });

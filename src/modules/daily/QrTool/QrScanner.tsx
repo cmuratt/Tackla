@@ -1,3 +1,4 @@
+import { toReadable } from '../../../config/heic';
 import { useState, useRef, useEffect, type FC, type ChangeEvent, type DragEvent } from 'react';
 import jsQR from 'jsqr';
 import {
@@ -13,7 +14,7 @@ import {
   RotateCcw,
 } from 'lucide-react';
 import type { ScanMethod } from './types';
-import { isUrl, parseWifi } from './utils';
+import { isUrl, parseWifi, scanImage } from './utils';
 import { useIncomingFiles } from '../../../components/common/useIncomingFiles';
 import { t } from '../../../i18n';
 
@@ -56,40 +57,24 @@ export const QrScanner: FC = () => {
   }, []);
 
   // Process an Image File
-  const handleImageFile = (file: File) => {
+  const handleImageFile = async (file: File) => {
     setErrorMessage(null);
     setScannedResult(null);
-
-    const reader = new FileReader();
-    reader.onload = (e) => {
-      const dataUrl = e.target?.result as string;
-      setImagePreview(dataUrl);
-
-      const img = new Image();
-      img.onload = () => {
-        const canvas = document.createElement('canvas');
-        const ctx = canvas.getContext('2d');
-        if (!ctx) return;
-
-        canvas.width = img.width;
-        canvas.height = img.height;
-        ctx.drawImage(img, 0, 0, img.width, img.height);
-
-        const imageData = ctx.getImageData(0, 0, img.width, img.height);
-        const code = jsQR(imageData.data, imageData.width, imageData.height, {
-          inversionAttempts: 'dontInvert',
-        });
-
-        if (code && code.data) {
-          setScannedResult(code.data);
-          navigator.vibrate?.(100);
-        } else {
-          setErrorMessage(t('Görselde okunabilir bir QR kod bulunamadı. Lütfen daha net veya aydınlık bir görsel deneyin.'));
-        }
-      };
-      img.src = dataUrl;
-    };
-    reader.readAsDataURL(file);
+    setImagePreview(null);
+    try {
+      const image = await createImageBitmap(await toReadable(file));
+      const { preview, text } = scanImage(image);
+      image.close();
+      setImagePreview(preview);
+      if (text) {
+        setScannedResult(text);
+        navigator.vibrate?.(100);
+      } else {
+        setErrorMessage(t('Görselde okunabilir bir QR kod bulunamadı. Lütfen daha net veya aydınlık bir görsel deneyin.'));
+      }
+    } catch {
+      setErrorMessage(t('"{0}" görseli yüklenemedi.', file.name));
+    }
   };
 
   // Drag & drop handlers
@@ -243,7 +228,7 @@ export const QrScanner: FC = () => {
           <input
             ref={fileInputRef}
             type="file"
-            accept="image/*"
+            accept="image/*,.heic,.heif"
             className="hidden"
             onChange={(e: ChangeEvent<HTMLInputElement>) => {
               const files = e.target.files;

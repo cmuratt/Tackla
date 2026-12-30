@@ -21,6 +21,8 @@ export interface ImageItem {
   // Per-item optional override
   customFormat?: TargetFormat;
   // Converted result
+  /** Sonucun hangi biçim ve ayarla üretildiği (`recipeOf`) */
+  convertedRecipe?: string;
   convertedBlob?: Blob;
   convertedSize?: number;
   convertedWidth?: number;

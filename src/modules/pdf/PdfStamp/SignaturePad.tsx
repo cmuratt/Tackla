@@ -103,7 +103,7 @@ export const SignaturePad: FC<SignaturePadProps> = ({ onSignature, onError }) =>
       <input
         ref={fileRef}
         type="file"
-        accept="image/*"
+        accept="image/*,.heic,.heif"
         className="hidden"
         onChange={(e) => {
           upload(e.target.files?.[0]);
