@@ -314,6 +314,12 @@ Kullanıcının gördüğü her metin `t()` ile yazılır (`src/i18n`). Anahtar 
 | 2026-12-30 | PDF açma ve form alanları tek yerde (config/pdf.ts): korumalı dosya reddedilir, `ignoreEncryption` ile açılırsa sayfalar boş çıkar | Claude Code |
 | 2026-12-30 | Excel'den PDF: motor yalnızca İngilizce sayı biçimi bilir, Türkçe görünüm hücre biçimine yazılır (ExcelToPdf/layout.ts) | Claude Code |
 | 2026-12-30 | Ana sayfa araması (config/search.ts): Türkçe karaktersiz yazım, ekler, puana göre sıralama, Enter ile açma | Claude Code |
+| 2026-12-31 | "Yeni" etiketi kaldırıldı, `Tool` tipinde `isNew` yok | Claude Code |
+| 2026-12-31 | Çok fotoğrafa aynı düzenleme: ImageText ve ImageEditor (`batch.ts` > `planFor`, düzenlemeyi başka boyuttaki fotoğrafa uyarlar), PhotoPager.tsx | Claude Code |
+| 2026-12-31 | Araç ayarları `useRemembered` ile tarayıcıda saklanır (config/remembered.ts); dosya adı, yazılan metin ve parola için kullanılmaz | Claude Code |
+| 2026-12-31 | PDF Kırp aracı (PdfCrop): kâğıt ve kırpma kutusu birlikte küçülür, içerik dosyada kalır | Claude Code |
+| 2026-12-31 | Video Düzenleyici: tek klip ve 1× hızda mediabunny Conversion (utils.ts), birleştirme ve hızda compose.ts; ses perdesi stretch.ts (WSOLA) ile korunur | Claude Code |
+| 2026-12-31 | Sesi Yazıya Çevir aracı (AudioToText): Whisper small, @huggingface/transformers; model public/models/whisper-small, 100 MB sınırı için iki parça. Sayfa çok çekirdek için yalıtılır. 4 bitlik kodlayıcı denendi, Türkçede hata iki katına çıktı | Claude Code |
 
 ---
 

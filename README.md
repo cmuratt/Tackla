@@ -1,16 +1,17 @@
 # Tackla
 
-Tarayıcıda açılan bir İsviçre çakısı: metin, PDF, görsel, ses ve video için 46 ücretsiz araç.
+Tarayıcıda açılan bir İsviçre çakısı: metin, PDF, görsel, ses ve video için 48 ücretsiz araç.
 
 **Siteyi aç: https://cmuratt.github.io/Tackla/**
 
-*Tackla is a pocketknife of 46 free tools for text, PDFs, images, audio and video. Everything runs in your browser and your files never leave your device. The site is available in Turkish and English.*
+*Tackla is a pocketknife of 48 free tools for text, PDFs, images, audio and video. Everything runs in your browser and your files never leave your device. The site is available in Turkish and English.*
 
 ## Özellikler
 
 - **Dosyalarınız cihazınızda kalır.** Sunucu yok, üyelik yok, izleme yok. Bütün işlemler tarayıcıda yapılır.
 - **Dosyadan araca:** Ana sayfaya dosya bırakın, o dosyayla yapılabilecekler listelensin. Sonucu indirmeden başka bir araçla devam edin.
 - **Toplu dönüşüm:** Birden çok dosyayı birlikte seçin, sonuçları tek ZIP olarak indirin.
+- **Ayarlar hatırlanır:** Son seçtiğiniz biçim ve kalite tarayıcınızda saklanır; dosyalarınız ve yazdıklarınız saklanmaz.
 - **Yakınlaştırma:** PDF ve fotoğraf üzerinde Ctrl + kaydırma veya iki parmak.
 - Ctrl + V ile dosya yapıştırma, favoriler ve son kullanılanlar.
 - Açık ve koyu tema, Türkçe ve İngilizce.
@@ -24,6 +25,7 @@ Tarayıcıda açılan bir İsviçre çakısı: metin, PDF, görsel, ses ve video
 |---|---|
 | PDF Düzenle | Yazı, resim, şekil ve çizim ekler, bilgileri kalıcı olarak karalar |
 | PDF Birleştir ve Böl | Dosyaları tek PDF yapar veya sayfaları ayırır |
+| PDF Kırp | Kenar boşluklarını otomatik veya elle keser |
 | PDF Sayfalarını Düzenle | Sayfaları sıralar, döndürür, siler |
 | PDF İmzala ve Numaralandır | İmza, sayfa numarası veya filigran ekler |
 | PDF Sıkıştır \* | Dosya boyutunu küçültür |
@@ -42,12 +44,12 @@ Tarayıcıda açılan bir İsviçre çakısı: metin, PDF, görsel, ses ve video
 | Araç | Ne yapar? |
 |---|---|
 | Görsel Dönüştür ve Sıkıştır \* | HEIC, PNG, JPG ve WebP çevirir, boyutu küçültür |
-| Görsel Düzenleyici | Kırpar, boyutlandırır, döndürür, renkleri ayarlar |
+| Görsel Düzenleyici \* | Kırpar, boyutlandırır, döndürür, renkleri ayarlar |
 | Arka Plan Sil | Arka planı kaldırır veya rengini değiştirir |
 | Fotoğraf Büyütme | Küçük fotoğrafları 2 veya 4 kat büyütür |
 | Nesne Sil | Boyanan nesneyi veya kişiyi fotoğraftan siler |
 | Bulanıklaştır ve Gizle | Yüz, plaka ve kişisel bilgileri kapatır |
-| Fotoğrafa Yazı Ekle | Yazı, caps veya filigran ekler |
+| Fotoğrafa Yazı Ekle \* | Yazı, caps veya filigran ekler |
 | Kolaj | Fotoğrafları tek karede birleştirir |
 | Vesikalık Fotoğraf | Vesikalık ölçüye getirir, baskı sayfası hazırlar |
 | Fotoğraftan Yazı | Fotoğraftaki yazıyı metne çevirir |
@@ -82,7 +84,8 @@ Tarayıcıda açılan bir İsviçre çakısı: metin, PDF, görsel, ses ve video
 
 | Araç | Ne yapar? |
 |---|---|
-| Video Kırp ve Sıkıştır | Videoyu kısaltır, boyutunu küçültür |
+| Video Düzenleyici | Videoları kırpar, birleştirir, döndürür, hızlandırır, sıkıştırır |
+| Sesi Yazıya Çevir | Konuşmayı metne veya altyazıya dönüştürür |
 | Videodan Ses \* | Sesi MP3 veya WAV olarak alır |
 | Videodan GIF | Videonun bir bölümünü GIF yapar |
 | Ses Kırp ve Birleştir | Ses dosyalarını keser, arka arkaya ekler |
@@ -93,7 +96,7 @@ Tarayıcıda açılan bir İsviçre çakısı: metin, PDF, görsel, ses ve video
 
 ## Bilinmesi gerekenler
 
-- Word, Excel ve PowerPoint'ten PDF araçları ilk kullanımda yaklaşık 60 MB'lık dönüştürücüyü indirir. Arka plan silme gibi yapay zekâ araçları da modellerini ilk kullanımda indirir.
+- Word, Excel ve PowerPoint'ten PDF araçları ilk kullanımda yaklaşık 60 MB'lık dönüştürücüyü indirir. Arka plan silme gibi yapay zekâ araçları da modellerini ilk kullanımda indirir; en büyüğü Sesi Yazıya Çevir'in yaklaşık 250 MB'lık modelidir.
 - Office dönüşümü en iyi sonucu güncel Chrome ve Edge'de verir. Desteklemeyen tarayıcıda daha sade bir dönüştürücü çalışır ve site bunu bildirir.
 - Uygulama olarak yüklense bile internet bağlantısı gerekir.
 
@@ -123,7 +126,7 @@ Mimari ve yeni araç ekleme kuralları [ARCHITECTURE.md](ARCHITECTURE.md), yapı
 
 ## Kullanılan projeler
 
-Office dönüşümü [LibreOffice](https://www.libreoffice.org) ile, yapay zekâ araçları [MODNet](https://github.com/ZHKKKe/MODNet), [IS-Net](https://github.com/xuebinqin/DIS) ve [MI-GAN](https://github.com/Picsart-AI-Research/MI-GAN) gibi açık modellerle çalışır. Kaynaklar ve lisanslar: [public/office/README.md](public/office/README.md), [public/models/README.md](public/models/README.md).
+Office dönüşümü [LibreOffice](https://www.libreoffice.org) ile, yapay zekâ araçları [Whisper](https://github.com/openai/whisper), [MODNet](https://github.com/ZHKKKe/MODNet), [IS-Net](https://github.com/xuebinqin/DIS) ve [MI-GAN](https://github.com/Picsart-AI-Research/MI-GAN) gibi açık modellerle çalışır. Kaynaklar ve lisanslar: [public/office/README.md](public/office/README.md), [public/models/README.md](public/models/README.md).
 
 ## Yapımcı
 
