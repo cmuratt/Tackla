@@ -1728,4 +1728,5 @@ export const en = {
   'iPhone fotoğrafı açılıyor...': 'Opening iPhone photo...',
   '"{0}" parola veya kısıtlamayla korunuyor. Önce PDF Parolası aracıyla korumasını kaldırın.': '"{0}" is protected by a password or restriction. Remove the protection with the PDF Password tool first.',
   'Sayfayı İndir': 'Download Page',
+  'Arama sonuçları': 'Search results',
 } satisfies Record<string, string | readonly [one: string, other: string]>;

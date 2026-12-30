@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { Search } from 'lucide-react';
+import { searchTools } from '../config/search';
 import { Badge } from '../components/common/Badge';
 import { FavoriteButton } from '../components/common/FavoriteButton';
 import { ToolIcon } from '../components/common/ToolIcon';
@@ -19,9 +20,6 @@ const COLUMNS: ToolCategory[][] = [
   ['text', 'daily', 'media'],
   ['image', 'pdf'],
 ];
-
-/** Türkçe büyük/küçük harf ve ı/i farkını yok sayar. */
-const normalize = (value: string) => value.toLocaleLowerCase('tr').replaceAll('ı', 'i');
 
 /** Parçaların sapa göre açıları: çakı yelpaze gibi açılır. */
 const ANGLES: Record<ToolCategory, number> = { text: -13, daily: -6, pdf: 0, image: 6, media: 13 };
@@ -98,19 +96,14 @@ function Shortcuts() {
 }
 
 export default function Dashboard() {
+  const navigate = useNavigate();
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<ToolCategory | null>(null);
 
-  const words = normalize(query).split(/\s+/).filter(Boolean);
-  const matches = (tool: Tool) => {
-    // Her iki dildeki adıyla da bulunabilsin
-    const haystack = normalize(
-      [tool.title, tool.description, t(tool.title), t(tool.description), ...(tool.tags ?? [])].join(' ')
-    );
-    return words.every((word) => haystack.includes(word));
-  };
+  const isSearching = query.trim() !== '';
+  const results = isSearching ? searchTools(query).filter((tool) => !category || tool.category === category) : [];
   const groups = CATEGORIES.filter((id) => !category || id === category)
-    .map((id) => ({ id, tools: tools.filter((tool) => tool.category === id && matches(tool)) }))
+    .map((id) => ({ id, tools: tools.filter((tool) => tool.category === id) }))
     .filter((group) => group.tools.length > 0);
 
   const byColumn = COLUMNS.map((ids) => ids.flatMap((id) => groups.filter((group) => group.id === id)));
@@ -118,7 +111,7 @@ export default function Dashboard() {
   const columns = byColumn.every((column) => column.length > 0)
     ? byColumn
     : [groups.filter((_, i) => i % 2 === 0), groups.filter((_, i) => i % 2 === 1)];
-  const isFiltered = category !== null || words.length > 0;
+  const isFiltered = category !== null || isSearching;
 
   const reset = () => {
     setQuery('');
@@ -160,6 +153,9 @@ export default function Dashboard() {
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' && results.length > 0) navigate(results[0].path);
+              }}
               placeholder={t('Araç ara, örneğin pdf böl')}
               autoComplete="off"
               className="knife-search"
@@ -175,7 +171,7 @@ export default function Dashboard() {
             <Shortcuts />
           </>
         )}
-        {isFiltered && groups.length > 0 && (
+        {isFiltered && (!isSearching || results.length > 0) && (
           <button
             type="button"
             onClick={reset}
@@ -184,8 +180,17 @@ export default function Dashboard() {
             {t('Tüm araçları göster')}
           </button>
         )}
+        {results.length > 0 && (
+          <section aria-label={t('Arama sonuçları')} className="surface p-3">
+            <ul className="grid sm:grid-cols-2">
+              {results.map((tool) => (
+                <ToolRow key={tool.id} tool={tool} />
+              ))}
+            </ul>
+          </section>
+        )}
         {/* Dar ekranda sütunlar kalkar, kutular çakıdaki sırayla dizilir */}
-        <div className={groups.length > 1 ? 'flex flex-col gap-5 md:grid md:grid-cols-2' : ''}>
+        {!isSearching && <div className={groups.length > 1 ? 'flex flex-col gap-5 md:grid md:grid-cols-2' : ''}>
           {columns.map((column, i) => (
             <div key={i} className="contents md:flex md:flex-col md:gap-5">
               {column.map((group) => (
@@ -208,8 +213,8 @@ export default function Dashboard() {
               ))}
             </div>
           ))}
-        </div>
-        {groups.length === 0 && (
+        </div>}
+        {isSearching && results.length === 0 && (
           <div className="surface px-6 py-10 text-center">
             <p className="font-semibold">{t('Bu aramaya uyan araç yok')}</p>
             <button type="button" className="btn-ghost mt-4 text-sm" onClick={reset}>

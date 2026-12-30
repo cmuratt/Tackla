@@ -192,7 +192,7 @@ export const tools: Tool[] = [
     category: 'pdf',
     path: '/tools/pdf-merger',
     icon: 'FileStack',
-    tags: ['pdf', 'birleştir', 'merge', 'böl', 'split', 'sayfa', 'belge', 'zip'],
+    tags: ['pdf', 'birleştir', 'ayır', 'merge', 'böl', 'split', 'sayfa', 'belge', 'zip'],
     isNew: false,
   },
   {
@@ -212,7 +212,7 @@ export const tools: Tool[] = [
     category: 'pdf',
     path: '/tools/image-to-pdf',
     icon: 'FileImage',
-    tags: ['görsel', 'resim', 'pdf', 'image to pdf', 'dönüştür', 'jpg', 'png', 'webp', 'a4'],
+    tags: ['görsel', 'resim', 'resmi', 'fotoğraf', 'heic', 'pdf', 'image to pdf', 'dönüştür', 'jpg', 'png', 'webp', 'a4'],
     isNew: false,
   },
   {
@@ -336,7 +336,7 @@ export const tools: Tool[] = [
     category: 'image',
     path: '/tools/image-converter',
     icon: 'RefreshCw',
-    tags: ['kb', 'boyut düşürme', 'heic', 'iphone', 'görsel', 'resim', 'dönüştürücü', 'sıkıştır', 'compress', 'webp', 'png', 'jpg', 'jpeg', 'avif', 'convert'],
+    tags: ['kb', 'fotoğraf', 'resmi', 'küçült', 'boyut düşürme', 'heic', 'iphone', 'görsel', 'resim', 'dönüştürücü', 'sıkıştır', 'compress', 'webp', 'png', 'jpg', 'jpeg', 'avif', 'convert'],
     isNew: true,
   },
   {
@@ -346,7 +346,7 @@ export const tools: Tool[] = [
     category: 'image',
     path: '/tools/image-resizer',
     icon: 'Crop',
-    tags: ['parlaklık', 'siyah beyaz', 'filtre', 'görsel', 'resim', 'kırp', 'crop', 'boyutlandır', 'resize', 'döndür', 'rotate', 'flip'],
+    tags: ['fotoğraf', 'foto', 'düzelt', 'düzenle', 'boyut', 'ölçü', 'piksel', 'parlaklık', 'siyah beyaz', 'filtre', 'görsel', 'resim', 'kırp', 'crop', 'boyutlandır', 'resize', 'döndür', 'rotate', 'flip'],
     isNew: true,
   },
   {
@@ -386,7 +386,7 @@ export const tools: Tool[] = [
     category: 'image',
     path: '/tools/passport-photo',
     icon: 'IdCard',
-    tags: ['vesikalık', 'biyometrik', 'pasaport', 'vize', 'passport', 'kimlik', 'baskı'],
+    tags: ['vesikalık', 'biyometrik', 'foto', 'pasaport', 'vize', 'passport', 'kimlik', 'baskı'],
     isNew: true,
   },
   {
@@ -396,7 +396,7 @@ export const tools: Tool[] = [
     category: 'image',
     path: '/tools/image-ocr',
     icon: 'ScanText',
-    tags: ['ocr', 'yazı', 'metin', 'tarama', 'text', 'okuma', 'ekran görüntüsü'],
+    tags: ['ocr', 'yazı', 'metin', 'kopyala', 'resim', 'tarama', 'text', 'okuma', 'ekran görüntüsü'],
     isNew: true,
   },
   {
@@ -416,7 +416,7 @@ export const tools: Tool[] = [
     category: 'image',
     path: '/tools/image-upscaler',
     icon: 'Maximize2',
-    tags: ['büyüt', 'netleştir', 'upscale', 'kalite', 'çözünürlük', 'enhance', 'hd'],
+    tags: ['büyüt', 'netleştir', 'resim', 'düzelt', 'upscale', 'kalite', 'çözünürlük', 'enhance', 'hd'],
     isNew: true,
   },
   {

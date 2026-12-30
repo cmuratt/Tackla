@@ -311,6 +311,10 @@ Kullanıcının gördüğü her metin `t()` ile yazılır (`src/i18n`). Anahtar 
 | 2026-12-29 | Ana sayfada dosya yalnızca işaretli alana bırakılır, tam ekran örtü kaldırıldı (HomeDrop.tsx) | Claude Code |
 | 2026-12-29 | Toplu dönüşüm (useBatch.ts, BatchList.tsx): Word, Excel, PowerPoint'ten PDF, PDF sıkıştır, PDF'ten Word/Excel, PDF parolası, videodan ses | Claude Code |
 | 2026-12-30 | PDF'ten Word baştan yazıldı: yan yana sütunlar (`layout.ts`), kaynaktaki dikey konum, harf aralığı (`fonts.ts`), ikon, link, çizgi ve renkli zemin. Excel'de para birimli tutarlar sayı olur | Claude Code |
+| 2026-12-30 | Bütün araçlar gerçek dosyalarla denendi: iPhone fotoğrafı (config/heic.ts) görsel araçlarında açılır, metin dosyası kodlaması config/readText.ts ile bulunur | Claude Code |
+| 2026-12-30 | PDF açma ve form alanları tek yerde (config/pdf.ts): korumalı dosya reddedilir, `ignoreEncryption` ile açılırsa sayfalar boş çıkar | Claude Code |
+| 2026-12-30 | Excel'den PDF: motor yalnızca İngilizce sayı biçimi bilir, Türkçe görünüm hücre biçimine yazılır (ExcelToPdf/layout.ts) | Claude Code |
+| 2026-12-30 | Ana sayfa araması (config/search.ts): Türkçe karaktersiz yazım, ekler, puana göre sıralama, Enter ile açma | Claude Code |
 
 ---
 
